@@ -1,0 +1,145 @@
+{% load static %}
+{% load i18n %}
+
+<style>
+.navbar .dropdown-menu {
+    z-index: 9999 !important;
+}
+
+.navbar .dropdown-item .badge {
+    font-size: 0.7em;
+    padding: 0.25em 0.5em;
+    min-width: 1.5em;
+    text-align: center;
+}
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'listings:index' %}">
+            <i class="bi bi-house-door-fill"></i> RealEstate
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'listings:index' %}">{% trans "Home" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'listings:list' %}">{% trans "Properties" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'search:search' %}">{% trans "Search" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'agents:list' %}">{% trans "Agents" %}</a>
+                </li>
+            </ul>
+
+        <!-- Language Selector -->
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-globe"></i> {% get_current_language as LANGUAGE_CODE %}
+                        {% if LANGUAGE_CODE == 'en' %}English
+                        {% elif LANGUAGE_CODE == 'th' %}Thai
+                        {% elif LANGUAGE_CODE == 'ru' %}Russian
+                        {% elif LANGUAGE_CODE == 'zh_Hans' %}Chinese
+                        {% else %}English{% endif %}
+                    </a>
+                    <ul class="dropdown-menu">
+                        {% get_current_language as LANGUAGE_CODE %}
+                        <li>
+                            <form action="{% url 'set_language' %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <input name="next" type="hidden" value="{{ request.path }}" />
+                                <input name="language" type="hidden" value="en" />
+                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'en' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: left; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'en' %}background-color: #e9ecef; color: #000;{% endif %}">
+                                    English
+                                </button>
+                            </form>
+                        </li>
+                        <li>
+                            <form action="{% url 'set_language' %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <input name="next" type="hidden" value="{{ request.path }}" />
+                                <input name="language" type="hidden" value="th" />
+                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'th' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: left; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'th' %}background-color: #e9ecef; color: #000;{% endif %}">
+                                    ไทย
+                                </button>
+                            </form>
+                        </li>
+                        <li>
+                            <form action="{% url 'set_language' %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <input name="next" type="hidden" value="{{ request.path }}" />
+                                <input name="language" type="hidden" value="ru" />
+                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'ru' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: left; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'ru' %}background-color: #e9ecef; color: #000;{% endif %}">
+                                    Русский
+                                </button>
+                            </form>
+                        </li>
+                        <li>
+                            <form action="{% url 'set_language' %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <input name="next" type="hidden" value="{{ request.path }}" />
+                                <input name="language" type="hidden" value="zh_Hans" />
+                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'zh_Hans' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: left; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'zh_Hans' %}background-color: #e9ecef; color: #000;{% endif %}">
+                                    中文
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <ul class="navbar-nav">
+                {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">{% trans "Profile" %}</a></li>
+                            <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a></li>
+                            <li><a class="dropdown-item" href="{% url 'favorites:list' %}">{% trans "Favorites" %}</a></li>
+                            <li><a class="dropdown-item" href="{% url 'messaging:inbox' %}">
+    {% trans "Messages" %}
+    {% if unread_messages_count > 0 %}
+        <span class="badge bg-danger ms-2">{{ unread_messages_count }}</span>
+    {% endif %}
+</a></li>
+                            {% if user.is_agent %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'agents:dashboard' %}">{% trans "Agent Dashboard" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'listings:create' %}">{% trans "Add Property" %}</a></li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{% url 'accounts:logout' %}" style="display: inline;" onsubmit="return confirm('Are you sure you want to logout?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item" style="border: none; background: none; width: 100%; text-align: left; padding: 0.25rem 1rem; cursor: pointer;">
+                                        <i class="bi bi-box-arrow-right"></i> {% trans "Logout" %}
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:login' %}">{% trans "Login" %}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:register' %}">{% trans "Register" %}</a>
+                    </li>
+                {% endif %}
+            </ul>
+            
+
+        </div>
+    </div>
+</nav>

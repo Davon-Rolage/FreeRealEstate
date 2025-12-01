@@ -1,0 +1,26 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+
+<div class="dropdown">
+    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+        <i class="bi bi-translate"></i> 
+        {% for lang_code, lang_name in LANGUAGES %}
+            {% if lang_code == LANGUAGE_CODE %}{{ lang_name }}{% endif %}
+        {% endfor %}
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        {% for lang_code, lang_name in LANGUAGES %}
+            <li>
+                <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.path }}" />
+                    <input name="language" type="hidden" value="{{ lang_code }}" />
+                    <button type="submit" class="dropdown-item {% if lang_code == LANGUAGE_CODE %}active{% endif %}">
+                        {{ lang_name }}
+                    </button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

@@ -1,0 +1,111 @@
+from django.db import models
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+from django.conf import settings
+
+
+class PropertyType(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    icon = models.CharField(max_length=50, blank=True)
+    description = models.TextField(blank=True)
+
+    class Meta:
+        verbose_name = _('Property Type')
+        verbose_name_plural = _('Property Types')
+
+    def __str__(self):
+        return self.name
+
+
+class Availability(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    color = models.CharField(max_length=7, default='#007bff')  # Hex color
+
+    class Meta:
+        verbose_name = _('Availability')
+        verbose_name_plural = _('Availabilities')
+
+    def __str__(self):
+        return self.name
+
+
+class Listing(models.Model):
+    title = models.CharField(max_length=255)
+    slug = models.SlugField(unique=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    sale_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    rental_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    property_type = models.ForeignKey(PropertyType, on_delete=models.SET_NULL, null=True)
+    availability = models.ForeignKey(Availability, on_delete=models.SET_NULL, null=True, blank=True, related_name='listings_primary')
+    bedrooms = models.PositiveIntegerField(null=True, blank=True)
+    bathrooms = models.PositiveIntegerField(null=True, blank=True)
+    square_meters = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    address = models.CharField(max_length=255, null=True, blank=True)
+    city = models.CharField(max_length=100, null=True, blank=True)
+    state = models.CharField(max_length=100, null=True, blank=True)
+    postal_code = models.CharField(max_length=20, null=True, blank=True)
+    country = models.CharField(max_length=100, default='Thailand', null=True, blank=True)
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    is_public = models.BooleanField(default=False)
+    is_featured = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    year_built = models.PositiveIntegerField(null=True, blank=True)
+    parking_spaces = models.PositiveIntegerField(default=0)
+    garage = models.BooleanField(default=False)
+    pool = models.BooleanField(default=False)
+    garden = models.BooleanField(default=False)
+    furnished = models.BooleanField(default=False)
+    pet_friendly = models.BooleanField(default=False)
+    listed_date = models.DateTimeField(default=timezone.now)
+    view_count = models.PositiveIntegerField(default=0)
+    contact_count = models.PositiveIntegerField(default=0)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='listings')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _('Listing')
+        verbose_name_plural = _('Listings')
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            from django.utils.text import slugify
+            import uuid
+            self.slug = slugify(self.title) + '-' + str(uuid.uuid4())[:8]
+        super().save(*args, **kwargs)
+
+
+class Image(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='images')
+    image_file = models.ImageField(upload_to='listing_images/')
+    caption = models.CharField(max_length=255, blank=True)
+    is_primary = models.BooleanField(default=False)
+    order = models.PositiveIntegerField(default=0)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _('Image')
+        verbose_name_plural = _('Images')
+        ordering = ['order']
+
+    def __str__(self):
+        return f"{self.listing.title} - Image {self.order}"
+
+
+class PropertyFeature(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='propertyfeature_set', null=True)
+    feature = models.CharField(max_length=100)
+    icon = models.CharField(max_length=50, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        verbose_name = _('Property Feature')
+        verbose_name_plural = _('Property Features')
+
+    def __str__(self):
+        return f"{self.listing.title} - {self.feature}"

@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}Login - Real Estate Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-house-door-fill display-4 text-primary"></i>
+                        <h2 class="fw-bold mt-3">{% trans "Welcome Back" %}</h2>
+                        <p class="text-muted">{% trans "Sign in to your account" %}</p>
+                    </div>
+                    
+                    {% if messages %}
+                        {% include "includes/messages.html" %}
+                    {% endif %}
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">{% trans "Email Address" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                <input type="email" class="form-control" id="id_username" name="username" 
+                                       value="{{ form.username.value|default:'' }}" required 
+                                       placeholder="{% trans 'your@email.com' %}">
+                            </div>
+                            {% if form.username.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.username.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label">{% trans "Password" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="id_password" name="password" required 
+                                       placeholder="{% trans 'Enter your password' %}">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="bi bi-eye" id="passwordIcon"></i>
+                                </button>
+                            </div>
+                            {% if form.password.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.password.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="remember_me" id="remember_me">
+                                <label class="form-check-label" for="remember_me">
+                                    {% trans "Remember me" %}
+                                </label>
+                            </div>
+                            <a href="{% url 'accounts:password_reset' %}" class="text-decoration-none">
+                                {% trans "Forgot password?" %}
+                            </a>
+                        </div>
+                        
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i> {% trans "Sign In" %}
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <p class="mb-0">{% trans "Don't have an account?" %}</p>
+                            <a href="{% url 'accounts:register' %}" class="text-decoration-none">
+                                {% trans "Create an account" %}
+                            </a>
+                        </div>
+                        
+                        <div class="divider d-flex align-items-center my-4">
+                            <span class="flex-grow-1 border-top"></span>
+                            <span class="px-3 text-muted small">{% trans "OR" %}</span>
+                            <span class="flex-grow-1 border-top"></span>
+                        </div>
+                        
+                        <!-- Social Login Buttons -->
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-primary" onclick="socialLogin('google')">
+                                <i class="bi bi-google"></i> {% trans "Continue with Google" %}
+                            </button>
+                            <button type="button" class="btn btn-outline-primary" onclick="socialLogin('facebook')">
+                                <i class="bi bi-facebook"></i> {% trans "Continue with Facebook" %}
+                            </button>
+                        </div>
+                        
+                        <input type="hidden" name="next" value="{{ next }}">
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Additional Links -->
+            <div class="text-center mt-4">
+                <div class="d-flex justify-content-center gap-4">
+                    <a href="{% url 'accounts:agent_register' %}" class="text-decoration-none text-muted">
+                        <i class="bi bi-person-badge"></i> {% trans "Register as Agent" %}
+                    </a>
+                    <a href="{% url 'accounts:help' %}" class="text-decoration-none text-muted">
+                        <i class="bi bi-question-circle"></i> {% trans "Help" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Security Notice -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="alert alert-info small">
+                <i class="bi bi-shield-check"></i>
+                <strong>{% trans "Security Notice:" %}</strong> {% trans "Your login is encrypted and secure." %} 
+                {% trans "We never store your password in plain text." %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Toggle password visibility
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('passwordIcon');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        passwordIcon.classList.remove('bi-eye');
+        passwordIcon.classList.add('bi-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        passwordIcon.classList.remove('bi-eye-slash');
+        passwordIcon.classList.add('bi-eye');
+    }
+});
+
+// Social login (placeholder functions)
+function socialLogin(provider) {
+    // This would redirect to OAuth login
+    window.location.href = `/accounts/oauth/${provider}/`;
+}
+
+// Auto-focus email field
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('email').focus();
+});
+
+// Form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (!email || !password) {
+        e.preventDefault();
+        alert('Please fill in all required fields.');
+        return;
+    }
+    
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        e.preventDefault();
+        alert('Please enter a valid email address.');
+        return;
+    }
+});
+</script>
+{% endblock %}

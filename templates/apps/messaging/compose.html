@@ -1,0 +1,670 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "New Message" %} - {{ block.super }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.compose-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.compose-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.compose-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.compose-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.compose-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.compose-header h3 {
+    margin: 0;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.compose-body {
+    padding: 32px;
+}
+
+.user-search {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.user-search input {
+    padding-left: 45px;
+    border-radius: 25px;
+    border: 2px solid #e9ecef;
+    font-size: 16px;
+    height: 50px;
+    width: 100%;
+    min-width: 350px;
+    transition: all 0.3s ease;
+}
+
+.user-search input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    transform: translateY(-1px);
+}
+
+.user-search i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 18px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.user-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+    display: none;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-suggestion {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.user-suggestion:hover {
+    background-color: #f8f9fa;
+    transform: translateX(4px);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 12px;
+    object-fit: cover;
+    background: #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-weight: 600;
+    margin: 0;
+    font-size: 15px;
+}
+
+.user-email {
+    font-size: 13px;
+    color: #6c757d;
+    margin: 0;
+}
+
+.selected-user {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.selected-user-info {
+    display: flex;
+    align-items: center;
+}
+
+.remove-user {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.2s ease;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-user:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+    transform: scale(1.1);
+}
+
+.compose-form .form-group {
+    margin-bottom: 28px;
+}
+
+.compose-form label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #495057;
+}
+
+.compose-form input,
+.compose-form textarea {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.compose-form input:focus,
+.compose-form textarea:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    transform: translateY(-1px);
+}
+
+.compose-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.char-count {
+    text-align: right;
+    font-size: 13px;
+    color: #6c757d;
+    margin-top: 4px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 32px;
+}
+
+.btn-compose {
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-compose {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary-compose:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary-compose {
+    background: white;
+    border: 2px solid #e9ecef;
+    color: #6c757d;
+}
+
+.btn-secondary-compose:hover {
+    background: #f8f9fa;
+    border-color: #dee2e6;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recent-users {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #e9ecef;
+}
+
+.recent-users h5 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.recent-users h5::before {
+    content: '⚡';
+    font-size: 18px;
+}
+
+.recent-user-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.recent-user-chip {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 1px solid #e9ecef;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+    color: inherit;
+}
+
+.recent-user-chip:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #dee2e6;
+    text-decoration: none;
+    color: inherit;
+}
+
+.recent-user-chip img,
+.recent-user-chip .user-avatar {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.recent-user-chip .user-avatar {
+    font-size: 12px;
+}
+
+.recent-user-chip span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Custom Scrollbar Styling */
+.user-suggestions::-webkit-scrollbar {
+    width: 6px;
+}
+
+.user-suggestions::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.user-suggestions::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.user-suggestions::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+@media (max-width: 768px) {
+    .compose-container {
+        padding: 10px;
+    }
+    
+    .compose-body {
+        padding: 20px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-compose {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="compose-container">
+    <div class="compose-card">
+        <!-- Header -->
+        <div class="compose-header">
+            <i class="bi bi-send" style="font-size: 32px; margin-bottom: 8px;"></i>
+            <h3>{% trans "New Message" %}</h3>
+            <p class="mb-0">{% trans "Start a conversation with anyone in the community" %}</p>
+        </div>
+        
+        <!-- Body -->
+        <div class="compose-body">
+            <form method="post" class="compose-form" id="composeForm">
+                {% csrf_token %}
+                
+                <!-- User Search -->
+                <div class="form-group">
+                    <label for="recipientSearch">{% trans "To:" %}</label>
+                    <div class="user-search">
+                        <i class="bi bi-search"></i>
+                        <input 
+                            type="text" 
+                            id="recipientSearch" 
+                            placeholder="{% trans 'Search by username, name or email...' %}"
+                            autocomplete="off"
+                            {% if recipient %}
+                                value="{{ recipient.get_full_name|default:recipient.username }}"
+                                readonly
+                            {% endif %}>
+                        
+                        <!-- User Suggestions Dropdown -->
+                        <div class="user-suggestions" id="userSuggestions"></div>
+                    </div>
+                    
+                    <!-- Hidden recipient field -->
+                    <input type="hidden" name="recipient" id="recipientId" required>
+                    
+                    <!-- Selected User Display -->
+                    <div class="selected-user" id="selectedUser" style="display: none;">
+                        <div class="selected-user-info">
+                            <div class="user-avatar" id="selectedAvatar"></div>
+                            <div>
+                                <div class="user-name" id="selectedName"></div>
+                                <div class="user-email" id="selectedEmail"></div>
+                            </div>
+                        </div>
+                        <button type="button" class="remove-user" onclick="clearRecipient()">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                                
+                <!-- Message -->
+                <div class="form-group">
+                    <label for="content">{% trans "Message:" %}</label>
+                    <textarea 
+                        name="content" 
+                        id="content" 
+                        class="form-control"
+                        placeholder="{% trans 'Type your message here...' %}"
+                        required
+                        maxlength="2000"></textarea>
+                    <div class="char-count">
+                        <span id="contentCount">0</span> / 2000
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="form-actions">
+                    <a href="{% url 'messaging:inbox' %}" class="btn btn-secondary-compose btn-compose">
+                        {% trans "Cancel" %}
+                    </a>
+                    <button type="submit" class="btn btn-primary-compose btn-compose" id="sendBtn" disabled>
+                        <i class="bi bi-send"></i> {% trans "Send Message" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Messaging System Note -->
+<div class="container mt-3">
+    <div class="text-center">
+        <small class="text-muted">
+            <i class="bi bi-info-circle"></i> 
+            {% trans "You can edit your message before sending. After sending, you will be redirected to our internal messaging app to continue the conversation." %}
+        </small>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedUserId = null;
+let searchTimeout = null;
+
+
+document.getElementById('content').addEventListener('input', function() {
+    document.getElementById('contentCount').textContent = this.value.length;
+    validateForm();
+});
+
+// User search - only search when Enter is pressed
+document.getElementById('recipientSearch').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        const query = this.value.trim();
+        
+        if (query.length < 2) {
+            hideSuggestions();
+            return;
+        }
+        
+        searchUsers(query);
+    } else {
+        // Hide suggestions when typing but not pressing Enter
+        hideSuggestions();
+    }
+});
+
+// Search users via AJAX
+function searchUsers(query) {
+    fetch(`/messages/search-users/?q=${encodeURIComponent(query)}`, {
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        showSuggestions(data.users);
+    })
+    .catch(error => {
+        console.error('Error searching users:', error);
+    });
+}
+
+// Show user suggestions
+function showSuggestions(users) {
+    const suggestionsDiv = document.getElementById('userSuggestions');
+    
+    if (users.length === 0) {
+        suggestionsDiv.innerHTML = `
+            <div class="user-suggestion">
+                <div class="user-info">
+                    <p class="user-name text-muted">{% trans "No users found" %}</p>
+                </div>
+            </div>
+        `;
+    } else {
+        suggestionsDiv.innerHTML = users.map(user => `
+            <div class="user-suggestion" onclick="selectUser(${user.id}, '${user.username}', '${user.email || ''}', '${user.full_name}')">
+                ${user.avatar_url ? 
+                    `<img src="${user.avatar_url}" alt="${user.username}" class="user-avatar">` :
+                    `<div class="user-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        ${user.username[0].toUpperCase()}
+                    </div>`
+                }
+                <div class="user-info">
+                    <p class="user-name">${user.full_name}</p>
+                    <p class="user-email">@${user.username}${user.email ? ' • ' + user.email : ''}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    suggestionsDiv.style.display = 'block';
+}
+
+// Hide suggestions
+function hideSuggestions() {
+    document.getElementById('userSuggestions').style.display = 'none';
+}
+
+// Select a user
+function selectUser(userId, username, email, fullName) {
+    selectedUserId = userId;
+    
+    // Update hidden field
+    document.getElementById('recipientId').value = userId;
+    
+    // Update search input
+    document.getElementById('recipientSearch').value = fullName;
+    
+    // Show selected user display
+    const selectedDiv = document.getElementById('selectedUser');
+    const avatarDiv = document.getElementById('selectedAvatar');
+    
+    avatarDiv.textContent = username[0].toUpperCase();
+    avatarDiv.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+    
+    document.getElementById('selectedName').textContent = fullName;
+    document.getElementById('selectedEmail').textContent = email ? `@${username}` : username;
+    
+    selectedDiv.style.display = 'flex';
+    hideSuggestions();
+    
+    validateForm();
+}
+
+// Clear recipient
+function clearRecipient() {
+    selectedUserId = null;
+    document.getElementById('recipientId').value = '';
+    document.getElementById('recipientSearch').value = '';
+    document.getElementById('selectedUser').style.display = 'none';
+    hideSuggestions();
+    validateForm();
+}
+
+// Validate form
+function validateForm() {
+    const hasRecipient = selectedUserId !== null;
+    const hasContent = document.getElementById('content').value.trim().length > 0;
+    
+    document.getElementById('sendBtn').disabled = !(hasRecipient && hasContent);
+}
+
+// Hide suggestions when clicking outside
+document.addEventListener('click', function(event) {
+    const searchContainer = document.querySelector('.user-search');
+    if (!searchContainer.contains(event.target)) {
+        hideSuggestions();
+    }
+});
+
+// Form submission
+document.getElementById('composeForm').addEventListener('submit', function(e) {
+    if (!selectedUserId) {
+        e.preventDefault();
+        alert('{% trans "Please select a recipient" %}');
+        return;
+    }
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Pre-fill recipient if provided in URL or from template context
+    const urlParams = new URLSearchParams(window.location.search);
+    const recipientId = urlParams.get('recipient');
+    
+    if (recipientId) {
+        // Set the hidden recipient ID
+        document.getElementById('recipientId').value = recipientId;
+        selectedUserId = recipientId;
+        validateForm();
+        
+        // If recipient name is not already in the input field, fetch it
+        const recipientSearch = document.getElementById('recipientSearch');
+        if (!recipientSearch.value) {
+            // In a real implementation, you'd fetch user details via API
+            // For now, the template should have pre-filled the name
+            recipientSearch.readOnly = true;
+        }
+    }
+    
+    // Pre-fill message content if coming from property page
+    const propertyMessage = sessionStorage.getItem('propertyMessage');
+    if (propertyMessage) {
+        const messageField = document.getElementById('content');
+        if (messageField) {
+            messageField.value = propertyMessage;
+            messageField.focus();
+            // Move cursor to end of message
+            messageField.setSelectionRange(messageField.value.length, messageField.value.length);
+        }
+        // Clear the stored message so it doesn't persist
+        sessionStorage.removeItem('propertyMessage');
+        sessionStorage.removeItem('propertyTitle');
+    }
+});
+</script>
+{% endblock %}

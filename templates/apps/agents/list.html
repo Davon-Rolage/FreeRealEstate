@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Real Estate Agents - Real Estate Platform{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="bg-primary text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="mb-0">Find Real Estate Agents</h1>
+                <p class="mb-0 opacity-75">{{ agents.count }} verified agents available</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <form method="GET" action="{% url 'agents:list' %}" class="d-inline-flex gap-2 align-items-center">
+                    <label class="mb-0">Sort by:</label>
+                    <select class="form-select form-select-sm" name="sort" style="width: auto;" onchange="this.form.submit()">
+                        <option value="-rating" {% if request.GET.sort == '-rating' or not request.GET.sort %}selected{% endif %}>Highest Rated</option>
+                        <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>Name: A to Z</option>
+                        <option value="experience" {% if request.GET.sort == 'experience' %}selected{% endif %}>Most Experienced</option>
+                        <option value="-listings_count" {% if request.GET.sort == '-listings_count' %}selected{% endif %}>Most Listings</option>
+                    </select>
+                    <!-- Preserve other filter parameters -->
+                    {% for key, value in request.GET.items %}
+                        {% if key != 'sort' and value %}
+                            <input type="hidden" name="{{ key }}" value="{{ value }}">
+                        {% endif %}
+                    {% endfor %}
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search and Filters -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <form method="GET" class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control" name="search" value="{{ request.GET.search }}" 
+                               placeholder="Search by name, agency, or location...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" name="specialties">
+                        <option value="">All Specialties</option>
+                        <option value="residential" {% if request.GET.specialties == 'residential' %}selected{% endif %}>Residential</option>
+                        <option value="commercial" {% if request.GET.specialties == 'commercial' %}selected{% endif %}>Commercial</option>
+                        <option value="luxury" {% if request.GET.specialties == 'luxury' %}selected{% endif %}>Luxury Properties</option>
+                        <option value="investment" {% if request.GET.specialties == 'investment' %}selected{% endif %}>Investment</option>
+                        <option value="foreclosure" {% if request.GET.specialties == 'foreclosure' %}selected{% endif %}>Foreclosure</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select" name="experience">
+                        <option value="">Any Experience</option>
+                        <option value="1" {% if request.GET.experience == '1' %}selected{% endif %}>1+ Years</option>
+                        <option value="5" {% if request.GET.experience == '5' %}selected{% endif %}>5+ Years</option>
+                        <option value="10" {% if request.GET.experience == '10' %}selected{% endif %}>10+ Years</option>
+                        <option value="15" {% if request.GET.experience == '15' %}selected{% endif %}>15+ Years</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" name="location" placeholder="Service Area" 
+                           value="{{ request.GET.location }}">
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Preserve sort parameter -->
+            {% if request.GET.sort %}
+                <input type="hidden" name="sort" value="{{ request.GET.sort }}">
+            {% endif %}
+            
+            <div class="mt-3">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="verified_only" id="verifiedOnly" {% if request.GET.verified_only %}checked{% endif %}>
+                    <label class="form-check-label" for="verifiedOnly">Verified Agents Only</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="top_rated" id="topRated" {% if request.GET.top_rated %}checked{% endif %}>
+                    <label class="form-check-label" for="topRated">Top Rated Only</label>
+                </div>
+                {% if request.GET %}
+                <a href="{% url 'agents:list' %}" class="btn btn-outline-danger btn-sm ms-2">
+                    <i class="bi bi-x-circle"></i> Clear Filters
+                </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Agents Grid -->
+<section class="py-5">
+    <div class="container">
+        {% if agents %}
+        <div class="row g-4">
+            {% for agent in agents %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card agent-card h-100">
+                    <div class="card-body text-center">
+                        <!-- Agent Avatar -->
+                        <div class="position-relative d-inline-block mb-3">
+                            <img src="{% if agent.profile_picture %}{{ agent.profile_picture.url }}{% else %}{% static 'images/placeholders/avatar-placeholder.jpg' %}{% endif %}" 
+                                 class="agent-avatar" alt="{{ agent.user.username }}">
+                            {% if agent.is_verified %}
+                            <span class="badge bg-success position-absolute bottom-0 end-0">
+                                <i class="bi bi-patch-check-fill"></i> Verified
+                            </span>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Agent Info -->
+                        <h5 class="agent-name">{{ agent.user.username }}</h5>
+                        {% if agent.agency %}
+                        <p class="agency-name text-muted">{{ agent.agency.name }}</p>
+                        {% endif %}
+                        
+                        <!-- Rating -->
+                        <div class="agent-rating mb-3">
+                            {% if agent.average_rating %}
+                            <div class="text-warning">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= agent.average_rating %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <small class="text-muted">{{ agent.reviews_count }} Review{{ agent.reviews_count|pluralize }}</small>
+                            {% else %}
+                            <div class="text-muted">
+                                <i class="bi bi-star"></i> No Reviews Yet
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Contact Info -->
+                        <div class="mb-3">
+                            {% if agent.phone_number %}
+                            <div class="text-muted small mb-1">
+                                <i class="bi bi-telephone"></i> {{ agent.phone_number }}
+                            </div>
+                            {% endif %}
+                            {% if agent.user.email %}
+                            <div class="text-muted small mb-1">
+                                <i class="bi bi-envelope"></i> {{ agent.user.email }}
+                            </div>
+                            {% endif %}
+                            {% if agent.location %}
+                            <div class="text-muted small">
+                                <i class="bi bi-geo-alt"></i> {{ agent.location }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Specialties -->
+                        {% if agent.specialties %}
+                        <div class="mb-3">
+                            <div class="d-flex flex-wrap gap-1 justify-content-center">
+                                {% for specialty in agent.specialties_list %}
+                                <span class="badge bg-light text-dark">{{ specialty }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Bio Preview -->
+                        {% if agent.bio %}
+                        <p class="text-muted small mb-3">{{ agent.bio|truncatewords:15 }}</p>
+                        {% endif %}
+                        
+                        <!-- Stats -->
+                        <div class="agent-stats">
+                            <div class="stat">
+                                <div class="stat-value">{{ agent.experience_years|default:0 }}</div>
+                                <div class="stat-label">Years Exp</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">{{ agent.listings_count|default:0 }}</div>
+                                <div class="stat-label">Listings</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">{{ agent.sold_properties|default:0 }}</div>
+                                <div class="stat-label">Sold</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Languages -->
+                        {% if agent.languages_spoken %}
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="bi bi-translate"></i> {{ agent.languages_spoken }}
+                            </small>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="card-footer bg-transparent">
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'agents:detail' agent.pk %}" class="btn btn-outline-primary btn-sm">View Profile</a>
+                            {% if user.is_authenticated %}
+                            <button type="button" class="btn btn-primary btn-sm" onclick="contactAgent({{ agent.user.id }})">
+                                <i class="bi bi-envelope"></i> Contact Agent
+                            </button>
+                            {% else %}
+                            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-primary btn-sm">
+                                <i class="bi bi-envelope"></i> Login to Contact
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% include "includes/pagination.html" %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-people display-1 text-muted"></i>
+            <h3 class="mt-3">No agents found</h3>
+            <p class="text-muted">Try adjusting your search criteria or browse all agents.</p>
+            <a href="{% url 'agents:list' %}" class="btn btn-primary">Clear Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Become an Agent Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h3>Are you a real estate agent?</h3>
+                <p class="text-muted">Join our platform and connect with thousands of potential buyers and sellers.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                {% if user.is_authenticated and user.is_agent %}
+                <a href="{% url 'agents:dashboard' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-speedometer2"></i> Agent Dashboard
+                </a>
+                {% elif user.is_authenticated %}
+                <a href="{% url 'agents:profile_create' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus"></i> Become an Agent
+                </a>
+                {% else %}
+                <a href="{% url 'accounts:agent_register' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus"></i> Register as Agent
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Sort functionality
+document.getElementById('sortSelect').addEventListener('change', function() {
+    const url = new URL(window.location);
+    url.searchParams.set('sort', this.value);
+    window.location = url.toString();
+});
+
+// Contact agent
+function contactAgent(agentId) {
+    // Redirect to messaging compose page with the agent as recipient
+    window.location.href = `/messages/compose/?recipient=${agentId}`;
+}
+
+// Filter form enhancements
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-submit on filter change (optional)
+    const filterSelects = document.querySelectorAll('form select');
+    filterSelects.forEach(select => {
+        if (select.name !== 'sort') {
+            select.addEventListener('change', function() {
+                // Uncomment to auto-submit on change
+                // this.form.submit();
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

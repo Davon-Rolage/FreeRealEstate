@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% load i18n %}
+
+{% block title %}{% trans "Home - Real Estate Platform" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, rgba(13, 110, 253, 0.9), rgba(25, 135, 84, 0.9)),
+                    url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 6rem 0;
+        margin-bottom: 3rem;
+    }
+    
+    .search-form {
+        background: white;
+        padding: 2rem;
+        border-radius: 0.375rem;
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+        margin-top: -3rem;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .featured-properties {
+        padding: 4rem 0;
+        background-color: #f8f9fa;
+    }
+    
+    .property-card {
+        transition: transform 0.3s ease;
+    }
+    
+    .property-card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">{% trans "Find Your Dream Home" %}</h1>
+                <p class="lead mb-4">{% trans "Discover the perfect property from our extensive collection of homes, apartments, and commercial spaces." %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search Form -->
+<section class="search-form">
+    <div class="container">
+        <form method="GET" action="{% url 'search:search' %}">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label for="search" class="form-label">{% trans "Search" %}</label>
+                    <input type="text" class="form-control" id="search" name="search" placeholder="{% trans 'Location, property type, keywords...' %}">
+                </div>
+                <div class="col-md-2">
+                    <label for="property_type" class="form-label">{% trans "Property Type" %}</label>
+                    <select class="form-select" id="property_type" name="property_type">
+                        <option value="">{% trans "All Types" %}</option>
+                        {% for type in property_types %}
+                            <option value="{{ type.id }}" {% if request.GET.property_type == type.id|stringformat:"s" %}selected{% endif %}>
+                                {{ type.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="min_sale_price" class="form-label">{% trans "Min Sale Price" %}</label>
+                    <input type="number" class="form-control" id="min_sale_price" name="min_sale_price" placeholder="{% trans 'Min' %}">
+                </div>
+                <div class="col-md-2">
+                    <label for="max_sale_price" class="form-label">{% trans "Max Sale Price" %}</label>
+                    <input type="number" class="form-control" id="max_sale_price" name="max_sale_price" placeholder="{% trans 'Max' %}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">&nbsp;</label>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-search"></i> {% trans "Search Properties" %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Featured Properties -->
+<section class="featured-properties">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "Featured Properties" %}</h2>
+            <p class="lead text-muted">{% trans "Hand-picked properties that might interest you" %}</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for listing in featured_listings %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card property-card h-100">
+                    <div class="position-relative">
+                        <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                             class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                        {% if listing.is_featured %}
+                        <span class="badge bg-warning position-absolute top-0 start-0 m-2">{% trans "Featured" %}</span>
+                        {% endif %}
+                        {% if not listing.is_public %}
+                        <span class="badge bg-secondary position-absolute top-0 start-0 m-2" style="margin-top: 45px;">
+                            <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
+                        </span>
+                        {% endif %}
+                        {% if listing.availability.name == "For Sale" %}
+                        <span class="badge bg-success position-absolute top-0 end-0 m-2">{% trans "For Sale" %}</span>
+                        {% elif listing.availability.name == "For Rent" %}
+                        <span class="badge bg-secondary position-absolute top-0 end-0 m-2">{% trans "For Rent" %}</span>
+                        {% elif listing.availability.name == "For Sale/Rent" %}
+                        <span class="badge bg-primary position-absolute top-0 end-0 m-2">{% trans "For Sale/Rent" %}</span>
+                        {% elif listing.availability.name == "Pending" %}
+                        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">{% trans "Pending" %}</span>
+                        {% elif listing.availability.name == "Sold" %}
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">{% trans "Sold" %}</span>
+                        {% elif listing.availability.name == "Rented" %}
+                        <span class="badge bg-dark position-absolute top-0 end-0 m-2">{% trans "Rented" %}</span>
+                        {% elif listing.availability.name == "Off Market" %}
+                        <span class="badge bg-light text-dark position-absolute top-0 end-0 m-2">{% trans "Off Market" %}</span>
+                        {% elif listing.availability.name == "Under Contract" %}
+                        <span class="badge bg-info position-absolute top-0 end-0 m-2">{% trans "Under Contract" %}</span>
+                        {% elif listing.availability.name == "Coming Soon" %}
+                        <span class="badge bg-outline-primary position-absolute top-0 end-0 m-2" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
+                        {% elif listing.availability.name == "Price Reduced" %}
+                        <span class="badge bg-outline-danger position-absolute top-0 end-0 m-2" style="background: transparent !important; border: 2px solid #dc3545; color: #dc3545 !important;">{% trans "Price Reduced" %}</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
+                        </h5>
+                        <p class="text-primary fw-bold fs-4">
+                            {% if listing.sale_price %}${{ listing.sale_price|floatformat:0|intcomma }}{% endif %}
+                            {% if listing.rental_price %}${{ listing.rental_price|floatformat:0|intcomma }}/mo{% endif %}
+                        </p>
+                        <div class="d-flex gap-3 text-muted small mb-2">
+                            {% if listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
+                            {% if listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "baths" %}</span>{% endif %}
+                            {% if listing.square_meters %}<span><i class="bi bi-rulers"></i> {{ listing.square_meters|floatformat:0 }} m²</span>{% endif %}
+                            {% if listing.pet_friendly %}<span>🐾 {% trans "Pet Friendly" %}</span>{% endif %}
+                        </div>
+                        <p class="card-text text-muted">
+                            <i class="bi bi-geo-alt"></i> {{ listing.city }}, {{ listing.state }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <small class="text-muted">{% trans "Listed" %} {{ listing.listed_date|timesince }} {% trans "ago" %}</small>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="bi bi-house display-1 text-muted"></i>
+                    <h3 class="mt-3">{% trans "No featured properties available" %}</h3>
+                    <p class="text-muted">{% trans "Check back later for new listings!" %}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'listings:list' %}" class="btn btn-outline-primary btn-lg">
+                {% trans "View All Properties" %} <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-house-door display-4 mb-3"></i>
+                    <h3 class="fw-bold">{{ total_listings }}</h3>
+                    <p>{% trans "Total Properties" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-people display-4 mb-3"></i>
+                    <h3 class="fw-bold">{{ total_agents }}</h3>
+                    <p>{% trans "Verified Agents" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-star display-4 mb-3"></i>
+                    <h3 class="fw-bold">{{ total_reviews }}</h3>
+                    <p>{% trans "Customer Reviews" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-geo-alt display-4 mb-3"></i>
+                    <h3 class="fw-bold">{{ total_cities }}</h3>
+                    <p>{% trans "Cities Covered" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "Why Choose Us" %}</h2>
+            <p class="lead text-muted">{% trans "We provide the best real estate services" %}</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="service-card p-4">
+                    <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                    <h4>{% trans "Verified Listings" %}</h4>
+                    <p class="text-muted">{% trans "All properties are verified by our team to ensure authenticity and accuracy." %}</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="service-card p-4">
+                    <i class="bi bi-camera display-4 text-primary mb-3"></i>
+                    <h4>{% trans "High Quality Photos" %}</h4>
+                    <p class="text-muted">{% trans "Professional photography and virtual tours for better property visualization." %}</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="service-card p-4">
+                    <i class="bi bi-headset display-4 text-primary mb-3"></i>
+                    <h4>{% trans "24/7 Support" %}</h4>
+                    <p class="text-muted">{% trans "Round-the-clock customer support to help you with your real estate needs." %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

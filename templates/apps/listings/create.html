@@ -1,0 +1,732 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Create Property Listing - Real Estate Platform" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* GLOBAL IMAGE RESET - Force all images in upload area to be small */
+    #uploadedImages img,
+    #uploadedImages .uploaded-image img,
+    .uploaded-images img,
+    .uploaded-image img,
+    img[src^="data:image"] {
+        width: 100px !important;
+        height: 100px !important;
+        max-width: 100px !important;
+        max-height: 100px !important;
+        min-width: 100px !important;
+        min-height: 100px !important;
+        object-fit: cover !important;
+        display: block !important;
+    }
+    
+    .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+    
+    .step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+    }
+    
+    .step::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        right: -50%;
+        height: 2px;
+        background-color: #dee2e6;
+        z-index: 1;
+    }
+    
+    .step:last-child::before {
+        display: none;
+    }
+    
+    .step.active::before {
+        background-color: #0d6efd;
+    }
+    
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #dee2e6;
+        color: #6c757d;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+    }
+    
+    .step.active .step-number {
+        background-color: #0d6efd;
+        color: white;
+    }
+    
+    .step.completed .step-number {
+        background-color: #198754;
+        color: white;
+    }
+    
+    .form-section {
+        display: none;
+    }
+    
+    .form-section.active {
+        display: block;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .image-upload-area {
+        border: 2px dashed #dee2e6;
+        border-radius: 0.375rem;
+        padding: 3rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+    }
+    
+    .image-upload-area:hover {
+        border-color: #0d6efd;
+        background-color: rgba(13, 110, 253, 0.05);
+    }
+    
+    .image-upload-area.dragover {
+        border-color: #0d6efd;
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    
+    .uploaded-images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    
+    /* Force all images in uploaded area to be small */
+    .uploaded-images img,
+    .uploaded-image img,
+    #uploadedImages img {
+        width: 100px !important;
+        height: 100px !important;
+        object-fit: cover !important;
+        display: block !important;
+        max-width: 100px !important;
+        max-height: 100px !important;
+        min-width: 100px !important;
+        min-height: 100px !important;
+    }
+    
+    .uploaded-image {
+        position: relative !important;
+        border: 1px solid #ddd !important;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+        display: inline-block !important;
+        width: 100px !important;
+        height: 100px !important;
+        flex-shrink: 0 !important;
+    }
+    
+    .uploaded-image img {
+        width: 100px !important;
+        height: 100px !important;
+        object-fit: cover !important;
+        display: block !important;
+        max-width: 100px !important;
+        max-height: 100px !important;
+    }
+    
+    .uploaded-image .image-actions {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        display: flex;
+        gap: 0.25rem;
+    }
+    
+    .uploaded-image .image-actions button {
+        background: rgba(220, 53, 69, 0.9);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        font-size: 12px;
+    }
+    
+    .uploaded-image .image-actions button:hover {
+        background: rgba(220, 53, 69, 0.9);
+    }
+    
+    .price-input-group {
+        position: relative;
+    }
+    
+    .price-input-group::before {
+        content: '฿';
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+        font-weight: 500;
+        z-index: 10;
+    }
+    
+    .price-input-group input {
+        padding-left: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">{% trans "Create Property Listing" %}</h2>
+                        <p class="text-muted">{% trans "List your property in just a few simple steps" %}</p>
+                    </div>
+                    
+                    <!-- Step Indicator -->
+                    <div class="step-indicator">
+                        <div class="step active" id="step1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">{% trans "Basic Info" %}</div>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">{% trans "Property Details" %}</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">{% trans "Location" %}</div>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-number">4</div>
+                            <div class="step-label">{% trans "Photos" %}</div>
+                        </div>
+                        <div class="step" id="step5">
+                            <div class="step-number">5</div>
+                            <div class="step-label">{% trans "Review & Submit" %}</div>
+                        </div>
+                    </div>
+                    
+                    <form method="POST" enctype="multipart/form-data" id="listingForm">
+                        {% csrf_token %}
+                        
+                        <!-- Step 1: Basic Information -->
+                        <div class="form-section active" id="section1">
+                            <h4 class="mb-4">{% trans "Basic Information" %}</h4>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">{% trans "Property Title" %} *</label>
+                                    <input type="text" class="form-control" name="title" required 
+                                           placeholder="{% trans 'e.g., Modern 3-Bedroom House in Downtown' %}">
+                                    <div class="form-text">{% trans "Make your title descriptive and appealing" %}</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">{% trans "Property Type" %} *</label>
+                                    <select class="form-select" name="property_type" required>
+                                        <option value="">{% trans "Select Property Type" %}</option>
+                                        {% for type in property_types %}
+                                        <option value="{{ type.id }}">{{ type.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">{% trans "Availability" %} *</label>
+                                    <select class="form-select" name="availability" required>
+                                        <option value="">{% trans "Select Availability" %}</option>
+                                        {% for availability in availabilities %}
+                                        <option value="{{ availability.id }}">{{ availability.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">{% trans "Description" %}</label>
+                                    <textarea class="form-control" name="description" rows="6"
+                                              placeholder="{% trans 'Describe your property in detail. Include unique features, recent renovations, neighborhood highlights, etc.' %}"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Property Details -->
+                        <div class="form-section" id="section2">
+                            <h4 class="mb-4">{% trans "Property Details" %}</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">{% trans "Sale Price" %} <span class="text-muted">({% trans "or Rental Price required" %})</span></label>
+                                    <div class="price-input-group">
+                                        <input type="number" class="form-control" name="sale_price" id="sale_price"
+                                               placeholder="0.00" step="0.01">
+                                    </div>
+                                    <div class="form-text">{% trans "Leave blank if for rent only" %}</div>
+                                    <div class="invalid-feedback" id="sale_price_error"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">{% trans "Rental Price" %} <span class="text-muted">({% trans "or Sale Price required" %})</span></label>
+                                    <div class="price-input-group">
+                                        <input type="number" class="form-control" name="rental_price" id="rental_price"
+                                               placeholder="0.00" step="0.01">
+                                    </div>
+                                    <div class="form-text">{% trans "Monthly rent, leave blank if for sale only" %}</div>
+                                    <div class="invalid-feedback" id="rental_price_error"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">{% trans "Bedrooms" %}</label>
+                                    <input type="number" class="form-control" name="bedrooms" min="0" placeholder="0">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">{% trans "Bathrooms" %}</label>
+                                    <input type="number" class="form-control" name="bathrooms" min="0" step="0.5" placeholder="0">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">{% trans "Square Meters" %}</label>
+                                    <input type="number" class="form-control" name="square_meters" min="0" step="0.01" placeholder="0">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">{% trans "Year Built" %}</label>
+                                    <input type="number" class="form-control" name="year_built" min="1800" max="{{ current_year }}" placeholder="{{ current_year }}">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">{% trans "Parking Spaces" %}</label>
+                                    <input type="number" class="form-control" name="parking_spaces" min="0" value="0">
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="furnished" id="furnished">
+                                                <label class="form-check-label" for="furnished">
+                                                    {% trans "Furnished" %}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="pet_friendly" id="pet_friendly">
+                                                <label class="form-check-label" for="pet_friendly">
+                                                    {% trans "Pet Friendly" %}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="is_featured" id="is_featured">
+                                                <label class="form-check-label" for="is_featured">
+                                                    {% trans "Featured Listing" %}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="is_public" id="is_public" checked>
+                                                <label class="form-check-label" for="is_public">
+                                                    {% trans "Show on website" %}
+                                                </label>
+                                                <div class="form-text">{% trans "Visible to others on the website" %}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Location -->
+                        <div class="form-section" id="section3">
+                            <h4 class="mb-4">{% trans "Location Information" %}</h4>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">{% trans "Street Address" %}</label>
+                                    <input type="text" class="form-control" name="address"
+                                           placeholder="{% trans '123 Main Street' %}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">{% trans "City" %}</label>
+                                    <input type="text" class="form-control" name="city" placeholder="{% trans 'Phuket Town' %}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">{% trans "Province" %}</label>
+                                    <input type="text" class="form-control" name="state" placeholder="{% trans 'Phuket' %}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">{% trans "Postal Code" %}</label>
+                                    <input type="text" class="form-control" name="postal_code" placeholder="{% trans '80000' %}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">{% trans "Country" %}</label>
+                                    <input type="text" class="form-control" name="country" placeholder="{% trans 'Thailand' %}" value="Thailand">
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check mt-4">
+                                        <input class="form-check-input" type="checkbox" name="get_coordinates" id="getCoordinates">
+                                        <label class="form-check-label" for="getCoordinates">
+                                            {% trans "Get coordinates automatically" %}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4: Photos -->
+                        <div class="form-section" id="section4">
+                            <h4 class="mb-4">{% trans "Property Photos" %}</h4>
+                            <div class="mb-4">
+                                <label class="form-label">{% trans "Upload Images" %}</label>
+                                <div class="image-upload-area" id="imageUploadArea">
+                                    <i class="bi bi-cloud-upload display-4 text-muted mb-3"></i>
+                                    <h5>{% trans "Drag & Drop Images Here" %}</h5>
+                                    <p class="text-muted mb-3">{% trans "or click to browse" %}</p>
+                                    <button type="button" class="btn btn-outline-primary">{% trans "Choose Files" %}</button>
+                                    <input type="file" name="images" multiple accept="image/*" id="imageInput" style="display: none;">
+                                    <div class="form-text mt-3">
+                                        {% trans "Upload up to 20 images. First image will be the primary photo. Supported formats: JPG, PNG, WEBP. Max size: 5MB per image." %}
+                                    </div>
+                                </div>
+                                <div class="uploaded-images" id="uploadedImages"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 5: Review & Submit -->
+                        <div class="form-section" id="section5">
+                            <h4 class="mb-4">{% trans "Review Your Listing" %}</h4>
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i> {% trans "Please review all information before submitting. You can edit your listing after submission." %}
+                            </div>
+                            <div id="reviewContent">
+                                <!-- Review content will be populated by JavaScript -->
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" name="terms_accepted" id="termsAccepted" required>
+                                <label class="form-check-label" for="termsAccepted">
+                                    {% trans "I agree to the" %} <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">{% trans "Terms and Conditions" %}</a>
+                                    {% trans "and confirm that all information provided is accurate." %}
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)" style="display: none;">
+                                <i class="bi bi-arrow-left"></i> {% trans "Previous" %}
+                            </button>
+                            <div class="ms-auto">
+                                <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">
+                                    {% trans "Next" %} <i class="bi bi-arrow-right"></i>
+                                </button>
+                                <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                                    <i class="bi bi-check-circle"></i> {% trans "Submit Listing" %}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{% trans "Terms and Conditions" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Property Listing Terms</h6>
+                <p>By submitting a property listing, you agree to the following terms:</p>
+                <ul>
+                    <li>All information provided must be accurate and truthful</li>
+                    <li>You have the legal right to list this property</li>
+                    <li>Images must be of the actual property being listed</li>
+                    <li>You will respond to inquiries in a timely manner</li>
+                    <li>The platform reserves the right to remove listings that violate our policies</li>
+                    <li>You are responsible for complying with local real estate laws</li>
+                </ul>
+                <h6>Prohibited Content</h6>
+                <ul>
+                    <li>False or misleading information</li>
+                    <li>Properties you don't own or have authority to list</li>
+                    <li>Offensive or inappropriate content</li>
+                    <li>Contact information in the description (use the contact form instead)</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Close" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentStep = 1;
+const totalSteps = 5;
+
+function changeStep(direction) {
+    // Validate current step before moving forward
+    if (direction === 1 && !validateCurrentStep()) {
+        return;
+    }
+    
+    // Hide current step
+    document.getElementById(`section${currentStep}`).classList.remove('active');
+    document.getElementById(`step${currentStep}`).classList.remove('active');
+    document.getElementById(`step${currentStep}`).classList.add('completed');
+    
+    // Show next step
+    currentStep += direction;
+    document.getElementById(`section${currentStep}`).classList.add('active');
+    document.getElementById(`step${currentStep}`).classList.add('active');
+    
+    // Update buttons
+    updateButtons();
+    
+    // Generate review if on last step
+    if (currentStep === 5) {
+        generateReview();
+    }
+}
+
+function updateButtons() {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // Show/hide previous button
+    prevBtn.style.display = currentStep === 1 ? 'none' : 'block';
+    
+    // Show/hide next and submit buttons
+    if (currentStep === totalSteps) {
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'block';
+    } else {
+        nextBtn.style.display = 'block';
+        submitBtn.style.display = 'none';
+    }
+}
+
+function validateCurrentStep() {
+    const currentSection = document.getElementById(`section${currentStep}`);
+    const requiredFields = currentSection.querySelectorAll('[required]');
+    let isValid = true;
+    
+    requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+            field.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            field.classList.remove('is-invalid');
+        }
+    });
+    
+    // Special validation for description
+    if (currentStep === 1) {
+        const description = document.querySelector('textarea[name="description"]');
+    }
+    
+    // Special validation for price fields (Step 2)
+    if (currentStep === 2) {
+        const salePrice = document.getElementById('sale_price').value;
+        const rentalPrice = document.getElementById('rental_price').value;
+        
+        // Clear previous errors
+        document.getElementById('sale_price').classList.remove('is-invalid');
+        document.getElementById('rental_price').classList.remove('is-invalid');
+        document.getElementById('sale_price_error').textContent = '';
+        document.getElementById('rental_price_error').textContent = '';
+        
+        // Check if both prices are empty
+        if (!salePrice && !rentalPrice) {
+            isValid = false;
+            
+            // Highlight both fields as invalid
+            document.getElementById('sale_price').classList.add('is-invalid');
+            document.getElementById('rental_price').classList.add('is-invalid');
+            document.getElementById('sale_price_error').textContent = 'Please enter a sale price or rental price';
+            document.getElementById('rental_price_error').textContent = 'Please enter a rental price or sale price';
+            
+        }
+    }
+
+    return isValid;
+}
+
+function generateReview() {
+    const formData = new FormData(document.getElementById('listingForm'));
+    let reviewHTML = '<div class="row">';
+    
+    // Basic Info
+    reviewHTML += '<div class="col-md-6 mb-3"><h6>{% trans "Property Title" %}</h6><p>' + (formData.get('title') || '{% trans "Not provided" %}') + '</p></div>';
+    reviewHTML += '<div class="col-md-6 mb-3"><h6>{% trans "Property Type" %}</h6><p>' + (formData.get('property_type') ? document.querySelector(`select[name="property_type"] option[value="${formData.get('property_type')}"]`).text : '{% trans "Not selected" %}') + '</p></div>';
+    
+    // Pricing
+    const salePrice = formData.get('sale_price');
+    const rentalPrice = formData.get('rental_price');
+    let priceInfo = '';
+    if (salePrice) priceInfo += '$' + parseFloat(salePrice).toLocaleString();
+    if (rentalPrice) priceInfo += (priceInfo ? ' / ' : '') + '$' + parseFloat(rentalPrice).toLocaleString() + '/mo';
+    reviewHTML += '<div class="col-md-6 mb-3"><h6>{% trans "Price" %}</h6><p>' + (priceInfo || '{% trans "Not provided" %}') + '</p></div>';
+    
+    // Property Details
+    const bedrooms = formData.get('bedrooms');
+    const bathrooms = formData.get('bathrooms');
+    const squareMeters = formData.get('square_meters');
+    let detailsInfo = '';
+    if (bedrooms) detailsInfo += bedrooms + ' {% trans "beds" %}';
+    if (bathrooms) detailsInfo += (detailsInfo ? ', ' : '') + bathrooms + ' {% trans "baths" %}';
+    if (squareMeters) detailsInfo += (detailsInfo ? ', ' : '') + squareMeters + ' m²';
+    reviewHTML += '<div class="col-md-6 mb-3"><h6>{% trans "Property Details" %}</h6><p>' + (detailsInfo || '{% trans "Not provided" %}') + '</p></div>';
+    
+    // Location
+    reviewHTML += '<div class="col-12 mb-3"><h6>{% trans "Address" %}</h6><p>' + 
+        (formData.get('address') || '') + ', ' + 
+        (formData.get('city') || '') + ', ' + 
+        (formData.get('state') || '') + ' ' + 
+        (formData.get('postal_code') || '') + '</p></div>';
+    
+    // Features
+    let features = [];
+    if (formData.get('furnished')) features.push('Furnished');
+    if (formData.get('pet_friendly')) features.push('Pet Friendly');
+    if (formData.get('is_featured')) features.push('Featured');
+    if (features.length > 0) {
+        reviewHTML += '<div class="col-12 mb-3"><h6>{% trans "Features" %}</h6><p>' + features.join(', ') + '</p></div>';
+    }
+    
+    reviewHTML += '</div>';
+    
+    document.getElementById('reviewContent').innerHTML = reviewHTML;
+}
+
+// Image upload handling
+const imageUploadArea = document.getElementById('imageUploadArea');
+const imageInput = document.getElementById('imageInput');
+const uploadedImages = document.getElementById('uploadedImages');
+
+imageUploadArea.addEventListener('click', () => imageInput.click());
+
+imageUploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    imageUploadArea.classList.add('dragover');
+});
+
+imageUploadArea.addEventListener('dragleave', () => {
+    imageUploadArea.classList.remove('dragover');
+});
+
+imageUploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    imageUploadArea.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+});
+
+imageInput.addEventListener('change', (e) => {
+    handleFiles(e.target.files);
+});
+
+function handleFiles(files) {
+    Array.from(files).forEach(file => {
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                addImagePreview(e.target.result, file.name);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+}
+
+function addImagePreview(src, filename) {
+    const imageDiv = document.createElement('div');
+    imageDiv.className = 'uploaded-image';
+    imageDiv.style.cssText = 'position: relative !important; width: 100px !important; height: 100px !important; border: 1px solid #ddd !important; border-radius: 8px !important; overflow: hidden !important; display: inline-block !important; flex-shrink: 0 !important;';
+    
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = filename;
+    img.style.cssText = 'width: 100px !important; height: 100px !important; object-fit: cover !important; display: block !important; max-width: 100px !important; max-height: 100px !important; min-width: 100px !important; min-height: 100px !important;';
+    
+    const imageActions = document.createElement('div');
+    imageActions.className = 'image-actions';
+    imageActions.style.cssText = 'position: absolute !important; top: 5px !important; right: 5px !important; display: flex !important; gap: 0.25rem !important;';
+    
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.title = 'Remove';
+    removeBtn.style.cssText = 'background: rgba(220, 53, 69, 0.9) !important; color: white !important; border: none !important; border-radius: 50% !important; width: 24px !important; height: 24px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; font-size: 12px !important;';
+    removeBtn.innerHTML = '<i class="bi bi-x"></i>';
+    removeBtn.onclick = function() { imageDiv.remove(); };
+    
+    imageActions.appendChild(removeBtn);
+    imageDiv.appendChild(img);
+    imageDiv.appendChild(imageActions);
+    uploadedImages.appendChild(imageDiv);
+    
+    // Double-force with JavaScript
+    setTimeout(() => {
+        img.style.setProperty('width', '100px', 'important');
+        img.style.setProperty('height', '100px', 'important');
+        img.style.setProperty('max-width', '100px', 'important');
+        img.style.setProperty('max-height', '100px', 'important');
+        img.style.setProperty('object-fit', 'cover', 'important');
+        imageDiv.style.setProperty('width', '100px', 'important');
+        imageDiv.style.setProperty('height', '100px', 'important');
+    }, 10);
+}
+
+// Form submission
+document.getElementById('listingForm').addEventListener('submit', function(e) {
+    if (currentStep !== 5) {
+        e.preventDefault();
+        return;
+    }
+    
+    // Add loading state
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>{% trans "Submitting..." %}';
+    submitBtn.disabled = true;
+    
+    // Show loading alert after a short delay
+    setTimeout(() => {
+        alert('⏳ Processing your listing data...');
+    }, 500);
+    
+    // Show success alert (this will be handled by Django messages on the next page)
+    setTimeout(() => {
+        alert('✅ Form submitted successfully! Redirecting to your listing...');
+    }, 1500);
+});
+</script>
+{% endblock %}

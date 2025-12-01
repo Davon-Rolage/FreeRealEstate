@@ -1,0 +1,231 @@
+# Russian Translation Guide for FreeRealEstate Platform
+# This file contains the Russian translations for all UI text
+
+# Navigation Items
+msgid "Home"
+msgstr "Главная"
+
+msgid "Properties"
+msgstr "Недвижимость"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Agents"
+msgstr "Агенты"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Dashboard"
+msgstr "Панель управления"
+
+msgid "Agent Dashboard"
+msgstr "Панель агента"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Messages"
+msgstr "Сообщения"
+
+msgid "Add Property"
+msgstr "Добавить объект"
+
+msgid "Logout"
+msgstr "Выйти"
+
+msgid "Login"
+msgstr "Войти"
+
+msgid "Register"
+msgstr "Регистрация"
+
+# Footer Items
+msgid "Your trusted platform for finding the perfect property."
+msgstr "Ваша надежная платформа для поиска идеальной недвижимости."
+
+msgid "Quick Links"
+msgstr "Быстрые ссылки"
+
+msgid "Contact Us"
+msgstr "Свяжитесь с нами"
+
+msgid "RealEstate Platform. All rights reserved."
+msgstr "Платформа недвижимости. Все права защищены."
+
+# Pagination
+msgid "First"
+msgstr "Первая"
+
+msgid "Previous"
+msgstr "Предыдущая"
+
+msgid "Next"
+msgstr "Следующая"
+
+msgid "Last"
+msgstr "Последняя"
+
+# Validation Messages
+msgid "Please enter a valid phone number."
+msgstr "Пожалуйста, введите действительный номер телефона."
+
+msgid "Please enter a valid postal code."
+msgstr "Пожалуйста, введите действительный почтовый индекс."
+
+msgid "Year built cannot be in the future."
+msgstr "Год постройки не может быть в будущем."
+
+msgid "Year built seems too old."
+msgstr "Год постройки кажется слишком старым."
+
+msgid "Square meters must be greater than 0."
+msgstr "Квадратные метры должны быть больше 0."
+
+msgid "Square meters seems too large."
+msgstr "Квадратные метры кажутся слишком большими."
+
+msgid "Price must be greater than 0."
+msgstr "Цена должна быть больше 0."
+
+msgid "Price seems too high."
+msgstr "Цена кажется слишком высокой."
+
+msgid "Please enter a valid license number."
+msgstr "Пожалуйста, введите действительный номер лицензии."
+
+msgid "Website URL must start with http:// or https://"
+msgstr "URL веб-сайта должен начинаться с http:// или https://"
+
+msgid "Bio cannot be longer than 1000 characters."
+msgstr "Биография не может быть длиннее 1000 символов."
+
+msgid "Message must be at least 10 characters long."
+msgstr "Сообщение должно содержать не менее 10 символов."
+
+msgid "Message cannot be longer than 5000 characters."
+msgstr "Сообщение не может быть длиннее 5000 символов."
+
+msgid "Rating must be between 1 and 5."
+msgstr "Рейтинг должен быть между 1 и 5."
+
+# Admin Labels
+msgid "Personal info"
+msgstr "Личная информация"
+
+msgid "Permissions"
+msgstr "Разрешения"
+
+msgid "Important dates"
+msgstr "Важные даты"
+
+msgid "email address"
+msgstr "адрес электронной почты"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Users"
+msgstr "Пользователи"
+
+msgid "User Profile"
+msgstr "Профиль пользователя"
+
+msgid "User Profiles"
+msgstr "Профили пользователей"
+
+# Models
+msgid "Listings"
+msgstr "Объявления"
+
+msgid "Image"
+msgstr "Изображение"
+
+msgid "Images"
+msgstr "Изображения"
+
+msgid "Property Feature"
+msgstr "Особенность объекта"
+
+msgid "Property Features"
+msgstr "Особенности объекта"
+
+msgid "Favorite"
+msgstr "Избранное"
+
+msgid "Thread"
+msgstr "Тема"
+
+msgid "Threads"
+msgstr "Темы"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Message Attachment"
+msgstr "Вложение сообщения"
+
+# Additional Technical Messages
+msgid "Search parameters must be a valid JSON object."
+msgstr "Параметры поиска должны быть действительным объектом JSON."
+
+msgid "Invalid search parameter: {key}"
+msgstr "Недействительный параметр поиска: {key}"
+
+msgid "Service areas must be a list."
+msgstr "Обслуживаемые зоны должны быть списком."
+
+msgid "Cannot have more than 50 service areas."
+msgstr "Не может быть более 50 обслуживаемых зон."
+
+msgid "Each service area must be a string with at least 2 characters."
+msgstr "Каждая обслуживаемая зона должна быть строкой длиной не менее 2 символов."
+
+msgid "Social links must be a dictionary."
+msgstr "Социальные ссылки должны быть словарем."
+
+msgid "Unsupported platform: {platform}"
+msgstr "Неподдерживаемая платформа: {platform}"
+
+msgid "Invalid URL for {platform}. URL must start with http:// or https://"
+msgstr "Недействительный URL для {platform}. URL должен начинаться с http:// или https://"
+
+msgid "Coordinates must be a dictionary with latitude and longitude."
+msgstr "Координаты должны быть словарем с широтой и долготой."
+
+msgid "Coordinates must include both latitude and longitude."
+msgstr "Координаты должны включать и широту, и долготу."
+
+msgid "Latitude must be between -90 and 90."
+msgstr "Широта должна быть между -90 и 90."
+
+msgid "Longitude must be between -180 and 180."
+msgstr "Долгота должна быть между -180 и 180."
+
+msgid "Image size cannot be larger than 5MB."
+msgstr "Размер изображения не может превышать 5MB."
+
+msgid "Image must be in JPEG, PNG, or WEBP format."
+msgstr "Изображение должно быть в формате JPEG, PNG или WEBP."
+
+msgid "Listing title must be at least 10 characters long."
+msgstr "Заголовок объявления должен содержать не менее 10 символов."
+
+msgid "Listing title cannot be longer than 255 characters."
+msgstr "Заголовок объявления не может быть длиннее 255 символов."
+
+msgid "Listing description must be at least 50 characters long."
+msgstr "Описание объявления должно содержать не менее 50 символов."
+
+msgid "Listing description cannot be longer than 10,000 characters."
+msgstr "Описание объявления не может быть длиннее 10,000 символов."
+
+msgid "Cannot have more than 10 specialties."
+msgstr "Не может быть более 10 специальностей."
+
+msgid "Each specialty must be at least 2 characters long."
+msgstr "Каждая специальность должна содержать не менее 2 символов."
+
+msgid "Cannot list more than 10 languages."
+msgstr "Нельзя указать более 10 языков."

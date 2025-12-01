@@ -1,0 +1,2036 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-29 20:36+0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: .\apps\accounts\admin.py:31
+msgid "Personal info"
+msgstr "ข้อมูลส่วนตัว"
+
+#: .\apps\accounts\admin.py:32
+msgid "Permissions"
+msgstr "สิทธิ์"
+
+#: .\apps\accounts\admin.py:35
+msgid "Important dates"
+msgstr "วันที่สำคัญ"
+
+#: .\apps\accounts\models.py:7
+msgid "email address"
+msgstr "ที่อยู่อีเมล"
+
+#: .\apps\accounts\models.py:23
+msgid "User"
+msgstr "ผู้ใช้"
+
+#: .\apps\accounts\models.py:24
+msgid "Users"
+msgstr "ผู้ใช้งาน"
+
+#: .\apps\accounts\models.py:38
+msgid "User Profile"
+msgstr "โปรไฟล์ผู้ใช้"
+
+#: .\apps\accounts\models.py:39
+msgid "User Profiles"
+msgstr "โปรไฟล์ผู้ใช้งาน"
+
+#: .\apps\agents\models.py:20 .\templates\apps\accounts\profile.html:242
+#: .\templates\apps\accounts\profile.html:324
+msgid "Agency"
+msgstr "หน่วยงาน"
+
+#: .\apps\agents\models.py:21
+msgid "Agencies"
+msgstr "หน่วยงาน"
+
+#: .\apps\agents\models.py:47
+msgid "Agent Profile"
+msgstr "โปรไฟล์นายหน้า"
+
+#: .\apps\agents\models.py:48
+msgid "Agent Profiles"
+msgstr "โปรไฟล์นายหน้า"
+
+#: .\apps\core\admin_site.py:6
+msgid "Free Real Estate Admin"
+msgstr "ผู้ดูแลระบบอสังหาริมทรัพย์ฟรี"
+
+#: .\apps\core\admin_site.py:7
+msgid "Free Real Estate Administration"
+msgstr "การบริหารจัดการอสังหาริมทรัพย์ฟรี"
+
+#: .\apps\core\admin_site.py:8
+msgid "Welcome to Free Real Estate Admin Portal"
+msgstr "ยินดีต้อนรับสู่พอร์ทัลผู้ดูแลระบบอสังหาริมทรัพย์ฟรี"
+
+#: .\apps\core\models.py:13 .\templates\apps\listings\create.html:217
+#: .\templates\apps\listings\create.html:528
+#: .\templates\apps\listings\edit.html:217
+#: .\templates\apps\listings\edit.html:528
+#: .\templates\apps\listings\index.html:68
+msgid "Property Type"
+msgstr "ประเภทอสังหาริมทรัพย์"
+
+#: .\apps\core\models.py:14
+msgid "Property Types"
+msgstr "ประเภทอสังหาริมทรัพย์"
+
+#: .\apps\core\models.py:25 .\templates\apps\listings\create.html:226
+#: .\templates\apps\listings\edit.html:226
+msgid "Availability"
+msgstr "ความพร้อมใช้งาน"
+
+#: .\apps\core\models.py:26
+msgid "Availabilities"
+msgstr "ความพร้อมใช้งาน"
+
+#: .\apps\core\models.py:70
+msgid "Listing"
+msgstr ""
+
+#: .\apps\core\models.py:71 .\templates\apps\accounts\profile.html:146
+msgid "Listings"
+msgstr ""
+
+#: .\apps\core\models.py:94
+msgid "Image"
+msgstr ""
+
+#: .\apps\core\models.py:95
+msgid "Images"
+msgstr ""
+
+#: .\apps\core\models.py:109
+msgid "Property Feature"
+msgstr ""
+
+#: .\apps\core\models.py:110
+msgid "Property Features"
+msgstr ""
+
+#: .\apps\favorites\models.py:17
+msgid "Favorite"
+msgstr ""
+
+#: .\apps\favorites\models.py:18 .\templates\includes\navbar.html:39
+msgid "Favorites"
+msgstr "รายการโปรด"
+
+#: .\apps\messaging\models.py:17
+msgid "Thread"
+msgstr ""
+
+#: .\apps\messaging\models.py:18
+msgid "Threads"
+msgstr ""
+
+#: .\apps\messaging\models.py:33
+msgid "Message"
+msgstr ""
+
+#: .\apps\messaging\models.py:34 .\templates\apps\accounts\dashboard.html:386
+#: .\templates\includes\navbar.html:40
+msgid "Messages"
+msgstr "ข้อความ"
+
+#: .\apps\messaging\models.py:48
+msgid "Message Attachment"
+msgstr ""
+
+#: .\apps\messaging\models.py:49
+msgid "Message Attachments"
+msgstr ""
+
+#: .\apps\notifications\models.py:34
+msgid "Notification"
+msgstr ""
+
+#: .\apps\notifications\models.py:35
+msgid "Notifications"
+msgstr ""
+
+#: .\apps\notifications\models.py:50
+msgid "Email Notification"
+msgstr ""
+
+#: .\apps\notifications\models.py:51 .\templates\apps\accounts\profile.html:367
+msgid "Email Notifications"
+msgstr ""
+
+#: .\apps\reviews\models.py:20
+msgid "Property Review"
+msgstr ""
+
+#: .\apps\reviews\models.py:21
+msgid "Property Reviews"
+msgstr ""
+
+#: .\apps\reviews\models.py:44
+msgid "Agent Review"
+msgstr ""
+
+#: .\apps\reviews\models.py:45
+msgid "Agent Reviews"
+msgstr ""
+
+#: .\apps\search\models.py:14
+msgid "Saved Search"
+msgstr ""
+
+#: .\apps\search\models.py:15 .\templates\apps\accounts\dashboard.html:100
+#: .\templates\apps\accounts\dashboard.html:389
+msgid "Saved Searches"
+msgstr ""
+
+#: .\apps\search\models.py:28
+msgid "Search History"
+msgstr ""
+
+#: .\apps\search\models.py:29
+msgid "Search Histories"
+msgstr "ประวัติการค้นหา"
+
+#: .\templates\apps\accounts\dashboard.html:17
+msgid "Welcome back,"
+msgstr "ยินดีต้อนรับกลับ,"
+
+# Dashboard Translations
+#: .\templates\apps\accounts\dashboard.html:20
+msgid "Agent Dashboard - Manage your properties and client inquiries"
+msgstr "แดชบอร์ดนายหน้า - จัดการอสังหาริมทรัพย์และการสอบถามของลูกค้า"
+
+#: .\templates\apps\accounts\dashboard.html:22
+msgid "User Dashboard - Track your saved properties and searches"
+msgstr "แดชบอร์ดผู้ใช้ - ติดตามอสังหาริมทรัพย์และการค้นหาที่บันทึกไว้"
+
+#: .\templates\apps\accounts\dashboard.html:30
+#: .\templates\apps\accounts\dashboard.html:197
+#: .\templates\includes\navbar.html:44
+msgid "Add Property"
+msgstr "เพิ่มอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\dashboard.html:34
+#: .\templates\apps\accounts\dashboard.html:261
+#: .\templates\apps\accounts\dashboard.html:392
+#: .\templates\apps\accounts\profile.html:173
+#, fuzzy
+#| msgid "Profile"
+msgid "Edit Profile"
+msgstr "โปรไฟล์"
+
+#: .\templates\apps\accounts\dashboard.html:53
+msgid "Total Listings"
+msgstr "รายการทั้งหมด"
+
+#: .\templates\apps\accounts\dashboard.html:62
+#: .\templates\apps\accounts\profile.html:158
+msgid "Total Views"
+msgstr "การดูทั้งหมด"
+
+#: .\templates\apps\accounts\dashboard.html:71
+#, fuzzy
+#| msgid "View Messages"
+msgid "Unread Messages"
+msgstr "ดูข้อความ"
+
+#: .\templates\apps\accounts\dashboard.html:80
+#, fuzzy
+#| msgid "Rating"
+msgid "Average Rating"
+msgstr "การจัดอันดับ"
+
+#: .\templates\apps\accounts\dashboard.html:91
+msgid "Saved Properties"
+msgstr "อสังหาริมทรัพย์ที่บันทึกไว้"
+
+#: .\templates\apps\accounts\dashboard.html:109
+msgid "Messages Sent"
+msgstr "ข้อความที่ส่ง"
+
+#: .\templates\apps\accounts\dashboard.html:118
+msgid "Reviews Written"
+msgstr "บทวิจารณ์ที่เขียน"
+
+#: .\templates\apps\accounts\dashboard.html:132
+msgid "My Recent Listings"
+msgstr "รายการล่าสุดของฉัน"
+
+#: .\templates\apps\accounts\dashboard.html:134
+msgid "Add New"
+msgstr "เพิ่มใหม่"
+
+#: .\templates\apps\accounts\dashboard.html:143
+msgid "Property"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\dashboard.html:144
+msgid "Type"
+msgstr "ประเภท"
+
+#: .\templates\apps\accounts\dashboard.html:145
+#: .\templates\apps\listings\create.html:536
+#: .\templates\apps\listings\edit.html:536
+msgid "Price"
+msgstr "ราคา"
+
+#: .\templates\apps\accounts\dashboard.html:146
+msgid "Status"
+msgstr "สถานะ"
+
+#: .\templates\apps\accounts\dashboard.html:147
+#: .\templates\apps\listings\detail.html:252
+msgid "Views"
+msgstr "การดู"
+
+#: .\templates\apps\accounts\dashboard.html:148
+#: .\templates\apps\listings\detail.html:419
+msgid "Actions"
+msgstr "การกระทำ"
+
+#: .\templates\apps\accounts\dashboard.html:194
+msgid "No listings yet"
+msgstr "ยังไม่มีรายการ"
+
+#: .\templates\apps\accounts\dashboard.html:195
+msgid "Start by adding your first property listing."
+msgstr "เริ่มต้นโดยการเพิ่มรายการอสังหาริมทรัพย์แรกของคุณ"
+
+#: .\templates\apps\accounts\dashboard.html:207
+msgid "Recent Messages"
+msgstr "ข้อความล่าสุด"
+
+#: .\templates\apps\accounts\dashboard.html:209
+#: .\templates\apps\accounts\dashboard.html:285
+msgid "View All"
+msgstr "ดูทั้งหมด"
+
+#: .\templates\apps\accounts\dashboard.html:223
+#: .\templates\apps\accounts\dashboard.html:351
+#: .\templates\apps\listings\index.html:140
+msgid "ago"
+msgstr "ที่แล้ว"
+
+#: .\templates\apps\accounts\dashboard.html:226
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+#: .\templates\apps\accounts\dashboard.html:235
+msgid "No messages yet"
+msgstr "ยังไม่มีข้อความ"
+
+#: .\templates\apps\accounts\dashboard.html:236
+msgid "Messages from interested clients will appear here."
+msgstr "ข้อความจากลูกค้าที่สนใจจะปรากฏที่นี่"
+
+#: .\templates\apps\accounts\dashboard.html:247
+#: .\templates\apps\accounts\dashboard.html:375
+#, fuzzy
+#| msgid "Quick Links"
+msgid "Quick Actions"
+msgstr "ลิงก์ด่วน"
+
+#: .\templates\apps\accounts\dashboard.html:252
+msgid "Add New Property"
+msgstr "เพิ่มอสังหาริมทรัพย์ใหม่"
+
+#: .\templates\apps\accounts\dashboard.html:255
+msgid "View Messages"
+msgstr "ดูข้อความ"
+
+#: .\templates\apps\accounts\dashboard.html:258
+msgid "My Reviews"
+msgstr "บทวิจารณ์ของฉัน"
+
+#: .\templates\apps\accounts\dashboard.html:270
+msgid "Performance"
+msgstr "ประสิทธิภาพ"
+
+#: .\templates\apps\accounts\dashboard.html:283
+msgid "Favorite Properties"
+msgstr "อสังหาริมทรัพย์ที่ชื่นชอบ"
+
+#: .\templates\apps\accounts\dashboard.html:314
+#: .\templates\apps\favorites\list.html:143
+#: .\templates\apps\listings\list.html:222
+msgid "View Details"
+msgstr "ดูรายละเอียด"
+
+#: .\templates\apps\accounts\dashboard.html:325
+#, fuzzy
+#| msgid "Favorite Properties"
+msgid "No favorite properties yet"
+msgstr "อสังหาริมทรัพย์ที่ชื่นชอบ"
+
+#: .\templates\apps\accounts\dashboard.html:326
+msgid "Start browsing and save properties you're interested in."
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:328
+#: .\templates\apps\accounts\dashboard.html:380
+#: .\templates\apps\favorites\list.html:259
+#: .\templates\apps\listings\list.html:14
+#, fuzzy
+#| msgid "Browse and save properties"
+msgid "Browse Properties"
+msgstr "เรียกดูและบันทึกอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\dashboard.html:338
+msgid "Recent Searches"
+msgstr "การค้นหาล่าสุด"
+
+#: .\templates\apps\accounts\dashboard.html:340
+msgid "Manage"
+msgstr "จัดการ"
+
+#: .\templates\apps\accounts\dashboard.html:354
+msgid "Run Again"
+msgstr "รันอีกครั้ง"
+
+#: .\templates\apps\accounts\dashboard.html:363
+#, fuzzy
+#| msgid "Recent Searches"
+msgid "No recent searches"
+msgstr "การค้นหาล่าสุด"
+
+#: .\templates\apps\accounts\dashboard.html:364
+#, fuzzy
+#| msgid "Messages from interested clients will appear here."
+msgid "Your recent property searches will appear here."
+msgstr "ข้อความจากลูกค้าที่สนใจจะปรากฏที่นี่"
+
+#: .\templates\apps\accounts\dashboard.html:383
+msgid "My Favorites"
+msgstr "รายการโปรดของฉัน"
+
+#: .\templates\apps\accounts\dashboard.html:401
+msgid "Recommended for You"
+msgstr "แนะนำสำหรับคุณ"
+
+#: .\templates\apps\accounts\dashboard.html:414
+msgid "View"
+msgstr "ดู"
+
+#: .\templates\apps\accounts\dashboard.html:420
+msgid "Browse more properties to get recommendations"
+msgstr "เรียกดูอสังหาริมทรัพย์เพิ่มเติมเพื่อรับคำแนะนำ"
+
+# Form Fields and Labels
+#: .\templates\apps\accounts\login.html:15
+msgid "Welcome Back"
+msgstr "ยินดีต้อนรับกลับ"
+
+#: .\templates\apps\accounts\login.html:16
+msgid "Sign in to your account"
+msgstr "เข้าสู่ระบบบัญชีของคุณ"
+
+#: .\templates\apps\accounts\login.html:27
+#: .\templates\apps\accounts\profile.html:198
+#: .\templates\apps\accounts\profile.html:280
+#: .\templates\apps\accounts\register.html:99
+msgid "Email Address"
+msgstr "ที่อยู่อีเมล"
+
+#: .\templates\apps\accounts\login.html:34
+#: .\templates\apps\accounts\register.html:106
+msgid "your@email.com"
+msgstr "อีเมลของคุณ@domain.com"
+
+#: .\templates\apps\accounts\login.html:46
+#: .\templates\apps\accounts\register.html:118
+#, fuzzy
+#| msgid "New Password"
+msgid "Password"
+msgstr "รหัสผ่านใหม่"
+
+#: .\templates\apps\accounts\login.html:52
+msgid "Enter your password"
+msgstr "ป้อนรหัสผ่านของคุณ"
+
+#: .\templates\apps\accounts\login.html:70
+msgid "Remember me"
+msgstr "จำฉันไว้"
+
+#: .\templates\apps\accounts\login.html:74
+msgid "Forgot password?"
+msgstr "ลืมรหัสผ่าน?"
+
+#: .\templates\apps\accounts\login.html:80
+msgid "Sign In"
+msgstr "เข้าสู่ระบบ"
+
+#: .\templates\apps\accounts\login.html:85
+msgid "Don't have an account?"
+msgstr "ยังไม่มีบัญชี?"
+
+#: .\templates\apps\accounts\login.html:87
+msgid "Create an account"
+msgstr "สร้างบัญชี"
+
+#: .\templates\apps\accounts\login.html:93
+msgid "OR"
+msgstr "หรือ"
+
+#: .\templates\apps\accounts\login.html:100
+msgid "Continue with Google"
+msgstr "ดำเนินการต่อด้วย Google"
+
+#: .\templates\apps\accounts\login.html:103
+msgid "Continue with Facebook"
+msgstr "ดำเนินการต่อด้วย Facebook"
+
+#: .\templates\apps\accounts\login.html:116
+msgid "Register as Agent"
+msgstr "สมัครเป็นนายหน้า"
+
+#: .\templates\apps\accounts\login.html:119
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
+#: .\templates\apps\accounts\login.html:133
+msgid "Security Notice:"
+msgstr "ประกาศความปลอดภัย:"
+
+#: .\templates\apps\accounts\login.html:133
+msgid "Your login is encrypted and secure."
+msgstr "การเข้าสู่ระบบของคุณถูกเข้ารหัสและปลอดภัย"
+
+#: .\templates\apps\accounts\login.html:134
+msgid "We never store your password in plain text."
+msgstr "เราไม่เคยจัดเก็บรหัสผ่านของคุณในรูปแบบข้อความธรรมดา"
+
+#: .\templates\apps\accounts\profile.html:122
+msgid "Change Photo"
+msgstr "เปลี่ยนรูปภาพ"
+
+#: .\templates\apps\accounts\profile.html:142
+msgid "Agent Stats"
+msgstr "สถิตินายหน้า"
+
+#: .\templates\apps\accounts\profile.html:150
+msgid "Rating"
+msgstr "การจัดอันดับ"
+
+#: .\templates\apps\accounts\profile.html:154
+msgid "Years Exp."
+msgstr "ประสบการณ์"
+
+# Profile Page Translations
+#: .\templates\apps\accounts\profile.html:170
+msgid "Profile Information"
+msgstr "ข้อมูลโปรไฟล์"
+
+#: .\templates\apps\accounts\profile.html:176
+msgid "Save Changes"
+msgstr "บันทึกการเปลี่ยนแปลง"
+
+#: .\templates\apps\accounts\profile.html:179
+#: .\templates\apps\accounts\profile.html:477
+#: .\templates\apps\accounts\profile.html:510
+#: .\templates\apps\accounts\profile.html:531
+#: .\templates\apps\accounts\profile.html:565
+#: .\templates\apps\accounts\profile.html:612
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: .\templates\apps\accounts\profile.html:188
+#: .\templates\apps\accounts\profile.html:270
+#: .\templates\apps\accounts\register.html:68
+msgid "First Name"
+msgstr "ชื่อ"
+
+#: .\templates\apps\accounts\profile.html:192
+#: .\templates\apps\accounts\profile.html:274
+#: .\templates\apps\accounts\register.html:80
+msgid "Last Name"
+msgstr "นามสกุล"
+
+#: .\templates\apps\accounts\profile.html:200
+#: .\templates\apps\accounts\profile.html:282
+msgid "Contact support to change your email address."
+msgstr "ติดต่อฝ่ายสนับสนุนเพื่อเปลี่ยนที่อยู่อีเมลของคุณ"
+
+#: .\templates\apps\accounts\profile.html:204
+#: .\templates\apps\accounts\profile.html:286
+msgid "Phone Number"
+msgstr "หมายเลขโทรศัพท์"
+
+#: .\templates\apps\accounts\profile.html:209
+#: .\templates\apps\accounts\profile.html:291
+msgid "Bio"
+msgstr "ประวัติย่อ"
+
+#: .\templates\apps\accounts\profile.html:211
+#: .\templates\apps\accounts\profile.html:293
+msgid "Tell us about yourself. This will be visible on your public profile."
+msgstr "บอกเราเกี่ยวกับตัวคุณ สิ่งนี้จะแสดงบนโปรไฟล์สาธารณะของคุณ"
+
+#: .\templates\apps\accounts\profile.html:215
+#: .\templates\apps\accounts\profile.html:297
+#: .\templates\apps\listings\create.html:191
+#: .\templates\apps\listings\detail.html:260
+#: .\templates\apps\listings\edit.html:191
+#: .\templates\apps\listings\index.html:64
+msgid "Location"
+msgstr "ตำแหน่งที่ตั้ง"
+
+#: .\templates\apps\accounts\profile.html:217
+#: .\templates\apps\accounts\profile.html:299
+msgid "City, State/Country"
+msgstr "เมือง, รัฐ/ประเทศ"
+
+#: .\templates\apps\accounts\profile.html:222
+#: .\templates\apps\accounts\profile.html:304
+msgid "Agent Information"
+msgstr "ข้อมูลนายหน้า"
+
+#: .\templates\apps\accounts\profile.html:225
+#: .\templates\apps\accounts\profile.html:307
+msgid "License Number"
+msgstr "หมายเลขใบอนุญาต"
+
+#: .\templates\apps\accounts\profile.html:231
+#: .\templates\apps\accounts\profile.html:313
+msgid "Years of Experience"
+msgstr "ประสบการณ์"
+
+#: .\templates\apps\accounts\profile.html:235
+#: .\templates\apps\accounts\profile.html:317
+msgid "Specialties"
+msgstr "ความเชี่ยวชาญ"
+
+#: .\templates\apps\accounts\profile.html:237
+#: .\templates\apps\accounts\profile.html:319
+msgid "e.g., Residential, Commercial, Luxury"
+msgstr "เช่น ที่อยู่อาศัย เชิงพาณิชย์ หรูหรา"
+
+#: .\templates\apps\accounts\profile.html:247
+#: .\templates\apps\accounts\profile.html:334
+msgid "Languages"
+msgstr "ภาษา"
+
+#: .\templates\apps\accounts\profile.html:249
+#: .\templates\apps\accounts\profile.html:336
+msgid "e.g., English, Spanish, French"
+msgstr "เช่น อังกฤษ, สเปน, ฝรั่งเศส"
+
+#: .\templates\apps\accounts\profile.html:253
+#: .\templates\apps\accounts\profile.html:340
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#: .\templates\apps\accounts\profile.html:258
+#: .\templates\apps\accounts\profile.html:345
+msgid "Social Media"
+msgstr "โซเชียลมีเดีย"
+
+#: .\templates\apps\accounts\profile.html:326
+msgid "Independent Agent"
+msgstr "นายหน้าอิสระ"
+
+#: .\templates\apps\accounts\profile.html:346
+msgid "LinkedIn, Facebook, etc."
+msgstr "LinkedIn, Facebook ฯลฯ"
+
+#: .\templates\apps\accounts\profile.html:357
+msgid "Notification Settings"
+msgstr "การตั้งค่าการแจ้งเตือน"
+
+#: .\templates\apps\accounts\profile.html:369
+msgid "Receive email updates about your account activity"
+msgstr "รับการอัปเดตทางอีเมลเกี่ยวกับกิจกรรมบัญชีของคุณ"
+
+#: .\templates\apps\accounts\profile.html:375
+#, fuzzy
+#| msgid "Message Notifications"
+msgid "Push Notifications"
+msgstr "การแจ้งเตือนข้อความ"
+
+#: .\templates\apps\accounts\profile.html:377
+msgid "Receive browser notifications when available"
+msgstr "รับการแจ้งเตือนจากเบราว์เซอร์เมื่อมี"
+
+#: .\templates\apps\accounts\profile.html:384
+msgid "Message Notifications"
+msgstr "การแจ้งเตือนข้อความ"
+
+#: .\templates\apps\accounts\profile.html:386
+msgid "Get notified when you receive new messages"
+msgstr "รับการแจ้งเตือนเมื่อคุณได้รับข้อความใหม่"
+
+#: .\templates\apps\accounts\profile.html:392
+msgid "Property Alerts"
+msgstr "การแจ้งเตือนอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\profile.html:394
+msgid "Notifications for new matching properties"
+msgstr "การแจ้งเตือนสำหรับอสังหาริมทรัพย์ที่ตรงกันใหม่"
+
+#: .\templates\apps\accounts\profile.html:400
+msgid "Update Notification Settings"
+msgstr "อัปเดตการตั้งค่าการแจ้งเตือน"
+
+#: .\templates\apps\accounts\profile.html:409
+msgid "Security Settings"
+msgstr "การตั้งค่าความปลอดภัย"
+
+#: .\templates\apps\accounts\profile.html:414
+#: .\templates\apps\accounts\profile.html:417
+#: .\templates\apps\accounts\profile.html:490
+#: .\templates\apps\accounts\profile.html:511
+msgid "Change Password"
+msgstr "เปลี่ยนรหัสผ่าน"
+
+#: .\templates\apps\accounts\profile.html:415
+msgid "Last changed:"
+msgstr "เปลี่ยนครั้งล่าสุด:"
+
+#: .\templates\apps\accounts\profile.html:421
+msgid "Two-Factor Authentication"
+msgstr "การยืนยันตัวตนสองปัจจัย"
+
+#: .\templates\apps\accounts\profile.html:422
+msgid "Add an extra layer of security to your account"
+msgstr "เพิ่มระดับความปลอดภัยพิเศษให้บัญชีของคุณ"
+
+#: .\templates\apps\accounts\profile.html:424
+msgid "Enable 2FA"
+msgstr "เปิดใช้งาน 2FA"
+
+#: .\templates\apps\accounts\profile.html:434
+msgid "Account Actions"
+msgstr "การกระทำบัญชี"
+
+#: .\templates\apps\accounts\profile.html:440
+#: .\templates\apps\accounts\profile.html:523
+#: .\templates\apps\accounts\profile.html:534
+msgid "Deactivate Account"
+msgstr "ระงับบัญชี"
+
+#: .\templates\apps\accounts\profile.html:445
+#: .\templates\apps\accounts\profile.html:546
+msgid "Delete Account"
+msgstr "ลบบัญชี"
+
+#: .\templates\apps\accounts\profile.html:450
+#: .\templates\apps\accounts\profile.html:551
+msgid "Warning:"
+msgstr "คำเตือน:"
+
+#: .\templates\apps\accounts\profile.html:450
+msgid "Deleting your account is permanent and cannot be undone."
+msgstr "การลบบัญชีของคุณถาวรและไม่สามารถยกเลิกได้"
+
+#: .\templates\apps\accounts\profile.html:451
+msgid ""
+"All your data including listings, messages, and reviews will be permanently "
+"removed."
+msgstr "ข้อมูลทั้งหมดของคุณรวมถึงรายการ ข้อความ และรีวิวจะถูกลบออกถาวร"
+
+#: .\templates\apps\accounts\profile.html:464
+#: .\templates\apps\accounts\profile.html:580
+msgid "Change Profile Photo"
+msgstr "เปลี่ยนรูปโปรไฟล์"
+
+#: .\templates\apps\accounts\profile.html:471
+msgid "Select Photo"
+msgstr "เลือกรูปภาพ"
+
+#: .\templates\apps\accounts\profile.html:473
+msgid "JPG, PNG or GIF. Max size 5MB."
+msgstr "JPG, PNG หรือ GIF ขนาดสูงสุด 5MB"
+
+#: .\templates\apps\accounts\profile.html:478
+msgid "Upload Photo"
+msgstr "อัปโหลดรูปภาพ"
+
+#: .\templates\apps\accounts\profile.html:497
+msgid "Current Password"
+msgstr "รหัสผ่านปัจจุบัน"
+
+#: .\templates\apps\accounts\profile.html:501
+msgid "New Password"
+msgstr "รหัสผ่านใหม่"
+
+#: .\templates\apps\accounts\profile.html:505
+msgid "Confirm New Password"
+msgstr "ยืนยันรหัสผ่านใหม่"
+
+#: .\templates\apps\accounts\profile.html:527
+msgid "Are you sure you want to deactivate your account?"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการระงับบัญชีของคุณ?"
+
+#: .\templates\apps\accounts\profile.html:528
+msgid ""
+"Your account will be temporarily disabled. You can reactivate it later by "
+"logging back in."
+msgstr "บัญชีของคุณจะถูกระงับชั่วคราว คุณสามารถเปิดใช้งานอีกครั้งได้โดยเข้าสู่ระบบอีกครั้ง"
+
+#: .\templates\apps\accounts\profile.html:551
+msgid "This action cannot be undone!"
+msgstr "การกระทำนี้ไม่สามารถยกเลิกได้!"
+
+#: .\templates\apps\accounts\profile.html:553
+msgid "Are you sure you want to permanently delete your account?"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบบัญชีของคุณถาวร?"
+
+#: .\templates\apps\accounts\profile.html:554
+msgid "All your data including:"
+msgstr "ข้อมูลทั้งหมดของคุณรวมถึง:"
+
+#: .\templates\apps\accounts\profile.html:556
+msgid "Property listings"
+msgstr "รายการอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\profile.html:557
+msgid "Messages and conversations"
+msgstr "ข้อความและการสนทนา"
+
+#: .\templates\apps\accounts\profile.html:558
+msgid "Reviews and ratings"
+msgstr "รีวิวและการจัดอันดับ"
+
+#: .\templates\apps\accounts\profile.html:559
+msgid "Saved searches and favorites"
+msgstr "การค้นหาและรายการโปรดที่บันทึกไว้"
+
+#: .\templates\apps\accounts\profile.html:560
+msgid "Profile information"
+msgstr "ข้อมูลโปรไฟล์"
+
+#: .\templates\apps\accounts\profile.html:562
+msgid "will be permanently removed and cannot be recovered."
+msgstr "จะถูกลบออกถาวรและไม่สามารถกู้คืนได้"
+
+#: .\templates\apps\accounts\profile.html:568
+msgid "Delete Account Permanently"
+msgstr "ลบบัญชีถาวร"
+
+#: .\templates\apps\accounts\profile.html:591
+msgid "Preview"
+msgstr "ดูตัวอย่าง"
+
+#: .\templates\apps\accounts\profile.html:597
+msgid "Choose Photo"
+msgstr "เลือกรูปภาพ"
+
+#: .\templates\apps\accounts\profile.html:603
+msgid "JPG, PNG, GIF files"
+msgstr "ไฟล์ JPG, PNG, GIF"
+
+#: .\templates\apps\accounts\profile.html:604
+msgid "Maximum size: 5MB"
+msgstr "ขนาดสูงสุด: 5MB"
+
+#: .\templates\apps\accounts\profile.html:605
+msgid "Recommended: Square image"
+msgstr "แนะนำ: รูปภาพสี่เหลี่ยมจัตุรัส"
+
+#: .\templates\apps\accounts\profile.html:614
+msgid "Crop & Save"
+msgstr "ครอปและบันทึก"
+
+#: .\templates\apps\accounts\register.html:15
+msgid "Create Account"
+msgstr "สร้างบัญชี"
+
+#: .\templates\apps\accounts\register.html:16
+msgid "Join our real estate community"
+msgstr "เข้าร่วมชุมชนอสังหาริมทรัพย์ของเรา"
+
+#: .\templates\apps\accounts\register.html:28
+msgid "Account Type"
+msgstr "ประเภทบัญชี"
+
+#: .\templates\apps\accounts\register.html:38
+msgid "Property Seeker"
+msgstr "ผู้สนใจอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\register.html:39
+msgid "Browse and save properties"
+msgstr "เรียกดูและบันทึกอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\register.html:53
+#: .\templates\apps\agents\detail.html:6
+msgid "Real Estate Agent"
+msgstr "นายหน้าอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\register.html:54
+msgid "List and manage properties"
+msgstr "ลงประกาศและจัดการอสังหาริมทรัพย์"
+
+#: .\templates\apps\accounts\register.html:65
+msgid "Personal Information"
+msgstr "ข้อมูลส่วนบุคคล"
+
+#: .\templates\apps\accounts\register.html:96
+msgid "Account Details"
+msgstr "รายละเอียดบัญชี"
+
+#: .\templates\apps\accounts\register.html:108
+msgid "We'll send a confirmation email to this address"
+msgstr "เราจะส่งอีเมลยืนยันไปยังที่อยู่นี้"
+
+#: .\templates\apps\accounts\register.html:128
+msgid "Minimum 8 characters"
+msgstr "อย่างน้อย 8 ตัวอักษร"
+
+#: .\templates\apps\accounts\register.html:138
+msgid "Confirm Password"
+msgstr "ยืนยันรหัสผ่าน"
+
+#: .\templates\apps\agents\detail.html:108
+#, fuzzy
+#| msgid "License Number"
+msgid "License:"
+msgstr "หมายเลขใบอนุญาต"
+
+#: .\templates\apps\agents\detail.html:112
+msgid "Verified Agent"
+msgstr "นายหน้าที่ยืนยันแล้ว"
+
+#: .\templates\apps\agents\detail.html:115
+#, fuzzy
+#| msgid "Years of Experience"
+msgid "years experience"
+msgstr "ประสบการณ์"
+
+#: .\templates\apps\agents\detail.html:134
+#, fuzzy
+#| msgid "Preview"
+msgid "review"
+msgstr "ดูตัวอย่าง"
+
+#: .\templates\apps\agents\detail.html:138
+#: .\templates\apps\listings\detail.html:361
+#, fuzzy
+#| msgid "Contact Us"
+msgid "Contact Agent"
+msgstr "ติดต่อนายหน้า"
+
+#: .\templates\apps\agents\detail.html:142
+msgid "Login to Contact"
+msgstr "เข้าสู่ระบบเพื่อติดต่อ"
+
+#: .\templates\apps\agents\detail.html:157
+#: .\templates\apps\agents\detail.html:219
+#, fuzzy
+#| msgid "Total Listings"
+msgid "Active Listings"
+msgstr "รายการทั้งหมด"
+
+#: .\templates\apps\agents\detail.html:163
+#, fuzzy
+#| msgid "Properties"
+msgid "Properties Sold"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\agents\detail.html:169
+#, fuzzy
+#| msgid "Years of Experience"
+msgid "Years Experience"
+msgstr "ประสบการณ์"
+
+#: .\templates\apps\agents\detail.html:175
+#: .\templates\apps\agents\detail.html:277
+#, fuzzy
+#| msgid "My Reviews"
+msgid "Client Reviews"
+msgstr "บทวิจารณ์ของฉัน"
+
+#: .\templates\apps\agents\detail.html:188
+#, fuzzy
+#| msgid "Agent Information"
+msgid "Contact Information"
+msgstr "ข้อมูลนายหน้า"
+
+#: .\templates\apps\agents\detail.html:190
+msgid "Phone:"
+msgstr "โทรศัพท์:"
+
+#: .\templates\apps\agents\detail.html:192
+msgid "Email:"
+msgstr "อีเมล:"
+
+#: .\templates\apps\agents\detail.html:194
+msgid "Service Areas:"
+msgstr "พื้นที่ให้บริการ:"
+
+#: .\templates\apps\agents\detail.html:200
+#, fuzzy
+#| msgid "Personal Information"
+msgid "Professional Info"
+msgstr "ข้อมูลส่วนบุคคล"
+
+#: .\templates\apps\agents\detail.html:202
+#, fuzzy
+#| msgid "Specialties"
+msgid "Specialties:"
+msgstr "ความเชี่ยวชาญ"
+
+#: .\templates\apps\agents\detail.html:208
+#, fuzzy
+#| msgid "Languages"
+msgid "Languages:"
+msgstr "ภาษา"
+
+#: .\templates\apps\agents\detail.html:232
+#: .\templates\apps\listings\detail.html:136
+#: .\templates\apps\listings\index.html:114
+#: .\templates\apps\listings\list.html:145
+msgid "Featured"
+msgstr "แนะนำ"
+
+#: .\templates\apps\agents\detail.html:246
+#: .\templates\apps\listings\create.html:543
+#: .\templates\apps\listings\edit.html:543
+#: .\templates\apps\listings\index.html:131
+#: .\templates\apps\listings\list.html:194
+msgid "beds"
+msgstr "ห้องนอน"
+
+#: .\templates\apps\agents\detail.html:247
+#: .\templates\apps\listings\create.html:544
+#: .\templates\apps\listings\edit.html:544
+#: .\templates\apps\listings\index.html:132
+#: .\templates\apps\listings\list.html:195
+msgid "baths"
+msgstr "ห้องน้ำ"
+
+#: .\templates\apps\agents\detail.html:261
+#, fuzzy
+#| msgid "Total Listings"
+msgid "View All Listings"
+msgstr "รายการทั้งหมด"
+
+#: .\templates\apps\agents\detail.html:268
+msgid "No active listings at the moment."
+msgstr "ในขณะนี้ไม่มีประกาศที่ใช้งานอยู่"
+
+#: .\templates\apps\agents\detail.html:311
+msgid "No reviews yet. Be the first to review this agent!"
+msgstr "ยังไม่มีรีวิว เป็นคนแรกที่รีวิวนายหน้าคนนี้!"
+
+#: .\templates\apps\favorites\list.html:152
+#, fuzzy
+#| msgid "Views"
+msgid "views"
+msgstr "การดู"
+
+#: .\templates\apps\listings\create.html:5
+msgid "Create Property Listing - Real Estate Platform"
+msgstr "สร้างประกาศอสังหาริมทรัพย์ - แพลตฟอร์มอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\create.html:175
+#, fuzzy
+#| msgid "Property listings"
+msgid "Create Property Listing"
+msgstr "รายการอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\create.html:176
+msgid "List your property in just a few simple steps"
+msgstr "ลงประกาศอสังหาริมทรัพย์ของคุณในไม่กี่ขั้นตอนง่ายๆ"
+
+#: .\templates\apps\listings\create.html:183
+#: .\templates\apps\listings\edit.html:183
+msgid "Basic Info"
+msgstr "ข้อมูลพื้นฐาน"
+
+#: .\templates\apps\listings\create.html:187
+#: .\templates\apps\listings\create.html:245
+#: .\templates\apps\listings\create.html:546
+#: .\templates\apps\listings\edit.html:187
+#: .\templates\apps\listings\edit.html:245
+#: .\templates\apps\listings\edit.html:546
+#, fuzzy
+#| msgid "Property Alerts"
+msgid "Property Details"
+msgstr "การแจ้งเตือนอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\create.html:195
+#: .\templates\apps\listings\edit.html:195
+msgid "Photos"
+msgstr "รูปภาพ"
+
+#: .\templates\apps\listings\create.html:199
+#: .\templates\apps\listings\edit.html:199
+#, fuzzy
+#| msgid "Reviews Written"
+msgid "Review & Submit"
+msgstr "บทวิจารณ์ที่เขียน"
+
+# Profile Page Translations
+#: .\templates\apps\listings\create.html:208
+#: .\templates\apps\listings\edit.html:208
+#, fuzzy
+#| msgid "Profile Information"
+msgid "Basic Information"
+msgstr "ข้อมูลโปรไฟล์"
+
+#: .\templates\apps\listings\create.html:211
+#: .\templates\apps\listings\create.html:527
+#: .\templates\apps\listings\edit.html:211
+#: .\templates\apps\listings\edit.html:527
+#, fuzzy
+#| msgid "Property Alerts"
+msgid "Property Title"
+msgstr "การแจ้งเตือนอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\create.html:213
+#: .\templates\apps\listings\edit.html:213
+msgid "e.g., Modern 3-Bedroom House in Downtown"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:214
+#: .\templates\apps\listings\edit.html:214
+msgid "Make your title descriptive and appealing"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:219
+#: .\templates\apps\listings\edit.html:219
+#, fuzzy
+#| msgid "Select Photo"
+msgid "Select Property Type"
+msgstr "เลือกรูปภาพ"
+
+#: .\templates\apps\listings\create.html:228
+#: .\templates\apps\listings\edit.html:228
+msgid "Select Availability"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:235
+#: .\templates\apps\listings\detail.html:207
+#: .\templates\apps\listings\edit.html:235
+msgid "Description"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:237
+#: .\templates\apps\listings\edit.html:237
+msgid ""
+"Describe your property in detail. Include unique features, recent "
+"renovations, neighborhood highlights, etc."
+msgstr ""
+
+#: .\templates\apps\listings\create.html:238
+#: .\templates\apps\listings\edit.html:238
+#, fuzzy
+#| msgid "Minimum 8 characters"
+msgid "Minimum 50 characters"
+msgstr "อย่างน้อย 8 ตัวอักษร"
+
+#: .\templates\apps\listings\create.html:248
+#: .\templates\apps\listings\edit.html:248
+#, fuzzy
+#| msgid "Price"
+msgid "Sale Price"
+msgstr "ราคา"
+
+#: .\templates\apps\listings\create.html:253
+#: .\templates\apps\listings\edit.html:253
+msgid "Leave blank if for rent only"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:256
+#: .\templates\apps\listings\edit.html:256
+msgid "Rental Price"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:261
+#: .\templates\apps\listings\edit.html:261
+msgid "Monthly rent, leave blank if for sale only"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:264
+#: .\templates\apps\listings\edit.html:264
+msgid "Bedrooms"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:268
+#: .\templates\apps\listings\edit.html:268
+msgid "Bathrooms"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:272
+#: .\templates\apps\listings\edit.html:272
+#: .\templates\apps\listings\list.html:103
+msgid "Square Meters"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:276
+#: .\templates\apps\listings\edit.html:276
+msgid "Year Built"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:280
+#: .\templates\apps\listings\detail.html:221
+#: .\templates\apps\listings\edit.html:280
+msgid "Parking Spaces"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:289
+#: .\templates\apps\listings\detail.html:228
+#: .\templates\apps\listings\edit.html:289
+#: .\templates\apps\listings\list.html:119
+msgid "Furnished"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:297
+#: .\templates\apps\listings\detail.html:235
+#: .\templates\apps\listings\edit.html:297
+#: .\templates\apps\listings\list.html:123
+msgid "Pet Friendly"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:305
+#: .\templates\apps\listings\edit.html:305
+#, fuzzy
+#| msgid "Total Listings"
+msgid "Featured Listing"
+msgstr "รายการทั้งหมด"
+
+# Profile Page Translations
+#: .\templates\apps\listings\create.html:316
+#: .\templates\apps\listings\edit.html:316
+#, fuzzy
+#| msgid "Profile Information"
+msgid "Location Information"
+msgstr "ข้อมูลโปรไฟล์"
+
+#: .\templates\apps\listings\create.html:319
+#: .\templates\apps\listings\edit.html:319
+msgid "Street Address"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:321
+#: .\templates\apps\listings\edit.html:321
+msgid "123 Main Street"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:324
+#: .\templates\apps\listings\edit.html:324
+#: .\templates\apps\listings\list.html:107
+#: .\templates\apps\listings\list.html:108
+msgid "City"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:325
+#: .\templates\apps\listings\edit.html:325
+#, fuzzy
+#| msgid "New Password"
+msgid "New York"
+msgstr "รหัสผ่านใหม่"
+
+#: .\templates\apps\listings\create.html:328
+#: .\templates\apps\listings\edit.html:328
+#, fuzzy
+#| msgid "Status"
+msgid "State"
+msgstr "สถานะ"
+
+#: .\templates\apps\listings\create.html:329
+#: .\templates\apps\listings\edit.html:329
+msgid "NY"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:332
+#: .\templates\apps\listings\edit.html:332
+msgid "Postal Code"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:333
+#: .\templates\apps\listings\edit.html:333
+msgid "10001"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:336
+#: .\templates\apps\listings\edit.html:336
+msgid "Country"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:343
+#: .\templates\apps\listings\edit.html:343
+msgid "Get coordinates automatically"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:352
+#: .\templates\apps\listings\edit.html:352
+#, fuzzy
+#| msgid "Property Alerts"
+msgid "Property Photos"
+msgstr "การแจ้งเตือนอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\create.html:354
+#: .\templates\apps\listings\edit.html:354
+msgid "Upload Images"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:357
+#: .\templates\apps\listings\edit.html:357
+msgid "Drag & Drop Images Here"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:358
+#: .\templates\apps\listings\edit.html:358
+msgid "or click to browse"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:359
+#: .\templates\apps\listings\edit.html:359
+msgid "Choose Files"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:362
+#: .\templates\apps\listings\edit.html:362
+msgid ""
+"Upload up to 20 images. First image will be the primary photo. Supported "
+"formats: JPG, PNG, WEBP. Max size: 5MB per image."
+msgstr ""
+
+#: .\templates\apps\listings\create.html:371
+#: .\templates\apps\listings\edit.html:371
+#, fuzzy
+#| msgid "Reviews Written"
+msgid "Review Your Listing"
+msgstr "บทวิจารณ์ที่เขียน"
+
+#: .\templates\apps\listings\create.html:373
+#: .\templates\apps\listings\edit.html:373
+msgid ""
+"Please review all information before submitting. You can edit your listing "
+"after submission."
+msgstr ""
+
+#: .\templates\apps\listings\create.html:381
+#: .\templates\apps\listings\edit.html:381
+msgid "I agree to the"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:381
+#: .\templates\apps\listings\create.html:413
+#: .\templates\apps\listings\edit.html:381
+#: .\templates\apps\listings\edit.html:413
+#, fuzzy
+#| msgid "Messages and conversations"
+msgid "Terms and Conditions"
+msgstr "ข้อความและการสนทนา"
+
+#: .\templates\apps\listings\create.html:382
+#: .\templates\apps\listings\edit.html:382
+msgid "and confirm that all information provided is accurate."
+msgstr ""
+
+#: .\templates\apps\listings\create.html:390
+#: .\templates\apps\listings\edit.html:390
+#: .\templates\includes\pagination.html:10
+msgid "Previous"
+msgstr "ก่อนหน้า"
+
+#: .\templates\apps\listings\create.html:394
+#: .\templates\apps\listings\edit.html:394
+#: .\templates\includes\pagination.html:28
+msgid "Next"
+msgstr "ถัดไป"
+
+#: .\templates\apps\listings\create.html:397
+#, fuzzy
+#| msgid "Total Listings"
+msgid "Submit Listing"
+msgstr "รายการทั้งหมด"
+
+#: .\templates\apps\listings\create.html:436
+#: .\templates\apps\listings\edit.html:436
+msgid "Close"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:511
+#: .\templates\apps\listings\edit.html:511
+#, fuzzy
+#| msgid "Listing description must be at least 50 characters long."
+msgid "Description must be at least 50 characters long."
+msgstr "รายละเอียดประกาศต้องมีความยาวอย่างน้อย 50 ตัวอักษร"
+
+#: .\templates\apps\listings\create.html:516
+#: .\templates\apps\listings\edit.html:516
+msgid "Please fill in all required fields."
+msgstr ""
+
+#: .\templates\apps\listings\create.html:527
+#: .\templates\apps\listings\create.html:536
+#: .\templates\apps\listings\create.html:546
+#: .\templates\apps\listings\edit.html:527
+#: .\templates\apps\listings\edit.html:536
+#: .\templates\apps\listings\edit.html:546
+msgid "Not provided"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:528
+#: .\templates\apps\listings\edit.html:528
+msgid "Not selected"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:549
+#: .\templates\apps\listings\edit.html:549
+#, fuzzy
+#| msgid "Email Address"
+msgid "Address"
+msgstr "ที่อยู่อีเมล"
+
+#: .\templates\apps\listings\create.html:561
+#: .\templates\apps\listings\edit.html:561
+msgid "Features"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:630
+msgid "Submitting..."
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:140
+#: .\templates\apps\listings\index.html:117
+#: .\templates\apps\listings\list.html:69
+#: .\templates\apps\listings\list.html:149
+msgid "For Sale"
+msgstr "สำหรับขาย"
+
+#: .\templates\apps\listings\detail.html:143
+#: .\templates\apps\listings\index.html:119
+#: .\templates\apps\listings\list.html:70
+#: .\templates\apps\listings\list.html:152
+msgid "For Rent"
+msgstr "สำหรับเช่า"
+
+#: .\templates\apps\listings\detail.html:199
+#: .\templates\apps\listings\list.html:208
+msgid "Built"
+msgstr "สร้าง"
+
+#: .\templates\apps\listings\detail.html:215
+msgid "Features & Amenities"
+msgstr "สิ่งอำนวยความสะดวกและสิ่งอำนวยความสะดวก"
+
+#: .\templates\apps\listings\detail.html:247
+#: .\templates\apps\listings\index.html:140
+msgid "Listed"
+msgstr "ลงประกาศ"
+
+#: .\templates\apps\listings\detail.html:270
+msgid "Interactive Map"
+msgstr "แผนที่แบบโต้ตอบ"
+
+#: .\templates\apps\listings\detail.html:271
+msgid "Map integration will be available here"
+msgstr "การผสานรวมแผนที่จะพร้อมใช้งานที่นี่"
+
+#: .\templates\apps\listings\detail.html:278
+#, fuzzy
+#| msgid "Reviews and ratings"
+msgid "Reviews & Ratings"
+msgstr "รีวิวและการจัดอันดับ"
+
+#: .\templates\apps\listings\detail.html:299
+#: .\templates\apps\listings\detail.html:343
+#, fuzzy
+#| msgid "My Reviews"
+msgid "Write a Review"
+msgstr "เขียนรีวิว"
+
+#: .\templates\apps\listings\detail.html:303
+#: .\templates\apps\listings\detail.html:347
+#, fuzzy
+#| msgid "My Reviews"
+msgid "Login to Review"
+msgstr "เข้าสู่ระบบเพื่อรีวิว"
+
+#: .\templates\apps\listings\detail.html:339
+#, fuzzy
+#| msgid "My Reviews"
+msgid "No Reviews Yet"
+msgstr "ยังไม่มีรีวิว"
+
+#: .\templates\apps\listings\detail.html:340
+#, fuzzy
+#| msgid "No reviews yet. Be the first to review this agent!"
+msgid "Be the first to review this property!"
+msgstr "เป็นคนแรกที่รีวิวอสังหาริมทรัพย์นี้!"
+
+#: .\templates\apps\listings\detail.html:399
+#: .\templates\apps\listings\detail.html:614
+#, fuzzy
+#| msgid "View Messages"
+msgid "Send Message"
+msgstr "ส่งข้อความ"
+
+#: .\templates\apps\listings\detail.html:403
+#, fuzzy
+#| msgid "Login to Contact"
+msgid "Login to Contact Agent"
+msgstr "เข้าสู่ระบบเพื่อติดต่อ"
+
+#: .\templates\apps\listings\detail.html:410
+msgid "Your contact information is kept private"
+msgstr "ข้อมูลติดต่อของคุณจะถูกเก็บเป็นความลับ"
+
+#: .\templates\apps\listings\detail.html:424
+#, fuzzy
+#| msgid "My Favorites"
+msgid "Remove from Favorites"
+msgstr "ลบจากรายการโปรด"
+
+#: .\templates\apps\listings\detail.html:424
+#, fuzzy
+#| msgid "Favorites"
+msgid "Add to Favorites"
+msgstr "เพิ่มในรายการโปรด"
+
+#: .\templates\apps\listings\detail.html:427
+#, fuzzy
+#| msgid "Saved Properties"
+msgid "Share Property"
+msgstr "แชร์อสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\detail.html:430
+#, fuzzy
+#| msgid "Property Alerts"
+msgid "Print Details"
+msgstr "พิมพ์รายละเอียด"
+
+#: .\templates\apps\listings\detail.html:434
+#, fuzzy
+#| msgid "Login to Contact"
+msgid "Login to Save"
+msgstr "เข้าสู่ระบบเพื่อบันทึก"
+
+#: .\templates\apps\listings\edit.html:5
+msgid "Edit Property Listing - Real Estate Platform"
+msgstr "แก้ไขประกาศอสังหาริมทรัพย์ - แพลตฟอร์มอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\edit.html:175
+#, fuzzy
+#| msgid "Property listings"
+msgid "Edit Property Listing"
+msgstr "รายการอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\edit.html:176
+msgid "Update your property information"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:397
+#, fuzzy
+#| msgid "Total Listings"
+msgid "Update Listing"
+msgstr "รายการทั้งหมด"
+
+#: .\templates\apps\listings\edit.html:630
+msgid "Updating..."
+msgstr ""
+
+#: .\templates\apps\listings\index.html:6
+msgid "Home - Real Estate Platform"
+msgstr "หน้าแรก - แพลตฟอร์มอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\index.html:51
+msgid "Find Your Dream Home"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:52
+msgid ""
+"Discover the perfect property from our extensive collection of homes, "
+"apartments, and commercial spaces."
+msgstr ""
+
+#: .\templates\apps\listings\index.html:65
+#, fuzzy
+#| msgid "City, State/Country"
+msgid "City, State, or ZIP"
+msgstr "เมือง, รัฐ/ประเทศ"
+
+#: .\templates\apps\listings\index.html:70
+#: .\templates\apps\listings\list.html:42
+#, fuzzy
+#| msgid "Type"
+msgid "All Types"
+msgstr "ประเภท"
+
+#: .\templates\apps\listings\index.html:71
+#: .\templates\apps\listings\list.html:43
+msgid "House"
+msgstr "บ้าน"
+
+#: .\templates\apps\listings\index.html:72
+#: .\templates\apps\listings\list.html:44
+msgid "Apartment"
+msgstr "อพาร์ตเมนต์"
+
+#: .\templates\apps\listings\index.html:73
+#: .\templates\apps\listings\list.html:45
+msgid "Condo"
+msgstr "คอนโด"
+
+#: .\templates\apps\listings\index.html:74
+#: .\templates\apps\listings\list.html:46
+msgid "Townhouse"
+msgstr "ทาวน์เฮาส์"
+
+#: .\templates\apps\listings\index.html:78
+#: .\templates\apps\listings\list.html:95
+#, fuzzy
+#| msgid "Price"
+msgid "Min Price"
+msgstr "ราคา"
+
+#: .\templates\apps\listings\index.html:79
+#: .\templates\apps\listings\list.html:96
+msgid "Min"
+msgstr "ต่ำสุด"
+
+#: .\templates\apps\listings\index.html:82
+#: .\templates\apps\listings\list.html:99
+#, fuzzy
+#| msgid "Price"
+msgid "Max Price"
+msgstr "ราคา"
+
+#: .\templates\apps\listings\index.html:83
+#: .\templates\apps\listings\list.html:100
+msgid "Max"
+msgstr "สูงสุด"
+
+#: .\templates\apps\listings\index.html:89
+#, fuzzy
+#| msgid "Saved Properties"
+msgid "Search Properties"
+msgstr "อสังหาริมทรัพย์ที่บันทึกไว้"
+
+#: .\templates\apps\listings\index.html:102
+#, fuzzy
+#| msgid "Saved Properties"
+msgid "Featured Properties"
+msgstr "อสังหาริมทรัพย์ที่บันทึกไว้"
+
+#: .\templates\apps\listings\index.html:103
+msgid "Hand-picked properties that might interest you"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:148
+msgid "No featured properties available"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:149
+msgid "Check back later for new listings!"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:157
+#, fuzzy
+#| msgid "Properties"
+msgid "View All Properties"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\index.html:171
+#, fuzzy
+#| msgid "Properties"
+msgid "Total Properties"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\index.html:178
+msgid "Verified Agents"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:185
+#, fuzzy
+#| msgid "My Reviews"
+msgid "Customer Reviews"
+msgstr "บทวิจารณ์ของฉัน"
+
+#: .\templates\apps\listings\index.html:192
+msgid "Cities Covered"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:203
+msgid "Why Choose Us"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:204
+msgid "We provide the best real estate services"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:211
+#, fuzzy
+#| msgid "My Recent Listings"
+msgid "Verified Listings"
+msgstr "รายการล่าสุดของฉัน"
+
+#: .\templates\apps\listings\index.html:212
+msgid ""
+"All properties are verified by our team to ensure authenticity and accuracy."
+msgstr ""
+
+#: .\templates\apps\listings\index.html:218
+msgid "High Quality Photos"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:219
+msgid ""
+"Professional photography and virtual tours for better property visualization."
+msgstr ""
+
+#: .\templates\apps\listings\index.html:225
+msgid "24/7 Support"
+msgstr ""
+
+#: .\templates\apps\listings\index.html:226
+msgid ""
+"Round-the-clock customer support to help you with your real estate needs."
+msgstr ""
+
+#: .\templates\apps\listings\list.html:6
+msgid "Properties - Real Estate Platform"
+msgstr "อสังหาริมทรัพย์ - แพลตฟอร์มอสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\list.html:15
+#, fuzzy
+#| msgid "Properties"
+msgid "properties found"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\list.html:19
+msgid "Sort by:"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:21
+msgid "Newest First"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:22
+#, fuzzy
+#| msgid "Price seems too high."
+msgid "Price: Low to High"
+msgstr "ราคาดูสูงเกินไป"
+
+#: .\templates\apps\listings\list.html:23
+msgid "Price: High to Low"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:24
+msgid "Title: A to Z"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:38
+msgid "Search by keyword..."
+msgstr ""
+
+#: .\templates\apps\listings\list.html:51
+msgid "Any Beds"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:60
+msgid "Any Baths"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:68
+#, fuzzy
+#| msgid "Status"
+msgid "All Status"
+msgstr "สถานะ"
+
+#: .\templates\apps\listings\list.html:83
+msgid "Advanced Filters"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:87
+#: .\templates\apps\listings\list.html:239
+msgid "Clear Filters"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:104
+msgid "Min m²"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:115
+msgid "Featured Only"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:212
+msgid "Parking"
+msgstr "ที่จอดรถ"
+
+#: .\templates\apps\listings\list.html:219
+#, python-format
+msgid "Listed %(listing.listed_date|timesince)s ago"
+msgstr "ลงประกาศมาแล้ว %(listing.listed_date|timesince)s"
+
+#: .\templates\apps\listings\list.html:237
+#, fuzzy
+#| msgid "Properties"
+msgid "No properties found"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\list.html:238
+msgid "Try adjusting your search criteria or browse all properties."
+msgstr ""
+
+#: .\templates\apps\listings\list.html:249
+#, fuzzy
+#| msgid "Saved Properties"
+msgid "Compare Properties"
+msgstr "อสังหาริมทรัพย์ที่บันทึกไว้"
+
+#: .\templates\apps\listings\list.html:250
+#, fuzzy
+#| msgid "Properties"
+msgid "properties selected"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\list.html:252
+msgid "Compare"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:253
+msgid "Clear"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:375
+msgid "Check out this property"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:380
+msgid "Property link copied to clipboard!"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:395
+msgid "You can compare up to 3 properties at a time."
+msgstr ""
+
+#: .\templates\apps\listings\list.html:408
+#, fuzzy
+#| msgid "Property"
+msgid "propert"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\apps\listings\list.html:408
+msgid "selected"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:423
+msgid "Please select at least 2 properties to compare."
+msgstr ""
+
+#: .\templates\includes\footer.html:9
+msgid "Your trusted platform for finding the perfect property."
+msgstr "แพลตฟอร์มที่เชื่อถือได้สำหรับการค้นหาอสังหาริมทรัพย์ที่เหมาะสม"
+
+#: .\templates\includes\footer.html:12
+msgid "Quick Links"
+msgstr "ลิงก์ด่วน"
+
+#: .\templates\includes\footer.html:14 .\templates\includes\navbar.html:17
+msgid "Home"
+msgstr "หน้าแรก"
+
+#: .\templates\includes\footer.html:15 .\templates\includes\navbar.html:20
+msgid "Properties"
+msgstr "อสังหาริมทรัพย์"
+
+#: .\templates\includes\footer.html:16 .\templates\includes\navbar.html:26
+msgid "Agents"
+msgstr "นายหน้า"
+
+#: .\templates\includes\footer.html:17 .\templates\includes\navbar.html:62
+msgid "Register"
+msgstr "สมัครสมาชิก"
+
+#: .\templates\includes\footer.html:21
+msgid "Contact Us"
+msgstr "ติดต่อเรา"
+
+#: .\templates\includes\footer.html:34
+msgid "RealEstate Platform. All rights reserved."
+msgstr "แพลตฟอร์มอสังหาริมทรัพย์ สงวนลิขสิทธิ์"
+
+#: .\templates\includes\navbar.html:23
+msgid "Search"
+msgstr "ค้นหา"
+
+#: .\templates\includes\navbar.html:37
+msgid "Profile"
+msgstr "โปรไฟล์"
+
+#: .\templates\includes\navbar.html:38
+msgid "Dashboard"
+msgstr "แดชบอร์ด"
+
+#: .\templates\includes\navbar.html:43
+msgid "Agent Dashboard"
+msgstr "แดชบอร์ดนายหน้า"
+
+#: .\templates\includes\navbar.html:51
+msgid "Logout"
+msgstr "ออกจากระบบ"
+
+#: .\templates\includes\navbar.html:59
+msgid "Login"
+msgstr "เข้าสู่ระบบ"
+
+#: .\templates\includes\pagination.html:7
+msgid "First"
+msgstr "หน้าแรก"
+
+#: .\templates\includes\pagination.html:31
+msgid "Last"
+msgstr "หน้าสุดท้าย"
+
+#: .\utils\validators.py:12 .\utils\validators.py:188
+msgid "Please enter a valid phone number."
+msgstr "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง"
+
+#: .\utils\validators.py:20 .\utils\validators.py:193
+msgid "Please enter a valid postal code."
+msgstr "กรุณากรอกรหัสไปรษณีย์ที่ถูกต้อง"
+
+#: .\utils\validators.py:28
+msgid "Year built cannot be in the future."
+msgstr "ปีที่สร้างไม่สามารถเป็นในอนาคตได้"
+
+#: .\utils\validators.py:30
+msgid "Year built seems too old."
+msgstr "ปีที่สร้างดูเก่าไป"
+
+#: .\utils\validators.py:37
+msgid "Square meters must be greater than 0."
+msgstr "จำนวนตารางเมตรต้องมากกว่า 0"
+
+#: .\utils\validators.py:39
+msgid "Square meters seems too large."
+msgstr "จำนวนตารางเมตรดูมากเกินไป"
+
+#: .\utils\validators.py:46
+msgid "Price must be greater than 0."
+msgstr "ราคาต้องมากกว่า 0"
+
+#: .\utils\validators.py:48
+msgid "Price seems too high."
+msgstr "ราคาดูสูงเกินไป"
+
+#: .\utils\validators.py:60 .\utils\validators.py:198
+msgid "Please enter a valid license number."
+msgstr "กรุณากรอกหมายเลขใบอนุญาตที่ถูกต้อง"
+
+#: .\utils\validators.py:70
+msgid "Website URL must start with http:// or https://"
+msgstr "URL เว็บไซต์ต้องขึ้นต้นด้วย http:// หรือ https://"
+
+#: .\utils\validators.py:77
+msgid "Bio cannot be longer than 1000 characters."
+msgstr "ประวัติส่วนตัวไม่สามารถยาวกว่า 1000 ตัวอักษร"
+
+#: .\utils\validators.py:84
+msgid "Message must be at least 10 characters long."
+msgstr "ข้อความต้องมีความยาวอย่างน้อย 10 ตัวอักษร"
+
+#: .\utils\validators.py:86
+msgid "Message cannot be longer than 5000 characters."
+msgstr "ข้อความไม่สามารถยาวกว่า 5000 ตัวอักษร"
+
+#: .\utils\validators.py:93
+msgid "Rating must be between 1 and 5."
+msgstr "คะแนนต้องอยู่ระหว่าง 1 ถึง 5"
+
+#: .\utils\validators.py:100
+msgid "Search parameters must be a valid JSON object."
+msgstr "พารามิเตอร์การค้นหาต้องเป็นออบเจ็กต์ JSON ที่ถูกต้อง"
+
+#: .\utils\validators.py:108
+#, python-brace-format
+msgid "Invalid search parameter: {key}"
+msgstr "พารามิเตอร์การค้นหาไม่ถูกต้อง: {key}"
+
+#: .\utils\validators.py:116
+msgid "Service areas must be a list."
+msgstr "พื้นที่ให้บริการต้องเป็นรายการ"
+
+#: .\utils\validators.py:119
+msgid "Cannot have more than 50 service areas."
+msgstr "ไม่สามารถมีพื้นที่ให้บริการได้มากกว่า 50 แห่ง"
+
+#: .\utils\validators.py:123
+msgid "Each service area must be a string with at least 2 characters."
+msgstr "แต่ละพื้นที่ให้บริการต้องเป็นข้อความที่มีความยาวอย่างน้อย 2 ตัวอักษร"
+
+#: .\utils\validators.py:131
+msgid "Social links must be a dictionary."
+msgstr "ลิงก์โซเชียลต้องเป็นดิกชันนารี"
+
+#: .\utils\validators.py:137
+#, python-brace-format
+msgid "Unsupported platform: {platform}"
+msgstr "ไม่รองรับแพลตฟอร์ม: {platform}"
+
+#: .\utils\validators.py:140
+#, python-brace-format
+msgid "Invalid URL for {platform}. URL must start with http:// or https://"
+msgstr "URL สำหรับ {platform} ไม่ถูกต้อง URL ต้องขึ้นต้นด้วย http:// หรือ https://"
+
+#: .\utils\validators.py:148
+msgid "Coordinates must be a dictionary with latitude and longitude."
+msgstr "พิกัดต้องเป็นดิกชันนารีที่มีละติจูดและลองจิจูด"
+
+#: .\utils\validators.py:151
+msgid "Coordinates must include both latitude and longitude."
+msgstr "พิกัดต้องรวมทั้งละติจูดและลองจิจูด"
+
+#: .\utils\validators.py:157
+msgid "Latitude must be between -90 and 90."
+msgstr "ละติจูดต้องอยู่ระหว่าง -90 ถึง 90"
+
+#: .\utils\validators.py:160
+msgid "Longitude must be between -180 and 180."
+msgstr "ลองจิจูดต้องอยู่ระหว่าง -180 ถึง 180"
+
+#: .\utils\validators.py:170
+msgid "Image size cannot be larger than 5MB."
+msgstr "ขนาดรูปภาพไม่สามารถใหญ่กว่า 5MB"
+
+#: .\utils\validators.py:180
+msgid "Image must be in JPEG, PNG, or WEBP format."
+msgstr "รูปภาพต้องอยู่ในรูปแบบ JPEG, PNG หรือ WEBP"
+
+#: .\utils\validators.py:204
+msgid "Listing title must be at least 10 characters long."
+msgstr "หัวข้อประกาศต้องมีความยาวอย่างน้อย 10 ตัวอักษร"
+
+#: .\utils\validators.py:206
+msgid "Listing title cannot be longer than 255 characters."
+msgstr "หัวข้อประกาศไม่สามารถยาวกว่า 255 ตัวอักษร"
+
+#: .\utils\validators.py:213
+msgid "Listing description must be at least 50 characters long."
+msgstr "รายละเอียดประกาศต้องมีความยาวอย่างน้อย 50 ตัวอักษร"
+
+#: .\utils\validators.py:215
+msgid "Listing description cannot be longer than 10,000 characters."
+msgstr "รายละเอียดประกาศไม่สามารถยาวกว่า 10,000 ตัวอักษร"
+
+#: .\utils\validators.py:227
+msgid "Cannot have more than 10 specialties."
+msgstr "ไม่สามารถมีความเชี่ยวชาญได้มากกว่า 10 อย่าง"
+
+#: .\utils\validators.py:231
+msgid "Each specialty must be at least 2 characters long."
+msgstr "แต่ละความเชี่ยวชาญต้องมีความยาวอย่างน้อย 2 ตัวอักษร"
+
+#: .\utils\validators.py:244
+msgid "Cannot list more than 10 languages."
+msgstr "ไม่สามารถระบุภาษาได้มากกว่า 10 ภาษา"

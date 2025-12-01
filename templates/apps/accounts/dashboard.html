@@ -1,0 +1,462 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% load i18n %}
+
+{% block title %}Dashboard - Real Estate Platform{% endblock %}
+
+{% block content %}
+<style>
+/* Fix navbar z-index issue */
+.navbar {
+    z-index: 1030 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+}
+
+/* Add proper spacing to account for fixed navbar */
+.container.py-5 {
+    margin-top: 80px !important;
+}
+
+/* Ensure main content doesn't overlap navbar */
+main {
+    padding-top: 76px !important;
+}
+</style>
+<div class="container py-5">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="mb-2">{% trans "Welcome back," %} {{ user.username }}!</h1>
+                            <p class="mb-0 opacity-75">
+                                {% if user.is_agent %}
+                                {% trans "Agent Dashboard - Manage your properties and client inquiries" %}
+                                {% else %}
+                                {% trans "User Dashboard - Track your saved properties and searches" %}
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="d-flex gap-2 justify-content-md-end">
+                                {% if user.is_agent or user.is_superuser %}
+                                <a href="{% url 'listings:create' %}" class="btn btn-light">
+                                    <i class="bi bi-plus-lg"></i> {% trans "Add Property" %}
+                                </a>
+                                {% endif %}
+                                <a href="{% url 'accounts:profile' %}" class="btn btn-outline-light">
+                                    <i class="bi bi-person"></i> {% trans "Edit Profile" %}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        {% if user.is_agent %}
+        <!-- Agent Stats -->
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="bi bi-house-door display-4 text-primary"></i>
+                    <h3 class="mt-2">{{ user.listings.count }}</h3>
+                    <p class="text-muted">{% trans "Total Listings" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="bi bi-eye display-4 text-info"></i>
+                    <h3 class="mt-2">{{ total_views|default:0 }}</h3>
+                    <p class="text-muted">{% trans "Total Views" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="bi bi-envelope display-4 text-success"></i>
+                    <h3 class="mt-2">{{ unread_messages|default:0 }}</h3>
+                    <p class="text-muted">{% trans "Unread Messages" %}</p>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- User Stats -->
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="bi bi-heart display-4 text-danger"></i>
+                    <h3 class="mt-2">{{ total_favorites|default:0 }}</h3>
+                    <p class="text-muted">{% trans "Saved Properties" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="bi bi-search display-4 text-primary"></i>
+                    <h3 class="mt-2">{{ saved_searches|default:0 }}</h3>
+                    <p class="text-muted">{% trans "Saved Searches" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="bi bi-envelope display-4 text-info"></i>
+                    <h3 class="mt-2">{{ sent_messages|default:0 }}</h3>
+                    <p class="text-muted">{% trans "Messages Sent" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="bi bi-star display-4 text-warning"></i>
+                    <h3 class="mt-2">{{ reviews_count|default:0 }}</h3>
+                    <p class="text-muted">{% trans "Reviews Written" %}</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="row">
+        {% if user.is_agent %}
+        <!-- Agent Content -->
+        <div class="col-lg-8">
+            <!-- Recent Listings -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{% trans "My Recent Listings" %}</h5>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'listings:my_listings' %}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-list"></i> {% trans "View All" %}
+                        </a>
+                        <a href="{% url 'listings:create' %}" class="btn btn-sm btn-primary">
+                            <i class="bi bi-plus-lg"></i> {% trans "Add New" %}
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if recent_listings %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>{% trans "Property" %}</th>
+                                    <th>{% trans "Type" %}</th>
+                                    <th>{% trans "Price" %}</th>
+                                    <th>{% trans "Status" %}</th>
+                                    <th>{% trans "Views" %}</th>
+                                    <th>{% trans "Actions" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for listing in recent_listings %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            {% if listing.images.first %}
+                                            <img src="{{ listing.images.first.image_file.url }}" class="me-2" style="width: 40px; height: 30px; object-fit: cover; border-radius: 0.25rem;">
+                                            {% endif %}
+                                            <div>
+                                                <strong>{{ listing.title|truncatechars:30 }}</strong><br>
+                                                <small class="text-muted">{{ listing.city }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ listing.property_type.name }}</td>
+                                    <td>
+                                        {% if listing.sale_price %}${{ listing.sale_price|floatformat:0|intcomma }}{% endif %}
+                                        {% if listing.rental_price %}${{ listing.rental_price|floatformat:0|intcomma }}/mo{% endif %}
+                                    </td>
+                                    <td>
+                                        {% if listing.availability %}
+                                        <span class="badge bg-light text-dark">{{ listing.availability.name }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ listing.view_count }}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'listings:detail' listing.id %}" class="btn btn-outline-primary">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a href="{% url 'listings:edit' listing.id %}" class="btn btn-outline-secondary">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-house-door display-1 text-muted"></i>
+                        <h5 class="mt-3">{% trans "No listings yet" %}</h5>
+                        <p class="text-muted">{% trans "Start by adding your first property listing." %}</p>
+                        <a href="{% url 'listings:create' %}" class="btn btn-primary">
+                            <i class="bi bi-plus-lg"></i> {% trans "Add Property" %}
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        <div class="col-lg-12">
+            <!-- Recent Messages -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{% trans "Recent Messages" %}</h5>
+                    <a href="{% url 'messaging:inbox' %}" class="btn btn-sm btn-outline-primary">
+                        {% trans "View All" %}
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if recent_messages %}
+                    <div class="list-group list-group-flush">
+                        {% for message in recent_messages %}
+                        <div class="list-group-item">
+                            <div class="d-flex align-items-center">
+                                <img src="{% if message.sender.profile.profile_picture %}{{ message.sender.profile.profile_picture.url }}{% else %}{% static 'images/placeholders/avatar-placeholder.jpg' %}{% endif %}" 
+                                     class="rounded-circle me-3" width="40" height="40" alt="User">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">{{ message.sender.username }}</h6>
+                                    <p class="mb-1 text-muted">{{ message.content|truncatechars:50 }}</p>
+                                    <small class="text-muted">{{ message.created_at|timesince }} {% trans "ago" %}</small>
+                                </div>
+                                <a href="{% url 'messaging:thread' message.thread.id %}" class="btn btn-sm btn-outline-primary">
+                                    {% trans "Reply" %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-envelope display-1 text-muted"></i>
+                        <h5 class="mt-3">{% trans "No messages yet" %}</h5>
+                        <p class="text-muted">{% trans "Messages from interested clients will appear here." %}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Performance Chart - Commented out for future use -->
+            <!--
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Performance" %}</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="performanceChart" height="200"></canvas>
+                </div>
+            </div>
+            -->
+        </div>
+        {% else %}
+        <!-- User Content -->
+        <div class="col-lg-8">
+            <!-- Favorite Properties -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{% trans "Favorite Properties" %}</h5>
+                    <a href="{% url 'favorites:list' %}" class="btn btn-sm btn-outline-primary">
+                        {% trans "View All" %}
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if recent_favorites %}
+                    <div class="row">
+                        {% for favorite in recent_favorites %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card">
+                                <div class="row g-0">
+                                    <div class="col-md-4">
+                                        {% if favorite.listing.images.first %}
+                                        <img src="{{ favorite.listing.images.first.image_file.url }}" class="img-fluid rounded-start h-100" style="object-fit: cover;" alt="Property">
+                                        {% else %}
+                                        <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="img-fluid rounded-start h-100" style="object-fit: cover;" alt="Property">
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h6 class="card-title">{{ favorite.listing.title|truncatechars:25 }}</h6>
+                                            <p class="card-text text-muted">
+                                                <small>{{ favorite.listing.city }}, {{ favorite.listing.state }}</small>
+                                            </p>
+                                            <p class="card-text">
+                                                <strong class="text-primary">
+                                                    {% if favorite.listing.sale_price %}฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}{% endif %}
+                                                    {% if favorite.listing.rental_price %}฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "month" %}{% endif %}
+                                                </strong>
+                                            </p>
+                                            <a href="{% url 'listings:detail' favorite.listing.id %}" class="btn btn-sm btn-outline-primary">{% trans "View Details" %}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-heart display-1 text-muted"></i>
+                        <h5 class="mt-3">{% trans "No favorite properties yet" %}</h5>
+                        <p class="text-muted">{% trans "Start browsing and save properties you're interested in." %}</p>
+                        <a href="{% url 'listings:list' %}" class="btn btn-primary">
+                            <i class="bi bi-search"></i>{% trans "Browse Properties" %}
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Searches -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{% trans "Recent Searches" %}</h5>
+                    <a href="{% url 'search:saved_searches' %}" class="btn btn-sm btn-outline-primary">
+                        {% trans "Manage" %}
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if recent_searches %}
+                    <div class="list-group list-group-flush">
+                        {% for search in recent_searches %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ search.name|default:"Untitled Search" }}</h6>
+                                    <small class="text-muted">{{ search.created_at|timesince }} {% trans "ago" %}</small>
+                                </div>
+                                <a href="{{ search.url }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-arrow-right"></i> {% trans "Run Again" %}
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-search display-1 text-muted"></i>
+                        <h5 class="mt-3">{% trans "No recent searches" %}</h5>
+                        <p class="text-muted">{% trans "Your recent property searches will appear here." %}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Quick Actions" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'listings:list' %}" class="btn btn-primary">
+                            <i class="bi bi-search"></i> {% trans "Browse Properties" %}
+                        </a>
+                        <a href="{% url 'favorites:list' %}" class="btn btn-outline-danger">
+                            <i class="bi bi-heart"></i> {% trans "My Favorites" %}
+                        </a>
+                        <a href="{% url 'messaging:inbox' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-envelope"></i> {% trans "Messages" %}
+                        </a>
+                        <a href="{% url 'search:saved_searches' %}" class="btn btn-outline-info">
+                            <i class="bi bi-bookmark"></i> {% trans "Saved Searches" %}
+                        </a>
+                        <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-person"></i> {% trans "Edit Profile" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Recommended for You" %}</h5>
+                </div>
+                <div class="card-body">
+                    {% if recommended_properties %}
+                    {% for property in recommended_properties %}
+                    <div class="d-flex align-items-center mb-3">
+                        {% if property.images.first %}
+                        <img src="{{ property.images.first.image_file.url }}" class="me-3" style="width: 60px; height: 45px; object-fit: cover; border-radius: 0.375rem;" alt="Property">
+                        {% endif %}
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">{{ property.title|truncatechars:20 }}</h6>
+                            <small class="text-muted">{{ property.city }}</small>
+                        </div>
+                        <a href="{% url 'listings:detail' property.id %}" class="btn btn-sm btn-outline-primary">{% trans "View" %}</a>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="bi bi-lightbulb display-4 text-muted"></i>
+                        <p class="mb-0 text-muted">{% trans "Browse more properties to get recommendations" %}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+{% if user.is_agent %}
+// Performance chart for agents - Commented out for future use
+/*
+const ctx = document.getElementById('performanceChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Property Views',
+            data: [12, 19, 3, 5, 2, 3],
+            borderColor: '#007bff',
+            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+            tension: 0.1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+*/
+{% endif %}
+</script>
+{% endblock %}

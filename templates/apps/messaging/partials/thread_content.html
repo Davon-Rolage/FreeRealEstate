@@ -1,0 +1,72 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Chat Header -->
+<div class="chat-header">
+    <div class="chat-user-info">
+        {% if other_user.profile and other_user.profile.profile_picture %}
+        <img src="{{ other_user.profile.profile_picture.url }}" alt="{{ other_user.username }}" class="chat-user-avatar">
+        {% else %}
+        <div class="chat-user-avatar">{{ other_user.username|first|upper }}</div>
+        {% endif %}
+        <div class="chat-user-details">
+            <h3>{{ other_user.get_full_name|default:other_user.username }}</h3>
+        </div>
+    </div>
+    <div class="chat-actions">
+        <button class="chat-action-btn" title="Search in conversation">
+            <i class="fas fa-search"></i>
+        </button>
+        <button class="chat-action-btn" title="More options">
+            <i class="fas fa-ellipsis-v"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Messages Area -->
+<div class="messages-area" id="messagesArea">
+    {% for message in messages %}
+    <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}">
+        {% if message.sender == request.user %}
+        <div class="message-avatar">{{ request.user.username|first|upper }}</div>
+        {% else %}
+        {% if message.sender.profile and message.sender.profile.profile_picture %}
+        <img src="{{ message.sender.profile.profile_picture.url }}" alt="{{ message.sender.username }}" class="message-avatar">
+        {% else %}
+        <div class="message-avatar">{{ message.sender.username|first|upper }}</div>
+        {% endif %}
+        {% endif %}
+        
+        <div class="message-content">
+            <div class="message-bubble">
+                <p class="message-text">{{ message.content|linebreaksbr }}</p>
+            </div>
+            <p class="message-time">{{ message.created_at|date:"H:i" }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <i class="fas fa-comment-dots empty-icon"></i>
+        <h3 class="empty-title">{% trans "Start the conversation" %}</h3>
+        <p class="empty-text">{% trans "Send your first message to {{ other_user.get_full_name|default:other_user.username }}" %}</p>
+    </div>
+    {% endfor %}
+    <div id="messagesEnd"></div>
+</div>
+
+<!-- Message Input -->
+<div class="message-input-container">
+    <form id="messageForm" class="message-input-form" method="post">
+        {% csrf_token %}
+        <textarea 
+            name="content" 
+            id="messageInput" 
+            class="message-input" 
+            placeholder="{% trans 'Type a message...' %}"
+            rows="1"
+            required></textarea>
+        <button type="submit" id="sendButton" class="send-button" disabled>
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </form>
+</div>

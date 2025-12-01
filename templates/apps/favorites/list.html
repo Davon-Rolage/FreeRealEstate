@@ -1,0 +1,583 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% load i18n %}
+
+{% block title %}My Favorites - Real Estate Platform{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="bg-primary text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="mb-0">My Favorite Properties</h1>
+                <p class="mb-0 opacity-75">{{ favorites.count }} propert{{ favorites.count|pluralize:"y,ies" }} saved</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div class="d-flex gap-2 align-items-center justify-content-md-end">
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="shareFavorites()">
+                        <i class="bi bi-share"></i> Share List
+                    </button>
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="exportFavorites()">
+                        <i class="bi bi-download"></i> Export
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Favorites Content -->
+<section class="py-5">
+    <div class="container">
+        {% if favorites %}
+            <!-- View Options -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-primary active" onclick="setView('grid')">
+                        <i class="bi bi-grid-3x3-gap"></i> Grid View
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" onclick="setView('list')">
+                        <i class="bi bi-list"></i> List View
+                    </button>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <select class="form-select form-select-sm" style="width: 250px;" onchange="sortFavorites(this.value)">
+                        <option value="date_added" {% if request.GET.sort == 'date_added' or not request.GET.sort %}selected{% endif %}>Date Added</option>
+                        <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>Newest First</option>
+                        <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>Oldest First</option>
+                        <option value="sale_price_low" {% if request.GET.sort == 'sale_price_low' %}selected{% endif %}>Sale Price: Low to High</option>
+                        <option value="sale_price_high" {% if request.GET.sort == 'sale_price_high' %}selected{% endif %}>Sale Price: High to Low</option>
+                        <option value="rent_price_low" {% if request.GET.sort == 'rent_price_low' %}selected{% endif %}>Rent Price: Low to High</option>
+                        <option value="rent_price_high" {% if request.GET.sort == 'rent_price_high' %}selected{% endif %}>Rent Price: High to Low</option>
+                        <option value="title_asc" {% if request.GET.sort == 'title_asc' %}selected{% endif %}>Title: A to Z</option>
+                        <option value="title_desc" {% if request.GET.sort == 'title_desc' %}selected{% endif %}>Title: Z to A</option>
+                        <option value="bedrooms" {% if request.GET.sort == 'bedrooms' %}selected{% endif %}>Most Bedrooms</option>
+                        <option value="bathrooms" {% if request.GET.sort == 'bathrooms' %}selected{% endif %}>Most Bathrooms</option>
+                        <option value="square_meters" {% if request.GET.sort == 'square_meters' %}selected{% endif %}>Largest Size</option>
+                        <option value="year_built" {% if request.GET.sort == 'year_built' %}selected{% endif %}>Newest Built</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Grid View -->
+            <div id="gridView" class="row g-4">
+                {% for favorite in favorites %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card property-card h-100 favorite-card" data-favorite-id="{{ favorite.id }}">
+                        <div class="position-relative">
+                            <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                 class="card-img-top" alt="{{ favorite.listing.title }}" style="height: 200px; object-fit: cover;">
+                            
+                            <!-- Status Badges -->
+                            {% if favorite.listing.is_featured %}
+                            <span class="badge bg-warning position-absolute top-0 start-0 m-2">Featured</span>
+                            {% endif %}
+                            
+                            {% if favorite.listing.sale_price %}
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">For Sale</span>
+                            {% elif favorite.listing.rental_price %}
+                            <span class="badge bg-info position-absolute top-0 end-0 m-2">For Rent</span>
+                            {% endif %}
+                            
+                            <!-- Quick Actions -->
+                            <div class="position-absolute bottom-0 start-0 m-2">
+                                <button type="button" class="btn btn-sm btn-light me-1" onclick="toggleFavorite({{ favorite.listing.id }})">
+                                    <i class="bi bi-heart-fill text-danger"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-light" onclick="shareProperty({{ favorite.listing.id }})">
+                                    <i class="bi bi-share"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Price Change Alert -->
+                            {% if favorite.price_changed %}
+                            <div class="position-absolute top-0 start-50 translate-middle-x mt-2">
+                                <span class="badge bg-danger">
+                                    <i class="bi bi-arrow-down"></i> Price Changed
+                                </span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title mb-0">
+                                    <a href="{% url 'listings:detail' favorite.listing.pk %}" class="text-decoration-none text-dark">{{ favorite.listing.title }}</a>
+                                </h5>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="compareProperty({{ favorite.listing.id }})">
+                                    <i class="bi bi-arrows-angle-expand"></i>
+                                </button>
+                            </div>
+                            
+                            <p class="text-primary fw-bold fs-3 mb-2">
+                                {% if favorite.listing.sale_price and favorite.listing.rental_price %}
+                                    <div class="d-flex flex-column">
+                                        <span class="text-success">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                        <span style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                    </div>
+                                {% elif favorite.listing.sale_price %}
+                                    <span class="text-success">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                    {% if favorite.price_changed %}
+                                    <small class="text-danger"><i class="bi bi-arrow-down"></i> ฿{{ favorite.old_price|floatformat:0|intcomma }}</small>
+                                    {% endif %}
+                                {% elif favorite.listing.rental_price %}
+                                    <span style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                {% endif %}
+                            </p>
+                            
+                            <div class="d-flex gap-3 text-muted small mb-2">
+                                {% if favorite.listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ favorite.listing.bedrooms }} beds</span>{% endif %}
+                                {% if favorite.listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ favorite.listing.bathrooms }} baths</span>{% endif %}
+                                {% if favorite.listing.square_meters %}<span><i class="bi bi-rulers"></i> {{ favorite.listing.square_meters|floatformat:0 }} m²</span>{% endif %}
+                            </div>
+                            
+                            <p class="card-text text-muted mb-2">
+                                <i class="bi bi-geo-alt"></i> {{ favorite.listing.address }}, {{ favorite.listing.city }}, {{ favorite.listing.state }}
+                            </p>
+                            
+                            {% if favorite.notes %}
+                            <div class="mb-2">
+                                <small class="text-muted"><strong>Personal Notes:</strong></small>
+                                <p class="text-muted small mb-0" data-notes="{{ favorite.notes }}">{{ favorite.notes }}</p>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> Added {{ favorite.created_at|timesince }} ago
+                                </small>
+                                <div>
+                                    <a href="{% url 'listings:detail' favorite.listing.pk %}" class="btn btn-sm btn-outline-primary">{% trans "View Details" %}</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer bg-transparent">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    {% if favorite.listing.view_count %}
+                                    <i class="bi bi-eye"></i> {{ favorite.listing.view_count }} {% trans "views" %}
+                                    {% endif %}
+                                </small>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                        <i class="bi bi-three-dots"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" onclick="addToNotes({{ favorite.id }})">
+                                            <i class="bi bi-sticky"></i> Add Notes
+                                        </a></li>
+                                        <li><a class="dropdown-item" href="#" onclick="setAlert({{ favorite.listing.id }})">
+                                            <i class="bi bi-bell"></i> Set Price Alert
+                                        </a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item text-danger" href="#" onclick="removeFavorite({{ favorite.id }})">
+                                            <i class="bi bi-trash"></i> Remove
+                                        </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- List View (Hidden by default) -->
+            <div id="listView" style="display: none;">
+                <div class="search-results">
+                    {% for favorite in favorites %}
+                    <div class="result-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-2">
+                                <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                     class="img-fluid rounded" alt="{{ favorite.listing.title }}" style="height: 120px; object-fit: cover; width: 100%;">
+                            </div>
+                            <div class="col-md-5">
+                                <h5 class="mb-2">
+                                    <a href="{% url 'listings:detail' favorite.listing.pk %}" class="text-decoration-none text-dark">{{ favorite.listing.title }}</a>
+                                </h5>
+                                <p class="text-primary fw-bold mb-2">
+                                    {% if favorite.listing.sale_price and favorite.listing.rental_price %}
+                                        <div class="d-flex flex-column">
+                                            <span class="text-success fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                            <span class="fs-4" style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        </div>
+                                    {% elif favorite.listing.sale_price %}
+                                        <span class="text-success fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                    {% elif favorite.listing.rental_price %}
+                                        <span class="fs-4" style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                    {% endif %}
+                                </p>
+                                <div class="d-flex gap-3 text-muted small mb-2">
+                                    {% if favorite.listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ favorite.listing.bedrooms }} beds</span>{% endif %}
+                                    {% if favorite.listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ favorite.listing.bathrooms }} baths</span>{% endif %}
+                                    {% if favorite.listing.square_meters %}<span><i class="bi bi-rulers"></i> {{ favorite.listing.square_meters|floatformat:0 }} m²</span>{% endif %}
+                                </div>
+                                <p class="text-muted mb-0">
+                                    <i class="bi bi-geo-alt"></i> {{ favorite.listing.address }}, {{ favorite.listing.city }}, {{ favorite.listing.state }}
+                                </p>
+                            </div>
+                            <div class="col-md-3">
+                                {% if favorite.notes %}
+                                <div class="mb-2">
+                                    <small class="text-muted"><strong>Notes:</strong></small>
+                                    <p class="text-muted small mb-0" data-notes="{{ favorite.notes }}">{{ favorite.notes }}</p>
+                                </div>
+                                {% endif %}
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock"></i> Added {{ favorite.created_at|timesince }} ago
+                                    </small>
+                                </div>
+                                {% if favorite.price_changed %}
+                                <div class="mb-2">
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-arrow-down"></i> Price changed from ${{ favorite.old_price|floatformat:0|intcomma }}
+                                    </span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <div class="d-grid gap-2">
+                                    <a href="{% url 'listings:detail' favorite.listing.pk %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeFavorite({{ favorite.id }})">
+                                        <i class="bi bi-heart"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            {% include "includes/pagination.html" %}
+            
+        {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <i class="bi bi-heart display-1 text-muted"></i>
+                <h3 class="mt-3">No Favorite Properties Yet</h3>
+                <p class="text-muted mb-4">Start browsing and save properties you're interested in!</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <a href="{% url 'listings:list' %}" class="btn btn-primary">
+                        <i class="bi bi-search"></i> {% trans "Browse Properties" %}
+                    </a>
+                    <a href="{% url 'search:search' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-funnel"></i> Advanced Search
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Notes Modal -->
+<div class="modal fade" id="notesModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Notes</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" id="notesForm">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <input type="hidden" name="favorite_id" id="favoriteId">
+                    <div class="mb-3">
+                        <label class="form-label">Your Notes</label>
+                        <textarea class="form-control" name="notes" rows="4" placeholder="Add your thoughts about this property..."></textarea>
+                        <div class="form-text">Private notes only visible to you</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Notes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Price Alert Modal -->
+<div class="modal fade" id="alertModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Set Price Alert</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" id="alertForm">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <input type="hidden" name="listing_id" id="alertListingId">
+                    <div class="mb-3">
+                        <label class="form-label">Alert Type</label>
+                        <select class="form-select" name="alert_type">
+                            <option value="price_drop">Price Drop</option>
+                            <option value="price_below">Price Below</option>
+                            <option value="status_change">Status Change</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" id="priceThreshold" style="display: none;">
+                        <label class="form-label">Price Threshold</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input type="number" class="form-control" name="price_threshold" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notification Method</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="email_notification" id="emailNotification" checked>
+                            <label class="form-check-label" for="emailNotification">
+                                Email notifications
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="push_notification" id="pushNotification">
+                            <label class="form-check-label" for="pushNotification">
+                                Push notifications
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Set Alert</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// View toggle
+function setView(viewType) {
+    document.getElementById('gridView').style.display = viewType === 'grid' ? 'block' : 'none';
+    document.getElementById('listView').style.display = viewType === 'list' ? 'block' : 'none';
+    
+    // Update button states
+    document.querySelectorAll('.btn-outline-primary').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.closest('.btn').classList.add('active');
+}
+
+// Sort favorites
+function sortFavorites(sortBy) {
+    const url = new URL(window.location);
+    url.searchParams.set('sort', sortBy);
+    window.location = url.toString();
+}
+
+// Toggle favorite
+function toggleFavorite(listingId) {
+    fetch(`/favorites/toggle/${listingId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    });
+}
+
+// Remove favorite
+function removeFavorite(favoriteId) {
+    if (confirm('Are you sure you want to remove this property from your favorites?')) {
+        fetch(`/favorites/remove/${favoriteId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Remove the card with animation
+                const card = document.querySelector(`[data-favorite-id="${favoriteId}"]`);
+                card.style.transition = 'opacity 0.3s ease';
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.remove();
+                    // Check if no more favorites
+                    if (document.querySelectorAll('.favorite-card').length === 0) {
+                        location.reload();
+                    }
+                }, 300);
+            }
+        });
+    }
+}
+
+// Add notes
+function addToNotes(favoriteId) {
+    document.getElementById('favoriteId').value = favoriteId;
+    
+    // Load existing notes into the modal
+    const notesElement = document.querySelector(`[data-favorite-id="${favoriteId}"] [data-notes]`);
+    const textarea = document.querySelector('#notesModal textarea[name="notes"]');
+    
+    if (notesElement && textarea) {
+        textarea.value = notesElement.getAttribute('data-notes') || '';
+    }
+    
+    const modal = new bootstrap.Modal(document.getElementById('notesModal'));
+    modal.show();
+}
+
+// Set price alert
+function setAlert(listingId) {
+    document.getElementById('alertListingId').value = listingId;
+    const modal = new bootstrap.Modal(document.getElementById('alertModal'));
+    modal.show();
+}
+
+// Alert type change
+document.querySelector('select[name="alert_type"]').addEventListener('change', function() {
+    const priceThreshold = document.getElementById('priceThreshold');
+    priceThreshold.style.display = this.value === 'price_below' ? 'block' : 'none';
+});
+
+// Share favorites
+function shareFavorites() {
+    const url = window.location.href;
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Favorite Properties',
+            text: 'Check out these properties I saved',
+            url: url
+        });
+    } else {
+        navigator.clipboard.writeText(url);
+        alert('Favorites link copied to clipboard!');
+    }
+}
+
+// Share individual property
+function shareProperty(listingId) {
+    const url = window.location.origin + '/listings/' + listingId + '/';
+    if (navigator.share) {
+        navigator.share({
+            title: 'Check out this property',
+            url: url
+        });
+    } else {
+        navigator.clipboard.writeText(url);
+        alert('Property link copied to clipboard!');
+    }
+}
+
+// Export favorites
+function exportFavorites() {
+    fetch('/favorites/export/', {
+        method: 'GET',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken')
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            return response.blob();
+        }
+        throw new Error('Export failed');
+    })
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'favorites_export.csv';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+    })
+    .catch(error => {
+        alert('Failed to export favorites. Please try again.');
+    });
+}
+
+// Compare property
+function compareProperty(listingId) {
+    // This would add to comparison list
+    window.location.href = `/listings/compare/?add=${listingId}`;
+}
+
+// Notes form submission
+document.getElementById('notesForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const favoriteId = document.getElementById('favoriteId').value;
+    
+    fetch(`/favorites/notes/${favoriteId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            bootstrap.Modal.getInstance(document.getElementById('notesModal')).hide();
+            location.reload();
+        }
+    });
+});
+
+// Alert form submission
+document.getElementById('alertForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    fetch('/favorites/alert/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            bootstrap.Modal.getInstance(document.getElementById('alertModal')).hide();
+            alert('Price alert set successfully!');
+        }
+    });
+});
+
+// Get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+{% endblock %}

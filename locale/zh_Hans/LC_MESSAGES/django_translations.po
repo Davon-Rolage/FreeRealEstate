@@ -1,0 +1,231 @@
+# Chinese (Simplified) Translation Guide for FreeRealEstate Platform
+# This file contains the Chinese translations for all UI text
+
+# Navigation Items
+msgid "Home"
+msgstr "首页"
+
+msgid "Properties"
+msgstr "房产"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Agents"
+msgstr "经纪人"
+
+msgid "Profile"
+msgstr "个人资料"
+
+msgid "Dashboard"
+msgstr "仪表板"
+
+msgid "Agent Dashboard"
+msgstr "经纪人仪表板"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Messages"
+msgstr "消息"
+
+msgid "Add Property"
+msgstr "添加房产"
+
+msgid "Logout"
+msgstr "退出"
+
+msgid "Login"
+msgstr "登录"
+
+msgid "Register"
+msgstr "注册"
+
+# Footer Items
+msgid "Your trusted platform for finding the perfect property."
+msgstr "您值得信赖的完美房产寻找平台。"
+
+msgid "Quick Links"
+msgstr "快速链接"
+
+msgid "Contact Us"
+msgstr "联系我们"
+
+msgid "RealEstate Platform. All rights reserved."
+msgstr "房地产平台。保留所有权利。"
+
+# Pagination
+msgid "First"
+msgstr "第一页"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "Last"
+msgstr "最后一页"
+
+# Validation Messages
+msgid "Please enter a valid phone number."
+msgstr "请输入有效的电话号码。"
+
+msgid "Please enter a valid postal code."
+msgstr "请输入有效的邮政编码。"
+
+msgid "Year built cannot be in the future."
+msgstr "建造年份不能是未来。"
+
+msgid "Year built seems too old."
+msgstr "建造年份似乎太老了。"
+
+msgid "Square meters must be greater than 0."
+msgstr "平方米必须大于0。"
+
+msgid "Square meters seems too large."
+msgstr "平方米似乎太大了。"
+
+msgid "Price must be greater than 0."
+msgstr "价格必须大于0。"
+
+msgid "Price seems too high."
+msgstr "价格似乎太高了。"
+
+msgid "Please enter a valid license number."
+msgstr "请输入有效的许可证号码。"
+
+msgid "Website URL must start with http:// or https://"
+msgstr "网站URL必须以http://或https://开头"
+
+msgid "Bio cannot be longer than 1000 characters."
+msgstr "个人简介不能超过1000个字符。"
+
+msgid "Message must be at least 10 characters long."
+msgstr "消息必须至少10个字符长。"
+
+msgid "Message cannot be longer than 5000 characters."
+msgstr "消息不能超过5000个字符。"
+
+msgid "Rating must be between 1 and 5."
+msgstr "评分必须在1到5之间。"
+
+# Admin Labels
+msgid "Personal info"
+msgstr "个人信息"
+
+msgid "Permissions"
+msgstr "权限"
+
+msgid "Important dates"
+msgstr "重要日期"
+
+msgid "email address"
+msgstr "电子邮件地址"
+
+msgid "User"
+msgstr "用户"
+
+msgid "Users"
+msgstr "用户"
+
+msgid "User Profile"
+msgstr "用户资料"
+
+msgid "User Profiles"
+msgstr "用户资料"
+
+# Models
+msgid "Listings"
+msgstr "房源"
+
+msgid "Image"
+msgstr "图片"
+
+msgid "Images"
+msgstr "图片"
+
+msgid "Property Feature"
+msgstr "房产特色"
+
+msgid "Property Features"
+msgstr "房产特色"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "Thread"
+msgstr "对话"
+
+msgid "Threads"
+msgstr "对话"
+
+msgid "Message"
+msgstr "消息"
+
+msgid "Message Attachment"
+msgstr "消息附件"
+
+# Additional Technical Messages
+msgid "Search parameters must be a valid JSON object."
+msgstr "搜索参数必须是有效的JSON对象。"
+
+msgid "Invalid search parameter: {key}"
+msgstr "无效的搜索参数: {key}"
+
+msgid "Service areas must be a list."
+msgstr "服务区域必须是一个列表。"
+
+msgid "Cannot have more than 50 service areas."
+msgstr "不能有超过50个服务区域。"
+
+msgid "Each service area must be a string with at least 2 characters."
+msgstr "每个服务区域必须是至少2个字符的字符串。"
+
+msgid "Social links must be a dictionary."
+msgstr "社交链接必须是字典格式。"
+
+msgid "Unsupported platform: {platform}"
+msgstr "不支持的平台: {platform}"
+
+msgid "Invalid URL for {platform}. URL must start with http:// or https://"
+msgstr "{platform}的URL无效。URL必须以http://或https://开头"
+
+msgid "Coordinates must be a dictionary with latitude and longitude."
+msgstr "坐标必须是包含纬度和经度的字典。"
+
+msgid "Coordinates must include both latitude and longitude."
+msgstr "坐标必须包括纬度和经度。"
+
+msgid "Latitude must be between -90 and 90."
+msgstr "纬度必须在-90到90之间。"
+
+msgid "Longitude must be between -180 and 180."
+msgstr "经度必须在-180到180之间。"
+
+msgid "Image size cannot be larger than 5MB."
+msgstr "图片大小不能超过5MB。"
+
+msgid "Image must be in JPEG, PNG, or WEBP format."
+msgstr "图片必须是JPEG、PNG或WEBP格式。"
+
+msgid "Listing title must be at least 10 characters long."
+msgstr "房源标题必须至少10个字符长。"
+
+msgid "Listing title cannot be longer than 255 characters."
+msgstr "房源标题不能超过255个字符。"
+
+msgid "Listing description must be at least 50 characters long."
+msgstr "房源描述必须至少50个字符长。"
+
+msgid "Listing description cannot be longer than 10,000 characters."
+msgstr "房源描述不能超过10,000个字符。"
+
+msgid "Cannot have more than 10 specialties."
+msgstr "不能有超过10个专业。"
+
+msgid "Each specialty must be at least 2 characters long."
+msgstr "每个专业必须至少2个字符长。"
+
+msgid "Cannot list more than 10 languages."
+msgstr "不能列出超过10种语言。"

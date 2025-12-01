@@ -1,0 +1,62 @@
+{% if messages %}
+<style>
+.messages-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    padding: 10px;
+    pointer-events: none;
+}
+
+.messages-overlay .alert {
+    margin: 0 auto;
+    max-width: 600px;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.5s ease-in;
+}
+
+.messages-overlay .alert.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+
+<div class="messages-overlay">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+</div>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Trigger fade-in animation for all alerts
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('.messages-overlay .alert');
+        alerts.forEach(function(alert) {
+            alert.classList.add('show');
+        });
+    }, 100);
+    
+    // Auto-dismiss success alerts after 3 seconds
+    const successAlerts = document.querySelectorAll('.alert-success');
+    successAlerts.forEach(function(alert) {
+        setTimeout(function() {
+            alert.style.transition = 'opacity 0.5s ease-out';
+            alert.style.opacity = '0';
+            setTimeout(function() {
+                if (alert.parentNode) {
+                    alert.parentNode.removeChild(alert);
+                }
+            }, 500);
+        }, 3000);
+    });
+});
+</script>
+{% endif %}

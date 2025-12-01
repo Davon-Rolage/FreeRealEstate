@@ -1,0 +1,271 @@
+/* Cards Component Styles */
+.property-card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.property-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    position: relative;
+}
+
+.property-card .card-body {
+    padding: 1.5rem;
+}
+
+.property-card .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    text-decoration: none;
+    display: block;
+}
+
+.property-card .card-title:hover {
+    color: var(--primary-color);
+}
+
+.property-card .price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.property-card .property-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+.property-card .property-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.property-card .property-location {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.property-card .property-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.property-card .feature-badge {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--border-radius);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.property-card .card-footer {
+    background-color: transparent;
+    border-top: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+}
+
+.property-card .agent-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.property-card .agent-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.property-card .agent-details {
+    flex: 1;
+}
+
+.property-card .agent-name {
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+}
+
+.property-card .agency-name {
+    color: var(--secondary-color);
+    font-size: 0.8rem;
+}
+
+/* Featured badge */
+.featured-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background-color: var(--warning-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius);
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* Status badges */
+.status-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius);
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.status-badge.for-sale {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.status-badge.for-rent {
+    background-color: var(--info-color);
+    color: white;
+}
+
+.status-badge.sold {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* Agent card */
+.agent-card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.agent-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.agent-card .agent-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 1rem;
+    border: 4px solid var(--light-color);
+}
+
+.agent-card .agent-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.25rem;
+}
+
+.agent-card .agency-name {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.agent-card .agent-rating {
+    color: var(--warning-color);
+    margin-bottom: 1rem;
+}
+
+.agent-card .agent-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem 0;
+    border-top: 1px solid #dee2e6;
+}
+
+.agent-card .stat {
+    text-align: center;
+}
+
+.agent-card .stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.agent-card .stat-label {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+}
+
+/* Review card */
+.review-card {
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    background-color: var(--light-color);
+    margin-bottom: 1rem;
+}
+
+.review-card .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.review-card .reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.review-card .reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.review-card .reviewer-name {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.review-card .review-date {
+    color: var(--secondary-color);
+    font-size: 0.8rem;
+}
+
+.review-card .review-rating {
+    color: var(--warning-color);
+}
+
+.review-card .review-title {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.review-card .review-content {
+    color: var(--dark-color);
+    line-height: 1.6;
+}

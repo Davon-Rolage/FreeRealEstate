@@ -1,0 +1,540 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib import messages
+from django.urls import reverse_lazy, reverse
+from django.db.models import Q, Avg, Count, Case, When, BooleanField, F
+from django.http import JsonResponse, HttpResponseForbidden, HttpResponseRedirect
+from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.utils.decorators import method_decorator
+from django.views.decorators.http import require_POST
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.csrf import csrf_exempt
+import json
+
+from apps.core.models import Listing, PropertyType, Availability, Image, PropertyFeature
+from apps.reviews.models import PropertyReview
+from apps.listings.forms import ListingForm
+from utils.mixins import AgentRequiredMixin, OwnerRequiredMixin, AjaxFormMixin
+from utils.helpers import get_client_ip, create_thumbnail
+
+
+class IndexView(ListView):
+    """Home page view with featured properties"""
+    model = Listing
+    template_name = 'apps/listings/index.html'
+    context_object_name = 'featured_listings'
+    paginate_by = 6
+    
+    def get_queryset(self):
+        # Base queryset - only public listings for regular users, all for superusers
+        if self.request.user.is_superuser:
+            return Listing.objects.filter(
+                is_active=True,
+                is_featured=True
+            ).select_related('user', 'property_type', 'availability').prefetch_related('images')
+        else:
+            return Listing.objects.filter(
+                is_active=True,
+                is_featured=True,
+                is_public=True
+            ).select_related('user', 'property_type', 'availability').prefetch_related('images')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Update context to only count public listings for regular users
+        if self.request.user.is_superuser:
+            context.update({
+                'total_listings': Listing.objects.filter(is_active=True).count(),
+                'total_agents': Listing.objects.filter(is_active=True).values('user').distinct().count(),
+                'total_reviews': PropertyReview.objects.count(),
+                'total_cities': Listing.objects.filter(is_active=True).values('city').distinct().count(),
+                'property_types': PropertyType.objects.all(),
+            })
+        else:
+            context.update({
+                'total_listings': Listing.objects.filter(is_active=True, is_public=True).count(),
+                'total_agents': Listing.objects.filter(is_active=True, is_public=True).values('user').distinct().count(),
+                'total_reviews': PropertyReview.objects.count(),
+                'total_cities': Listing.objects.filter(is_active=True, is_public=True).values('city').distinct().count(),
+                'property_types': PropertyType.objects.all(),
+            })
+        return context
+
+
+class ListingListView(ListView):
+    """List all properties with filtering and search"""
+    model = Listing
+    template_name = 'apps/listings/list.html'
+    context_object_name = 'listings'
+    paginate_by = 12
+    
+    def get_queryset(self):
+        # Base queryset - only public listings for regular users, all for superusers
+        if self.request.user.is_superuser:
+            queryset = Listing.objects.filter(is_active=True)
+        else:
+            queryset = Listing.objects.filter(is_active=True, is_public=True)
+        
+        # Search functionality
+        search_query = self.request.GET.get('search')
+        if search_query:
+            queryset = queryset.filter(
+                Q(title__icontains=search_query) |
+                Q(description__icontains=search_query) |
+                Q(address__icontains=search_query) |
+                Q(city__icontains=search_query) |
+                Q(state__icontains=search_query)
+            )
+        
+        # Property type filter
+        property_type = self.request.GET.get('property_type')
+        if property_type:
+            # Try to get by ID first, if that fails try by name
+            try:
+                queryset = queryset.filter(property_type_id=int(property_type))
+            except ValueError:
+                queryset = queryset.filter(property_type__name__iexact=property_type)
+        
+        # Bedrooms filter
+        bedrooms = self.request.GET.get('bedrooms')
+        if bedrooms:
+            queryset = queryset.filter(bedrooms__gte=bedrooms)
+        
+        # Bathrooms filter
+        bathrooms = self.request.GET.get('bathrooms')
+        if bathrooms:
+            queryset = queryset.filter(bathrooms__gte=bathrooms)
+        
+        # Price filters
+        min_price = self.request.GET.get('min_sale_price')
+        max_price = self.request.GET.get('max_sale_price')
+        if min_price:
+            queryset = queryset.filter(sale_price__gte=min_price)
+        if max_price:
+            queryset = queryset.filter(sale_price__lte=max_price)
+        
+        # Square meters filter
+        square_meters = self.request.GET.get('square_meters')
+        if square_meters:
+            queryset = queryset.filter(square_meters__gte=square_meters)
+        
+        # City filter
+        city = self.request.GET.get('city')
+        if city:
+            queryset = queryset.filter(city__icontains=city)
+        
+        # Availability filter
+        availability = self.request.GET.get('availability')
+        if availability == 'For Sale':
+            queryset = queryset.filter(sale_price__isnull=False)
+        elif availability == 'For Rent':
+            queryset = queryset.filter(rental_price__isnull=False)
+        
+        # Feature filters
+        furnished = self.request.GET.get('furnished')
+        if furnished:
+            queryset = queryset.filter(furnished=True)
+        
+        pet_friendly = self.request.GET.get('pet_friendly')
+        if pet_friendly:
+            queryset = queryset.filter(pet_friendly=True)
+        
+        featured = self.request.GET.get('featured')
+        if featured:
+            queryset = queryset.filter(is_featured=True)
+        
+        # Sorting
+        sort = self.request.GET.get('sort', '-created_at')
+        if sort == 'newest':
+            queryset = queryset.order_by('-created_at')
+        elif sort == 'oldest':
+            queryset = queryset.order_by('created_at')
+        elif sort == 'sale_price_low':
+            queryset = queryset.filter(sale_price__isnull=False).order_by('sale_price')
+        elif sort == 'sale_price_high':
+            queryset = queryset.filter(sale_price__isnull=False).order_by('-sale_price')
+        elif sort == 'rent_price_low':
+            queryset = queryset.filter(rental_price__isnull=False).order_by('rental_price')
+        elif sort == 'rent_price_high':
+            queryset = queryset.filter(rental_price__isnull=False).order_by('-rental_price')
+        elif sort == 'price_low':
+            queryset = queryset.filter(
+                Q(sale_price__isnull=False) | Q(rental_price__isnull=False)
+            ).order_by('sale_price', 'rental_price')
+        elif sort == 'price_high':
+            queryset = queryset.filter(
+                Q(sale_price__isnull=False) | Q(rental_price__isnull=False)
+            ).order_by('-sale_price', '-rental_price')
+        elif sort == 'title':
+            queryset = queryset.order_by('title')
+        else:
+            queryset = queryset.order_by(sort)
+        
+        # Add favorite status annotation for authenticated users
+        if self.request.user.is_authenticated:
+            from apps.favorites.models import Favorite
+            queryset = queryset.annotate(
+                is_favorite=Case(
+                    When(
+                        id__in=Favorite.objects.filter(user=self.request.user).values('listing_id'),
+                        then=True
+                    ),
+                    default=False,
+                    output_field=BooleanField()
+                )
+            )
+        
+        return queryset.select_related('user', 'property_type', 'availability').prefetch_related('images')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update({
+            'property_types': PropertyType.objects.all(),
+            'availabilities': Availability.objects.all(),
+        })
+        return context
+
+
+class ListingDetailView(DetailView):
+    """Detail view for a single property"""
+    model = Listing
+    template_name = 'apps/listings/detail.html'
+    context_object_name = 'listing'
+    
+    def get_queryset(self):
+        return Listing.objects.filter(is_active=True).select_related(
+            'user', 'user__agent_profile', 'user__agent_profile__agency',
+            'property_type', 'availability'
+        ).prefetch_related('images', 'reviews', 'propertyfeature_set')
+    
+    def dispatch(self, request, *args, **kwargs):
+        """Check access permissions for hidden listings"""
+        obj = self.get_object()
+        
+        # If listing is not public, check if user has access
+        if not obj.is_public:
+            if not request.user.is_authenticated:
+                login_url = reverse('accounts:login')
+                next_url = request.path
+                return redirect(f'{login_url}?next={next_url}')
+            if not (request.user.is_superuser or request.user == obj.user):
+                raise PermissionDenied("You don't have permission to view this listing.")
+        
+        return super().dispatch(request, *args, **kwargs)
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        listing = self.get_object()
+        
+        # Increment view count
+        listing.view_count += 1
+        listing.save(update_fields=['view_count'])
+        
+        # Get reviews
+        reviews = listing.reviews.all()
+        context['reviews'] = reviews.order_by('-created_at')
+        
+        # Calculate average rating
+        avg_rating = reviews.aggregate(avg_rating=Avg('rating'))['avg_rating']
+        context['average_rating'] = avg_rating or 0
+        
+        # Check if user has favorited this listing and get notes
+        if self.request.user.is_authenticated:
+            from apps.favorites.models import Favorite
+            favorite = Favorite.objects.filter(
+                user=self.request.user,
+                listing=listing
+            ).first()
+            context['is_favorite'] = favorite is not None
+            context['favorite_notes'] = favorite.notes if favorite else ''
+        
+        return context
+
+
+class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
+    """Create a new property listing"""
+    model = Listing
+    template_name = 'apps/listings/create.html'
+    form_class = ListingForm
+    
+    def dispatch(self, request, *args, **kwargs):
+        """Allow both agents and superusers to create listings"""
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        if not (request.user.is_agent or request.user.is_superuser):
+            messages.error(request, "You need to be an agent to access this page.")
+            raise PermissionDenied
+        return super().dispatch(request, *args, **kwargs)
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update({
+            'property_types': PropertyType.objects.all(),
+            'availabilities': Availability.objects.all(),
+            'current_year': 2024,  # Or use current year dynamically
+        })
+        return context
+    
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        try:
+            # Save the form first to ensure the object is created
+            self.object = form.save()
+            
+            # Handle image uploads
+            images = self.request.FILES.getlist('images')
+            
+            if images:
+                from apps.core.models import Image
+                for i, image in enumerate(images):
+                    try:
+                        # Create image instance
+                        img_instance = Image.objects.create(
+                            listing=self.object,
+                            image_file=image,
+                            caption=f"Image {i+1} for {self.object.title}",
+                            is_primary=(i == 0)  # First image is primary
+                        )
+                    except Exception as img_error:
+                        # Continue with other images even if one fails
+                        continue
+            
+            messages.success(self.request, 'Property listing created successfully!')
+            
+            return HttpResponseRedirect(self.get_success_url())
+        except Exception as e:
+            messages.error(self.request, f'Error creating property: {str(e)}')
+            return self.form_invalid(form)
+    
+    def get_success_url(self):
+        if not self.object or not self.object.pk:
+            raise ValueError("Object not saved properly - no PK available")
+        return reverse('listings:detail', kwargs={'pk': self.object.pk})
+    
+    def form_invalid(self, form):
+        messages.error(self.request, 'Please correct the errors below.')
+        return super().form_invalid(form)
+
+
+class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
+    """Update an existing property listing"""
+    model = Listing
+    template_name = 'apps/listings/edit.html'
+    form_class = ListingForm
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update({
+            'listing': self.object,  # Explicitly add the listing object
+            'property_types': PropertyType.objects.all(),
+            'availabilities': Availability.objects.all(),
+            'current_year': 2025,
+        })
+        print(f"DEBUG: Context listing = {context['listing']}")
+        print(f"DEBUG: Context form = {context.get('form', 'No form')}")
+        return context
+    
+    def form_valid(self, form):
+        messages.success(self.request, 'Property listing updated successfully!')
+        return super().form_valid(form)
+    
+    def get_success_url(self):
+        return reverse('listings:detail', kwargs={'pk': self.object.pk})
+
+
+class ListingDeleteView(OwnerRequiredMixin, DeleteView):
+    """Delete a property listing"""
+    model = Listing
+    template_name = 'apps/listings/delete.html'
+    success_url = reverse_lazy('listings:list')
+    
+    def delete(self, request, *args, **kwargs):
+        messages.success(request, 'Property listing deleted successfully!')
+        return super().delete(request, *args, **kwargs)
+
+
+class MyListingsView(LoginRequiredMixin, ListView):
+    """List current user's property listings (or all listings for superusers)"""
+    model = Listing
+    template_name = 'apps/listings/my_listings.html'
+    context_object_name = 'listings'
+    paginate_by = 12
+    
+    def dispatch(self, request, *args, **kwargs):
+        """Allow both agents and superusers to access listings"""
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        if not (request.user.is_agent or request.user.is_superuser):
+            messages.error(request, "You need to be an agent to access this page.")
+            raise PermissionDenied
+        return super().dispatch(request, *args, **kwargs)
+    
+    def get_queryset(self):
+        # Superusers can see all listings, agents see only their own
+        if self.request.user.is_superuser:
+            return Listing.objects.select_related('property_type', 'availability').prefetch_related('images')
+        else:
+            return Listing.objects.filter(
+                user=self.request.user
+            ).select_related('property_type', 'availability').prefetch_related('images')
+
+
+class CompareListingsView(ListView):
+    """Compare multiple properties"""
+    model = Listing
+    template_name = 'apps/listings/compare.html'
+    context_object_name = 'listings'
+    
+    def get_queryset(self):
+        listing_ids = self.request.GET.get('ids', '').split(',')
+        if not listing_ids or listing_ids == ['']:
+            return Listing.objects.none()
+        
+        try:
+            listing_ids = [int(id) for id in listing_ids]
+            return Listing.objects.filter(
+                id__in=listing_ids,
+                is_active=True
+            ).select_related('user', 'property_type', 'availability').prefetch_related('images', 'propertyfeature_set')
+        except (ValueError, TypeError):
+            return Listing.objects.none()
+
+
+# AJAX Views
+@login_required
+@require_POST
+def toggle_favorite(request, listing_id):
+    """Toggle property favorite status"""
+    try:
+        listing = get_object_or_404(Listing, id=listing_id, is_active=True)
+        from apps.favorites.models import Favorite
+        
+        favorite, created = Favorite.objects.get_or_create(
+            user=request.user,
+            listing=listing
+        )
+        
+        if not created:
+            favorite.delete()
+            is_favorited = False
+        else:
+            is_favorited = True
+        
+        return JsonResponse({
+            'success': True,
+            'is_favorited': is_favorited,
+            'message': 'Added to favorites' if is_favorited else 'Removed from favorites'
+        })
+    
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=400)
+
+
+@csrf_exempt
+@login_required
+def upload_images(request):
+    """Handle image uploads for listings"""
+    if request.method == 'POST' and request.FILES.get('images'):
+        listing_id = request.POST.get('listing_id')
+        if not listing_id:
+            return JsonResponse({'success': False, 'message': 'Listing ID required'}, status=400)
+        
+        try:
+            # Allow superusers or listing owners to upload images
+            if request.user.is_superuser:
+                listing = get_object_or_404(Listing, id=listing_id)
+            else:
+                listing = get_object_or_404(Listing, id=listing_id, user=request.user)
+            
+            uploaded_files = request.FILES.getlist('images')
+            
+            images = []
+            for i, image_file in enumerate(uploaded_files):
+                # Create thumbnail
+                thumbnail_path = create_thumbnail(image_file)
+                
+                image = Image.objects.create(
+                    listing=listing,
+                    image_file=image_file,
+                    caption=f'Image {i + 1}',
+                    is_primary=(i == 0 and listing.images.count() == 0)
+                )
+                images.append({
+                    'id': image.id,
+                    'url': image.image_file.url,
+                    'caption': image.caption
+                })
+            
+            return JsonResponse({
+                'success': True,
+                'images': images
+            })
+        
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'message': str(e)
+            }, status=400)
+    
+    return JsonResponse({'success': False, 'message': 'Invalid request'}, status=400)
+
+
+@login_required
+@require_POST
+def delete_image(request, image_id):
+    """Delete an image from a listing"""
+    try:
+        # Allow superusers or listing owners to delete images
+        if request.user.is_superuser:
+            image = get_object_or_404(Image, id=image_id)
+        else:
+            image = get_object_or_404(Image, id=image_id, listing__user=request.user)
+        image.delete()
+        return JsonResponse({
+            'success': True,
+            'message': 'Image deleted successfully'
+        })
+    
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=400)
+
+
+class ListingDeleteView(OwnerRequiredMixin, DeleteView):
+    """Delete a property listing"""
+    model = Listing
+    template_name = 'apps/listings/confirm_delete.html'
+    
+    def get_success_url(self):
+        messages.success(self.request, 'Property listing deleted successfully!')
+        return reverse('listings:my_listings')
+    
+    def delete(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        listing_title = self.object.title
+        
+        # Delete the listing (images will be deleted due to CASCADE)
+        self.object.delete()
+        
+        messages.success(request, f'"{listing_title}" has been deleted successfully.')
+        return HttpResponseRedirect(self.get_success_url())
+
+
+# Custom error handlers
+def custom_404(request, exception):
+    return render(request, 'errors/404.html', status=404)
+
+
+def custom_500(request):
+    return render(request, 'errors/500.html', status=500)
+
+
+def custom_403(request, exception):
+    return render(request, 'errors/403.html', status=403)

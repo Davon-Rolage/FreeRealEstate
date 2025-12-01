@@ -1,0 +1,590 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.views import LoginView, LogoutView, PasswordResetView, PasswordResetConfirmView
+from django.contrib.auth.forms import AuthenticationForm
+from django.views.generic import CreateView, UpdateView, DetailView, TemplateView, View
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth import login, logout, authenticate
+from django.contrib import messages
+from django.urls import reverse_lazy, reverse
+from django.contrib.sites.shortcuts import get_current_site
+from django.template.loader import render_to_string
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.utils.encoding import force_bytes, force_str
+from django.contrib.auth.tokens import default_token_generator
+from django.core.mail import send_mail
+from django.conf import settings
+from django.http import JsonResponse, HttpResponseRedirect
+from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
+from django.db import transaction
+from django.db.models import Avg, Sum, Q
+
+from .models import User, UserProfile, Profile
+# from .forms import CustomUserCreationForm, UserUpdateForm, UserProfileUpdateForm
+from utils.helpers import send_email_notification
+
+
+class CustomAuthenticationForm(AuthenticationForm):
+    """Custom authentication form that uses email instead of username"""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].label = 'Email Address'
+        self.fields['username'].widget.attrs.update({
+            'autofocus': True,
+            'placeholder': 'your@email.com'
+        })
+    
+    def clean_username(self):
+        username = self.cleaned_data.get('username')
+        # User model uses email as username
+        return username
+
+
+class CustomLoginView(LoginView):
+    """Custom login view with remember me functionality"""
+    template_name = 'apps/accounts/login.html'
+    redirect_authenticated_user = True
+    authentication_form = CustomAuthenticationForm
+    
+    def form_valid(self, form):
+        remember_me = self.request.POST.get('remember_me')
+        if not remember_me:
+            self.request.session.set_expiry(0)  # Browser session
+        else:
+            self.request.session.set_expiry(1209600)  # 2 weeks
+        
+        messages.success(self.request, f'Welcome back, {form.get_user().get_full_name() or form.get_user().email}!')
+        return super().form_valid(form)
+    
+    def get_success_url(self):
+        next_url = self.request.GET.get('next')
+        if next_url:
+            return next_url
+        return reverse_lazy('listings:index')
+
+
+class CustomLogoutView(LogoutView):
+    """Custom logout view"""
+    def dispatch(self, request, *args, **kwargs):
+        messages.info(request, 'You have been logged out successfully.')
+        return super().dispatch(request, *args, **kwargs)
+
+
+class SignUpView(CreateView):
+    """User registration view"""
+    model = User
+    # form_class = CustomUserCreationForm
+    template_name = 'apps/accounts/register.html'
+    success_url = reverse_lazy('accounts:login')
+    
+    def form_valid(self, form):
+        user = form.save(commit=False)
+        user.is_active = False  # User needs to verify email
+        user.save()
+        
+        # Create user profile
+        UserProfile.objects.create(user=user)
+        
+        # Send verification email
+        self.send_verification_email(user)
+        
+        messages.success(
+            self.request, 
+            'Registration successful! Please check your email to verify your account.'
+        )
+        return super().form_valid(form)
+    
+    def send_verification_email(self, user):
+        """Send email verification link"""
+        current_site = get_current_site(self.request)
+        mail_subject = 'Activate Your Real Estate Platform Account'
+        message = render_to_string('apps/accounts/email_verification.html', {
+            'user': user,
+            'domain': current_site.domain,
+            'uid': urlsafe_base64_encode(force_bytes(user.pk)),
+            'token': default_token_generator.make_token(user),
+        })
+        
+        send_mail(
+            mail_subject,
+            message,
+            settings.DEFAULT_FROM_EMAIL,
+            [user.email],
+            fail_silently=False,
+        )
+
+
+class ActivateAccountView(View):
+    """Activate user account from email link"""
+    def get(self, request, uidb64, token):
+        try:
+            uid = force_str(urlsafe_base64_decode(uidb64))
+            user = User.objects.get(pk=uid)
+        except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+            user = None
+        
+        if user is not None and default_token_generator.check_token(user, token):
+            user.is_active = True
+            user.save()
+            login(request, user)
+            messages.success(request, 'Your account has been activated successfully!')
+            return redirect('accounts:dashboard')
+        else:
+            messages.error(request, 'Activation link is invalid!')
+            return redirect('accounts:login')
+
+
+class ProfileView(LoginRequiredMixin, DetailView):
+    """View and update user profile"""
+    model = User
+    template_name = 'apps/accounts/profile.html'
+    context_object_name = 'profile_user'
+    pk_url_kwarg = 'user_id'  # Tell DetailView to use 'user_id' from URL instead of 'pk'
+    
+    def post(self, request, *args, **kwargs):
+        """Handle profile update POST requests"""
+        # Only allow editing of own profile
+        if self.get_object() != request.user:
+            messages.error(request, "You can only edit your own profile")
+            return redirect('accounts:profile')
+        
+        try:
+            # Update user fields
+            user = request.user
+            
+            # Update basic user information
+            if 'first_name' in request.POST:
+                user.first_name = request.POST.get('first_name', '').strip()
+            if 'last_name' in request.POST:
+                user.last_name = request.POST.get('last_name', '').strip()
+            if 'phone_number' in request.POST:
+                user.phone_number = request.POST.get('phone_number', '').strip()
+            if 'bio' in request.POST:
+                user.bio = request.POST.get('bio', '').strip()
+            if 'location' in request.POST:
+                user.location = request.POST.get('location', '').strip()
+            
+            user.save()
+            
+            # Update unified profile fields
+            profile, created = Profile.objects.get_or_create(user=user)
+            
+            # Update basic profile fields
+            if 'bio' in request.POST:
+                profile.bio = request.POST.get('bio', '').strip()
+            if 'location' in request.POST:
+                profile.location = request.POST.get('location', '').strip()
+            if 'website' in request.POST:
+                profile.website = request.POST.get('website', '').strip()
+            
+            # Update notification settings
+            if 'email_notifications' in request.POST:
+                profile.email_notifications = request.POST.get('email_notifications') == 'on'
+            if 'push_notifications' in request.POST:
+                profile.push_notifications = request.POST.get('push_notifications') == 'on'
+            if 'message_notifications' in request.POST:
+                profile.message_notifications = request.POST.get('message_notifications') == 'on'
+            if 'property_alerts' in request.POST:
+                profile.property_alerts = request.POST.get('property_alerts') == 'on'
+            if 'preferred_language' in request.POST:
+                profile.preferred_language = request.POST.get('preferred_language', 'en')
+            
+            profile.save()
+            
+            # Update agent profile if user is an agent
+            if user.is_agent and hasattr(user, 'agent_profile'):
+                agent_profile = user.agent_profile
+                
+                if 'license_number' in request.POST:
+                    agent_profile.license_number = request.POST.get('license_number', '').strip()
+                if 'years_of_experience' in request.POST:
+                    try:
+                        agent_profile.years_of_experience = int(request.POST.get('years_of_experience', 0))
+                    except ValueError:
+                        agent_profile.years_of_experience = 0
+                if 'specialties' in request.POST:
+                    agent_profile.specialties = request.POST.get('specialties', '').strip()
+                if 'languages' in request.POST:
+                    agent_profile.languages = request.POST.get('languages', '').strip()
+                if 'website' in request.POST:
+                    agent_profile.website = request.POST.get('website', '').strip()
+                if 'social_media' in request.POST:
+                    agent_profile.social_media = request.POST.get('social_media', '').strip()
+                
+                # Update agency
+                if 'agency' in request.POST:
+                    agency_id = request.POST.get('agency')
+                    if agency_id:
+                        from apps.agents.models import Agency
+                        try:
+                            agency = Agency.objects.get(id=int(agency_id))
+                            agent_profile.agency = agency
+                        except (ValueError, Agency.DoesNotExist):
+                            pass
+                    else:
+                        agent_profile.agency = None
+                
+                agent_profile.save()
+            
+            messages.success(request, 'Profile updated successfully!')
+            
+        except Exception as e:
+            messages.error(request, f'Error updating profile: {str(e)}')
+        
+        # Redirect back to profile page
+        return HttpResponseRedirect(reverse('accounts:profile'))
+    
+    def get_object(self):
+        """Get the user object - either from URL user_id or logged-in user"""
+        # If user_id is in URL, get that user (viewing someone else's profile)
+        if 'user_id' in self.kwargs:
+            return get_object_or_404(User, pk=self.kwargs['user_id'])
+        # Otherwise, return logged-in user (viewing own profile)
+        return self.request.user
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        # Get the user whose profile is being viewed
+        profile_user = self.get_object()
+        
+        # Get or create unified profile
+        profile, created = Profile.objects.get_or_create(user=profile_user)
+        context['profile'] = profile
+        context['is_own_profile'] = self.request.user == profile_user
+        
+        # Add context for agent-specific data (for the profile being viewed)
+        if profile_user.is_agent and hasattr(profile_user, 'agent_profile'):
+            context['total_views'] = profile_user.listings.aggregate(
+                total_views=Sum('view_count')
+            )['total_views'] or 0
+            context['agent_profile'] = profile_user.agent_profile
+        
+        # Add agencies for dropdown (only for own profile editing)
+        if self.request.user == profile_user:
+            from apps.agents.models import Agency
+            context['agencies'] = Agency.objects.all()
+
+        return context
+
+
+class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    """Update user profile"""
+    model = User
+    # form_class = UserUpdateForm
+    template_name = 'apps/accounts/profile_edit.html'
+    success_url = reverse_lazy('accounts:profile')
+    
+    def get_object(self):
+        return self.request.user
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Temporarily disable profile form until forms are created
+        # if self.request.POST:
+        #     context['profile_form'] = UserProfileUpdateForm(
+        #         self.request.POST, 
+        #         self.request.FILES,
+        #         instance=getattr(self.request.user, 'userprofile', None)
+        #     )
+        # else:
+        #     context['profile_form'] = UserProfileUpdateForm(
+        #         instance=getattr(self.request.user, 'userprofile', None)
+        #     )
+        return context
+    
+    def form_valid(self, form):
+        # Temporarily simplified form_valid until forms are created
+        with transaction.atomic():
+            self.object = form.save()
+        
+        messages.success(self.request, 'Profile updated successfully!')
+        return super().form_valid(form)
+
+
+class DashboardView(LoginRequiredMixin, TemplateView):
+    """User dashboard"""
+    template_name = 'apps/accounts/dashboard.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        
+        # Get or create unified profile
+        profile, created = Profile.objects.get_or_create(user=user)
+        context['profile'] = profile
+        
+        # Get messaging statistics
+        from apps.messaging.models import Thread, Message
+        
+        # Get unread messages count
+        unread_threads = Thread.objects.filter(
+            recipient=user,
+            is_active=True
+        ).exclude(
+            messages__sender=user,
+            messages__read_at__isnull=False
+        ).distinct()
+        
+        context.update({
+            'unread_messages': unread_threads.count(),
+            'sent_messages': Thread.objects.filter(sender=user, is_active=True).count(),
+            'recent_messages': Message.objects.filter(
+                thread__in=Thread.objects.filter(
+                    Q(sender=user) | Q(recipient=user),
+                    is_active=True
+                ).distinct()
+            ).order_by('-created_at')[:5],
+        })
+        
+        # Get user statistics
+        # Calculate total views for all user's listings
+        from apps.core.models import Listing
+        total_views = Listing.objects.filter(user=user).aggregate(
+            total_views=Sum('view_count')
+        )['total_views'] or 0
+        
+        context['total_views'] = total_views
+        
+        if user.is_agent:
+            from apps.core.models import Listing
+            
+            context.update({
+                'total_listings': Listing.objects.filter(user=user).count(),
+                'active_listings': Listing.objects.filter(user=user, is_active=True).count(),
+                'recent_listings': Listing.objects.filter(user=user).order_by('-created_at')[:5],
+            })
+        else:
+            from apps.favorites.models import Favorite
+            from apps.search.models import SavedSearch
+            
+            context.update({
+                'total_favorites': Favorite.objects.filter(user=user).count(),
+                'saved_searches': SavedSearch.objects.filter(user=user).count(),
+                'recent_favorites': Favorite.objects.filter(user=user).order_by('-created_at')[:5],
+                'recent_searches': SavedSearch.objects.filter(user=user).order_by('-created_at')[:5],
+            })
+        
+        return context
+
+
+class CustomPasswordResetView(PasswordResetView):
+    """Custom password reset view"""
+    template_name = 'apps/accounts/password_reset.html'
+    email_template_name = 'apps/accounts/password_reset_email.html'
+    subject_template_name = 'apps/accounts/password_reset_subject.txt'
+    success_url = reverse_lazy('accounts:password_reset_done')
+    
+    def form_valid(self, form):
+        messages.success(
+            self.request, 
+            'Password reset link has been sent to your email address.'
+        )
+        return super().form_valid(form)
+
+
+class CustomPasswordResetConfirmView(PasswordResetConfirmView):
+    """Custom password reset confirm view"""
+    template_name = 'apps/accounts/password_reset_confirm.html'
+    success_url = reverse_lazy('accounts:login')
+    
+    def form_valid(self, form):
+        messages.success(self.request, 'Your password has been reset successfully!')
+        return super().form_valid(form)
+
+
+# AJAX Views
+@login_required
+@require_POST
+def update_notification_settings(request):
+    """Update user notification preferences"""
+    try:
+        data = json.loads(request.body)
+        user_profile = getattr(request.user, 'userprofile', None)
+        
+        if not user_profile:
+            user_profile = UserProfile.objects.create(user=request.user)
+        
+        # Update notification settings
+        user_profile.email_notifications = data.get('email_notifications', True)
+        user_profile.property_alerts = data.get('property_alerts', True)
+        user_profile.message_notifications = data.get('message_notifications', True)
+        user_profile.review_notifications = data.get('review_notifications', True)
+        user_profile.price_alerts = data.get('price_alerts', True)
+        
+        user_profile.save()
+        
+        return JsonResponse({
+            'success': True,
+            'message': 'Notification settings updated successfully'
+        })
+    
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=400)
+
+
+@login_required
+@require_POST
+def delete_account(request):
+    """Delete user account"""
+    try:
+        password = request.POST.get('password')
+        if not request.user.check_password(password):
+            return JsonResponse({
+                'success': False,
+                'message': 'Incorrect password'
+            }, status=400)
+        
+        # Soft delete by deactivating account
+        user = request.user
+        user.is_active = False
+        user.email = f'deleted_{user.email}'
+        user.save()
+        
+        logout(request)
+        
+        return JsonResponse({
+            'success': True,
+            'message': 'Account deleted successfully'
+        })
+    
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=400)
+
+
+def login(request):
+    """Legacy login view - redirect to class-based view"""
+    return CustomLoginView.as_view()(request)
+
+
+def logout(request):
+    """Legacy logout view - redirect to class-based view"""
+    return CustomLogoutView.as_view()(request)
+
+
+def register(request):
+    """Legacy register view - redirect to class-based view"""
+    return SignUpView.as_view()(request)
+
+
+@login_required
+@require_POST
+def change_profile_photo(request):
+    """Change user profile photo"""
+    try:
+        if 'profile_picture' not in request.FILES:
+            messages.error(request, 'No photo uploaded')
+            return redirect('accounts:profile')
+        
+        profile_picture = request.FILES['profile_picture']
+        
+        # Validate file size (5MB max)
+        if profile_picture.size > 5 * 1024 * 1024:
+            messages.error(request, 'Photo size must be less than 5MB')
+            return redirect('accounts:profile')
+        
+        # Validate file type
+        allowed_types = ['image/jpeg', 'image/png', 'image/gif']
+        if profile_picture.content_type not in allowed_types:
+            messages.error(request, 'Only JPG, PNG, and GIF files are allowed')
+            return redirect('accounts:profile')
+        
+        # Delete old photo if exists
+        if request.user.profile_picture:
+            request.user.profile_picture.delete(save=True)
+        
+        # Save new photo to User model (not UserProfile)
+        request.user.profile_picture = profile_picture
+        request.user.save()
+        
+        messages.success(request, 'Profile photo updated successfully!')
+        return redirect('accounts:profile')
+        
+    except Exception as e:
+        messages.error(request, f'Error uploading photo: {str(e)}')
+        return redirect('accounts:profile')
+
+
+@login_required
+@require_POST
+def change_password(request):
+    """Change user password"""
+    try:
+        current_password = request.POST.get('current_password')
+        new_password = request.POST.get('new_password')
+        confirm_password = request.POST.get('confirm_password')
+        
+        # Validate input
+        if not current_password or not new_password or not confirm_password:
+            return JsonResponse({
+                'success': False,
+                'message': 'All fields are required'
+            }, status=400)
+        
+        # Check current password
+        if not request.user.check_password(current_password):
+            return JsonResponse({
+                'success': False,
+                'message': 'Current password is incorrect'
+            }, status=400)
+        
+        # Check if new passwords match
+        if new_password != confirm_password:
+            return JsonResponse({
+                'success': False,
+                'message': 'New passwords do not match'
+            }, status=400)
+        
+        # Validate password strength
+        if len(new_password) < 8:
+            return JsonResponse({
+                'success': False,
+                'message': 'Password must be at least 8 characters long'
+            }, status=400)
+        
+        # Change password
+        request.user.set_password(new_password)
+        request.user.save()
+        
+        messages.success(request, 'Password changed successfully!')
+        
+        return JsonResponse({
+            'success': True,
+            'message': 'Password changed successfully'
+        })
+        
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=400)
+
+
+@login_required
+@require_POST
+def deactivate_account(request):
+    """Deactivate user account"""
+    try:
+        # Instead of deleting, set is_active to False
+        request.user.is_active = False
+        request.user.save()
+        
+        logout(request)
+        
+        return JsonResponse({
+            'success': True,
+            'message': 'Account deactivated successfully'
+        })
+        
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=400)

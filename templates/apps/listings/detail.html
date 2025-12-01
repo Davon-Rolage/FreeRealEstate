@@ -1,0 +1,880 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% load i18n %}
+
+{% block title %}{{ listing.title }} - Real Estate Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+    .gallery-thumbnails {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding: 1rem 0;
+    }
+    
+    .thumbnail {
+        width: 100px;
+        height: 75px;
+        object-fit: cover;
+        border-radius: 0.375rem;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+    
+    .thumbnail:hover,
+    .thumbnail.active {
+        border-color: #0d6efd;
+        transform: scale(1.05);
+    }
+    
+    .main-image {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 0.375rem;
+    }
+    
+    .price-tag {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #0d6efd;
+    }
+    
+    .property-meta {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 0.375rem;
+        margin-bottom: 2rem;
+    }
+    
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #495057;
+        font-weight: 500;
+    }
+    
+    .meta-item i {
+        color: #0d6efd;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 0.375rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .feature-item i {
+        font-size: 1.5rem;
+        color: #0d6efd;
+    }
+    
+    .agent-contact {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 0.375rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    
+    .review-card {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 0.375rem;
+        margin-bottom: 1rem;
+    }
+    
+    .rating-stars {
+        color: #ffc107;
+    }
+    
+    .map-container {
+        height: 400px;
+        border-radius: 0.375rem;
+        overflow: hidden;
+        background: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="bg-light py-2">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'listings:index' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'listings:list' %}">Properties</a></li>
+            <li class="breadcrumb-item active">{{ listing.title }}</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Property Details -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Left Column - Images and Details -->
+            <div class="col-lg-8">
+                <!-- Image Gallery -->
+                <div class="listing-gallery mb-4">
+                    <div class="position-relative">
+                        <img id="mainImage" src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                             class="main-image" alt="{{ listing.title }}">
+                        
+                        {% if listing.is_featured %}
+                        <span class="badge bg-warning position-absolute top-0 start-0 m-3 fs-6">{% trans "Featured" %}</span>
+                        {% endif %}
+                        
+                        {% if listing.availability.name == "For Sale" %}
+                        <span class="badge bg-success position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale" %}</span>
+                        {% elif listing.availability.name == "For Rent" %}
+                        <span class="badge bg-secondary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Rent" %}</span>
+                        {% elif listing.availability.name == "For Sale/Rent" %}
+                        <span class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale/Rent" %}</span>
+                        {% elif listing.availability.name == "Pending" %}
+                        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Pending" %}</span>
+                        {% elif listing.availability.name == "Sold" %}
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-3 fs-6">{% trans "Sold" %}</span>
+                        {% elif listing.availability.name == "Rented" %}
+                        <span class="badge bg-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Rented" %}</span>
+                        {% elif listing.availability.name == "Off Market" %}
+                        <span class="badge bg-light text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Off Market" %}</span>
+                        {% elif listing.availability.name == "Under Contract" %}
+                        <span class="badge bg-info position-absolute top-0 end-0 m-3 fs-6">{% trans "Under Contract" %}</span>
+                        {% elif listing.availability.name == "Coming Soon" %}
+                        <span class="badge bg-outline-primary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
+                        {% elif listing.availability.name == "Price Reduced" %}
+                        <span class="badge bg-outline-danger position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #dc3545; color: #dc3545 !important;">{% trans "Price Reduced" %}</span>
+                        {% endif %}
+                    </div>
+                    
+                    {% if listing.images.count > 1 %}
+                    <div class="gallery-thumbnails">
+                        {% for image in listing.images.all %}
+                        <img src="{{ image.image_file.url }}" 
+                             class="thumbnail {% if forloop.first %}active{% endif %}" 
+                             alt="{{ image.caption|default:listing.title }}"
+                             onclick="changeMainImage('{{ image.image_file.url }}', this)">
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Property Information -->
+                <div class="listing-content">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <h1 class="display-5 fw-bold mb-0">{{ listing.title }}</h1>
+                        {% if not listing.is_public %}
+                        <span class="badge bg-warning text-dark">
+                            <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden Listing" %}
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="price-tag mb-3">
+                        {% if listing.sale_price and listing.rental_price %}
+                            <div class="d-flex flex-column">
+                                <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
+                                <span class="fs-4 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                            </div>
+                        {% elif listing.sale_price %}
+                            <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
+                        {% elif listing.rental_price %}
+                            <span class="fs-2 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center text-muted mb-2">
+                            <i class="bi bi-geo-alt me-2"></i>
+                            {% if user.is_authenticated and user == listing.user %}
+                                <span>{{ listing.address }}, {{ listing.city }}, {{ listing.state }} {{ listing.postal_code }}, {{ listing.country }}</span>
+                            {% else %}
+                                <span>{{ listing.address }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="mb-5">
+                        <h3 class="mb-3">{% trans "Description" %}</h3>
+                        <div class="text-muted" style="line-height: 1.8;">
+                            {{ listing.description|linebreaks }}
+                        </div>
+                    </div>
+                    
+                    <!-- Property Features -->
+                    <div class="mb-5">
+                        <h3 class="mb-3">{% trans "Features & Amenities" %}</h3>
+                        
+                        <!-- Basic Features -->
+                        {% if listing.bedrooms or listing.bathrooms or listing.square_meters or listing.year_built or listing.property_type or listing.listed_date %}
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-3">{% trans "Property Details" %}</h6>
+                            </div>
+                            {% if listing.bedrooms %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-door-closed text-primary me-2"></i>
+                                    <span>{{ listing.bedrooms }} {% trans "Bedrooms" %}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if listing.bathrooms %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-droplet text-primary me-2"></i>
+                                    <span>{{ listing.bathrooms }} {% trans "Bathrooms" %}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if listing.square_meters %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-rulers text-primary me-2"></i>
+                                    <span>{{ listing.square_meters|floatformat:0 }} m²</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if listing.year_built %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-calendar text-primary me-2"></i>
+                                    <span>{% trans "Built" %} {{ listing.year_built }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if listing.property_type %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-geo-alt text-primary me-2"></i>
+                                    <span>{{ listing.property_type.name }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if listing.listed_date %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-calendar-check text-primary me-2"></i>
+                                    <span>{% trans "Listed" %} {{ listing.listed_date|date:"M d, Y" }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Additional Features -->
+                        {% if listing.parking_spaces > 0 or listing.furnished or listing.pet_friendly %}
+                        <div class="row">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-3">{% trans "Additional Features" %}</h6>
+                            </div>
+                            {% if listing.parking_spaces > 0 %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-car-front text-success me-2"></i>
+                                    <span>{{ listing.parking_spaces }} {% trans "Parking Spaces" %}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if listing.furnished %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-house-check text-success me-2"></i>
+                                    <span>{% trans "Furnished" %}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if listing.pet_friendly %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-heart text-success me-2"></i>
+                                    <span>{% trans "Pet Friendly" %}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Property Stats -->
+                        {% if listing.view_count %}
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-3">{% trans "Property Stats" %}</h6>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-eye text-info me-2"></i>
+                                    <span>{{ listing.view_count }} {% trans "Views" %}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Reviews -->
+                    <div class="mb-5">
+                        <h3 class="mb-3">{% trans "Reviews & Ratings" %}</h3>
+                        
+                        {% if reviews %}
+                        <div class="review-summary mb-4 p-3 bg-light rounded">
+                            <div class="row align-items-center">
+                                <div class="col-md-4 text-center">
+                                    <div class="display-4 fw-bold text-primary">{{ average_rating|floatformat:1 }}</div>
+                                    <div class="rating-stars mb-2">
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= average_rating %}
+                                                <i class="bi bi-star-fill"></i>
+                                            {% else %}
+                                                <i class="bi bi-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    <small class="text-muted">{{ reviews.count }} Review{{ reviews.count|pluralize }}</small>
+                                </div>
+                                <div class="col-md-8">
+                                    {% if user.is_authenticated %}
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                                        <i class="bi bi-star"></i> {% trans "Write a Review" %}
+                                    </button>
+                                    {% else %}
+                                    <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-primary">
+                                        <i class="bi bi-star"></i> {% trans "Login to Review" %}
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-list">
+                            {% for review in reviews %}
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h6 class="mb-1">{{ review.title }}</h6>
+                                        <div class="rating-stars small">
+                                            {% for i in "12345" %}
+                                                {% if forloop.counter <= review.rating %}
+                                                    <i class="bi bi-star-fill"></i>
+                                                {% else %}
+                                                    <i class="bi bi-star"></i>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+                                </div>
+                                <p class="mb-0">{{ review.comment }}</p>
+                                <footer class="mt-2">
+                                    <small class="text-muted">by {{ review.user.username }}</small>
+                                </footer>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        {% else %}
+                        <div class="text-center py-4 bg-light rounded">
+                            <i class="bi bi-star display-4 text-muted"></i>
+                            <h5 class="mt-3">{% trans "No Reviews Yet" %}</h5>
+                            <p class="text-muted">{% trans "Be the first to review this property!" %}</p>
+                            {% if user.is_authenticated %}
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                                <i class="bi bi-star"></i> {% trans "Write a Review" %}
+                            </button>
+                            {% else %}
+                            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-primary">
+                                <i class="bi bi-star"></i> {% trans "Login to Review" %}
+                            </a>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Contact and Actions -->
+            <div class="col-lg-4">
+                <!-- Contact Agent -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">{% trans "Contact Agent" %}</h5>
+                        
+                        {% if listing.user.agent_profile %}
+                        <div class="agent-info mb-4 p-3 bg-light rounded">
+                            <div class="d-flex align-items-center">
+                                <a href="{% url 'agents:detail' listing.user.agent_profile.pk %}" class="text-decoration-none">
+                                    {% if listing.user.profile_picture %}
+                                        <img src="{{ listing.user.profile_picture.url }}" 
+                                             class="rounded-circle me-3" width="60" height="60" alt="Agent">
+                                    {% elif listing.user.agent_profile.profile_picture %}
+                                        <img src="{{ listing.user.agent_profile.profile_picture.url }}" 
+                                             class="rounded-circle me-3" width="60" height="60" alt="Agent">
+                                    {% else %}
+                                        <div class="rounded-circle me-3 d-flex align-items-center justify-content-center bg-primary text-white" 
+                                             style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                                            {{ listing.user.username|slice:":1"|upper }}
+                                        </div>
+                                    {% endif %}
+                                </a>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0">
+                                        <a href="{% url 'agents:detail' listing.user.agent_profile.pk %}" class="text-decoration-none text-dark">
+                                            {{ listing.user.username }}
+                                        </a>
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if listing.user.agent_profile.agency %}{{ listing.user.agent_profile.agency.name }}{% endif %}
+                                    </small>
+                                    <div class="mt-1">
+                                        {% if listing.user.agent_profile.is_verified %}
+                                        <span class="badge bg-success me-1">Verified</span>
+                                        {% endif %}
+                                        {% if listing.user.agent_profile.years_of_experience %}
+                                        <span class="badge bg-info me-1">{{ listing.user.agent_profile.years_of_experience }} years exp.</span>
+                                        {% endif %}
+                                        {% if listing.user.agent_profile.average_rating %}
+                                        <span class="badge bg-warning">
+                                            <i class="bi bi-star-fill"></i> {{ listing.user.agent_profile.average_rating }}
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'messaging:compose' %}?recipient={{ listing.user.id }}" class="btn btn-primary w-100 mb-2" onclick="prefillPropertyMessage(event, '{{ listing.title }}', '{{ listing.user.get_full_name|default:listing.user.username }}')">
+                            <i class="bi bi-envelope"></i> {% trans "Send Message" %}
+                        </a>
+                        {% else %}
+                        <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-primary w-100 mb-2">
+                            <i class="bi bi-envelope"></i> {% trans "Login to Contact Agent" %}
+                        </a>
+                        {% endif %}
+                        
+                        <div class="text-center">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-check"></i> 
+                                {% trans "Your contact information is kept private" %}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">{% trans "Actions" %}</h5>
+                        <div class="d-grid gap-2">
+                            {% if user.is_superuser or user == listing.user %}
+                            <a href="{% url 'listings:edit' listing.pk %}" class="btn btn-warning">
+                                <i class="bi bi-pencil"></i> {% trans "Edit Property" %}
+                            </a>
+                            {% endif %}
+                            {% if user.is_authenticated %}
+                            <button type="button" class="btn btn-outline-primary" onclick="toggleFavorite({{ listing.id }}, this)">
+                                <i class="bi bi-heart{% if is_favorite %}-fill text-danger{% endif %}"></i>
+                                {% if is_favorite %}{% trans "Remove from Favorites" %}{% else %}{% trans "Add to Favorites" %}{% endif %}
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="shareListing()">
+                                <i class="bi bi-share"></i> {% trans "Share Property" %}
+                            </button>
+                            <button type="button" class="btn btn-outline-info" onclick="printListing()">
+                                <i class="bi bi-printer"></i> {% trans "Print Details" %}
+                            </button>
+                            {% else %}
+                            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-primary">
+                                <i class="bi bi-heart"></i> {% trans "Login to Save" %}
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Personal Notes -->
+                {% if user.is_authenticated %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-sticky"></i> {% trans "Personal Notes" %}
+                            </h5>
+                            {% if is_favorite %}
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="editNotes()">
+                                <i class="bi bi-pencil"></i> {% trans "Edit" %}
+                            </button>
+                            {% endif %}
+                        </div>
+                        
+                        {% if is_favorite %}
+                            {% if favorite_notes %}
+                                <div class="notes-content">
+                                    <p class="mb-0 text-muted">{{ favorite_notes|linebreaks }}</p>
+                                    <small class="text-muted">
+                                        <i class="bi bi-lock"></i> {% trans "Private notes only visible to you" %}
+                                    </small>
+                                </div>
+                            {% else %}
+                                <div class="text-center py-3">
+                                    <i class="bi bi-sticky display-4 text-muted"></i>
+                                    <p class="text-muted mb-0">{% trans "No notes yet" %}</p>
+                                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="editNotes()">
+                                        <i class="bi bi-plus"></i> {% trans "Add Notes" %}
+                                    </button>
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="text-center py-3">
+                                <i class="bi bi-sticky display-4 text-muted"></i>
+                                <p class="text-muted mb-0">{% trans "Add this property to favorites to save personal notes" %}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Review Modal -->
+<div class="modal fade" id="reviewModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Write a Review</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{% url 'reviews:property_review' listing.id %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+                        <div class="btn-group" role="group">
+                            {% for i in "12345" %}
+                            <input type="radio" class="btn-check" name="rating" id="rating{{ i }}" value="{{ i }}" required>
+                            <label class="btn btn-outline-warning" for="rating{{ i }}">
+                                <i class="bi bi-star"></i>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Your Review</label>
+                        <textarea class="form-control" name="comment" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Personal Notes Modal -->
+<div class="modal fade" id="notesModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-sticky"></i> {% trans "Personal Notes" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" id="notesForm">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <input type="hidden" name="listing_id" value="{{ listing.id }}">
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Your Notes" %}</label>
+                        <textarea class="form-control" name="notes" rows="6" placeholder="{% trans 'Add your thoughts about this property...' %}">{{ favorite_notes }}</textarea>
+                        <div class="form-text">
+                            <i class="bi bi-lock"></i> {% trans "Private notes only visible to you" %}
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> {% trans "Save Notes" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Image gallery
+function changeMainImage(imageSrc, thumbnail) {
+    document.getElementById('mainImage').src = imageSrc;
+    
+    // Update active thumbnail
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.classList.remove('active');
+    });
+    thumbnail.classList.add('active');
+}
+
+// Toggle favorite
+function toggleFavorite(listingId, button) {
+    const icon = button.querySelector('i');
+    const originalText = button.innerHTML.trim();
+    const isAdding = !icon.classList.contains('bi-heart-fill');
+    
+    // Show loading state
+    button.disabled = true;
+    button.innerHTML = '<i class="bi bi-hourglass-split"></i> Processing...';
+    
+    fetch(`/favorites/toggle/${listingId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update button state - only change heart icon, not button background
+            if (data.is_favorited) {
+                button.innerHTML = '<i class="bi bi-heart-fill text-danger"></i> {% trans "Remove from Favorites" %}';
+            } else {
+                button.innerHTML = '<i class="bi bi-heart"></i> {% trans "Add to Favorites" %}';
+            }
+            
+            // Show success message
+            showToast(data.message, 'success');
+        } else {
+            // Restore original button state
+            button.innerHTML = originalText;
+            showToast(data.message || 'Error updating favorites', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        // Restore original button state
+        button.innerHTML = originalText;
+        showToast('Error updating favorites. Please try again.', 'error');
+    })
+    .finally(() => {
+        button.disabled = false;
+    });
+}
+
+// Show toast notification
+function showToast(message, type = 'info') {
+    // Remove existing toasts
+    const existingToasts = document.querySelectorAll('.custom-toast');
+    existingToasts.forEach(toast => toast.remove());
+    
+    // Create toast element
+    const toast = document.createElement('div');
+    toast.className = `custom-toast toast align-items-center text-white bg-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'primary'} border-0`;
+    toast.setAttribute('role', 'alert');
+    toast.setAttribute('aria-live', 'assertive');
+    toast.setAttribute('aria-atomic', 'true');
+    
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">
+                ${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    `;
+    
+    // Add toast styles
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 250px;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    `;
+    
+    // Add to page
+    document.body.appendChild(toast);
+    
+    // Show toast
+    setTimeout(() => {
+        toast.style.opacity = '1';
+    }, 100);
+    
+    // Initialize Bootstrap toast
+    const bsToast = new bootstrap.Toast(toast, {
+        autohide: true,
+        delay: 3000
+    });
+    
+    bsToast.show();
+    
+    // Remove from DOM after hidden
+    toast.addEventListener('hidden.bs.toast', () => {
+        toast.remove();
+    });
+}
+
+// Share listing
+function shareListing() {
+    const url = window.location.href;
+    if (navigator.share) {
+        navigator.share({
+            title: '{{ listing.title }}',
+            text: 'Check out this property',
+            url: url
+        });
+    } else {
+        navigator.clipboard.writeText(url);
+        alert('Property link copied to clipboard!');
+    }
+}
+
+// Print listing
+function printListing() {
+    window.print();
+}
+
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Initialize rating buttons and contact modal
+document.addEventListener('DOMContentLoaded', function() {
+    const ratingButtons = document.querySelectorAll('input[name="rating"]');
+    ratingButtons.forEach(button => {
+        button.addEventListener('change', function() {
+            ratingButtons.forEach(btn => {
+                const label = btn.nextElementSibling;
+                if (parseInt(btn.value) <= parseInt(this.value)) {
+                    label.classList.remove('btn-outline-warning');
+                    label.classList.add('btn-warning');
+                } else {
+                    label.classList.remove('btn-warning');
+                    label.classList.add('btn-outline-warning');
+                }
+            });
+        });
+    });
+
+    // Auto-populate contact modal
+    const contactModal = document.getElementById('contactModal');
+    if (contactModal) {
+        contactModal.addEventListener('show.bs.modal', function () {
+            const subjectField = document.getElementById('id_subject');
+            const messageField = document.getElementById('id_message');
+            
+            if (subjectField && !subjectField.value) {
+                subjectField.value = 'Question about: {{ listing.title|truncatechars:50 }}';
+            }
+            
+            if (messageField && !messageField.value) {
+                const agentName = '{{ listing.user.username }}';
+                messageField.value = `Hi ${agentName},\n\nI'm interested in your property: {{ listing.title }}\n\n`;
+                // Set cursor to end of text
+                messageField.focus();
+                messageField.setSelectionRange(messageField.value.length, messageField.value.length);
+            }
+        });
+
+        // Clear form when modal is hidden
+        contactModal.addEventListener('hidden.bs.modal', function () {
+            const form = document.getElementById('contactForm');
+            if (form) {
+                form.reset();
+            }
+        });
+    }
+});
+
+// Notes functionality
+function editNotes() {
+    const modal = new bootstrap.Modal(document.getElementById('notesModal'));
+    modal.show();
+}
+
+// Notes form submission
+document.getElementById('notesForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    fetch('/favorites/notes/update/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('notesModal'));
+            modal.hide();
+            
+            // Reload page to update the UI
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        } else {
+            alert(data.message || 'Failed to save notes');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while saving notes');
+    });
+});
+
+// Prefill property message for compose page
+function prefillPropertyMessage(event, propertyTitle, agentName) {
+    // Store property info in sessionStorage for the compose page to use
+    sessionStorage.setItem('propertyMessage', `Hi ${agentName},\n\nI'm interested in your property: ${propertyTitle}\n\n`);
+    sessionStorage.setItem('propertyTitle', propertyTitle);
+    
+    // Allow the normal navigation to proceed
+    return true;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,561 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{{ other_user.get_full_name|default:other_user.username }} - {{ block.super }}{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Telegram-inspired chat styles */
+.chat-container {
+    height: calc(100vh - 120px);
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: white;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-user-info {
+    display: flex;
+    align-items: center;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 12px;
+    object-fit: cover;
+    background: #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 16px;
+}
+
+.chat-username {
+    font-weight: 600;
+    font-size: 16px;
+    color: #212529;
+    margin: 0;
+}
+
+.chat-status {
+    font-size: 13px;
+    color: #28a745;
+    margin: 0;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 16px;
+    max-width: 70%;
+}
+
+.message.sent {
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+
+.message-bubble {
+    padding: 10px 14px;
+    border-radius: 18px;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.message.received .message-bubble {
+    background: white;
+    color: #212529;
+    border: 1px solid #e9ecef;
+}
+
+.message.sent .message-bubble {
+    background: #007bff;
+    color: white;
+}
+
+.message-text {
+    margin: 0;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.message-time {
+    font-size: 11px;
+    margin-top: 4px;
+    opacity: 0.7;
+}
+
+.message.received .message-time {
+    color: #6c757d;
+    text-align: left;
+}
+
+.message.sent .message-time {
+    color: rgba(255, 255, 255, 0.8);
+    text-align: right;
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin: 0 8px;
+    object-fit: cover;
+    background: #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.chat-input-container {
+    background: white;
+    padding: 16px 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+.chat-input-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.chat-input {
+    flex: 1;
+    min-height: 44px;
+    max-height: 120px;
+    resize: none;
+    border: 1px solid #e9ecef;
+    border-radius: 22px;
+    padding: 10px 16px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.send-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #007bff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.send-btn:hover {
+    background: #0056b3;
+}
+
+.send-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+.message-attachment {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.date-divider span {
+    background: #f8f9fa;
+    padding: 0 16px;
+    color: #6c757d;
+    font-size: 12px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+.date-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e9ecef;
+    z-index: 0;
+}
+
+.typing-indicator {
+    display: none;
+    padding: 8px 0;
+    color: #6c757d;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .chat-container {
+        height: calc(100vh - 80px);
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    
+    .message {
+        max-width: 85%;
+    }
+    
+    .chat-header {
+        padding: 12px 16px;
+    }
+    
+    .chat-messages {
+        padding: 16px;
+    }
+    
+    .chat-input-container {
+        padding: 12px 16px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+    <div class="chat-container d-flex flex-column">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <div class="chat-user-info">
+                <a href="{% url 'messaging:inbox' %}" class="btn btn-link text-muted d-lg-none me-2">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                
+                <a href="{% url 'accounts:user_profile' other_user.id %}" class="text-decoration-none">
+                    {% if other_user.profile.profile_picture %}
+                    <img src="{{ other_user.profile.profile_picture.url }}" alt="{{ other_user.username }}" class="chat-avatar" style="cursor: pointer;">
+                    {% else %}
+                    <div class="chat-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); cursor: pointer;">
+                        {{ other_user.username|first|upper }}
+                    </div>
+                    {% endif %}
+                </a>
+
+                <div>
+                    <a href="{% url 'accounts:user_profile' other_user.id %}" class="text-decoration-none text-dark">
+                        <h5 class="chat-username">{{ other_user.get_full_name|default:other_user.username }}</h5>
+                    </a>
+                    <p class="chat-status">
+                        {% if other_user.is_agent %}
+                            {% trans "Real Estate Agent" %}
+                        {% elif other_user.is_staff %}
+                            {% trans "Staff" %}
+                        {% elif other_user.is_superuser %}
+                            {% trans "Administrator" %}
+                        {% else %}
+                            {% trans "User" %}
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button class="btn btn-link text-muted" onclick="deleteThread()">
+                    <i class="bi bi-trash"></i>
+                </button>
+                <button class="btn btn-link text-muted d-lg-none" onclick="toggleChatList()">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Messages -->
+        <div class="chat-messages" id="chatMessages">
+            {% if messages %}
+                {% regroup messages by created_at.date as date_groups %}
+                {% for date_group in date_groups %}
+                    {% if not forloop.first %}
+                    <div class="date-divider">
+                        <span>{{ date_group.grouper|date:"M d, Y" }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% for message in date_group.list %}
+                    <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}" data-message-id="{{ message.id }}">
+                        {% if message.sender != request.user %}
+                            {% if message.sender.profile.profile_picture %}
+                            <img src="{{ message.sender.profile.profile_picture.url }}" alt="{{ message.sender.username }}" class="message-avatar">
+                            {% else %}
+                            <div class="message-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                {{ message.sender.username|first|upper }}
+                            </div>
+                            {% endif %}
+                        {% endif %}
+                        
+                        <div class="message-bubble">
+                            <p class="message-text">{{ message.content|linebreaksbr }}</p>
+                            
+                            {% if message.attachments.all %}
+                                {% for attachment in message.attachments.all %}
+                                <div class="message-attachment">
+                                    <i class="bi bi-file-earmark attachment-icon"></i>
+                                    <div class="attachment-info">
+                                        <p class="attachment-name">{{ attachment.file_name }}</p>
+                                        <p class="attachment-size">{{ attachment.file_size }}</p>
+                                    </div>
+                                    <a href="{{ attachment.file.url }}" class="btn btn-sm btn-link" download>
+                                        <i class="bi bi-download"></i>
+                                    </a>
+                                </div>
+                                {% endfor %}
+                            {% endif %}
+                            
+                            <div class="message-time">
+                                {{ message.created_at|date:"H:i" }}
+                                {% if message.sender == request.user and message.is_read %}
+                                    <i class="bi bi-check2-all" style="margin-left: 4px;"></i>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endfor %}
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-chat-dots" style="font-size: 48px; color: #dee2e6;"></i>
+                <p class="text-muted mt-3">{% trans "No messages yet. Start the conversation!" %}</p>
+            </div>
+            {% endif %}
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <span id="typingUser"></span> is typing<div class="loading-spinner"></div>
+            </div>
+        </div>
+        
+        <!-- Chat Input -->
+        <div class="chat-input-container">
+            <form class="chat-input-form" id="messageForm" onsubmit="sendMessage(event)">
+                <textarea 
+                    class="chat-input" 
+                    id="messageInput" 
+                    placeholder="{% trans 'Type a message...' %}"
+                    rows="1"
+                    onkeydown="handleKeyDown(event)"
+                    oninput="autoResize(this)"></textarea>
+                
+                <button type="submit" class="send-btn" id="sendBtn" disabled>
+                    <i class="bi bi-send"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const threadId = {{ thread.id }};
+const messageForm = document.getElementById('messageForm');
+const messageInput = document.getElementById('messageInput');
+const sendBtn = document.getElementById('sendBtn');
+const chatMessages = document.getElementById('chatMessages');
+
+// Auto-resize textarea
+function autoResize(textarea) {
+    textarea.style.height = 'auto';
+    textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+    
+    // Enable/disable send button
+    sendBtn.disabled = !textarea.value.trim();
+}
+
+// Handle keyboard shortcuts
+function handleKeyDown(event) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage(event);
+    }
+}
+
+// Send message
+function sendMessage(event) {
+    event.preventDefault();
+    
+    const content = messageInput.value.trim();
+    if (!content) return;
+    
+    // Disable send button
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = '<div class="loading-spinner"></div>';
+    
+    const formData = new FormData();
+    formData.append('content', content);
+    
+    fetch(`/messages/send/${threadId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Add message to chat
+            addMessageToChat(data, true);
+            
+            // Clear input
+            messageInput.value = '';
+            autoResize(messageInput);
+            
+            // Scroll to bottom
+            scrollToBottom();
+        } else {
+            alert('Error sending message: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error sending message');
+    })
+    .finally(() => {
+        // Re-enable send button
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="bi bi-send"></i>';
+    });
+}
+
+// Add message to chat
+function addMessageToChat(messageData, isSent) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
+    messageDiv.dataset.messageId = messageData.message_id;
+    
+    messageDiv.innerHTML = `
+        <div class="message-bubble">
+            <p class="message-text">${messageData.content.replace(/\n/g, '<br>')}</p>
+            <div class="message-time">${messageData.created_at}</div>
+        </div>
+    `;
+    
+    chatMessages.appendChild(messageDiv);
+}
+
+// Scroll to bottom
+function scrollToBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Delete thread
+function deleteThread() {
+    if (confirm('{% trans "Are you sure you want to delete this conversation?" %}')) {
+        fetch(`/messages/delete/${threadId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                window.location.href = '{% url "messaging:inbox" %}';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error deleting conversation');
+        });
+    }
+}
+
+// Get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    scrollToBottom();
+    
+    // Focus input
+    messageInput.focus();
+    
+    // Mark thread as read
+    fetch(`/messages/mark-read/${threadId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+        }
+    });
+});
+
+// Mobile toggle for chat list
+function toggleChatList() {
+    // This would toggle a mobile sidebar in a full implementation
+    window.history.back();
+}
+</script>
+{% endblock %}

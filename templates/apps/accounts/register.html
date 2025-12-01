@@ -1,0 +1,484 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}Register - Real Estate Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-person-plus-fill display-4 text-primary"></i>
+                        <h2 class="fw-bold mt-3">{% trans "Create Account" %}</h2>
+                        <p class="text-muted">{% trans "Join our real estate community" %}</p>
+                    </div>
+                    
+                    {% if messages %}
+                        {% include "includes/messages.html" %}
+                    {% endif %}
+                    
+                    <form method="POST" id="registrationForm">
+                        {% csrf_token %}
+                        
+                        <!-- Account Type Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">{% trans "Account Type" %}</label>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="account_type" 
+                                               id="userType" value="user" checked>
+                                        <label class="form-check-label d-block p-3 border rounded" for="userType">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-person fs-4 me-3"></i>
+                                                <div>
+                                                    <div class="fw-bold">{% trans "Property Seeker" %}</div>
+                                                    <small class="text-muted">{% trans "Browse and save properties" %}</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="account_type" 
+                                               id="agentType" value="agent">
+                                        <label class="form-check-label d-block p-3 border rounded" for="agentType">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-person-badge fs-4 me-3"></i>
+                                                <div>
+                                                    <div class="fw-bold">{% trans "Real Estate Agent" %}</div>
+                                                    <small class="text-muted">{% trans "List and manage properties" %}</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Personal Information -->
+                        <div class="mb-4">
+                            <h5 class="mb-3">{% trans "Personal Information" %}</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="first_name" class="form-label">{% trans "First Name" %}</label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name" 
+                                           value="{{ form.first_name.value|default:'' }}" required>
+                                    {% if form.first_name.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {% for error in form.first_name.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="last_name" class="form-label">{% trans "Last Name" %}</label>
+                                    <input type="text" class="form-control" id="last_name" name="last_name" 
+                                           value="{{ form.last_name.value|default:'' }}" required>
+                                    {% if form.last_name.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {% for error in form.last_name.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Credentials -->
+                        <div class="mb-4">
+                            <h5 class="mb-3">{% trans "Account Details" %}</h5>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="email" class="form-label">{% trans "Email Address" %}</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input type="email" class="form-control" id="email" name="email" 
+                                               value="{{ form.email.value|default:'' }}" required 
+                                               placeholder="{% trans 'your@email.com' %}">
+                                    </div>
+                                    <div class="form-text">{% trans "We'll send a confirmation email to this address" %}</div>
+                                    {% if form.email.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {% for error in form.email.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">{% trans "Password" %}</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-lock"></i>
+                                        </span>
+                                        <input type="password" class="form-control" id="password" name="password" required>
+                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password')">
+                                            <i class="bi bi-eye" id="passwordIcon"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">{% trans "Minimum 8 characters" %}</div>
+                                    {% if form.password.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {% for error in form.password.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirm_password" class="form-label">{% trans "Confirm Password" %}</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-lock-fill"></i>
+                                        </span>
+                                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('confirm_password')">
+                                            <i class="bi bi-eye" id="confirmPasswordIcon"></i>
+                                        </button>
+                                    </div>
+                                    {% if form.confirm_password.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {% for error in form.confirm_password.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Information -->
+                        <div class="mb-4">
+                            <h5 class="mb-3">Additional Information</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="phone_number" class="form-label">Phone Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-telephone"></i>
+                                        </span>
+                                        <input type="tel" class="form-control" id="phone_number" name="phone_number" 
+                                               value="{{ form.phone_number.value|default:'' }}" 
+                                               placeholder="+1 (555) 123-4567">
+                                    </div>
+                                    <div class="form-text">Optional, for agent verification</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-calendar"></i>
+                                        </span>
+                                        <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" 
+                                               value="{{ form.date_of_birth.value|default:'' }}">
+                                    </div>
+                                    <div class="form-text">Optional, must be 18+ to register</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="location" class="form-label">Location</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-geo-alt"></i>
+                                        </span>
+                                        <input type="text" class="form-control" id="location" name="location" 
+                                               value="{{ form.location.value|default:'' }}" 
+                                               placeholder="City, State">
+                                    </div>
+                                    <div class="form-text">Helps us show relevant properties in your area</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="bio" class="form-label">Bio</label>
+                                    <textarea class="form-control" id="bio" name="bio" rows="3" 
+                                              placeholder="Tell us a little about yourself...">{{ form.bio.value|default:'' }}</textarea>
+                                    <div class="form-text">Optional, maximum 500 characters</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="terms_accepted" id="terms_accepted" required>
+                                <label class="form-check-label" for="terms_accepted">
+                                    I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> 
+                                    and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="newsletter_subscribed" id="newsletter_subscribed">
+                                <label class="form-check-label" for="newsletter_subscribed">
+                                    Send me property alerts and newsletter updates
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-person-plus"></i> Create Account
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">Already have an account?</p>
+                            <a href="{% url 'accounts:login' %}" class="text-decoration-none">
+                                Sign in here
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Terms and Conditions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Account Registration</h6>
+                <p>By creating an account, you agree to provide accurate information and keep it updated.</p>
+                
+                <h6>Property Listings</h6>
+                <p>Agents must ensure all property information is accurate and have the legal right to list properties.</p>
+                
+                <h6>Communication</h6>
+                <p>Users must communicate respectfully and professionally through the platform.</p>
+                
+                <h6>Prohibited Activities</h6>
+                <ul>
+                    <li>Posting false or misleading information</li>
+                    <li>Spam or unsolicited communications</li>
+                    <li>Discrimination based on protected characteristics</li>
+                    <li>Violating local real estate laws</li>
+                </ul>
+                
+                <h6>Account Termination</h6>
+                <p>We reserve the right to suspend or terminate accounts that violate these terms.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Policy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Privacy Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Information Collection</h6>
+                <p>We collect personal information you provide during registration and property interactions.</p>
+                
+                <h6>Information Usage</h6>
+                <p>Your information is used to provide platform services, improve user experience, and send relevant notifications.</p>
+                
+                <h6>Information Sharing</h6>
+                <p>We do not sell your personal information. We may share data with service providers necessary for platform operation.</p>
+                
+                <h6>Data Security</h6>
+                <p>We implement appropriate security measures to protect your personal information.</p>
+                
+                <h6>Your Rights</h6>
+                <p>You have the right to access, update, or delete your personal information at any time.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Toggle password visibility
+function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    const icon = document.getElementById(fieldId + 'Icon');
+    
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+    } else {
+        field.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+    }
+}
+
+// Password strength checker
+document.getElementById('password').addEventListener('input', function() {
+    const password = this.value;
+    const strength = checkPasswordStrength(password);
+    updatePasswordStrength(strength);
+});
+
+function checkPasswordStrength(password) {
+    let strength = 0;
+    
+    if (password.length >= 8) strength++;
+    if (password.match(/[a-z]/)) strength++;
+    if (password.match(/[A-Z]/)) strength++;
+    if (password.match(/[0-9]/)) strength++;
+    if (password.match(/[^a-zA-Z0-9]/)) strength++;
+    
+    return strength;
+}
+
+function updatePasswordStrength(strength) {
+    const strengthText = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+    const strengthColor = ['', 'danger', 'warning', 'info', 'success', 'success'];
+    
+    // Remove existing strength indicator
+    const existingIndicator = document.getElementById('passwordStrength');
+    if (existingIndicator) {
+        existingIndicator.remove();
+    }
+    
+    if (strength > 0) {
+        const indicator = document.createElement('div');
+        indicator.id = 'passwordStrength';
+        indicator.className = `form-text text-${strengthColor[strength]}`;
+        indicator.textContent = `Password strength: ${strengthText[strength]}`;
+        
+        document.getElementById('password').parentNode.appendChild(indicator);
+    }
+}
+
+// Real-time password confirmation
+document.getElementById('confirm_password').addEventListener('input', function() {
+    const password = document.getElementById('password').value;
+    const confirmPassword = this.value;
+    
+    // Remove existing validation message
+    const existingMessage = document.getElementById('passwordMatch');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+    
+    if (confirmPassword) {
+        const message = document.createElement('div');
+        message.id = 'passwordMatch';
+        
+        if (password === confirmPassword) {
+            message.className = 'form-text text-success';
+            message.innerHTML = '<i class="bi bi-check-circle"></i> Passwords match';
+        } else {
+            message.className = 'form-text text-danger';
+            message.innerHTML = '<i class="bi bi-x-circle"></i> Passwords do not match';
+        }
+        
+        this.parentNode.appendChild(message);
+    }
+});
+
+// Email validation
+document.getElementById('email').addEventListener('blur', function() {
+    const email = this.value;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    // Remove existing validation message
+    const existingMessage = document.getElementById('emailValidation');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+    
+    if (email && !emailRegex.test(email)) {
+        const message = document.createElement('div');
+        message.id = 'emailValidation';
+        message.className = 'form-text text-danger';
+        message.innerHTML = '<i class="bi bi-x-circle"></i> Please enter a valid email address';
+        
+        this.parentNode.appendChild(message);
+    }
+});
+
+// Form validation
+document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+    const termsAccepted = document.getElementById('terms_accepted').checked;
+    
+    if (password !== confirmPassword) {
+        e.preventDefault();
+        alert('Passwords do not match. Please check and try again.');
+        return;
+    }
+    
+    if (!termsAccepted) {
+        e.preventDefault();
+        alert('Please accept the terms and conditions to continue.');
+        return;
+    }
+    
+    if (password.length < 8) {
+        e.preventDefault();
+        alert('Password must be at least 8 characters long.');
+        return;
+    }
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...';
+    submitBtn.disabled = true;
+});
+
+// Account type selection
+document.querySelectorAll('input[name="account_type"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const labels = document.querySelectorAll('.form-check-card label');
+        labels.forEach(label => {
+            label.classList.remove('border-primary', 'bg-light');
+        });
+        
+        this.nextElementSibling.classList.add('border-primary', 'bg-light');
+    });
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Set initial selected state
+    document.querySelector('input[name="account_type"]:checked').nextElementSibling.classList.add('border-primary', 'bg-light');
+    
+    // Focus first name field
+    document.getElementById('first_name').focus();
+});
+</script>
+
+<style>
+.form-check-card label {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-check-card label:hover {
+    background-color: #f8f9fa !important;
+}
+
+.form-check-card input:checked + label {
+    border-color: #0d6efd !important;
+    background-color: #f8f9fa !important;
+}
+</style>
+{% endblock %}
