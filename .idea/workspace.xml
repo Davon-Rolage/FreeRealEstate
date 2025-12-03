@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/FreeRealEstate.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="initial commit">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/components/cards.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/cards.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/compare.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/compare.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,18 +25,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "Davon-Rolage"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Davon-Rolage&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Davon-Rolage/FreeRealEstate.git",
-    "accountId": "d1684446-4732-4993-8106-c7048f02d6ab"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Davon-Rolage/FreeRealEstate.git&quot;,
+    &quot;accountId&quot;: &quot;d1684446-4732-4993-8106-c7048f02d6ab&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -119,10 +122,25 @@
       <workItem from="1764520400384" duration="8603000" />
       <workItem from="1764603906017" duration="564000" />
       <workItem from="1764606252656" duration="573000" />
+      <workItem from="1764606947614" duration="353000" />
+      <workItem from="1764733082550" duration="1436000" />
     </task>
+    <task id="LOCAL-00001" summary="initial commit">
+      <option name="closed" value="true" />
+      <created>1764607141471</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1764607141471</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="initial commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="initial commit" />
   </component>
 </project>

@@ -5,6 +5,8 @@
 
 {% block title %}{% trans "Properties - Real Estate Platform" %}{% endblock %}
 
+<link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+
 {% block content %}
 <style>
 .property-card .position-absolute.bottom-0 {
@@ -177,25 +179,21 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="card-body">
+                                <div class="card-body card-view">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0">
                                             <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                                         </h5>
                                     </div>
                                     
-                                    <p class="text-primary fw-bold fs-4 mb-2">
-                                        {% if listing.sale_price and listing.rental_price %}
-                                            <div class="d-flex flex-column">
-                                                <span class="text-success">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
-                                                <span style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
-                                            </div>
-                                        {% elif listing.sale_price %}
-                                            <span class="text-success">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
-                                        {% elif listing.rental_price %}
-                                            <span style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                    <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                                        {% if listing.sale_price %}
+                                        <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                         {% endif %}
-                                    </p>
+                                        {% if listing.rental_price %}
+                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        {% endif %}
+                                    </div>
                                     
                                     <div class="d-flex gap-3 text-muted small mb-2">
                                         {% if listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
@@ -286,14 +284,16 @@
                                         </div>
                                     </div>
                                     <div class="col-md-3">
-                                        <div class="card-body d-flex flex-column h-100">
+                                        <div class="card-body d-flex flex-column h-100 list-view">
                                             <div class="text-end mb-auto">
-                                                {% if listing.sale_price %}
-                                                <div class="fw-bold text-success h4">฿{{ listing.sale_price|intcomma }}</div>
-                                                {% endif %}
-                                                {% if listing.rental_price %}
-                                                <div class="fw-bold h4" style="color: #6f42c1;">฿{{ listing.rental_price|intcomma }}/mo</div>
-                                                {% endif %}
+                                                <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                                                    {% if listing.sale_price %}
+                                                    <span class="price-sale">฿{{ listing.sale_price|intcomma }}</span>
+                                                    {% endif %}
+                                                    {% if listing.rental_price %}
+                                                    <span class="price-rent">฿{{ listing.rental_price|intcomma }}/mo</span>
+                                                    {% endif %}
+                                                </div>
                                             </div>
                                             <div class="d-grid gap-2">
                                                 <a href="{% url 'listings:detail' listing.pk %}" class="btn btn-primary btn-sm">View Details</a>
@@ -357,18 +357,18 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="card-body p-2">
+                                <div class="card-body p-2 grid-view">
                                     <h6 class="card-title small mb-1">
                                         <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark" style="font-size: 0.9rem;">{{ listing.title|truncatechars:30 }}</a>
                                     </h6>
-                                    <p class="text-primary fw-bold mb-1" style="font-size: 0.95rem;">
+                                    <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                         {% if listing.sale_price %}
-                                        <span class="text-success">฿{{ listing.sale_price|intcomma }}</span>
+                                        <span class="price-sale">฿{{ listing.sale_price|intcomma }}</span>
                                         {% endif %}
                                         {% if listing.rental_price %}
-                                        <span style="color: #6f42c1;">฿{{ listing.rental_price|intcomma }}/mo</span>
+                                        <span class="price-rent">฿{{ listing.rental_price|intcomma }}/mo</span>
                                         {% endif %}
-                                    </p>
+                                    </div>
                                     <p class="card-text small text-muted mb-1">
                                         <i class="bi bi-geo-alt"></i> {{ listing.city }}
                                     </p>
@@ -428,12 +428,14 @@
                                         </div>
                                     </td>
                                     <td>
-                                        {% if listing.sale_price %}
-                                        <div class="fw-bold text-success">฿{{ listing.sale_price|intcomma }}</div>
-                                        {% endif %}
-                                        {% if listing.rental_price %}
-                                        <div class="fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|intcomma }}/mo</div>
-                                        {% endif %}
+                                        <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}" style="flex-direction: column; align-items: flex-start;">
+                                            {% if listing.sale_price %}
+                                            <span class="price-sale">฿{{ listing.sale_price|intcomma }}</span>
+                                            {% endif %}
+                                            {% if listing.rental_price %}
+                                            <span class="price-rent">฿{{ listing.rental_price|intcomma }}/mo</span>
+                                            {% endif %}
+                                        </div>
                                     </td>
                                     <td>
                                         {% if listing.square_meters %}

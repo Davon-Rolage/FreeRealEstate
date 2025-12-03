@@ -3,7 +3,7 @@
 ## Future Plans & Ideas
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
-- [ ] Unify price text coloring to have one
+- [x] Unify price text coloring to have one
 - [ ] Put styling in CSS files to follow DRY
 - [ ] Add icons to agents
 - [ ] On the favorites page, if I click "Grid view" it glitches, fix

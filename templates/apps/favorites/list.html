@@ -5,6 +5,8 @@
 
 {% block title %}My Favorites - Real Estate Platform{% endblock %}
 
+<link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+
 {% block content %}
 <!-- Header Section -->
 <section class="bg-primary text-white py-4">
@@ -102,7 +104,7 @@
                             {% endif %}
                         </div>
                         
-                        <div class="card-body">
+                        <div class="card-body card-view">
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <h5 class="card-title mb-0">
                                     <a href="{% url 'listings:detail' favorite.listing.pk %}" class="text-decoration-none text-dark">{{ favorite.listing.title }}</a>
@@ -112,21 +114,21 @@
                                 </button>
                             </div>
                             
-                            <p class="text-primary fw-bold fs-3 mb-2">
+                            <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rental_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                 {% if favorite.listing.sale_price and favorite.listing.rental_price %}
                                     <div class="d-flex flex-column">
-                                        <span class="text-success">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
-                                        <span style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                        <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
                                     </div>
                                 {% elif favorite.listing.sale_price %}
-                                    <span class="text-success">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                    <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
                                     {% if favorite.price_changed %}
                                     <small class="text-danger"><i class="bi bi-arrow-down"></i> ฿{{ favorite.old_price|floatformat:0|intcomma }}</small>
                                     {% endif %}
                                 {% elif favorite.listing.rental_price %}
-                                    <span style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                    <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
                                 {% endif %}
-                            </p>
+                            </div>
                             
                             <div class="d-flex gap-3 text-muted small mb-2">
                                 {% if favorite.listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ favorite.listing.bedrooms }} beds</span>{% endif %}
@@ -202,14 +204,14 @@
                                 </h5>
                                 <p class="text-primary fw-bold mb-2">
                                     {% if favorite.listing.sale_price and favorite.listing.rental_price %}
-                                        <div class="d-flex flex-column">
-                                            <span class="text-success fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
-                                            <span class="fs-4" style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        <div class="property-price both-prices" style="flex-direction: column; align-items: flex-start;">
+                                            <span class="price-sale fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                            <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
                                         </div>
                                     {% elif favorite.listing.sale_price %}
-                                        <span class="text-success fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                        <span class="price-sale fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
                                     {% elif favorite.listing.rental_price %}
-                                        <span class="fs-4" style="color: #6f42c1;">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
                                     {% endif %}
                                 </p>
                                 <div class="d-flex gap-3 text-muted small mb-2">

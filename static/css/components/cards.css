@@ -269,3 +269,61 @@
     color: var(--dark-color);
     line-height: 1.6;
 }
+
+/* Unified Price Styling */
+.property-price {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.property-price.sale-only {
+    justify-content: flex-start;
+}
+
+.property-price.rent-only {
+    justify-content: flex-start;
+}
+
+.property-price.both-prices {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-sale {
+    color: #198754; /* Green for sale price */
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.price-rent {
+    color: #6f42c1; /* Purple for rent price */
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+/* Grid view specific pricing */
+.grid-view .property-price {
+    font-size: 0.875rem;
+}
+
+.grid-view .price-sale,
+.grid-view .price-rent {
+    font-size: 1.25rem;
+}
+
+/* List view specific pricing */
+.list-view .price-sale,
+.list-view .price-rent {
+    font-size: 1.75rem;
+}
+
+/* Card view pricing (default) */
+.card-view .price-sale,
+.card-view .price-rent {
+    font-size: 1.5rem;
+}

@@ -5,6 +5,8 @@
 
 {% block title %}Dashboard - Real Estate Platform{% endblock %}
 
+<link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+
 {% block content %}
 <style>
 /* Fix navbar z-index issue */
@@ -180,8 +182,14 @@ main {
                                     </td>
                                     <td>{{ listing.property_type.name }}</td>
                                     <td>
-                                        {% if listing.sale_price %}${{ listing.sale_price|floatformat:0|intcomma }}{% endif %}
-                                        {% if listing.rental_price %}${{ listing.rental_price|floatformat:0|intcomma }}/mo{% endif %}
+                                        <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}" style="flex-direction: column; align-items: flex-start;">
+                                            {% if listing.sale_price %}
+                                            <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
+                                            {% endif %}
+                                            {% if listing.rental_price %}
+                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                            {% endif %}
+                                        </div>
                                     </td>
                                     <td>
                                         {% if listing.availability %}
@@ -300,10 +308,14 @@ main {
                                                 <small>{{ favorite.listing.city }}, {{ favorite.listing.state }}</small>
                                             </p>
                                             <p class="card-text">
-                                                <strong class="text-primary">
-                                                    {% if favorite.listing.sale_price %}฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}{% endif %}
-                                                    {% if favorite.listing.rental_price %}฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "month" %}{% endif %}
-                                                </strong>
+                                                <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rental_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %}" style="flex-direction: column; align-items: flex-start;">
+                                                    {% if favorite.listing.sale_price %}
+                                                    <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                                    {% endif %}
+                                                    {% if favorite.listing.rental_price %}
+                                                    <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "month" %}</span>
+                                                    {% endif %}
+                                                </div>
                                             </p>
                                             <a href="{% url 'listings:detail' favorite.listing.id %}" class="btn btn-sm btn-outline-primary">{% trans "View Details" %}</a>
                                         </div>

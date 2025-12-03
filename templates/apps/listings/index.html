@@ -6,6 +6,7 @@
 {% block title %}{% trans "Home - Real Estate Platform" %}{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
 <style>
     .hero-section {
         background: linear-gradient(135deg, rgba(13, 110, 253, 0.9), rgba(25, 135, 84, 0.9)),
@@ -141,14 +142,18 @@
                         <span class="badge bg-outline-danger position-absolute top-0 end-0 m-2" style="background: transparent !important; border: 2px solid #dc3545; color: #dc3545 !important;">{% trans "Price Reduced" %}</span>
                         {% endif %}
                     </div>
-                    <div class="card-body">
+                    <div class="card-body card-view">
                         <h5 class="card-title">
                             <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                         </h5>
-                        <p class="text-primary fw-bold fs-4">
-                            {% if listing.sale_price %}${{ listing.sale_price|floatformat:0|intcomma }}{% endif %}
-                            {% if listing.rental_price %}${{ listing.rental_price|floatformat:0|intcomma }}/mo{% endif %}
-                        </p>
+                        <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                            {% if listing.sale_price %}
+                            <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
+                            {% endif %}
+                            {% if listing.rental_price %}
+                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                            {% endif %}
+                        </div>
                         <div class="d-flex gap-3 text-muted small mb-2">
                             {% if listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
                             {% if listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "baths" %}</span>{% endif %}

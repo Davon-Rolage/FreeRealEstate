@@ -5,6 +5,8 @@
 
 {% block title %}{% trans "Compare Properties" %} - Real Estate Platform{% endblock %}
 
+<link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+
 {% block content %}
 <div class="container py-5">
     <!-- Header -->
@@ -60,15 +62,17 @@
                         <td class="fw-bold">{% trans "Price" %}</td>
                         {% for listing in listings %}
                         <td class="text-center">
-                            {% if listing.sale_price %}
-                                <span class="text-success fw-bold">${{ listing.sale_price|intcomma }}</span>
-                                <br><small class="text-muted">{% trans "For Sale" %}</small>
-                            {% elif listing.rental_price %}
-                                <span class="text-info fw-bold">${{ listing.rental_price|intcomma }}/mo</span>
-                                <br><small class="text-muted">{% trans "For Rent" %}</small>
-                            {% else %}
-                                <span class="text-muted">{% trans "Price not available" %}</span>
-                            {% endif %}
+                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}" style="flex-direction: column; align-items: center;">
+                                {% if listing.sale_price %}
+                                    <span class="price-sale">${{ listing.sale_price|intcomma }}</span>
+                                    <br><small class="text-muted">{% trans "For Sale" %}</small>
+                                {% elif listing.rental_price %}
+                                    <span class="price-rent">${{ listing.rental_price|intcomma }}/mo</span>
+                                    <br><small class="text-muted">{% trans "For Rent" %}</small>
+                                {% else %}
+                                    <span class="text-muted">{% trans "Price not available" %}</span>
+                                {% endif %}
+                            </div>
                         </td>
                         {% endfor %}
                     </tr>
