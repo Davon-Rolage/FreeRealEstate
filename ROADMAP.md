@@ -3,24 +3,16 @@
 ## Future Plans & Ideas
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
-- [x] Unify price text coloring to have one
-- [x] Put styling in CSS files to follow DRY
-- [x] Add icons to agents
-- [x] On the advanced search page, fix layout (esp. table layout)
-- [x] On the favorites page, if I click "Grid view" it glitches, fix
-- [x] On the listing details, refactor the "Add notes" field
-- [x] On image hovering, show favorites and share buttons
-- [x] When "Writing to Agent", check if already have conversation with this agent, and redirect to it if so, otherwise just create a new conversation
-- [ ] On the advanced search page, put the filter options more to the left
-- [ ] Add sorting for table layout
-- [ ] On the messages, redirect to the profile (or agent page idk) upon clicking on the avatar
-- [ ] ? On the favorites page, refactor "Export to CSV" functionality
+- [x] Upon clicking on the property image, redirect to the property detail page
+- [x] On the advanced search page, put the filter options more to the left
+- [x] On the messages, redirect to the user profile (or agent page) upon clicking on the avatar
 - [ ] Finish customizing listing card style (what is included, what not)
 - [ ] Style Index page
 - [ ] Change <pk> in the URL to either slugs for listings, or username for users
+- [ ] Add sorting for table layout
 - [ ] Unify and join filter and layout forms to follow DRY
 - [ ] Add carousel for listing images both on preview and on the detail page
-- [ ] Finish the change avatar functionality
+- [ ] Finish the change avatar functionality (fix updating avatar if I'm not this user)
 - [ ] Register functionality
 - [ ] Forgot password functionality
 - [ ] Reset password functionality
@@ -29,6 +21,15 @@
 - [ ] ? On the profile page, finish notification settings
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] Finish internationalization
+- [ ] ? On the favorites page, refactor "Export to CSV" functionality
+- [x] Unify price text coloring to have one
+- [x] Put styling in CSS files to follow DRY
+- [x] Add icons to agents
+- [x] On the advanced search page, fix layout (esp. table layout)
+- [x] On the favorites page, if I click "Grid view" it glitches, fix
+- [x] On the listing details, refactor the "Add notes" field
+- [x] On image hovering, show favorites and share buttons
+- [x] When "Writing to Agent", check if already have conversation with this agent, and redirect to it if so, otherwise just create a new conversation
 
 ### Phase 1 - Core Enhancements (Next 1-2 months)
 - [ ] Add commission rate validation (0-100%)

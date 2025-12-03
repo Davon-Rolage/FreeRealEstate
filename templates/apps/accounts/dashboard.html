@@ -155,9 +155,11 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            {% if listing.images.first %}
-                                            <img src="{{ listing.images.first.image_file.url }}" class="me-2 img-width-40px img-height-30px img-cover border-radius-025rem">
-                                            {% endif %}
+                                            <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                                {% if listing.images.first %}
+                                                <img src="{{ listing.images.first.image_file.url }}" class="me-2 img-width-40px img-height-30px img-cover border-radius-025rem">
+                                                {% endif %}
+                                            </a>
                                             <div>
                                                 <strong>{{ listing.title|truncatechars:30 }}</strong><br>
                                                 <small class="text-muted">{{ listing.city }}</small>
@@ -286,9 +288,13 @@
                                 <div class="row g-0">
                                     <div class="col-md-4">
                                         {% if favorite.listing.images.first %}
-                                        <img src="{{ favorite.listing.images.first.image_file.url }}" class="img-fluid rounded-start h-100 img-cover" alt="Property">
+                                        <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
+                                            <img src="{{ favorite.listing.images.first.image_file.url }}" class="img-fluid rounded-start h-100 img-cover" alt="Property">
+                                        </a>
                                         {% else %}
-                                        <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="img-fluid rounded-start h-100 img-cover" alt="Property">
+                                        <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
+                                            <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="img-fluid rounded-start h-100 img-cover" alt="Property">
+                                        </a>
                                         {% endif %}
                                     </div>
                                     <div class="col-md-8">
@@ -401,7 +407,9 @@
                     {% for property in recommended_properties %}
                     <div class="d-flex align-items-center mb-3">
                         {% if property.images.first %}
-                        <img src="{{ property.images.first.image_file.url }}" class="me-3 img-width-60px img-height-45px img-cover border-radius-0375rem" alt="Property">
+                        <a href="{% url 'listings:detail' property.id %}" class="text-decoration-none">
+                            <img src="{{ property.images.first.image_file.url }}" class="me-3 img-width-60px img-height-45px img-cover border-radius-0375rem" alt="Property">
+                        </a>
                         {% endif %}
                         <div class="flex-grow-1">
                             <h6 class="mb-1">{{ property.title|truncatechars:20 }}</h6>

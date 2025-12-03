@@ -70,8 +70,10 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="card property-card h-100 favorite-card" data-favorite-id="{{ favorite.id }}">
                         <div class="position-relative">
-                            <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                 class="card-img-top" alt="{{ favorite.listing.title }}" style="height: 200px; object-fit: cover;">
+                            <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
+                                <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                     class="card-img-top" alt="{{ favorite.listing.title }}" style="height: 200px; object-fit: cover;">
+                            </a>
                             
                             <!-- Status Badges -->
                             {% if favorite.listing.is_featured %}
@@ -195,8 +197,10 @@
                     <div class="result-item">
                         <div class="row align-items-center">
                             <div class="col-md-2">
-                                <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                     class="img-fluid rounded" alt="{{ favorite.listing.title }}" style="height: 120px; object-fit: cover; width: 100%;">
+                                <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
+                                    <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                         class="img-fluid rounded" alt="{{ favorite.listing.title }}" style="height: 120px; object-fit: cover; width: 100%;">
+                                </a>
                             </div>
                             <div class="col-md-5">
                                 <h5 class="mb-2">

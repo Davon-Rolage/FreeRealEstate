@@ -26,10 +26,17 @@
 
 <!-- Main Search Section -->
 <section class="container mb-4">
-    <div class="row">
+    <div class="row" style="position: relative;">
         <!-- Filters Sidebar -->
-        <div class="col-lg-4">
+        <div class="col-lg-3" id="filterSidebar" style="position: fixed; left: 0; top: 80px; width: 300px; height: calc(100vh - 100px); z-index: 1000; transition: transform 0.3s ease; overflow-y: auto; background: white; box-shadow: 2px 0 10px rgba(0,0,0,0.1);">
             <div class="search-filters">
+                <!-- Toggle Filter Button -->
+                <div class="d-flex justify-content-end mb-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleFilters()" id="toggleFilterBtn">
+                        <i class="bi bi-chevron-left" id="toggleIcon"></i>
+                        <i class="bi bi-funnel" id="filterIcon" style="margin-left: 5px;"></i>
+                    </button>
+                </div>
                 <form method="GET" id="searchForm">
                     <!-- Apply Filters Button -->
                     <div class="d-grid mb-2">
@@ -242,7 +249,15 @@
         </div>
         
         <!-- Results Section -->
-        <div class="col-lg-8">
+        <div class="col-12" id="resultsSection" style="padding-left: 350px; transition: padding-left 0.3s ease;">
+            <!-- Floating Toggle Button (hidden by default) -->
+            <button type="button" class="btn btn-success position-fixed"
+                    id="floatingToggleBtn" 
+                    onclick="toggleFilters()" 
+                    style="top: 100px; left: 10px; z-index: 1000; display: none;">
+                <i class="bi bi-chevron-right" id="floatingToggleIcon"></i>
+                <i class="bi bi-funnel" style="margin-left: 5px;"></i>
+            </button>
             <!-- Search Summary -->
             {% if listings %}
             <div class="search-summary">
@@ -298,13 +313,15 @@
             {% if listings %}
                 <!-- Card View (Default) -->
                 <div id="cardView" class="view-container">
-                    <div class="row g-4">
+                    <div class="row g-4" id="cardViewRow">
                 {% for listing in listings %}
-                <div class="col-lg-6 col-md-6">
+                <div class="col-lg-6 col-md-6 property-card-container">
                     <div class="card property-card h-100">
                         <div class="position-relative">
-                            <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                 class="card-img-top img-cover img-height-200px" alt="{{ listing.title }}">
+                            <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                     class="card-img-top img-cover img-height-200px" alt="{{ listing.title }}">
+                            </a>
                             
                             {% if listing.is_featured %}
                             <span class="badge bg-warning position-absolute top-0 start-0 m-2">{% trans "Featured" %}</span>
@@ -394,8 +411,10 @@
                             <div class="card property-card">
                                 <div class="row g-0">
                                     <div class="col-md-3">
-                                        <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                             class="img-fluid rounded-start h-100 img-cover min-height-200px" alt="{{ listing.title }}">
+                                        <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                            <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                                 class="img-fluid rounded-start h-100 img-cover min-height-200px" alt="{{ listing.title }}">
+                                        </a>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="card-body">
@@ -468,13 +487,15 @@
 
                 <!-- Grid View -->
                 <div id="gridView" class="view-container display-none">
-                    <div class="row g-2">
+                    <div class="row g-2" id="gridViewRow">
                         {% for listing in listings %}
-                        <div class="col-lg-4 col-md-4 col-sm-6">
+                        <div class="col-lg-4 col-md-4 col-sm-6 property-card-container">
                             <div class="card property-card h-100">
                                 <div class="position-relative">
-                                    <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                         class="card-img-top img-cover img-height-150px" alt="{{ listing.title }}">
+                                    <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                        <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                             class="card-img-top img-cover img-height-150px" alt="{{ listing.title }}">
+                                    </a>
                                     
                                     {% if listing.is_featured %}
                                     <span class="badge bg-warning position-absolute top-0 start-0 m-1 font-size-07rem">{% trans "Featured" %}</span>
@@ -1021,12 +1042,92 @@ function setLayout(layoutType) {
 
 // Load saved layout preference
 document.addEventListener('DOMContentLoaded', function() {
-    // Ensure card view is visible by default
-    document.getElementById('cardView').style.display = 'block';
+    // Hide all views first
+    document.querySelectorAll('.view-container').forEach(view => {
+        view.style.display = 'none';
+    });
+    
+    // Remove active class from all buttons
+    document.querySelectorAll('#cardViewBtn, #listViewBtn, #gridViewBtn, #tableViewBtn').forEach(btn => {
+        btn.classList.remove('active');
+    });
     
     const savedLayout = localStorage.getItem('preferredLayout');
-    if (savedLayout && savedLayout !== 'card') {
-        setLayout(savedLayout);
+    // Default to card view if no preference saved
+    const layoutToLoad = savedLayout || 'card';
+    setLayout(layoutToLoad);
+});
+
+// Toggle filters sidebar
+function toggleFilters() {
+    const filterSidebar = document.getElementById('filterSidebar');
+    const resultsSection = document.getElementById('resultsSection');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const floatingToggleBtn = document.getElementById('floatingToggleBtn');
+    const cardContainers = document.querySelectorAll('.property-card-container');
+    
+    if (filterSidebar.style.display === 'none') {
+        // Show filters
+        filterSidebar.style.display = 'block';
+        setTimeout(() => {
+            filterSidebar.style.transform = 'translateX(0)';
+        }, 10);
+        resultsSection.style.paddingLeft = '350px';
+        toggleIcon.className = 'bi bi-chevron-left';
+        floatingToggleBtn.style.display = 'none';
+        
+        // Revert card columns to original
+        cardContainers.forEach(container => {
+            if (container.classList.contains('col-lg-3')) {
+                container.classList.remove('col-lg-3');
+                container.classList.add('col-lg-6');
+            }
+        });
+        
+        // Save preference
+        localStorage.setItem('filtersHidden', 'false');
+    } else {
+        // Hide filters
+        filterSidebar.style.transform = 'translateX(-100%)';
+        setTimeout(() => {
+            filterSidebar.style.display = 'none';
+        }, 300);
+        resultsSection.style.paddingLeft = '20px';
+        toggleIcon.className = 'bi bi-chevron-right';
+        floatingToggleBtn.style.display = 'block';
+        
+        // Increase cards per row
+        cardContainers.forEach(container => {
+            if (container.classList.contains('col-lg-6')) {
+                container.classList.remove('col-lg-6');
+                container.classList.add('col-lg-3');
+            }
+        });
+        
+        // Save preference
+        localStorage.setItem('filtersHidden', 'true');
+    }
+}
+
+// Load filter visibility preference
+document.addEventListener('DOMContentLoaded', function() {
+    const filtersHidden = localStorage.getItem('filtersHidden');
+    const floatingToggleBtn = document.getElementById('floatingToggleBtn');
+    
+    if (filtersHidden === 'true') {
+        // Apply hidden state
+        document.getElementById('filterSidebar').style.display = 'none';
+        document.getElementById('resultsSection').style.paddingLeft = '20px';
+        document.getElementById('toggleIcon').className = 'bi bi-chevron-right';
+        floatingToggleBtn.style.display = 'block';
+        
+        // Update card columns
+        document.querySelectorAll('.property-card-container').forEach(container => {
+            if (container.classList.contains('col-lg-6')) {
+                container.classList.remove('col-lg-6');
+                container.classList.add('col-lg-3');
+            }
+        });
     }
 });
 </script>
