@@ -18,6 +18,20 @@
     color: rgba(255, 255, 255, 0.8) !important;
     font-weight: 500;
     margin: 0 0.25rem;
+}
+
+/* Dropdown menu z-index fix */
+.navbar .dropdown-menu {
+    z-index: 9999 !important;
+}
+
+/* Badge styling in dropdown */
+.navbar .dropdown-item .badge {
+    font-size: 0.7em;
+    padding: 0.25em 0.5em;
+    min-width: 1.5em;
+    text-align: center;
+}
     transition: all 0.3s ease;
     border-radius: var(--border-radius);
     padding: 0.5rem 1rem !important;

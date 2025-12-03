@@ -1,0 +1,71 @@
+/* Compare Page Styles */
+.comparison-table {
+    font-size: 0.9rem;
+}
+
+.comparison-table th {
+    vertical-align: top;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.comparison-table td {
+    vertical-align: middle;
+}
+
+.comparison-table tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.comparison-table .fw-bold {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .comparison-table {
+        font-size: 0.8rem;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.5rem;
+    }
+}
+
+/* Table column width utilities */
+.table-width-200 {
+    width: 200px;
+}
+
+.table-width-300 {
+    width: 300px;
+}
+
+/* Image styling */
+.img-height-150 {
+    height: 150px;
+}
+
+.border-radius-8px {
+    border-radius: 8px;
+}
+
+/* Overflow styling */
+.overflow-y-auto {
+    overflow-y: auto;
+}
+
+.max-height-150 {
+    max-height: 150px;
+}
+
+/* Price layout utilities */
+.price-column-layout {
+    flex-direction: column;
+    align-items: center;
+}
+
+.price-row-layout {
+    flex-direction: row;
+    align-items: flex-start;
+}

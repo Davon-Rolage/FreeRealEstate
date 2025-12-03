@@ -1,0 +1,175 @@
+/* Detail Page Styles */
+/* Gallery styling */
+.gallery-thumbnails {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 1rem 0;
+}
+
+.thumbnail {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+    border-color: #0d6efd;
+    transform: scale(1.05);
+}
+
+.main-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 0.375rem;
+}
+
+/* Price styling */
+.price-tag {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+/* Property meta information */
+.property-meta {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.375rem;
+    margin-bottom: 2rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #495057;
+    font-weight: 500;
+}
+
+.meta-item i {
+    color: #0d6efd;
+}
+
+/* Feature items */
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-item i {
+    font-size: 1.5rem;
+    color: #0d6efd;
+}
+
+/* Agent contact section */
+.agent-contact {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Review styling */
+.review-card {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 0.375rem;
+    margin-bottom: 1rem;
+}
+
+.rating-stars {
+    color: #ffc107;
+}
+
+/* Map container */
+.map-container {
+    height: 400px;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+}
+
+/* Badge utilities */
+.badge-outline-primary {
+    background: transparent !important;
+    border: 2px solid #0d6efd;
+    color: #0d6efd !important;
+}
+
+.badge-outline-danger {
+    background: transparent !important;
+    border: 2px solid #dc3545;
+    color: #dc3545 !important;
+}
+
+/* Font size utilities */
+.fs-6 {
+    font-size: 1rem !important;
+}
+
+.fs-4 {
+    font-size: 1.5rem !important;
+}
+
+.fs-2 {
+    font-size: 2rem !important;
+}
+
+/* Price color utilities */
+.price-rent-color {
+    color: #6f42c1;
+}
+
+/* Line height utilities */
+.line-height-18 {
+    line-height: 1.8;
+}
+
+/* Avatar styling */
+.avatar-large {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Position utilities */
+.position-absolute-top-end {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.margin-3 {
+    margin: 1rem;
+}
+
+/* Text utilities */
+.text-decoration-none {
+    text-decoration: none;
+}
+
+/* Icon utilities */
+.icon-large {
+    font-size: 3rem;
+}
+
+.icon-medium {
+    font-size: 2rem;
+}

@@ -7,125 +7,8 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
-<style>
-    .search-hero {
-        background: linear-gradient(135deg, rgba(13, 110, 253, 0.9), rgba(25, 135, 84, 0.9)),
-                    url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
-        background-size: cover;
-        background-position: center;
-        color: white;
-        padding: 3rem 0;
-        margin-bottom: 2rem;
-    }
-    
-    .search-filters {
-        background: white;
-        padding: 1.5rem;
-        border-radius: 0.5rem;
-        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-        position: sticky;
-        top: 20px;
-        max-height: calc(100vh - 40px);
-        overflow-y: auto;
-    }
-    
-    .filter-section {
-        margin-bottom: 1.5rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid #e9ecef;
-    }
-    
-    .filter-section:last-child {
-        border-bottom: none;
-        margin-bottom: 0;
-        padding-bottom: 0;
-    }
-    
-    .filter-section h6 {
-        font-weight: 600;
-        color: #495057;
-        margin-bottom: 0.75rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-        user-select: none;
-    }
-    
-    .filter-section h6 .arrow {
-        transition: transform 0.3s ease;
-        font-size: 0.875rem;
-    }
-    
-    .filter-section h6 .arrow.collapsed {
-        transform: rotate(-90deg);
-    }
-    
-    .filter-content {
-        transition: all 0.3s ease;
-        overflow: hidden;
-    }
-    
-    .filter-content.collapsed {
-        max-height: 0;
-        margin-bottom: 0;
-        padding-bottom: 0;
-    }
-    
-    .price-inputs {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        gap: 0.5rem;
-        align-items: center;
-    }
-    
-    .property-card {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-        border: 1px solid #e9ecef;
-    }
-    
-    .property-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-    }
-    
-    .quick-actions {
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-    
-    .property-card:hover .quick-actions {
-        opacity: 1;
-    }
-    
-    .badge-availability {
-        font-size: 0.75rem;
-        padding: 0.25rem 0.5rem;
-    }
-    
-    .search-summary {
-        background: #f8f9fa;
-        padding: 1rem;
-        border-radius: 0.375rem;
-        margin-bottom: 1.5rem;
-    }
-    
-    .filter-tag {
-        display: inline-block;
-        background: #e9ecef;
-        color: #495057;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.25rem;
-        font-size: 0.875rem;
-        margin-right: 0.5rem;
-        margin-bottom: 0.25rem;
-    }
-    
-    .filter-tag .btn-close {
-        font-size: 0.75rem;
-        margin-left: 0.25rem;
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/pages/search.css' %}">
+<link rel="stylesheet" href="{% static 'css/utilities.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -374,7 +257,7 @@
                         </p>
                     </div>
                     <div class="d-flex gap-2 align-items-center">
-                        <select class="form-select form-select-sm" id="sortSelect" style="width: 250px;" onchange="sortResults(this.value)">
+                        <select class="form-select form-select-sm sort-select" id="sortSelect" onchange="sortResults(this.value)">
                             <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>{% trans "Newest First" %}</option>
                             <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>{% trans "Oldest First" %}</option>
                             <option value="sale_price_low" {% if request.GET.sort == 'sale_price_low' %}selected{% endif %}>{% trans "Sale Price: Low to High" %}</option>
@@ -393,16 +276,16 @@
                         
                         <!-- View Toggle Buttons -->
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-outline-secondary btn-sm active" id="cardViewBtn" onclick="setLayout('card')">
+                            <button type="button" class="btn btn-outline-secondary btn-sm active" id="cardViewBtn" onclick="setLayout('card')" title="Card View">
                                 <i class="bi bi-grid-3x3-gap"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm" id="listViewBtn" onclick="setLayout('list')">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="listViewBtn" onclick="setLayout('list')" title="List View">
                                 <i class="bi bi-list-ul"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm" id="gridViewBtn" onclick="setLayout('grid')">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="gridViewBtn" onclick="setLayout('grid')" title="Grid View">
                                 <i class="bi bi-grid"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm" id="tableViewBtn" onclick="setLayout('table')">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="tableViewBtn" onclick="setLayout('table')" title="Table View">
                                 <i class="bi bi-table"></i>
                             </button>
                         </div>
@@ -421,14 +304,14 @@
                     <div class="card property-card h-100">
                         <div class="position-relative">
                             <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                 class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                                 class="card-img-top img-cover img-height-200px" alt="{{ listing.title }}">
                             
                             {% if listing.is_featured %}
                             <span class="badge bg-warning position-absolute top-0 start-0 m-2">{% trans "Featured" %}</span>
                             {% endif %}
                             
                             {% if not listing.is_public %}
-                            <span class="badge bg-secondary position-absolute top-0 start-0 m-2" style="margin-top: 45px;">
+                            <span class="badge bg-secondary position-absolute top-0 start-0 m-2 margin-top-25px">
                                 <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
                             </span>
                             {% endif %}
@@ -501,47 +384,10 @@
                 </div>
                 {% endfor %}
             </div>
-            
-            <!-- Pagination -->
-            {% if page_obj.has_other_pages %}
-            <nav aria-label="Property pagination" class="mt-4">
-                <ul class="pagination justify-content-center">
-                    {% if page_obj.has_previous %}
-                        <li class="page-item">
-                            <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1">{% trans "First" %}</a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>
-                        </li>
-                    {% endif %}
-                    
-                    {% for num in page_obj.paginator.page_range %}
-                        {% if page_obj.number == num %}
-                            <li class="page-item active">
-                                <span class="page-link">{{ num }}</span>
-                            </li>
-                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ num }}">{{ num }}</a>
-                            </li>
-                        {% endif %}
-                    {% endfor %}
-                    
-                    {% if page_obj.has_next %}
-                        <li class="page-item">
-                            <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}">{% trans "Last" %}</a>
-                        </li>
-                    {% endif %}
-                </ul>
-            </nav>
-            {% endif %}
                 </div>
             
                 <!-- List View -->
-                <div id="listView" class="view-container" style="display: none;">
+                <div id="listView" class="view-container display-none">
                     <div class="row">
                         {% for listing in listings %}
                         <div class="col-12 mb-3">
@@ -549,7 +395,7 @@
                                 <div class="row g-0">
                                     <div class="col-md-3">
                                         <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                             class="img-fluid rounded-start h-100" style="object-fit: cover; min-height: 200px;" alt="{{ listing.title }}">
+                                             class="img-fluid rounded-start h-100 img-cover min-height-200px" alt="{{ listing.title }}">
                                     </div>
                                     <div class="col-md-6">
                                         <div class="card-body">
@@ -567,7 +413,7 @@
                                                     </span>
                                                     {% endif %}
                                                     {% if listing.availability %}
-                                                    <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
+                                                    <span class="badge badge-availability" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -591,7 +437,7 @@
                                     <div class="col-md-3">
                                         <div class="card-body d-flex flex-column h-100 list-view">
                                             <div class="text-end mb-auto">
-                                                <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                                                <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices-list{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                                     {% if listing.sale_price %}
                                                         <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                                     {% endif %}
@@ -620,66 +466,29 @@
                     </div>
                 </div>
 
-                <!-- Pagination -->
-                {% if page_obj.has_other_pages %}
-                <nav aria-label="Property pagination" class="mt-4">
-                    <ul class="pagination justify-content-center">
-                        {% if page_obj.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1">{% trans "First" %}</a>
-                            </li>
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>
-                            </li>
-                        {% endif %}
-                        
-                        {% for num in page_obj.paginator.page_range %}
-                            {% if page_obj.number == num %}
-                                <li class="page-item active">
-                                    <span class="page-link">{{ num }}</span>
-                                </li>
-                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                                <li class="page-item">
-                                    <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ num }}">{{ num }}</a>
-                                </li>
-                            {% endif %}
-                        {% endfor %}
-                        
-                        {% if page_obj.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>
-                            </li>
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}">{% trans "Last" %}</a>
-                            </li>
-                        {% endif %}
-                    </ul>
-                </nav>
-                {% endif %}
-
                 <!-- Grid View -->
-                <div id="gridView" class="view-container" style="display: none;">
+                <div id="gridView" class="view-container display-none">
                     <div class="row g-2">
                         {% for listing in listings %}
                         <div class="col-lg-4 col-md-4 col-sm-6">
                             <div class="card property-card h-100">
                                 <div class="position-relative">
                                     <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                         class="card-img-top" alt="{{ listing.title }}" style="height: 150px; object-fit: cover;">
+                                         class="card-img-top img-cover img-height-150px" alt="{{ listing.title }}">
                                     
                                     {% if listing.is_featured %}
-                                    <span class="badge bg-warning position-absolute top-0 start-0 m-1" style="font-size: 0.7rem;">{% trans "Featured" %}</span>
+                                    <span class="badge bg-warning position-absolute top-0 start-0 m-1 font-size-07rem">{% trans "Featured" %}</span>
                                     {% endif %}
                                     
                                     {% if not listing.is_public %}
-                                    <span class="badge bg-secondary position-absolute top-0 start-0 m-1" style="font-size: 0.7rem; margin-top: 25px;">
+                                    <span class="badge bg-secondary position-absolute top-0 start-0 m-1 font-size-07rem margin-top-25px">
                                         <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
                                     </span>
                                     {% endif %}
                                     
                                     {% if listing.availability %}
-                                    <span class="badge position-absolute top-0 end-0 m-1" 
-                                          style="background-color: {{ listing.availability.color }}; color: white; font-size: 0.7rem;">
+                                    <span class="badge badge-availability position-absolute top-0 end-0 m-1 font-size-07rem" 
+                                          style="background-color: {{ listing.availability.color }}; color: white;">
                                         {{ listing.availability.name }}
                                     </span>
                                     {% endif %}
@@ -687,7 +496,7 @@
                                     <!-- Quick Actions -->
                                     <div class="position-absolute bottom-0 start-0 m-1">
                                         {% if user.is_authenticated %}
-                                        <button type="button" class="btn btn-sm btn-light me-1" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="toggleFavorite({{ listing.id }}, this)">
+                                        <button type="button" class="btn btn-sm btn-light me-1 btn-small" onclick="toggleFavorite({{ listing.id }}, this)">
                                             <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                         </button>
                                         {% endif %}
@@ -695,7 +504,7 @@
                                 </div>
                                 <div class="card-body p-2 grid-view">
                                     <h6 class="card-title small mb-1">
-                                        <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none text-dark" style="font-size: 0.9rem;">{{ listing.title|truncatechars:30 }}</a>
+                                        <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none text-dark font-size-09rem">{{ listing.title|truncatechars:30 }}</a>
                                     </h6>
                                     <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                         {% if listing.sale_price %}
@@ -708,7 +517,7 @@
                                     <p class="card-text small text-muted mb-1">
                                         <i class="bi bi-geo-alt"></i> {{ listing.city }}
                                     </p>
-                                    <div class="d-flex gap-4 text-muted small mb-1" style="font-size: 0.75rem;">
+                                    <div class="d-flex gap-4 text-muted small mb-1 font-size-075rem">
                                         {% if listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
                                         {% if listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "baths" %}</span>{% endif %}
                                         {% if listing.square_meters %}<span><i class="bi bi-rulers"></i> {{ listing.square_meters }}m²</span>{% endif %}
@@ -716,7 +525,7 @@
                                 </div>
                                 <div class="card-footer bg-transparent p-2">
                                     <div class="d-grid">
-                                        <a href="{% url 'listings:detail' listing.id %}" class="btn btn-primary btn-sm" style="font-size: 0.75rem;">{% trans "View" %}</a>
+                                        <a href="{% url 'listings:detail' listing.id %}" class="btn btn-primary btn-sm font-size-075rem">{% trans "View" %}</a>
                                     </div>
                                 </div>
                             </div>
@@ -725,45 +534,8 @@
                     </div>
                 </div>
 
-                <!-- Pagination -->
-                {% if page_obj.has_other_pages %}
-                <nav aria-label="Property pagination" class="mt-4">
-                    <ul class="pagination justify-content-center">
-                        {% if page_obj.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1">{% trans "First" %}</a>
-                            </li>
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>
-                            </li>
-                        {% endif %}
-                        
-                        {% for num in page_obj.paginator.page_range %}
-                            {% if page_obj.number == num %}
-                                <li class="page-item active">
-                                    <span class="page-link">{{ num }}</span>
-                                </li>
-                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                                <li class="page-item">
-                                    <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ num }}">{{ num }}</a>
-                                </li>
-                            {% endif %}
-                        {% endfor %}
-                        
-                        {% if page_obj.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>
-                            </li>
-                            <li class="page-item">
-                                <a class="page-link" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}">{% trans "Last" %}</a>
-                            </li>
-                        {% endif %}
-                    </ul>
-                </nav>
-                {% endif %}
-
                 <!-- Table View -->
-                <div id="tableView" class="view-container" style="display: none;">
+                <div id="tableView" class="view-container display-none">
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead class="table-light">
@@ -784,22 +556,22 @@
                                     <td>
                                         <div class="d-flex align-items-center">
                                             <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                                 class="me-3" style="width: 60px; height: 45px; object-fit: cover; border-radius: 0.375rem;" alt="{{ listing.title }}">
+                                                 class="me-3 img-cover img-height-60px img-width-60px border-radius-0375rem" alt="{{ listing.title }}">
                                             <div>
                                                 <h6 class="mb-0">
                                                     <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none text-dark">{{ listing.title|truncatechars:40 }}</a>
                                                 </h6>
                                                 <div class="d-flex gap-1">
                                                     {% if listing.is_featured %}
-                                                    <span class="badge bg-warning" style="font-size: 0.7rem;">{% trans "Featured" %}</span>
+                                                    <span class="badge bg-warning font-size-07rem">{% trans "Featured" %}</span>
                                                     {% endif %}
                                                     {% if not listing.is_public %}
-                                                    <span class="badge bg-secondary" style="font-size: 0.7rem;">
+                                                    <span class="badge bg-secondary font-size-07rem">
                                                         <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
                                                     </span>
                                                     {% endif %}
                                                     {% if listing.availability %}
-                                                    <span class="badge" style="background-color: {{ listing.availability.color }}; color: white; font-size: 0.7rem;">{{ listing.availability.name }}</span>
+                                                    <span class="badge badge-availability font-size-07rem" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -807,7 +579,7 @@
                                     </td>
                                     <td>
                                         {% if listing.property_type %}
-                                        <span class="badge bg-light text-dark" style="font-size: 0.7rem;">{{ listing.property_type.name }}</span>
+                                        <span class="badge bg-light text-dark font-size-07rem">{{ listing.property_type.name }}</span>
                                         {% else %}
                                         <span class="text-muted">{% trans "N/A" %}</span>
                                         {% endif %}
@@ -817,10 +589,10 @@
                                     </td>
                                     <td>
                                         {% if listing.sale_price %}
-                                        <div class="fw-bold text-success">฿{{ listing.sale_price|intcomma }}</div>
+                                        <div class="fw-bold text-success">฿{{ listing.sale_price|floatformat:0|intcomma }}</div>
                                         {% endif %}
                                         {% if listing.rental_price %}
-                                        <div class="fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|intcomma }}/{% trans "mo" %}</div>
+                                        <div class="fw-bold color-purple">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</div>
                                         {% endif %}
                                     </td>
                                     <td>
@@ -927,8 +699,8 @@
 </section>
 
 <!-- Compare Section (Hidden by default) -->
-<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1000;">
-    <div class="card" id="comparePanel" style="display: none;">
+<div class="position-fixed-bottom-right p-3 z-index-1000">
+    <div class="card display-none" id="comparePanel">
         <div class="card-body">
             <h6 class="card-title">{% trans "Compare Properties" %}</h6>
             <p class="card-text small" id="compareCount">0 {% trans "properties selected" %}</p>
@@ -1249,6 +1021,9 @@ function setLayout(layoutType) {
 
 // Load saved layout preference
 document.addEventListener('DOMContentLoaded', function() {
+    // Ensure card view is visible by default
+    document.getElementById('cardView').style.display = 'block';
+    
     const savedLayout = localStorage.getItem('preferredLayout');
     if (savedLayout && savedLayout !== 'card') {
         setLayout(savedLayout);

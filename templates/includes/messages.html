@@ -1,29 +1,6 @@
+{% load static %}
 {% if messages %}
-<style>
-.messages-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
-    padding: 10px;
-    pointer-events: none;
-}
-
-.messages-overlay .alert {
-    margin: 0 auto;
-    max-width: 600px;
-    pointer-events: auto;
-    opacity: 0;
-    transform: translateY(-20px);
-    transition: all 0.5s ease-in;
-}
-
-.messages-overlay .alert.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-</style>
+<link rel="stylesheet" href="{% static 'css/components/notifications.css' %}">
 
 <div class="messages-overlay">
     {% for message in messages %}

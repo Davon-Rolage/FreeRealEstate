@@ -5,7 +5,11 @@
 
 {% block title %}{% trans "Compare Properties" %} - Real Estate Platform{% endblock %}
 
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/compare.css' %}">
+<link rel="stylesheet" href="{% static 'css/utilities.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -36,17 +40,17 @@
             <table class="table table-bordered comparison-table">
                 <thead class="table-light">
                     <tr>
-                        <th style="width: 200px;">{% trans "Features" %}</th>
+                        <th class="table-width-200">{% trans "Features" %}</th>
                         {% for listing in listings %}
-                        <th style="width: 300px;">
+                        <th class="table-width-300">
                             <div class="text-center">
                                 {% if listing.images.first %}
                                 <img src="{{ listing.images.first.image_file.url }}" 
-                                     class="img-fluid mb-2" style="height: 150px; object-fit: cover; border-radius: 8px;" 
+                                     class="img-fluid mb-2 img-height-150px border-radius-8px" 
                                      alt="{{ listing.title }}">
                                 {% else %}
                                 <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" 
-                                     class="img-fluid mb-2" style="height: 150px; object-fit: cover; border-radius: 8px;" 
+                                     class="img-fluid mb-2 img-height-150px border-radius-8px" 
                                      alt="Property">
                                 {% endif %}
                                 <h6 class="mb-1">{{ listing.title|truncatechars:30 }}</h6>
@@ -62,7 +66,7 @@
                         <td class="fw-bold">{% trans "Price" %}</td>
                         {% for listing in listings %}
                         <td class="text-center">
-                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}" style="flex-direction: column; align-items: center;">
+                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
                                 {% if listing.sale_price %}
                                     <span class="price-sale">${{ listing.sale_price|intcomma }}</span>
                                     <br><small class="text-muted">{% trans "For Sale" %}</small>
@@ -183,7 +187,7 @@
                         <td class="fw-bold">{% trans "Description" %}</td>
                         {% for listing in listings %}
                         <td>
-                            <div style="max-height: 150px; overflow-y: auto;">
+                            <div class="max-height-150px overflow-y-auto">
                                 {{ listing.description|truncatechars:200|default:"<span class='text-muted'>No description</span>" }}
                             </div>
                         </td>

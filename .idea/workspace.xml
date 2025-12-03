@@ -4,15 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="initial commit">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat: unify price text coloring across all property pages (green sale and purple rent colors)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static/css/components/cards.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/cards.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/components/navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/navbar.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/agents/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/detail.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/compare.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/compare.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/includes/messages.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/messages.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/includes/navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/navbar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/reviews/create_property_review.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/reviews/create_property_review.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,6 +27,11 @@
     <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="9e541f2ed42579c18e02516cce16b4dff85c824a" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -133,7 +142,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764607141471</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="feat: unify price text coloring across all property pages (green sale and purple rent colors)">
+      <option name="closed" value="true" />
+      <created>1764735499090</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1764735499090</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -141,6 +158,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="initial commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="initial commit" />
+    <MESSAGE value="feat: unify price text coloring across all property pages (green sale and purple rent colors)" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: unify price text coloring across all property pages (green sale and purple rent colors)" />
   </component>
 </project>

@@ -19,7 +19,7 @@
                     <div class="alert alert-info mb-4">
                         <div class="d-flex align-items-center">
                             {% if listing.images.first %}
-                            <img src="{{ listing.images.first.image_file.url }}" class="me-3" style="width: 80px; height: 60px; object-fit: cover; border-radius: 0.375rem;">
+                            <img src="{{ listing.images.first.image_file.url }}" class="me-3 img-width-80px img-height-60px img-cover border-radius-0375rem">
                             {% endif %}
                             <div>
                                 <h6 class="mb-1">{{ listing.title }}</h6>
@@ -29,7 +29,7 @@
                                 {% if listing.sale_price %}
                                 <p class="mb-0 fw-bold text-primary">${{ listing.sale_price|floatformat:0|intcomma }}</p>
                                 {% elif listing.rental_price %}
-                                <p class="mb-0 fw-bold" style="color: #6f42c1;">${{ listing.rental_price|floatformat:0|intcomma }}/mo</p>
+                                <p class="mb-0 fw-bold color-purple">${{ listing.rental_price|floatformat:0|intcomma }}/mo</p>
                                 {% endif %}
                             </div>
                         </div>
@@ -44,7 +44,7 @@
                             <div class="rating-input">
                                 {% for i in "54321" %}
                                 <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" class="d-none" required>
-                                <label for="star{{ i }}" class="star-rating me-1" style="font-size: 2rem; color: #ddd; cursor: pointer;">
+                                <label for="star{{ i }}" class="star-rating me-1 font-size-2rem cursor-pointer" style="color: #ddd;">
                                     <i class="bi bi-star-fill"></i>
                                 </label>
                                 {% endfor %}
@@ -97,30 +97,8 @@
 {% endblock %}
 
 {% block extra_css %}
-<style>
-.star-rating:hover,
-.star-rating:hover ~ .star-rating {
-    color: #ffc107 !important;
-}
-
-input[type="radio"]:checked ~ .star-rating {
-    color: #ffc107 !important;
-}
-
-.rating-input {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-}
-
-.rating-input .star-rating {
-    transition: color 0.2s;
-}
-
-.rating-input .star-rating:hover {
-    transform: scale(1.1);
-}
-</style>
+<link rel="stylesheet" href="{% static 'css/components/reviews.css' %}">
+<link rel="stylesheet" href="{% static 'css/utilities.css' %}">
 {% endblock %}
 
 {% block extra_js %}

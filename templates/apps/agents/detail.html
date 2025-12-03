@@ -6,146 +6,10 @@
 {% block title %}{{ agent.user.username }} - {% trans "Real Estate Agent" %}{% endblock %}
 
 {% block extra_css %}
-<style>
-    .agent-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 3rem 0;
-    }
-    
-    .agent-avatar {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        border: 5px solid white;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-    
-    .stat-card {
-        background: white;
-        border-radius: 10px;
-        padding: 1.5rem;
-        text-align: center;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        transition: transform 0.3s ease;
-    }
-    
-    .stat-card:hover {
-        transform: translateY(-5px);
-    }
-    
-    .stat-value {
-        font-size: 2rem;
-        font-weight: bold;
-        color: #0d6efd;
-    }
-    
-    .stat-label {
-        color: #6c757d;
-        font-size: 0.9rem;
-        margin-top: 0.5rem;
-    }
-    
-    .contact-info {
-        background: #f8f9fa;
-        border-radius: 10px;
-        padding: 1.5rem;
-    }
-    
-    .specialty-badge {
-        background: #e9ecef;
-        color: #495057;
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        margin: 0.25rem;
-        display: inline-block;
-    }
-    
-    .contact-card, .professional-card {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    .contact-card:hover, .professional-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
-    }
-    
-    .contact-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: #f8f9fa;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.2rem;
-    }
-    
-    .contact-item, .professional-item {
-        padding: 0.5rem 0;
-        border-bottom: 1px solid #f0f0f0;
-    }
-    
-    .contact-item:last-child, .professional-item:last-child {
-        border-bottom: none;
-    }
-    
-    .specialty-badges .badge {
-        font-size: 0.8rem;
-        padding: 0.4rem 0.8rem;
-        border-radius: 20px;
-    }
-    
-    .property-card {
-        border: none;
-        border-radius: 15px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        overflow: hidden;
-    }
-    
-    .property-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
-    
-    .property-image {
-        height: 200px;
-        object-fit: cover;
-        width: 100%;
-    }
-    
-    .price-text {
-        font-weight: 600;
-    }
-    
-    .review-card {
-        border-left: 4px solid #0d6efd;
-        margin-bottom: 1rem;
-    }
-    
-    .rating-stars {
-        color: #ffc107;
-    }
-    
-    .property-card {
-        border: 1px solid #dee2e6;
-        border-radius: 10px;
-        overflow: hidden;
-        transition: box-shadow 0.3s ease;
-    }
-    
-    .property-card:hover {
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    }
-    
-    .property-image {
-        height: 200px;
-        object-fit: cover;
-        width: 100%;
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/components/agents.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/reviews.css' %}">
+<link rel="stylesheet" href="{% static 'css/utilities.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -161,8 +25,7 @@
                     <img src="{{ agent.profile_picture.url }}" 
                          class="agent-avatar" alt="{{ agent.user.username }}">
                 {% else %}
-                    <div class="agent-avatar d-flex align-items-center justify-content-center bg-white text-primary mx-auto" 
-                         style="font-size: 60px; font-weight: bold;">
+                    <div class="agent-avatar agent-avatar-fallback d-flex align-items-center justify-content-center bg-white text-primary mx-auto">
                         {{ agent.user.username|slice:":1"|upper }}
                     </div>
                 {% endif %}
@@ -390,7 +253,7 @@
             </div>
         {% else %}
             <div class="text-center py-5">
-                <i class="bi bi-house text-muted" style="font-size: 3rem;"></i>
+                <i class="bi bi-house text-muted font-size-3rem"></i>
                 <p class="text-muted mt-3">{% trans "No active listings at the moment." %}</p>
             </div>
         {% endif %}

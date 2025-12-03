@@ -278,6 +278,13 @@
     margin-bottom: 0.5rem;
 }
 
+/* List view price layout - prices stacked vertically */
+.property-price.both-prices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
 .property-price.sale-only {
     justify-content: flex-start;
 }
