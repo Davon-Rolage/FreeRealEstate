@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load agent_helpers %}
 
 {% block title %}Real Estate Agents - Real Estate Platform{% endblock %}
 
@@ -112,7 +113,7 @@
                     <div class="card-body text-center">
                         <!-- Agent Avatar -->
                         <div class="position-relative d-inline-block mb-3">
-                            <img src="{% if agent.profile_picture %}{{ agent.profile_picture.url }}{% else %}{% static 'images/placeholders/avatar-placeholder.jpg' %}{% endif %}" 
+                            <img src="{{ agent|agent_avatar }}" 
                                  class="agent-avatar" alt="{{ agent.user.username }}">
                             {% if agent.is_verified %}
                             <span class="badge bg-success position-absolute bottom-0 end-0">

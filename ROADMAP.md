@@ -5,10 +5,10 @@
 ### Quick Wins & Bug Fixes (Fastest to implement)
 - [x] Unify price text coloring to have one
 - [x] Put styling in CSS files to follow DRY
-- [ ] Add icons to agents
-- [ ] On the favorites page, if I click "Grid view" it glitches, fix
-- [ ] On the listing details, refactor the "Add notes" field
-- [ ] On the advanced search page, fix layout (esp. table layout)
+- [x] Add icons to agents
+- [x] On the advanced search page, fix layout (esp. table layout)
+- [x] On the favorites page, if I click "Grid view" it glitches, fix
+- [x] On the listing details, refactor the "Add notes" field
 - [ ] On the advanced search page, put the filter options more to the left
 - [ ] On image hovering, show favorites and share buttons
 - [ ] Add sorting for table layout

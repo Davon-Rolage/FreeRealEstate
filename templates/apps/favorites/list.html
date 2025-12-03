@@ -363,14 +363,41 @@
 <script>
 // View toggle
 function setView(viewType) {
-    document.getElementById('gridView').style.display = viewType === 'grid' ? 'block' : 'none';
-    document.getElementById('listView').style.display = viewType === 'list' ? 'block' : 'none';
+    const gridView = document.getElementById('gridView');
+    const listView = document.getElementById('listView');
+    
+    // Ensure both containers exist
+    if (!gridView || !listView) {
+        console.error('Grid or list view container not found');
+        return;
+    }
+    
+    // Toggle visibility with proper display properties
+    if (viewType === 'grid') {
+        gridView.style.display = '';
+        gridView.style.visibility = 'visible';
+        listView.style.display = 'none';
+        listView.style.visibility = 'hidden';
+    } else {
+        gridView.style.display = 'none';
+        gridView.style.visibility = 'hidden';
+        listView.style.display = 'block';
+        listView.style.visibility = 'visible';
+    }
     
     // Update button states
     document.querySelectorAll('.btn-outline-primary').forEach(btn => {
         btn.classList.remove('active');
     });
-    event.target.closest('.btn').classList.add('active');
+    
+    // Find the clicked button more reliably
+    const clickedButton = event.currentTarget || event.target.closest('.btn');
+    if (clickedButton) {
+        clickedButton.classList.add('active');
+    }
+    
+    // Force reflow to ensure layout updates
+    gridView.offsetHeight;
 }
 
 // Sort favorites

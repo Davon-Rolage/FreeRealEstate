@@ -2,6 +2,7 @@
 {% load static %}
 {% load humanize %}
 {% load i18n %}
+{% load agent_helpers %}
 
 {% block title %}{{ agent.user.username }} - {% trans "Real Estate Agent" %}{% endblock %}
 
@@ -18,17 +19,8 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-3 text-center">
-                {% if agent.user.profile_picture %}
-                    <img src="{{ agent.user.profile_picture.url }}" 
-                         class="agent-avatar" alt="{{ agent.user.username }}">
-                {% elif agent.profile_picture %}
-                    <img src="{{ agent.profile_picture.url }}" 
-                         class="agent-avatar" alt="{{ agent.user.username }}">
-                {% else %}
-                    <div class="agent-avatar agent-avatar-fallback d-flex align-items-center justify-content-center bg-white text-primary mx-auto">
-                        {{ agent.user.username|slice:":1"|upper }}
-                    </div>
-                {% endif %}
+                <img src="{{ agent|agent_avatar }}" 
+                     class="agent-avatar" alt="{{ agent.user.username }}">
             </div>
             <div class="col-md-6">
                 <h1 class="mb-3">{{ agent.user.username }}</h1>
@@ -224,14 +216,14 @@
                                     {{ listing.title }}
                                 </a>
                             </h5>
-                            <p class="price-text fw-bold fs-4 mb-2">
+                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
                                 {% if listing.sale_price %}
-                                <span class="text-success">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
+                                <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                 {% endif %}
                                 {% if listing.rental_price %}
-                                <span class="text-primary">฿{{ listing.rental_price|floatformat:0|intcomma }}<span class="text-muted">/mo</span></span>
+                                <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                 {% endif %}
-                            </p>
+                            </div>
                             <div class="d-flex gap-3 text-muted small mb-2">
                                 {% if listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
                                 {% if listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "baths" %}</span>{% endif %}

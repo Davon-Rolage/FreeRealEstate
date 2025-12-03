@@ -4,19 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat: unify price text coloring across all property pages (green sale and purple rent colors)">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="refactor(css): extract inline styles and style blocks to modular external files&#10;&#10;- Move all inline `style=&quot;...&quot;` attributes and `&lt;style&gt;` blocks from HTML templates to external CSS files&#10;- Create component-level CSS files (navbar, cards, messaging, notifications, reviews, agents)&#10;- Create page-level CSS files (search, compare, dashboard, detail, forms)&#10;- Add utilities.css for common reusable classes&#10;- Update HTML templates to reference external CSS files instead of embedded styles&#10;- Fix search page layout issues: default view display, pagination duplication, and price formatting&#10;- Improve maintainability and follow DRY principle with centralized styling">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static/css/components/cards.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/cards.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/components/navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/navbar.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/profile.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/register.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/agents/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/detail.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/compare.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/compare.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/includes/messages.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/messages.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/includes/navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/navbar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/reviews/create_property_review.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/reviews/create_property_review.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/agents/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/detail.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,30 +49,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/nebula/PycharmProjects/FreeRealEstate&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "django.template.preview.state": "SHOW_EDITOR",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/nebula/PycharmProjects/FreeRealEstate",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;sqlite&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "sqlite"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\nebula\PycharmProjects\FreeRealEstate" />
@@ -150,7 +146,23 @@
       <option name="project" value="LOCAL" />
       <updated>1764735499090</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="refactor(css): extract inline styles and style blocks to modular external files&#10;&#10;- Move all inline `style=&quot;...&quot;` attributes and `&lt;style&gt;` blocks from HTML templates to external CSS files&#10;- Create component-level CSS files (navbar, cards, messaging, notifications, reviews, agents)&#10;- Create page-level CSS files (search, compare, dashboard, detail, forms)&#10;- Add utilities.css for common reusable classes&#10;- Update HTML templates to reference external CSS files instead of embedded styles&#10;- Fix search page layout issues: default view display, pagination duplication, and price formatting&#10;- Improve maintainability and follow DRY principle with centralized styling">
+      <option name="closed" value="true" />
+      <created>1764737299367</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1764737299367</updated>
+    </task>
+    <task id="LOCAL-00004" summary="refactor(css): extract inline styles and style blocks to modular external files&#10;&#10;- Move all inline `style=&quot;...&quot;` attributes and `&lt;style&gt;` blocks from HTML templates to external CSS files&#10;- Create component-level CSS files (navbar, cards, messaging, notifications, reviews, agents)&#10;- Create page-level CSS files (search, compare, dashboard, detail, forms)&#10;- Add utilities.css for common reusable classes&#10;- Update HTML templates to reference external CSS files instead of embedded styles&#10;- Fix search page layout issues: default view display, pagination duplication, and price formatting&#10;- Improve maintainability and follow DRY principle with centralized styling">
+      <option name="closed" value="true" />
+      <created>1764737354172</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1764737354172</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -159,6 +171,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="initial commit" />
     <MESSAGE value="feat: unify price text coloring across all property pages (green sale and purple rent colors)" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: unify price text coloring across all property pages (green sale and purple rent colors)" />
+    <MESSAGE value="refactor(css): extract inline styles and style blocks to modular external files&#10;&#10;- Move all inline `style=&quot;...&quot;` attributes and `&lt;style&gt;` blocks from HTML templates to external CSS files&#10;- Create component-level CSS files (navbar, cards, messaging, notifications, reviews, agents)&#10;- Create page-level CSS files (search, compare, dashboard, detail, forms)&#10;- Add utilities.css for common reusable classes&#10;- Update HTML templates to reference external CSS files instead of embedded styles&#10;- Fix search page layout issues: default view display, pagination duplication, and price formatting&#10;- Improve maintainability and follow DRY principle with centralized styling" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor(css): extract inline styles and style blocks to modular external files&#10;&#10;- Move all inline `style=&quot;...&quot;` attributes and `&lt;style&gt;` blocks from HTML templates to external CSS files&#10;- Create component-level CSS files (navbar, cards, messaging, notifications, reviews, agents)&#10;- Create page-level CSS files (search, compare, dashboard, detail, forms)&#10;- Add utilities.css for common reusable classes&#10;- Update HTML templates to reference external CSS files instead of embedded styles&#10;- Fix search page layout issues: default view display, pagination duplication, and price formatting&#10;- Improve maintainability and follow DRY principle with centralized styling" />
   </component>
 </project>

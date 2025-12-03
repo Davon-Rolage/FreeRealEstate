@@ -511,38 +511,39 @@
                 {% if user.is_authenticated %}
                 <div class="card mb-4">
                     <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="card-title mb-0">
-                                <i class="bi bi-sticky"></i> {% trans "Personal Notes" %}
-                            </h5>
-                            {% if is_favorite %}
-                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="editNotes()">
-                                <i class="bi bi-pencil"></i> {% trans "Edit" %}
-                            </button>
-                            {% endif %}
-                        </div>
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-sticky"></i> {% trans "Personal Notes" %}
+                        </h5>
                         
                         {% if is_favorite %}
                             {% if favorite_notes %}
                                 <div class="notes-content">
-                                    <p class="mb-0 text-muted">{{ favorite_notes|linebreaks }}</p>
-                                    <small class="text-muted">
-                                        <i class="bi bi-lock"></i> {% trans "Private notes only visible to you" %}
-                                    </small>
+                                    <p class="mb-3 text-muted">{{ favorite_notes|linebreaks }}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="bi bi-lock"></i> {% trans "Private notes only visible to you" %}
+                                        </small>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="editNotes()">
+                                            <i class="bi bi-pencil"></i> {% trans "Edit Notes" %}
+                                        </button>
+                                    </div>
                                 </div>
                             {% else %}
-                                <div class="text-center py-3">
-                                    <i class="bi bi-sticky display-4 text-muted"></i>
-                                    <p class="text-muted mb-0">{% trans "No notes yet" %}</p>
-                                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="editNotes()">
-                                        <i class="bi bi-plus"></i> {% trans "Add Notes" %}
+                                <div class="text-center py-4">
+                                    <i class="bi bi-sticky display-4 text-muted mb-3"></i>
+                                    <p class="text-muted mb-3">{% trans "Keep track of your thoughts about this property" %}</p>
+                                    <button type="button" class="btn btn-primary" onclick="editNotes()">
+                                        <i class="bi bi-plus-lg"></i> {% trans "Add Notes" %}
                                     </button>
                                 </div>
                             {% endif %}
                         {% else %}
-                            <div class="text-center py-3">
-                                <i class="bi bi-sticky display-4 text-muted"></i>
-                                <p class="text-muted mb-0">{% trans "Add this property to favorites to save personal notes" %}</p>
+                            <div class="text-center py-4">
+                                <i class="bi bi-sticky display-4 text-muted mb-3"></i>
+                                <p class="text-muted mb-3">{% trans "Add this property to favorites to save personal notes" %}</p>
+                                <button type="button" class="btn btn-outline-primary" onclick="toggleFavorite({{ listing.id }}, document.querySelector('[onclick*=\"toggleFavorite\"]'))">
+                                    <i class="bi bi-heart"></i> {% trans "Add to Favorites" %}
+                                </button>
                             </div>
                         {% endif %}
                     </div>
@@ -600,7 +601,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">
+                <h5 class="modal-title" id="notesModalTitle">
                     <i class="bi bi-sticky"></i> {% trans "Personal Notes" %}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -619,7 +620,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary" id="saveNotesBtn">
                         <i class="bi bi-save"></i> {% trans "Save Notes" %}
                     </button>
                 </div>
@@ -830,6 +831,22 @@ document.addEventListener('DOMContentLoaded', function() {
 // Notes functionality
 function editNotes() {
     const modal = new bootstrap.Modal(document.getElementById('notesModal'));
+    const modalTitle = document.getElementById('notesModalTitle');
+    const saveBtn = document.getElementById('saveNotesBtn');
+    const textarea = document.querySelector('#notesModal textarea[name="notes"]');
+    
+    // Check if there are existing notes
+    const hasNotes = textarea.value.trim().length > 0;
+    
+    // Update modal title and button text based on whether we're adding or editing
+    if (hasNotes) {
+        modalTitle.innerHTML = '<i class="bi bi-pencil"></i> {% trans "Edit Notes" %}';
+        saveBtn.innerHTML = '<i class="bi bi-save"></i> {% trans "Update Notes" %}';
+    } else {
+        modalTitle.innerHTML = '<i class="bi bi-plus-lg"></i> {% trans "Add Notes" %}';
+        saveBtn.innerHTML = '<i class="bi bi-save"></i> {% trans "Save Notes" %}';
+    }
+    
     modal.show();
 }
 
@@ -838,6 +855,12 @@ document.getElementById('notesForm').addEventListener('submit', function(e) {
     e.preventDefault();
     
     const formData = new FormData(this);
+    const saveBtn = document.getElementById('saveNotesBtn');
+    const originalBtnText = saveBtn.innerHTML;
+    
+    // Show loading state
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> {% trans "Saving..." %}';
     
     fetch('/favorites/notes/update/', {
         method: 'POST',
@@ -853,17 +876,25 @@ document.getElementById('notesForm').addEventListener('submit', function(e) {
             const modal = bootstrap.Modal.getInstance(document.getElementById('notesModal'));
             modal.hide();
             
-            // Reload page to update the UI
+            // Show success message
+            showToast(data.message || 'Notes saved successfully', 'success');
+            
+            // Reload page to update the UI (fallback to ensure consistency)
             setTimeout(() => {
                 location.reload();
-            }, 500);
+            }, 1000);
         } else {
-            alert(data.message || 'Failed to save notes');
+            showToast(data.message || 'Failed to save notes', 'error');
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        alert('An error occurred while saving notes');
+        showToast('An error occurred while saving notes', 'error');
+    })
+    .finally(() => {
+        // Restore button state
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalBtnText;
     });
 });
 
