@@ -110,10 +110,14 @@
             <div class="col-lg-4 col-md-6">
                 <div class="card property-card h-100">
                     <div class="position-relative">
-                        <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                             class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                        <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
+                            <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                 class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                        </a>
                         {% if listing.is_featured %}
-                        <span class="badge bg-warning position-absolute top-0 start-0 m-2">{% trans "Featured" %}</span>
+                        <span class="badge badge-featured position-absolute top-0 start-0 m-2">
+                            <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                        </span>
                         {% endif %}
                         {% if not listing.is_public %}
                         <span class="badge bg-secondary position-absolute top-0 start-0 m-2" style="margin-top: 45px;">
@@ -144,7 +148,7 @@
                     </div>
                     <div class="card-body card-view">
                         <h5 class="card-title">
-                            <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
+                            <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                         </h5>
                         <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                             {% if listing.sale_price %}

@@ -6,9 +6,9 @@ app_name = 'agents'
 urlpatterns = [
     # Agent listings and profiles
     path('', views.AgentListView.as_view(), name='list'),
-    path('agent/<int:pk>/', views.AgentDetailView.as_view(), name='detail'),
+    path('agent/<str:username>/', views.AgentDetailView.as_view(), name='detail'),
     path('profile/create/', views.AgentCreateView.as_view(), name='profile_create'),
-    path('profile/<int:pk>/edit/', views.AgentUpdateView.as_view(), name='profile_edit'),
+    path('profile/<str:username>/edit/', views.AgentUpdateView.as_view(), name='profile_edit'),
     path('dashboard/', views.AgentDashboardView.as_view(), name='dashboard'),
     
     # Agencies

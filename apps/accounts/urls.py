@@ -23,7 +23,7 @@ urlpatterns = [
     
     # Profile
     path('profile/', views.ProfileView.as_view(), name='profile'),
-    path('profile/<int:user_id>/', views.ProfileView.as_view(), name='user_profile'),
+    path('profile/<str:username>/', views.ProfileView.as_view(), name='user_profile'),
     path('profile/edit/', views.ProfileUpdateView.as_view(), name='profile_edit'),
     path('dashboard/', views.DashboardView.as_view(), name='dashboard'),
     

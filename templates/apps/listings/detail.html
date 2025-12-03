@@ -133,7 +133,9 @@
                              class="main-image" alt="{{ listing.title }}">
                         
                         {% if listing.is_featured %}
-                        <span class="badge bg-warning position-absolute top-0 start-0 m-3 fs-6">{% trans "Featured" %}</span>
+                        <span class="badge badge-featured position-absolute top-0 start-0 m-3 fs-6">
+                            <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                        </span>
                         {% endif %}
                         
                         {% if listing.availability.name == "For Sale" %}
@@ -417,7 +419,7 @@
                         {% if listing.user.agent_profile %}
                         <div class="agent-info mb-4 p-3 bg-light rounded">
                             <div class="d-flex align-items-center">
-                                <a href="{% url 'agents:detail' listing.user.agent_profile.pk %}" class="text-decoration-none">
+                                <a href="{% url 'agents:detail' listing.user.username %}" class="text-decoration-none">
                                     {% if listing.user.profile_picture %}
                                         <img src="{{ listing.user.profile_picture.url }}" 
                                              class="rounded-circle me-3" width="60" height="60" alt="Agent">
@@ -433,7 +435,7 @@
                                 </a>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-0">
-                                        <a href="{% url 'agents:detail' listing.user.agent_profile.pk %}" class="text-decoration-none text-dark">
+                                        <a href="{% url 'agents:detail' listing.user.username %}" class="text-decoration-none text-dark">
                                             {{ listing.user.get_full_name|default:listing.user.username }} (@{{ listing.user.username }})
                                         </a>
                                     </h6>
@@ -483,7 +485,7 @@
                         <h5 class="card-title mb-3">{% trans "Actions" %}</h5>
                         <div class="d-grid gap-2">
                             {% if user.is_superuser or user == listing.user %}
-                            <a href="{% url 'listings:edit' listing.pk %}" class="btn btn-warning">
+                            <a href="{% url 'listings:edit' listing.slug %}" class="btn btn-warning">
                                 <i class="bi bi-pencil"></i> {% trans "Edit Property" %}
                             </a>
                             {% endif %}

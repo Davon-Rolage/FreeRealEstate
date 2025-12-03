@@ -118,14 +118,14 @@
                         <div class="col-lg-4 col-md-6 mb-4">
                             <div class="card property-card h-100">
                                 <div class="position-relative">
-                                    <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                    <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
                                         <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                              class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
                                     </a>
                                     
                                     {% if listing.is_featured %}
-                                    <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">
-                                        <i class="bi bi-star-fill"></i> {% trans "Featured" %}
+                                    <span class="badge badge-featured position-absolute top-0 start-0 m-2">
+                                        <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
                                     </span>
                                     {% elif not listing.is_public %}
                                     <span class="badge bg-secondary position-absolute top-0 start-0 m-2" style="margin-top: 45px;">
@@ -151,7 +151,7 @@
                                 <div class="card-body card-view">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title mb-0">
-                                            <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
+                                            <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                                         </h5>
                                         {% if listing.availability %}
                                         <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
@@ -197,7 +197,7 @@
                                             <i class="bi bi-clock"></i> {% trans "Listed" %} {{ listing.listed_date|timesince }} {% trans "ago" %}
                                         </small>
                                         <div>
-                                            <a href="{% url 'listings:detail' listing.id %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
+                                            <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -215,7 +215,7 @@
                             <div class="card property-card">
                                 <div class="row g-0">
                                     <div class="col-md-3">
-                                        <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                        <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
                                             <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                                  class="img-fluid rounded-start h-100" style="object-fit: cover; min-height: 200px;" alt="{{ listing.title }}">
                                         </a>
@@ -224,11 +224,13 @@
                                         <div class="card-body">
                                             <div class="d-flex justify-content-between align-items-start mb-2">
                                                 <h5 class="card-title">
-                                                    <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
+                                                    <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                                                 </h5>
                                                 <div class="d-flex gap-1">
                                                     {% if listing.is_featured %}
-                                                    <span class="badge bg-warning">{% trans "Featured" %}</span>
+                                                    <span class="badge badge-featured">
+                                                        <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                                                    </span>
                                                     {% endif %}
                                                     {% if not listing.is_public %}
                                                     <span class="badge bg-secondary">
@@ -270,7 +272,7 @@
                                                 </div>
                                             </div>
                                             <div class="d-grid gap-2">
-                                                <a href="{% url 'listings:detail' listing.pk %}" class="btn btn-primary btn-sm">View Details</a>
+                                                <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary btn-sm">View Details</a>
                                                 {% if user.is_authenticated %}
                                                 <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleFavorite({{ listing.id }}, this)">
                                                     <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i> Save
@@ -293,16 +295,18 @@
                 <div id="gridView" class="view-container" style="display: none;">
                     <div class="row g-2">
                         {% for listing in listings %}
-                        <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="col-lg-2 col-md-4 col-sm-6">
                             <div class="card property-card h-100">
                                 <div class="position-relative">
-                                    <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                    <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
                                         <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                              class="card-img-top" alt="{{ listing.title }}" style="height: 150px; object-fit: cover;">
                                     </a>
                                     
                                     {% if listing.is_featured %}
-                                    <span class="badge bg-warning position-absolute top-0 start-0 m-1" style="font-size: 0.7rem;">{% trans "Featured" %}</span>
+                                    <span class="badge badge-featured position-absolute top-0 start-0 m-1" style="font-size: 0.7rem;">
+                                        <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                                    </span>
                                     {% endif %}
                                     
                                     {% if not listing.is_public %}
@@ -335,7 +339,7 @@
                                 </div>
                                 <div class="card-body p-2 grid-view">
                                     <h6 class="card-title small mb-1">
-                                        <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark" style="font-size: 0.9rem;">{{ listing.title|truncatechars:30 }}</a>
+                                        <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark" style="font-size: 0.9rem;">{{ listing.title|truncatechars:30 }}</a>
                                     </h6>
                                     <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                         {% if listing.sale_price %}
@@ -384,11 +388,13 @@
                                                  class="img-thumbnail me-3" style="width: 60px; height: 60px; object-fit: cover;" alt="{{ listing.title }}">
                                             <div>
                                                 <h6 class="mb-0">
-                                                    <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
+                                                    <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                                                 </h6>
                                                 <div class="small">
                                                     {% if listing.is_featured %}
-                                                    <span class="badge bg-warning" style="font-size: 0.7rem;">{% trans "Featured" %}</span>
+                                                    <span class="badge badge-featured" style="font-size: 0.7rem;">
+                                                        <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                                                    </span>
                                                     {% endif %}
                                                     {% if not listing.is_public %}
                                                     <span class="badge bg-secondary" style="font-size: 0.7rem;">
@@ -448,7 +454,7 @@
                                             <button type="button" class="btn btn-outline-info" onclick="shareListing({{ listing.id }})" title="Share">
                                                 <i class="bi bi-share"></i>
                                             </button>
-                                            <a href="{% url 'listings:detail' listing.pk %}" class="btn btn-primary" title="View Details">
+                                            <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary" title="View Details">
                                                 <i class="bi bi-eye"></i>
                                             </a>
                                         </div>

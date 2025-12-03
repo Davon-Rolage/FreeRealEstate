@@ -4,8 +4,6 @@
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
 - [ ] Finish customizing listing card style (what is included, what not)
-- [ ] Style Index page
-- [ ] Change <pk> in the URL to either slugs for listings, or username for users
 - [ ] Add sorting for table layout
 - [ ] Add carousel for listing images both on preview and on the detail page
 - [ ] Finish the change avatar functionality (fix updating avatar if I'm not this user)
@@ -13,11 +11,14 @@
 - [ ] Forgot password functionality
 - [ ] Reset password functionality
 - [ ] test deactivate/delete account
+- [ ] Add tests
+- [ ] Style Index page
 - [ ] Finish internationalization
 - [ ] ? On the favorites page, add "Share list" functionality
 - [ ] ? On the profile page, finish notification settings
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
+- [x] Change <pk> in the URL to either slugs for listings, or username for users
 - [x] Unify and join filter and layout forms to follow DRY
 - [x] Upon clicking on the property image, redirect to the property detail page
 - [x] On the advanced search page, put the filter options more to the left

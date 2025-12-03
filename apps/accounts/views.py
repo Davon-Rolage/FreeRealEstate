@@ -140,7 +140,8 @@ class ProfileView(LoginRequiredMixin, DetailView):
     model = User
     template_name = 'apps/accounts/profile.html'
     context_object_name = 'profile_user'
-    pk_url_kwarg = 'user_id'  # Tell DetailView to use 'user_id' from URL instead of 'pk'
+    slug_url_kwarg = 'username'  # Tell DetailView to use 'username' from URL
+    slug_field = 'username'  # Use username field for lookup
     
     def post(self, request, *args, **kwargs):
         """Handle profile update POST requests"""
@@ -236,10 +237,10 @@ class ProfileView(LoginRequiredMixin, DetailView):
         return HttpResponseRedirect(reverse('accounts:profile'))
     
     def get_object(self):
-        """Get the user object - either from URL user_id or logged-in user"""
-        # If user_id is in URL, get that user (viewing someone else's profile)
-        if 'user_id' in self.kwargs:
-            return get_object_or_404(User, pk=self.kwargs['user_id'])
+        """Get the user object - either from URL username or logged-in user"""
+        # If username is in URL, get that user (viewing someone else's profile)
+        if 'username' in self.kwargs:
+            return get_object_or_404(User, username=self.kwargs['username'])
         # Otherwise, return logged-in user (viewing own profile)
         return self.request.user
     

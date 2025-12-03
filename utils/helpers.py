@@ -296,21 +296,6 @@ def generate_sitemap_urls():
     return urls
 
 
-def cleanup_expired_listings():
-    """Clean up expired listings"""
-    from apps.core.models import Listing
-    
-    expired_listings = Listing.objects.filter(
-        expires_at__lt=timezone.now(),
-        is_public=True
-    )
-    
-    count = expired_listings.count()
-    expired_listings.update(is_public=False)
-    
-    return count
-
-
 def get_popular_searches(limit=10):
     """Get popular search terms"""
     from apps.search.models import SearchHistory

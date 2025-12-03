@@ -283,7 +283,7 @@
                     <i class="bi bi-arrow-left"></i>
                 </a>
                 
-                <a href="{% url 'accounts:user_profile' other_user.id %}" class="text-decoration-none">
+                <a href="{% url 'accounts:user_profile' other_user.username %}" class="text-decoration-none">
                     {% if other_user.profile.profile_picture %}
                     <img src="{{ other_user.profile.profile_picture.url }}" alt="{{ other_user.username }}" class="chat-avatar" style="cursor: pointer;">
                     {% else %}
@@ -294,7 +294,7 @@
                 </a>
 
                 <div>
-                    <a href="{% url 'accounts:user_profile' other_user.id %}" class="text-decoration-none text-dark">
+                    <a href="{% url 'accounts:user_profile' other_user.username %}" class="text-decoration-none text-dark">
                         <h5 class="chat-username">
                             {% if other_user.is_agent %}
                                 {{ other_user.get_full_name|default:other_user.username }} (@{{ other_user.username }})

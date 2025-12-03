@@ -2,6 +2,7 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.conf import settings
+from django.urls import reverse
 
 
 class PropertyType(models.Model):
@@ -69,14 +70,45 @@ class Listing(models.Model):
         verbose_name_plural = _('Listings')
         ordering = ['-created_at']
 
+    def get_absolute_url(self):
+        return reverse('listings:detail', kwargs={'slug': self.slug})
+
     def __str__(self):
         return self.title
 
     def save(self, *args, **kwargs):
+        from django.utils.text import slugify
+        import uuid
+        
+        # Generate slug if it doesn't exist
         if not self.slug:
-            from django.utils.text import slugify
-            import uuid
             self.slug = slugify(self.title) + '-' + str(uuid.uuid4())[:8]
+        else:
+            # If slug is provided/edited, ensure it's unique
+            original_slug = self.slug
+            slug = slugify(original_slug)
+            
+            # If slugify changed the original, use the slugified version
+            if slug != original_slug:
+                self.slug = slug
+            
+            # Check for uniqueness and append suffix if needed
+            if not self._state.adding:  # This is an update
+                original_obj = Listing.objects.get(pk=self.pk)
+                # If slug hasn't changed, no need to check uniqueness
+                if original_obj.slug == self.slug:
+                    super().save(*args, **kwargs)
+                    return
+            
+            # Ensure slug is unique
+            unique_slug = self.slug
+            counter = 1
+            while Listing.objects.filter(slug=unique_slug).exclude(pk=self.pk if not self._state.adding else None).exists():
+                unique_slug = f"{self.slug}-{counter}"
+                counter += 1
+            
+            self.slug = unique_slug
+        
         super().save(*args, **kwargs)
 
 

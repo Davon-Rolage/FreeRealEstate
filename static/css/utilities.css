@@ -998,6 +998,16 @@
     text-align: center;
 }
 
+/* Featured badge style */
+.badge-featured {
+    background-color: #ffc107 !important; /* Yellow background */
+    color: #000000 !important; /* Black text */
+}
+
+.badge-featured i {
+    color: #000000 !important; /* Black star icon */
+}
+
 /* List utilities */
 .list-style-none {
     list-style: none;

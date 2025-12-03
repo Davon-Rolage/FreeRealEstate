@@ -101,6 +101,8 @@ class AgentDetailView(DetailView):
     model = AgentProfile
     template_name = 'apps/agents/detail.html'
     context_object_name = 'agent'
+    slug_url_kwarg = 'username'  # Tell DetailView to use 'username' from URL
+    slug_field = 'user__username'  # Use user's username field for lookup
     
     def get_queryset(self):
         return AgentProfile.objects.filter(
@@ -179,6 +181,8 @@ class AgentUpdateView(LoginRequiredMixin, UpdateView):
         'location', 'phone_number', 'website', 'specialties',
         'service_areas', 'languages_spoken', 'social_links'
     ]
+    slug_url_kwarg = 'username'  # Tell DetailView to use 'username' from URL
+    slug_field = 'user__username'  # Use user's username field for lookup
     
     def get_queryset(self):
         return AgentProfile.objects.filter(user=self.request.user)
@@ -188,7 +192,7 @@ class AgentUpdateView(LoginRequiredMixin, UpdateView):
         return super().form_valid(form)
     
     def get_success_url(self):
-        return reverse('agents:detail', kwargs={'pk': self.object.pk})
+        return reverse('agents:detail', kwargs={'username': self.object.user.username})
 
 
 class AgentDashboardView(LoginRequiredMixin, AgentRequiredMixin, TemplateView):

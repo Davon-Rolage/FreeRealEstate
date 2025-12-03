@@ -8,7 +8,7 @@ class ListingForm(forms.ModelForm):
     class Meta:
         model = Listing
         fields = [
-            'title', 'description', 'property_type', 'availability',
+            'title', 'slug', 'description', 'property_type', 'availability',
             'sale_price', 'rental_price', 'bedrooms', 'bathrooms',
             'square_meters', 'year_built', 'parking_spaces',
             'furnished', 'pet_friendly', 'is_featured', 'is_public',
@@ -17,6 +17,10 @@ class ListingForm(forms.ModelForm):
         widgets = {
             'title': forms.TextInput(attrs={
                 'placeholder': _('Enter property title')
+            }),
+            'slug': forms.TextInput(attrs={
+                'placeholder': _('URL-friendly version of title'),
+                'class': 'form-control'
             }),
             'description': forms.Textarea(attrs={
                 'rows': 4,
@@ -73,6 +77,7 @@ class ListingForm(forms.ModelForm):
         
         # Add placeholders and labels
         self.fields['title'].label = _('Property Title')
+        self.fields['slug'].label = _('URL Slug')
         self.fields['description'].label = _('Description')
         self.fields['property_type'].label = _('Property Type')
         self.fields['availability'].label = _('Availability')
@@ -106,6 +111,7 @@ class ListingForm(forms.ModelForm):
         self.fields['rental_price'].help_text = _('Monthly rent, leave blank if for sale only')
         self.fields['year_built'].help_text = _('Year the property was built')
         self.fields['is_public'].help_text = _('Visible to others on the website')
+        self.fields['slug'].help_text = _('URL-friendly version. Will be auto-generated from title if left blank. Unique suffix will be added if needed.')
         
         # Filter property types and availabilities to only active ones
         self.fields['property_type'].queryset = PropertyType.objects.all()
@@ -135,3 +141,25 @@ class ListingForm(forms.ModelForm):
         if rental_price and rental_price <= 0:
             raise forms.ValidationError(_('Rental price must be greater than 0.'))
         return rental_price
+    
+    def clean_slug(self):
+        slug = self.cleaned_data.get('slug')
+        if slug:
+            from django.utils.text import slugify
+            # Ensure slug is properly formatted
+            slug = slugify(slug)
+            if not slug:
+                raise forms.ValidationError(_('Slug cannot be empty or contain only special characters.'))
+            
+            # Check for uniqueness (excluding current instance if editing)
+            queryset = Listing.objects.filter(slug=slug)
+            if self.instance and self.instance.pk:
+                queryset = queryset.exclude(pk=self.instance.pk)
+            
+            if queryset.exists():
+                # This will be handled by the save method, but let the user know
+                pass  # The save method will append a suffix
+            
+            self.cleaned_data['slug'] = slug
+        
+        return slug

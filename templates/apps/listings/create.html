@@ -252,6 +252,12 @@
                                            placeholder="{% trans 'e.g., Modern 3-Bedroom House in Downtown' %}">
                                     <div class="form-text">{% trans "Make your title descriptive and appealing" %}</div>
                                 </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">{% trans "URL Slug" %}</label>
+                                    <input type="text" class="form-control" name="slug" 
+                                           placeholder="{% trans 'e.g., modern-3-bedroom-house-downtown' %}">
+                                    <div class="form-text">{% trans "URL-friendly version. Will be auto-generated from title if left blank. Unique suffix will be added if needed." %}</div>
+                                </div>
                                 <div class="col-md-6">
                                     <label class="form-label">{% trans "Property Type" %} *</label>
                                     <select class="form-select" name="property_type" required>

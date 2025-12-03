@@ -202,7 +202,9 @@
                             <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="property-image" alt="{{ listing.title }}">
                             {% endif %}
                             {% if listing.is_featured %}
-                            <span class="badge bg-warning position-absolute top-0 end-0 m-2">{% trans "Featured" %}</span>
+                            <span class="badge badge-featured position-absolute top-0 end-0 m-2">
+                                <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                            </span>
                             {% endif %}
                             {% if not listing.is_public %}
                             <span class="badge bg-secondary position-absolute top-0 start-0 m-2">
@@ -212,7 +214,7 @@
                         </div>
                         <div class="card-body">
                             <h5 class="card-title">
-                                <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark">
+                                <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">
                                     {{ listing.title }}
                                 </a>
                             </h5>

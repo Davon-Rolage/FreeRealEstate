@@ -170,7 +170,6 @@ class Listing(models.Model):
     furnished = models.BooleanField(default=False)
     pet_friendly = models.BooleanField(default=False)
     listed_date = models.DateTimeField(default=timezone.now)
-    expires_at = models.DateTimeField(null=True, blank=True)
     view_count = models.PositiveIntegerField(default=0)
     contact_count = models.PositiveIntegerField(default=0)
     profile_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='listings')

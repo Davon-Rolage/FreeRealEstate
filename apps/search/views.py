@@ -173,6 +173,7 @@ class SearchView(ListView):
         garage = self.request.GET.get('garage')
         pool = self.request.GET.get('pool')
         garden = self.request.GET.get('garden')
+        is_featured = self.request.GET.get('is_featured')
         
         if furnished:
             queryset = queryset.filter(furnished=True)
@@ -184,6 +185,8 @@ class SearchView(ListView):
             queryset = queryset.filter(pool=True)
         if garden:
             queryset = queryset.filter(garden=True)
+        if is_featured:
+            queryset = queryset.filter(is_featured=True)
         
         # Sorting
         sort = self.request.GET.get('sort', '-created_at')

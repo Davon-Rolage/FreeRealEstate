@@ -211,7 +211,7 @@
                     
                     <div class="card-footer bg-transparent">
                         <div class="d-grid gap-2">
-                            <a href="{% url 'agents:detail' agent.pk %}" class="btn btn-outline-primary btn-sm">View Profile</a>
+                            <a href="{% url 'agents:detail' agent.user.username %}" class="btn btn-outline-primary btn-sm">View Profile</a>
                             {% if user.is_authenticated %}
                             <button type="button" class="btn btn-primary btn-sm" onclick="contactAgent({{ agent.user.id }})">
                                 <i class="bi bi-envelope"></i> Contact Agent

@@ -5,17 +5,17 @@
 <div class="chat-header">
     <div class="chat-user-info">
         {% if other_user.profile and other_user.profile.profile_picture %}
-        <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.agent_profile.pk %}{% else %}{% url 'accounts:user_profile' other_user.id %}{% endif %}" class="text-decoration-none">
+        <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none">
             <img src="{{ other_user.profile.profile_picture.url }}" alt="{{ other_user.username }}" class="chat-user-avatar">
         </a>
         {% else %}
-        <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.agent_profile.pk %}{% else %}{% url 'accounts:user_profile' other_user.id %}{% endif %}" class="text-decoration-none">
+        <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none">
             <div class="chat-user-avatar">{{ other_user.username|first|upper }}</div>
         </a>
         {% endif %}
         <div class="chat-user-details">
             <h3>
-            <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.agent_profile.pk %}{% else %}{% url 'accounts:user_profile' other_user.id %}{% endif %}" class="text-decoration-none text-dark">
+            <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none text-dark">
             {% if other_user.is_agent %}
                 {{ other_user.get_full_name|default:other_user.username }} (@{{ other_user.username }})
             {% else %}

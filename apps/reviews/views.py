@@ -22,7 +22,8 @@ class PropertyReviewCreateView(LoginRequiredMixin, CreateView):
     fields = ['rating', 'title', 'comment']
     
     def get_success_url(self):
-        return reverse_lazy('listings:detail', kwargs={'pk': self.kwargs['listing_id']})
+        listing = get_object_or_404(Listing, id=self.kwargs['listing_id'], is_active=True)
+        return reverse_lazy('listings:detail', kwargs={'slug': listing.slug})
     
     def dispatch(self, request, *args, **kwargs):
         listing = get_object_or_404(Listing, id=kwargs['listing_id'], is_active=True)
@@ -30,12 +31,12 @@ class PropertyReviewCreateView(LoginRequiredMixin, CreateView):
         # Check if user owns the property
         if listing.user == request.user:
             messages.error(request, "You cannot review your own property.")
-            return redirect('listings:detail', pk=listing.id)
+            return redirect('listings:detail', slug=listing.slug)
         
         # Check if user has already reviewed this property
         if PropertyReview.objects.filter(listing=listing, user=request.user).exists():
             messages.error(request, "You have already reviewed this property.")
-            return redirect('listings:detail', pk=listing.id)
+            return redirect('listings:detail', slug=listing.slug)
         
         return super().dispatch(request, *args, **kwargs)
     
@@ -58,7 +59,8 @@ class PropertyReviewDeleteView(LoginRequiredMixin, DeleteView):
     template_name = 'reviews/delete_property_review.html'
     
     def get_success_url(self):
-        return reverse_lazy('listings:detail', kwargs={'pk': self.kwargs['listing_id']})
+        listing = get_object_or_404(Listing, id=self.kwargs['listing_id'], is_active=True)
+        return reverse_lazy('listings:detail', kwargs={'slug': listing.slug})
     
     def get_queryset(self):
         return PropertyReview.objects.filter(user=self.request.user)

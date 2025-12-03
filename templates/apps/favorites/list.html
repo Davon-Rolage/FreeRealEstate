@@ -52,14 +52,16 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="card property-card h-100 favorite-card" data-favorite-id="{{ favorite.id }}">
                         <div class="position-relative">
-                            <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
+                            <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none">
                                 <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                      class="card-img-top" alt="{{ favorite.listing.title }}" style="height: 200px; object-fit: cover;">
                             </a>
                             
                             <!-- Status Badges -->
                             {% if favorite.listing.is_featured %}
-                            <span class="badge bg-warning position-absolute top-0 start-0 m-2">Featured</span>
+                            <span class="badge badge-featured position-absolute top-0 start-0 m-2">
+                                <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                            </span>
                             {% endif %}
                             
                             {% if favorite.listing.sale_price %}
@@ -90,7 +92,7 @@
                         
                         <div class="card-body p-2 grid-view">
                             <h6 class="card-title small mb-1">
-                                <a href="{% url 'listings:detail' favorite.listing.pk %}" class="text-decoration-none text-dark font-size-09rem">{{ favorite.listing.title|truncatechars:30 }}</a>
+                                <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none text-dark font-size-09rem">{{ favorite.listing.title|truncatechars:30 }}</a>
                             </h6>
                             {% if favorite.listing.availability %}
                             <span class="badge mb-1" style="background-color: {{ favorite.listing.availability.color }}; color: white; font-size: 0.7rem;">{{ favorite.listing.availability.name }}</span>
@@ -131,14 +133,14 @@
                     <div class="result-item" data-favorite-id="{{ favorite.id }}">
                         <div class="row align-items-center">
                             <div class="col-md-2">
-                                <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
+                                <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none">
                                     <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                          class="img-fluid rounded" alt="{{ favorite.listing.title }}" style="height: 120px; object-fit: cover; width: 100%;">
                                 </a>
                             </div>
                             <div class="col-md-5">
                                 <h5 class="mb-2">
-                                    <a href="{% url 'listings:detail' favorite.listing.pk %}" class="text-decoration-none text-dark">{{ favorite.listing.title }}</a>
+                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none text-dark">{{ favorite.listing.title }}</a>
                                 </h5>
                                 <p class="text-primary fw-bold mb-2">
                                     {% if favorite.listing.sale_price and favorite.listing.rental_price %}
@@ -183,7 +185,7 @@
                             </div>
                             <div class="col-md-2 text-end">
                                 <div class="d-grid gap-2">
-                                    <a href="{% url 'listings:detail' favorite.listing.pk %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-outline-primary btn-sm">View Details</a>
                                     <button type="button" class="btn btn-outline-danger btn-sm" onclick="toggleFavorite({{ favorite.listing.id }}, this)">
                                         <i class="bi bi-heart"></i> Remove
                                     </button>
@@ -202,14 +204,14 @@
                     <div class="col-lg-4 col-md-6 property-card-container">
                         <div class="card property-card h-100 favorite-card" data-favorite-id="{{ favorite.id }}">
                             <div class="position-relative">
-                                <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
+                                <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none">
                                     <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                          class="card-img-top" alt="{{ favorite.listing.title }}" style="height: 200px; object-fit: cover;">
                                 </a>
                                 
                                 <!-- Status Badges -->
                                 {% if favorite.listing.is_featured %}
-                                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">
+                                <span class="badge badge-featured position-absolute top-0 start-0 m-2">
                                     <i class="bi bi-star-fill"></i> {% trans "Featured" %}
                                 </span>
                                 {% endif %}
@@ -234,7 +236,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h5 class="card-title">
-                                        <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none text-dark">{{ favorite.listing.title|truncatechars:50 }}</a>
+                                        <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none text-dark">{{ favorite.listing.title|truncatechars:50 }}</a>
                                     </h5>
                                     {% if favorite.listing.availability %}
                                     <span class="badge" style="background-color: {{ favorite.listing.availability.color }}; color: white;">{{ favorite.listing.availability.name }}</span>
@@ -270,7 +272,7 @@
                             
                             <div class="card-footer bg-transparent">
                                 <div class="d-flex gap-2">
-                                    <a href="{% url 'listings:detail' favorite.listing.id %}" class="btn btn-primary btn-sm flex-fill">View Details</a>
+                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-primary btn-sm flex-fill">View Details</a>
                                     {% if favorite.notes %}
                                     <button type="button" class="btn btn-outline-secondary btn-sm" onclick="editNotes({{ favorite.id }}, '{{ favorite.notes|escapejs }}')" title="Edit notes">
                                         <i class="bi bi-pencil"></i>
@@ -312,7 +314,7 @@
                                              class="rounded me-3" alt="{{ favorite.listing.title }}" style="width: 80px; height: 60px; object-fit: cover;">
                                         <div>
                                             <h6 class="mb-1">
-                                                <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none text-dark">{{ favorite.listing.title|truncatechars:40 }}</a>
+                                                <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none text-dark">{{ favorite.listing.title|truncatechars:40 }}</a>
                                             </h6>
                                             {% if favorite.listing.property_type %}
                                             <small class="text-muted">{{ favorite.listing.property_type.name }}</small>
@@ -352,7 +354,7 @@
                                 </td>
                                 <td>
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{% url 'listings:detail' favorite.listing.id %}" class="btn btn-outline-primary">
+                                        <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-outline-primary">
                                             <i class="bi bi-eye"></i>
                                         </a>
                                         <button type="button" class="btn btn-outline-danger" onclick="toggleFavorite({{ favorite.listing.id }}, this)">

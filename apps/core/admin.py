@@ -56,7 +56,7 @@ class ListingAdmin(admin.ModelAdmin):
     ]
     search_fields = ['title', 'description', 'address', 'city', 'state']
     list_editable = ['is_public', 'is_featured', 'is_active']
-    readonly_fields = ['slug', 'view_count', 'contact_count', 'created_at', 'updated_at']
+    readonly_fields = ['view_count', 'contact_count', 'created_at', 'updated_at']
     inlines = [ImageInline, PropertyFeatureInline]
     fieldsets = (
         ('Basic Information', {
@@ -75,7 +75,7 @@ class ListingAdmin(admin.ModelAdmin):
             'fields': ('address', 'city', 'state', 'postal_code', 'country', 'latitude', 'longitude')
         }),
         ('Status', {
-            'fields': ('is_public', 'is_featured', 'is_active', 'listed_date', 'expires_at')
+            'fields': ('is_public', 'is_featured', 'is_active', 'listed_date')
         }),
         ('Statistics', {
             'fields': ('view_count', 'contact_count', 'created_at', 'updated_at'),

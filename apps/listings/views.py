@@ -309,9 +309,9 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
             return self.form_invalid(form)
     
     def get_success_url(self):
-        if not self.object or not self.object.pk:
-            raise ValueError("Object not saved properly - no PK available")
-        return reverse('listings:detail', kwargs={'pk': self.object.pk})
+        if not self.object or not self.object.slug:
+            raise ValueError("Object not saved properly - no slug available")
+        return reverse('listings:detail', kwargs={'slug': self.object.slug})
     
     def form_invalid(self, form):
         messages.error(self.request, 'Please correct the errors below.')
@@ -341,7 +341,7 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
         return super().form_valid(form)
     
     def get_success_url(self):
-        return reverse('listings:detail', kwargs={'pk': self.object.pk})
+        return reverse('listings:detail', kwargs={'slug': self.object.slug})
 
 
 class ListingDeleteView(OwnerRequiredMixin, DeleteView):

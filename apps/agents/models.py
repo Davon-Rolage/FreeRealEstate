@@ -52,4 +52,4 @@ class AgentProfile(models.Model):
         return f"{self.user.get_full_name() or self.user.email} - Agent"
 
     def get_absolute_url(self):
-        return reverse('agents:detail', kwargs={'pk': self.pk})
+        return reverse('agents:detail', kwargs={'username': self.user.username})

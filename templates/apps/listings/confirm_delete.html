@@ -40,7 +40,7 @@
                     <form method="POST">
                         {% csrf_token %}
                         <div class="d-flex gap-2">
-                            <a href="{% url 'listings:edit' object.pk %}" class="btn btn-secondary">
+                            <a href="{% url 'listings:edit' object.slug %}" class="btn btn-secondary">
                                 <i class="bi bi-arrow-left"></i> {% trans "Cancel" %}
                             </a>
                             <button type="submit" class="btn btn-danger">

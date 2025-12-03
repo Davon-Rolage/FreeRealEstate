@@ -41,7 +41,7 @@
                                     <h5 class="card-title">{{ listing.title }}</h5>
                                     <div class="d-flex gap-1">
                                         {% if listing.is_featured %}
-                                        <span class="badge bg-warning"><i class="bi bi-star"></i> {% trans "Featured" %}</span>
+                                        <span class="badge badge-featured"><i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}</span>
                                         {% endif %}
                                         {% if not listing.is_active %}
                                         <span class="badge bg-secondary">{% trans "Inactive" %}</span>
@@ -95,14 +95,14 @@
                                 
                                 <div class="mt-auto">
                                     <div class="d-flex gap-2">
-                                        <a href="{% url 'listings:detail' listing.pk %}" class="btn btn-outline-primary btn-sm flex-fill">
+                                        <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-outline-primary btn-sm flex-fill">
                                             <i class="bi bi-eye"></i> {% trans "View" %}
                                         </a>
-                                        <a href="{% url 'listings:edit' listing.pk %}" class="btn btn-warning btn-sm flex-fill">
+                                        <a href="{% url 'listings:edit' listing.slug %}" class="btn btn-warning btn-sm flex-fill">
                                             <i class="bi bi-pencil"></i> {% trans "Edit" %}
                                         </a>
                                         {% if user.is_superuser or user == listing.user %}
-                                        <a href="{% url 'listings:delete' listing.pk %}" class="btn btn-outline-danger btn-sm">
+                                        <a href="{% url 'listings:delete' listing.slug %}" class="btn btn-outline-danger btn-sm">
                                             <i class="bi bi-trash"></i>
                                         </a>
                                         {% endif %}
