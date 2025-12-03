@@ -105,35 +105,9 @@
                         <span class="text-muted">{% trans "Showing" %} {% if page_obj.start_index %}{{ page_obj.start_index }}{% else %}0{% endif %}-{% if page_obj.end_index %}{{ page_obj.end_index }}{% else %}0{% endif %} {% trans "of" %} {{ page_obj.paginator.count }} {% trans "properties" %}</span>
                     </div>
                     <div class="d-flex gap-2 align-items-center">
-                        <!-- Sort Dropdown -->
-                        <select class="form-select form-select-sm" id="sortSelect" style="width: 250px;">
-                            <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>{% trans "Newest First" %}</option>
-                            <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>{% trans "Oldest First" %}</option>
-                            <option value="sale_price_low" {% if request.GET.sort == 'sale_price_low' %}selected{% endif %}>{% trans "Sale Price: Low to High" %}</option>
-                            <option value="sale_price_high" {% if request.GET.sort == 'sale_price_high' %}selected{% endif %}>{% trans "Sale Price: High to Low" %}</option>
-                            <option value="rent_price_low" {% if request.GET.sort == 'rent_price_low' %}selected{% endif %}>{% trans "Rent Price: Low to High" %}</option>
-                            <option value="rent_price_high" {% if request.GET.sort == 'rent_price_high' %}selected{% endif %}>{% trans "Rent Price: High to Low" %}</option>
-                            <option value="price_low" {% if request.GET.sort == 'price_low' %}selected{% endif %}>{% trans "Price: Low to High" %}</option>
-                            <option value="price_high" {% if request.GET.sort == 'price_high' %}selected{% endif %}>{% trans "Price: High to Low" %}</option>
-                            <option value="size_large" {% if request.GET.sort == 'size_large' %}selected{% endif %}>{% trans "Size: Large to Small" %}</option>
-                            <option value="size_small" {% if request.GET.sort == 'size_small' %}selected{% endif %}>{% trans "Size: Small to Large" %}</option>
-                        </select>
+                        {% include "apps/partials/sort_options.html" with width="250px" include_size_sort=True %}
                         
-                        <!-- View Toggle Buttons -->
-                        <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-outline-secondary btn-sm active" id="cardViewBtn" onclick="setLayout('card')">
-                                <i class="bi bi-grid-3x3-gap"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm" id="listViewBtn" onclick="setLayout('list')">
-                                <i class="bi bi-list"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm" id="gridViewBtn" onclick="setLayout('grid')">
-                                <i class="bi bi-grid"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm" id="tableViewBtn" onclick="setLayout('table')">
-                                <i class="bi bi-table"></i>
-                            </button>
-                        </div>
+                        {% include "apps/partials/layout_buttons.html" with include_card_view=True include_list_view=True include_grid_view=True include_table_view=True active_view='card' %}
                     </div>
                 </div>
 
@@ -150,33 +124,26 @@
                                     </a>
                                     
                                     {% if listing.is_featured %}
-                                    <span class="badge bg-warning position-absolute top-0 start-0 m-2">{% trans "Featured" %}</span>
-                                    {% endif %}
-                                    
-                                    {% if not listing.is_public %}
+                                    <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">
+                                        <i class="bi bi-star-fill"></i> {% trans "Featured" %}
+                                    </span>
+                                    {% elif not listing.is_public %}
                                     <span class="badge bg-secondary position-absolute top-0 start-0 m-2" style="margin-top: 45px;">
                                         <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
                                     </span>
                                     {% endif %}
                                     
-                                    {% if listing.availability %}
-                                    <span class="badge badge-availability position-absolute top-0 end-0 m-2" 
-                                          style="background-color: {{ listing.availability.color }}; color: white;">
-                                        {{ listing.availability.name }}
-                                    </span>
-                                    {% endif %}
-                                    
                                     <!-- Quick Actions -->
-                                    <div class="position-absolute bottom-0 start-0 m-2">
+                                    <div class="position-absolute top-0 end-0 m-2 d-flex gap-1 quick-actions" style="opacity: 0; transition: opacity 0.3s ease;">
                                         {% if user.is_authenticated %}
-                                        <button type="button" class="btn btn-light btn-sm me-1" onclick="toggleFavorite({{ listing.id }}, this)">
+                                        <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="toggleFavorite({{ listing.id }}, this)">
                                             <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                         </button>
-                                        <button type="button" class="btn btn-light btn-sm me-1" onclick="compareListing({{ listing.id }})" title="compare">
+                                        <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="compareListing({{ listing.id }})" title="compare">
                                             <i class="bi bi-columns-gap"></i>
                                         </button>
                                         {% endif %}
-                                        <button type="button" class="btn btn-light btn-sm" onclick="shareListing({{ listing.id }})">
+                                        <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="shareListing({{ listing.id }})">
                                             <i class="bi bi-share"></i>
                                         </button>
                                     </div>
@@ -186,6 +153,9 @@
                                         <h5 class="card-title mb-0">
                                             <a href="{% url 'listings:detail' listing.pk %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                                         </h5>
+                                        {% if listing.availability %}
+                                        <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
+                                        {% endif %}
                                     </div>
                                     
                                     <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
@@ -200,7 +170,7 @@
                                     <div class="d-flex gap-3 text-muted small mb-2">
                                         {% if listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
                                         {% if listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "baths" %}</span>{% endif %}
-                                        {% if listing.square_meters %}<span><i class="bi bi-rulers"></i> {{ listing.square_meters|floatformat:0 }} m²</span>{% endif %}
+                                        {% if listing.square_meters and listing.square_meters > 0 %}<span><i class="bi bi-rulers"></i> {{ listing.square_meters|floatformat:0 }} m²</span>{% endif %}
                                         {% if listing.pet_friendly %}<span>🐾 {% trans "Pet Friendly" %}</span>{% endif %}
                                     </div>
                                     
@@ -281,8 +251,8 @@
                                                 {% if listing.bathrooms %}
                                                 <span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "bathrooms" %}</span>
                                                 {% endif %}
-                                                {% if listing.square_meters %}
-                                                <span><i class="bi bi-rulers"></i> {{ listing.square_meters }}m²</span>
+                                                {% if listing.square_meters and listing.square_meters > 0 %}
+                                                <span><i class="bi bi-rulers"></i> {{ listing.square_meters|floatformat:0 }}m²</span>
                                                 {% endif %}
                                             </div>
                                         </div>
@@ -292,10 +262,10 @@
                                             <div class="text-end mb-auto">
                                                 <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                                     {% if listing.sale_price %}
-                                                    <span class="price-sale">฿{{ listing.sale_price|intcomma }}</span>
+                                                    <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                                     {% endif %}
                                                     {% if listing.rental_price %}
-                                                    <span class="price-rent">฿{{ listing.rental_price|intcomma }}/mo</span>
+                                                    <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -369,10 +339,10 @@
                                     </h6>
                                     <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                         {% if listing.sale_price %}
-                                        <span class="price-sale">฿{{ listing.sale_price|intcomma }}</span>
+                                        <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                         {% endif %}
                                         {% if listing.rental_price %}
-                                        <span class="price-rent">฿{{ listing.rental_price|intcomma }}/mo</span>
+                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
                                         {% endif %}
                                     </div>
                                     <p class="card-text small text-muted mb-1">
@@ -381,7 +351,7 @@
                                     <div class="d-flex gap-4 text-muted small mb-1" style="font-size: 0.75rem;">
                                         {% if listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
                                         {% if listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "baths" %}</span>{% endif %}
-                                        {% if listing.square_meters %}<span><i class="bi bi-rulers"></i> {{ listing.square_meters }}m²</span>{% endif %}
+                                        {% if listing.square_meters and listing.square_meters > 0 %}<span><i class="bi bi-rulers"></i> {{ listing.square_meters|floatformat:0 }}m²</span>{% endif %}
                                     </div>
                                 </div>
                             </div>
@@ -436,18 +406,16 @@
                                     <td>
                                         <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}" style="flex-direction: column; align-items: flex-start;">
                                             {% if listing.sale_price %}
-                                            <span class="price-sale">฿{{ listing.sale_price|intcomma }}</span>
+                                            <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                             {% endif %}
                                             {% if listing.rental_price %}
-                                            <span class="price-rent">฿{{ listing.rental_price|intcomma }}/mo</span>
+                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
                                             {% endif %}
                                         </div>
                                     </td>
                                     <td>
-                                        {% if listing.square_meters %}
-                                        {{ listing.square_meters }}m²
-                                        {% else %}
-                                        <span class="text-muted">{% trans "N/A" %}</span>
+                                        {% if listing.square_meters and listing.square_meters > 0 %}
+                                        {{ listing.square_meters|floatformat:0 }}m²
                                         {% endif %}
                                     </td>
                                     <td>
@@ -550,6 +518,7 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'js/shared-layout-sort.js' %}"></script>
 <script>
 // Sort functionality
 document.getElementById('sortSelect').addEventListener('change', function() {
@@ -730,49 +699,6 @@ function getCookie(name) {
     return cookieValue;
 }
 
-// Layout switching functionality
-function setLayout(layoutType) {
-    const cardViewBtn = document.getElementById('cardViewBtn');
-    const listViewBtn = document.getElementById('listViewBtn');
-    const gridViewBtn = document.getElementById('gridViewBtn');
-    const tableViewBtn = document.getElementById('tableViewBtn');
-    
-    // Hide all view containers
-    document.getElementById('cardView').style.display = 'none';
-    document.getElementById('listView').style.display = 'none';
-    document.getElementById('gridView').style.display = 'none';
-    document.getElementById('tableView').style.display = 'none';
-    
-    // Remove active class from all buttons
-    cardViewBtn.classList.remove('active');
-    listViewBtn.classList.remove('active');
-    gridViewBtn.classList.remove('active');
-    tableViewBtn.classList.remove('active');
-    
-    // Show selected view and set active button
-    switch(layoutType) {
-        case 'card':
-            document.getElementById('cardView').style.display = 'block';
-            cardViewBtn.classList.add('active');
-            break;
-        case 'list':
-            document.getElementById('listView').style.display = 'block';
-            listViewBtn.classList.add('active');
-            break;
-        case 'grid':
-            document.getElementById('gridView').style.display = 'block';
-            gridViewBtn.classList.add('active');
-            break;
-        case 'table':
-            document.getElementById('tableView').style.display = 'block';
-            tableViewBtn.classList.add('active');
-            break;
-    }
-    
-    // Save layout preference
-    localStorage.setItem('preferredLayout', layoutType);
-}
-
 // Load saved layout preference on page load
 function loadSavedLayout() {
     const savedLayout = localStorage.getItem('preferredLayout');
@@ -787,4 +713,11 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 </script>
+
+<style>
+.property-card:hover .quick-actions {
+    opacity: 1 !important;
+}
+</style>
+
 {% endblock %}

@@ -4,13 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(messaging): display agent username alongside full name across platform">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(ui): enhance search page with collapsible filter sidebar and improve platform interactivity&#10;&#10;- Add floating filter sidebar with toggle functionality and smooth animations&#10;- Make property images clickable across search, listings, favorites, and dashboard pages&#10;- Implement dynamic card layout adjustment (2 to 4 cards per row) when filters hidden&#10;- Add clickable avatars/names in messaging chat header for profile navigation&#10;- Fix layout loading bug to prevent duplicate views on page refresh">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/partials/thread_content.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/partials/thread_content.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -129,7 +127,7 @@
       <workItem from="1764606252656" duration="573000" />
       <workItem from="1764606947614" duration="353000" />
       <workItem from="1764733082550" duration="1436000" />
-      <workItem from="1764786189169" duration="1996000" />
+      <workItem from="1764786189169" duration="5166000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -179,7 +177,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764739805220</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="feat(ui): enhance search page with collapsible filter sidebar and improve platform interactivity&#10;&#10;- Add floating filter sidebar with toggle functionality and smooth animations&#10;- Make property images clickable across search, listings, favorites, and dashboard pages&#10;- Implement dynamic card layout adjustment (2 to 4 cards per row) when filters hidden&#10;- Add clickable avatars/names in messaging chat header for profile navigation&#10;- Fix layout loading bug to prevent duplicate views on page refresh">
+      <option name="closed" value="true" />
+      <created>1764788483666</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1764788483666</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -202,6 +208,7 @@
     <MESSAGE value="refactor(css): extract inline styles and style blocks to modular external files&#10;&#10;- Move all inline `style=&quot;...&quot;` attributes and `&lt;style&gt;` blocks from HTML templates to external CSS files&#10;- Create component-level CSS files (navbar, cards, messaging, notifications, reviews, agents)&#10;- Create page-level CSS files (search, compare, dashboard, detail, forms)&#10;- Add utilities.css for common reusable classes&#10;- Update HTML templates to reference external CSS files instead of embedded styles&#10;- Fix search page layout issues: default view display, pagination duplication, and price formatting&#10;- Improve maintainability and follow DRY principle with centralized styling" />
     <MESSAGE value="fix(ui): resolve layout glitches, refactor notes functionality, and add agent icons&#10;&#10;- Add icons to agent profiles across the platform&#10;- Fix grid view layout glitch on favorites page by improving JavaScript event handling and CSS grid behavior&#10;- Refactor personal notes section on listing details page to eliminate duplicate buttons and improve UX&#10;- Add dynamic modal titles and loading states for notes functionality on listing details&#10;- Improve error handling with toast notifications instead of browser alerts&#10;- Enhance visual hierarchy and spacing in notes section on listing details&#10;- Add proper button states and accessibility improvements" />
     <MESSAGE value="feat(messaging): display agent username alongside full name across platform" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(messaging): display agent username alongside full name across platform" />
+    <MESSAGE value="feat(ui): enhance search page with collapsible filter sidebar and improve platform interactivity&#10;&#10;- Add floating filter sidebar with toggle functionality and smooth animations&#10;- Make property images clickable across search, listings, favorites, and dashboard pages&#10;- Implement dynamic card layout adjustment (2 to 4 cards per row) when filters hidden&#10;- Add clickable avatars/names in messaging chat header for profile navigation&#10;- Fix layout loading bug to prevent duplicate views on page refresh" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(ui): enhance search page with collapsible filter sidebar and improve platform interactivity&#10;&#10;- Add floating filter sidebar with toggle functionality and smooth animations&#10;- Make property images clickable across search, listings, favorites, and dashboard pages&#10;- Implement dynamic card layout adjustment (2 to 4 cards per row) when filters hidden&#10;- Add clickable avatars/names in messaging chat header for profile navigation&#10;- Fix layout loading bug to prevent duplicate views on page refresh" />
   </component>
 </project>
