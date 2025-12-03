@@ -4,7 +4,7 @@
 {% load i18n %}
 {% load agent_helpers %}
 
-{% block title %}{{ agent.user.username }} - {% trans "Real Estate Agent" %}{% endblock %}
+{% block title %}{{ agent.user.get_full_name|default:agent.user.username }} (@{{ agent.user.username }}) - {% trans "Real Estate Agent" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/components/agents.css' %}">
@@ -23,7 +23,7 @@
                      class="agent-avatar" alt="{{ agent.user.username }}">
             </div>
             <div class="col-md-6">
-                <h1 class="mb-3">{{ agent.user.username }}</h1>
+                <h1 class="mb-3">{{ agent.user.get_full_name|default:agent.user.username }} (@{{ agent.user.username }})</h1>
                 {% if agent.agency %}
                 <p class="mb-2"><i class="bi bi-building"></i> {{ agent.agency.name }}</p>
                 {% endif %}

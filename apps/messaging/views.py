@@ -106,6 +106,29 @@ class ComposeView(LoginRequiredMixin, CreateView):
     template_name = 'apps/messaging/compose.html'
     success_url = reverse_lazy('messaging:inbox')
     
+    def dispatch(self, request, *args, **kwargs):
+        """Check for existing conversation and redirect if found"""
+        recipient_id = request.GET.get('recipient')
+        if recipient_id and request.user.is_authenticated:
+            try:
+                recipient = User.objects.get(id=recipient_id, is_active=True)
+                
+                # Check if thread already exists between these users
+                existing_thread = Thread.objects.filter(
+                    Q(sender=request.user, recipient=recipient) |
+                    Q(sender=recipient, recipient=request.user),
+                    is_active=True
+                ).first()
+                
+                if existing_thread:
+                    # Thread exists, redirect to inbox with thread selected
+                    return redirect(f"{reverse_lazy('messaging:inbox')}?thread={existing_thread.pk}")
+                    
+            except User.DoesNotExist:
+                pass  # Continue to normal compose view if recipient not found
+        
+        return super().dispatch(request, *args, **kwargs)
+    
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['page_title'] = 'New Message'
@@ -229,7 +252,8 @@ def search_users(request):
             'username': user.username,
             'full_name': user.get_full_name() or user.username,
             'email': user.email,
-            'avatar_url': avatar_url
+            'avatar_url': avatar_url,
+            'is_agent': user.is_agent
         })
     
     return JsonResponse({'users': user_data})

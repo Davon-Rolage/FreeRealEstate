@@ -31,7 +31,13 @@
                             {% endif %}
                         </div>
                     </div>
-                    <h4>{{ profile_user.username }}</h4>
+                    <h4>
+                    {% if profile_user.is_agent %}
+                        {{ profile_user.get_full_name|default:profile_user.username }} (@{{ profile_user.username }})
+                    {% else %}
+                        {{ profile_user.get_full_name|default:profile_user.username }}
+                    {% endif %}
+                </h4>
                     <p class="text-muted">{{ profile_user.email }}</p>
                     
                     <div class="d-grid gap-2">

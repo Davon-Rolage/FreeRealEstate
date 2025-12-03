@@ -672,7 +672,13 @@ body {
                             
                             <div class="conversation-content">
                                 <div class="conversation-header">
-                                    <h4 class="conversation-name">{{ thread.recipient.get_full_name|default:thread.recipient.username }}</h4>
+                                    <h4 class="conversation-name">
+                                        {% if thread.recipient.is_agent %}
+                                            {{ thread.recipient.get_full_name|default:thread.recipient.username }} (@{{ thread.recipient.username }})
+                                        {% else %}
+                                            {{ thread.recipient.get_full_name|default:thread.recipient.username }}
+                                        {% endif %}
+                                    </h4>
                                     <span class="conversation-time">
                                         {% if thread.last_message %}
                                             {{ thread.last_message.created_at|timesince }} {% trans "ago" %}
@@ -700,7 +706,13 @@ body {
                             
                             <div class="conversation-content">
                                 <div class="conversation-header">
-                                    <h4 class="conversation-name">{{ thread.sender.get_full_name|default:thread.sender.username }}</h4>
+                                    <h4 class="conversation-name">
+                                        {% if thread.sender.is_agent %}
+                                            {{ thread.sender.get_full_name|default:thread.sender.username }} (@{{ thread.sender.username }})
+                                        {% else %}
+                                            {{ thread.sender.get_full_name|default:thread.sender.username }}
+                                        {% endif %}
+                                    </h4>
                                     <span class="conversation-time">
                                         {% if thread.last_message %}
                                             {{ thread.last_message.created_at|timesince }} {% trans "ago" %}

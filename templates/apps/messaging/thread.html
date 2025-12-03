@@ -295,7 +295,13 @@
 
                 <div>
                     <a href="{% url 'accounts:user_profile' other_user.id %}" class="text-decoration-none text-dark">
-                        <h5 class="chat-username">{{ other_user.get_full_name|default:other_user.username }}</h5>
+                        <h5 class="chat-username">
+                            {% if other_user.is_agent %}
+                                {{ other_user.get_full_name|default:other_user.username }} (@{{ other_user.username }})
+                            {% else %}
+                                {{ other_user.get_full_name|default:other_user.username }}
+                            {% endif %}
+                        </h5>
                     </a>
                     <p class="chat-status">
                         {% if other_user.is_agent %}

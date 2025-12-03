@@ -20,7 +20,7 @@
                 <div class="card-body">
                     <div class="row align-items-center">
                         <div class="col-md-8">
-                            <h1 class="mb-2">{% trans "Welcome back," %} {{ user.username }}!</h1>
+                            <h1 class="mb-2">{% trans "Welcome back," %} {% if user.is_agent %}{{ user.get_full_name|default:user.username }} (@{{ user.username }}){% else %}{{ user.get_full_name|default:user.username }}{% endif %}!</h1>
                             <p class="mb-0 opacity-75">
                                 {% if user.is_agent %}
                                 {% trans "Agent Dashboard - Manage your properties and client inquiries" %}
@@ -227,7 +227,13 @@
                                 <img src="{% if message.sender.profile.profile_picture %}{{ message.sender.profile.profile_picture.url }}{% else %}{% static 'images/placeholders/avatar-placeholder.jpg' %}{% endif %}" 
                                      class="rounded-circle me-3" width="40" height="40" alt="User">
                                 <div class="flex-grow-1">
-                                    <h6 class="mb-1">{{ message.sender.username }}</h6>
+                                    <h6 class="mb-1">
+                                    {% if message.sender.is_agent %}
+                                        {{ message.sender.get_full_name|default:message.sender.username }} (@{{ message.sender.username }})
+                                    {% else %}
+                                        {{ message.sender.get_full_name|default:message.sender.username }}
+                                    {% endif %}
+                                </h6>
                                     <p class="mb-1 text-muted">{{ message.content|truncatechars:50 }}</p>
                                     <small class="text-muted">{{ message.created_at|timesince }} {% trans "ago" %}</small>
                                 </div>

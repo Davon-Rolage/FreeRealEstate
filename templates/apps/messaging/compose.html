@@ -555,7 +555,7 @@ function showSuggestions(users) {
                 }
                 <div class="user-info">
                     <p class="user-name">${user.full_name}</p>
-                    <p class="user-email">@${user.username}${user.email ? ' • ' + user.email : ''}</p>
+                    <p class="user-email">@${user.username}${user.is_agent ? '' : ' • ' + (user.email || '')}</p>
                 </div>
             </div>
         `).join('');
@@ -576,8 +576,8 @@ function selectUser(userId, username, email, fullName) {
     // Update hidden field
     document.getElementById('recipientId').value = userId;
     
-    // Update search input
-    document.getElementById('recipientSearch').value = fullName;
+    // Update search input - for agents, include username
+    document.getElementById('recipientSearch').value = fullName + (email.includes('@') && !email.includes(' ') ? '' : '');
     
     // Show selected user display
     const selectedDiv = document.getElementById('selectedUser');

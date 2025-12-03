@@ -123,7 +123,7 @@
                         </div>
                         
                         <!-- Agent Info -->
-                        <h5 class="agent-name">{{ agent.user.username }}</h5>
+                        <h5 class="agent-name">{{ agent.user.get_full_name|default:agent.user.username }} (@{{ agent.user.username }})</h5>
                         {% if agent.agency %}
                         <p class="agency-name text-muted">{{ agent.agency.name }}</p>
                         {% endif %}

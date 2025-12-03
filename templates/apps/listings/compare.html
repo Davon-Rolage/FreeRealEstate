@@ -217,10 +217,10 @@
                         <td class="fw-bold">{% trans "Listed By" %}</td>
                         {% for listing in listings %}
                         <td class="text-center">
-                            {% if listing.user.get_full_name %}
-                                {{ listing.user.get_full_name }}
+                            {% if listing.user.is_agent %}
+                                {{ listing.user.get_full_name|default:listing.user.username }} (@{{ listing.user.username }})
                             {% else %}
-                                {{ listing.user.username }}
+                                {{ listing.user.get_full_name|default:listing.user.username }}
                             {% endif %}
                             {% if listing.user.is_agent %}
                                 <br><small class="text-muted">{% trans "Agent" %}</small>

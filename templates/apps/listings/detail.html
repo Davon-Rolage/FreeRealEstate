@@ -434,7 +434,7 @@
                                 <div class="flex-grow-1">
                                     <h6 class="mb-0">
                                         <a href="{% url 'agents:detail' listing.user.agent_profile.pk %}" class="text-decoration-none text-dark">
-                                            {{ listing.user.username }}
+                                            {{ listing.user.get_full_name|default:listing.user.username }} (@{{ listing.user.username }})
                                         </a>
                                     </h6>
                                     <small class="text-muted">
@@ -459,7 +459,7 @@
                         {% endif %}
                         
                         {% if user.is_authenticated %}
-                        <a href="{% url 'messaging:compose' %}?recipient={{ listing.user.id }}" class="btn btn-primary w-100 mb-2" onclick="prefillPropertyMessage(event, '{{ listing.title }}', '{{ listing.user.get_full_name|default:listing.user.username }}')">
+                        <a href="{% url 'messaging:compose' %}?recipient={{ listing.user.id }}" class="btn btn-primary w-100 mb-2" onclick="prefillPropertyMessage(event, '{{ listing.title }}', '{{ listing.user.get_full_name|default:listing.user.username }} (@{{ listing.user.username }})')">
                             <i class="bi bi-envelope"></i> {% trans "Send Message" %}
                         </a>
                         {% else %}
@@ -810,7 +810,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             if (messageField && !messageField.value) {
-                const agentName = '{{ listing.user.username }}';
+                const agentName = '{{ listing.user.get_full_name|default:listing.user.username }} (@{{ listing.user.username }})';
                 messageField.value = `Hi ${agentName},\n\nI'm interested in your property: {{ listing.title }}\n\n`;
                 // Set cursor to end of text
                 messageField.focus();

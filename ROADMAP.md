@@ -9,10 +9,10 @@
 - [x] On the advanced search page, fix layout (esp. table layout)
 - [x] On the favorites page, if I click "Grid view" it glitches, fix
 - [x] On the listing details, refactor the "Add notes" field
+- [x] On image hovering, show favorites and share buttons
+- [x] When "Writing to Agent", check if already have conversation with this agent, and redirect to it if so, otherwise just create a new conversation
 - [ ] On the advanced search page, put the filter options more to the left
-- [ ] On image hovering, show favorites and share buttons
 - [ ] Add sorting for table layout
-- [ ] When "Writing to Agent", check if already have conversation with this agent, and redirect to it if so, otherwise just create a new conversation
 - [ ] On the messages, redirect to the profile (or agent page idk) upon clicking on the avatar
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
 - [ ] Finish customizing listing card style (what is included, what not)
