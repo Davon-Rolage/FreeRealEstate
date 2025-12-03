@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeForms();
     initializeTooltips();
     initializeModals();
+    initializeCarousels();
 });
 
 // Navbar functionality
@@ -240,6 +241,21 @@ function initializeForms() {
             }
         });
     });
+}
+
+// Initialize carousels
+function initializeCarousels() {
+    const carousels = document.querySelectorAll('.carousel');
+    carousels.forEach(function(carousel) {
+        new bootstrap.Carousel(carousel, {
+            interval: 5000,
+            ride: 'carousel'
+        });
+    });
+    
+    if (carousels.length > 0) {
+        console.log('Initialized ' + carousels.length + ' carousels');
+    }
 }
 
 // Initialize tooltips

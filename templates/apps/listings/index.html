@@ -110,10 +110,36 @@
             <div class="col-lg-4 col-md-6">
                 <div class="card property-card h-100">
                     <div class="position-relative">
+                        {% if listing.images.count > 1 %}
+                        <!-- Carousel for multiple images -->
+                        <div id="homeCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                {% for image in listing.images.all %}
+                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                    <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
+                                        <img src="{{ image.image_file.url }}" 
+                                             class="d-block w-100 card-img-top" 
+                                             alt="{{ image.caption|default:listing.title }}" 
+                                             style="height: 200px; object-fit: cover;">
+                                    </a>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <!-- Carousel controls -->
+                            <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel-{{ listing.id }}" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel-{{ listing.id }}" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        </div>
+                        {% else %}
+                        <!-- Single image -->
                         <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
                             <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                  class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
                         </a>
+                        {% endif %}
                         {% if listing.is_featured %}
                         <span class="badge badge-featured position-absolute top-0 start-0 m-2">
                             <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}

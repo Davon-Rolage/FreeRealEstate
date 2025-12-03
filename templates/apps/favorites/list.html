@@ -52,10 +52,36 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="card property-card h-100 favorite-card" data-favorite-id="{{ favorite.id }}">
                         <div class="position-relative">
+                            {% if favorite.listing.images.count > 1 %}
+                            <!-- Carousel for multiple images -->
+                            <div id="favCarousel-{{ favorite.listing.id }}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    {% for image in favorite.listing.images.all %}
+                                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                        <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none">
+                                            <img src="{{ image.image_file.url }}" 
+                                                 class="d-block w-100 card-img-top" 
+                                                 alt="{{ image.caption|default:favorite.listing.title }}" 
+                                                 style="height: 200px; object-fit: cover;">
+                                        </a>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <!-- Carousel controls -->
+                                <button class="carousel-control-prev" type="button" data-bs-target="#favCarousel-{{ favorite.listing.id }}" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#favCarousel-{{ favorite.listing.id }}" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
+                            {% else %}
+                            <!-- Single image -->
                             <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none">
                                 <img src="{% if favorite.listing.images.first %}{{ favorite.listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                      class="card-img-top" alt="{{ favorite.listing.title }}" style="height: 200px; object-fit: cover;">
                             </a>
+                            {% endif %}
                             
                             <!-- Status Badges -->
                             {% if favorite.listing.is_featured %}

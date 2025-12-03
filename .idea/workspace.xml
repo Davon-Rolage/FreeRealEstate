@@ -4,38 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(favorites): unify layout system and improve card styling across platform&#10;&#10;- Create reusable layout_buttons.html and sort_options.html partials&#10;- Add shared-layout-sort.js for consistent layout switching functionality&#10;- Update favorites page with all 4 view types (card, list, grid, table)&#10;- Set card view as default on favorites page with compact grid view option&#10;- Implement improved card styling with featured badges and hover effects&#10;- Fix favorite toggle functionality to work across all layouts&#10;- Replace JavaScript alerts with toast notifications&#10;- Add data-favorite-id attributes for consistent card removal&#10;- Apply unified card style to search and listings pages&#10;- Remove duplicate code and follow DRY principles">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(security): replace primary keys with slugs and usernames for URLs&#10;&#10;- Update URL patterns to use &lt;slug:slug&gt; for listings and &lt;str:username&gt; for users&#10;- Make slug field editable in admin and forms with auto-generation logic&#10;- Update all templates to use slugs instead of primary keys&#10;&#10;feat: Refactor featured badge styling and improve search UX&#10;&#10;- Create reusable `.badge-featured` CSS class and update all templates&#10;- Add featured properties filter to advanced search sidebar&#10;- Fix double scrollbar and make filter sidebar true overlay&#10;- Update layouts: 3 cards/row (card view), 6 cards/row (grid view)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/agents/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/agents/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/agents/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/listings/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/listings/forms.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/listings/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/listings/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/listings/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/listings/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/reviews/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/search/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/search/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/project_recreation_prompt.md" beforeDir="false" afterPath="$PROJECT_DIR$/project_recreation_prompt.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/pages/search.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/pages/search.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/utilities.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/utilities.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/main.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/agents/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/detail.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/agents/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/confirm_delete.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/confirm_delete.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/create.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/create.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/detail.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/edit.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/edit.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/my_listings.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/my_listings.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/partials/thread_content.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/partials/thread_content.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/thread.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/thread.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/helpers.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/helpers.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -154,7 +133,8 @@
       <workItem from="1764606947614" duration="353000" />
       <workItem from="1764733082550" duration="1436000" />
       <workItem from="1764786189169" duration="6533000" />
-      <workItem from="1764792803728" duration="2282000" />
+      <workItem from="1764792803728" duration="4115000" />
+      <workItem from="1764796983429" duration="142000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -220,7 +200,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764791597791</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="feat(security): replace primary keys with slugs and usernames for URLs&#10;&#10;- Update URL patterns to use &lt;slug:slug&gt; for listings and &lt;str:username&gt; for users&#10;- Make slug field editable in admin and forms with auto-generation logic&#10;- Update all templates to use slugs instead of primary keys&#10;&#10;feat: Refactor featured badge styling and improve search UX&#10;&#10;- Create reusable `.badge-featured` CSS class and update all templates&#10;- Add featured properties filter to advanced search sidebar&#10;- Fix double scrollbar and make filter sidebar true overlay&#10;- Update layouts: 3 cards/row (card view), 6 cards/row (grid view)">
+      <option name="closed" value="true" />
+      <created>1764795376514</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1764795376514</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -245,6 +233,7 @@
     <MESSAGE value="feat(messaging): display agent username alongside full name across platform" />
     <MESSAGE value="feat(ui): enhance search page with collapsible filter sidebar and improve platform interactivity&#10;&#10;- Add floating filter sidebar with toggle functionality and smooth animations&#10;- Make property images clickable across search, listings, favorites, and dashboard pages&#10;- Implement dynamic card layout adjustment (2 to 4 cards per row) when filters hidden&#10;- Add clickable avatars/names in messaging chat header for profile navigation&#10;- Fix layout loading bug to prevent duplicate views on page refresh" />
     <MESSAGE value="feat(favorites): unify layout system and improve card styling across platform&#10;&#10;- Create reusable layout_buttons.html and sort_options.html partials&#10;- Add shared-layout-sort.js for consistent layout switching functionality&#10;- Update favorites page with all 4 view types (card, list, grid, table)&#10;- Set card view as default on favorites page with compact grid view option&#10;- Implement improved card styling with featured badges and hover effects&#10;- Fix favorite toggle functionality to work across all layouts&#10;- Replace JavaScript alerts with toast notifications&#10;- Add data-favorite-id attributes for consistent card removal&#10;- Apply unified card style to search and listings pages&#10;- Remove duplicate code and follow DRY principles" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(favorites): unify layout system and improve card styling across platform&#10;&#10;- Create reusable layout_buttons.html and sort_options.html partials&#10;- Add shared-layout-sort.js for consistent layout switching functionality&#10;- Update favorites page with all 4 view types (card, list, grid, table)&#10;- Set card view as default on favorites page with compact grid view option&#10;- Implement improved card styling with featured badges and hover effects&#10;- Fix favorite toggle functionality to work across all layouts&#10;- Replace JavaScript alerts with toast notifications&#10;- Add data-favorite-id attributes for consistent card removal&#10;- Apply unified card style to search and listings pages&#10;- Remove duplicate code and follow DRY principles" />
+    <MESSAGE value="feat(security): replace primary keys with slugs and usernames for URLs&#10;&#10;- Update URL patterns to use &lt;slug:slug&gt; for listings and &lt;str:username&gt; for users&#10;- Make slug field editable in admin and forms with auto-generation logic&#10;- Update all templates to use slugs instead of primary keys&#10;&#10;feat: Refactor featured badge styling and improve search UX&#10;&#10;- Create reusable `.badge-featured` CSS class and update all templates&#10;- Add featured properties filter to advanced search sidebar&#10;- Fix double scrollbar and make filter sidebar true overlay&#10;- Update layouts: 3 cards/row (card view), 6 cards/row (grid view)" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(security): replace primary keys with slugs and usernames for URLs&#10;&#10;- Update URL patterns to use &lt;slug:slug&gt; for listings and &lt;str:username&gt; for users&#10;- Make slug field editable in admin and forms with auto-generation logic&#10;- Update all templates to use slugs instead of primary keys&#10;&#10;feat: Refactor featured badge styling and improve search UX&#10;&#10;- Create reusable `.badge-featured` CSS class and update all templates&#10;- Add featured properties filter to advanced search sidebar&#10;- Fix double scrollbar and make filter sidebar true overlay&#10;- Update layouts: 3 cards/row (card view), 6 cards/row (grid view)" />
   </component>
 </project>

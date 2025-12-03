@@ -128,9 +128,75 @@
             <div class="col-lg-8">
                 <!-- Image Gallery -->
                 <div class="listing-gallery mb-4">
+                    {% if listing.images.count > 1 %}
+                    <!-- Carousel for multiple images -->
+                    <div id="detailCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            {% for image in listing.images.all %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}" style="cursor: pointer;">
+                                <div class="position-relative">
+                                    <img src="{{ image.image_file.url }}" 
+                                         class="d-block w-100 main-image" 
+                                         alt="{{ image.caption|default:listing.title }}"
+                                         onclick="openFullscreen({{ forloop.counter0 }})">
+                                    
+                                    {% if listing.is_featured %}
+                                    <span class="badge badge-featured position-absolute top-0 start-0 m-3 fs-6">
+                                        <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                                    </span>
+                                    {% endif %}
+                                    
+                                    {% if listing.availability.name == "For Sale" %}
+                                    <span class="badge bg-success position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale" %}</span>
+                                    {% elif listing.availability.name == "For Rent" %}
+                                    <span class="badge bg-secondary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Rent" %}</span>
+                                    {% elif listing.availability.name == "For Sale/Rent" %}
+                                    <span class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale/Rent" %}</span>
+                                    {% elif listing.availability.name == "Pending" %}
+                                    <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Pending" %}</span>
+                                    {% elif listing.availability.name == "Sold" %}
+                                    <span class="badge bg-danger position-absolute top-0 end-0 m-3 fs-6">{% trans "Sold" %}</span>
+                                    {% elif listing.availability.name == "Rented" %}
+                                    <span class="badge bg-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Rented" %}</span>
+                                    {% elif listing.availability.name == "Off Market" %}
+                                    <span class="badge bg-light text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Off Market" %}</span>
+                                    {% elif listing.availability.name == "Under Contract" %}
+                                    <span class="badge bg-info position-absolute top-0 end-0 m-3 fs-6">{% trans "Under Contract" %}</span>
+                                    {% elif listing.availability.name == "Coming Soon" %}
+                                    <span class="badge bg-outline-primary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
+                                    {% elif listing.availability.name == "Price Reduced" %}
+                                    <span class="badge bg-outline-danger position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #dc3545; color: #dc3545 !important;">{% trans "Price Reduced" %}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <!-- Carousel controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#detailCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#detailCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                    <!-- Image previews -->
+                    {% if listing.images.count > 1 %}
+                    <div class="carousel-previews">
+                        {% for image in listing.images.all %}
+                        <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
+                             onclick="goToSlide('detailCarousel', {{ forloop.counter0 }})">
+                            <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% else %}
+                    <!-- Single image -->
                     <div class="position-relative">
                         <img id="mainImage" src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                             class="main-image" alt="{{ listing.title }}">
+                             class="main-image" alt="{{ listing.title }}"
+                             style="cursor: pointer;"
+                             onclick="openFullscreen({% if listing.images.count > 1 %}0{% else %}-1{% endif %})">
                         
                         {% if listing.is_featured %}
                         <span class="badge badge-featured position-absolute top-0 start-0 m-3 fs-6">
@@ -159,16 +225,6 @@
                         {% elif listing.availability.name == "Price Reduced" %}
                         <span class="badge bg-outline-danger position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #dc3545; color: #dc3545 !important;">{% trans "Price Reduced" %}</span>
                         {% endif %}
-                    </div>
-                    
-                    {% if listing.images.count > 1 %}
-                    <div class="gallery-thumbnails">
-                        {% for image in listing.images.all %}
-                        <img src="{{ image.image_file.url }}" 
-                             class="thumbnail {% if forloop.first %}active{% endif %}" 
-                             alt="{{ image.caption|default:listing.title }}"
-                             onclick="changeMainImage('{{ image.image_file.url }}', this)">
-                        {% endfor %}
                     </div>
                     {% endif %}
                 </div>
@@ -630,19 +686,217 @@
         </div>
     </div>
 </div>
+
+<!-- Fullscreen Gallery -->
+<div id="fullscreenGallery" class="fullscreen-gallery">
+    <div class="fullscreen-gallery-inner">
+        <img id="fullscreenImage" class="fullscreen-image" src="" alt="">
+        
+        <!-- Navigation controls -->
+        <div class="fullscreen-controls">
+            <button class="fullscreen-btn" onclick="prevFullscreenImage()">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="fullscreen-btn" onclick="nextFullscreenImage()">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+        
+        <!-- Close button -->
+        <button class="fullscreen-close" onclick="closeFullscreen()">
+            <i class="bi bi-x"></i>
+        </button>
+        
+        <!-- Image previews -->
+        {% if listing.images.count > 1 %}
+        <div class="fullscreen-previews">
+            {% for image in listing.images.all %}
+            <div class="fullscreen-preview {% if forloop.first %}active{% endif %}" 
+                 onclick="goToFullscreenImage({{ forloop.counter0 }})">
+                <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-// Image gallery
+// Image gallery - only needed for single images
 function changeMainImage(imageSrc, thumbnail) {
-    document.getElementById('mainImage').src = imageSrc;
-    
-    // Update active thumbnail
-    document.querySelectorAll('.thumbnail').forEach(thumb => {
-        thumb.classList.remove('active');
+    const mainImage = document.getElementById('mainImage');
+    if (mainImage) {
+        mainImage.src = imageSrc;
+        
+        // Update active thumbnail
+        document.querySelectorAll('.thumbnail').forEach(thumb => {
+            thumb.classList.remove('active');
+        });
+        thumbnail.classList.add('active');
+    }
+}
+
+// Initialize carousel if it exists
+document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.getElementById('detailCarousel');
+    if (carousel) {
+        // Bootstrap carousel will auto-initialize
+        console.log('Carousel initialized');
+        
+        // Add click handler to carousel images for fullscreen
+        carousel.addEventListener('click', function(e) {
+            if (e.target.classList.contains('carousel-item') || e.target.tagName === 'IMG') {
+                const activeItem = carousel.querySelector('.carousel-item.active');
+                const imageIndex = Array.from(carousel.querySelectorAll('.carousel-item')).indexOf(activeItem);
+                openFullscreen(imageIndex);
+            }
+        });
+    }
+});
+
+// Fullscreen gallery functionality
+let currentImageIndex = 0;
+let galleryImages = [];
+
+function openFullscreen(index = 0) {
+    // Collect all images
+    galleryImages = [];
+    {% for image in listing.images.all %}
+    galleryImages.push({
+        url: '{{ image.image_file.url }}',
+        caption: '{{ image.caption|default:listing.title|escapejs }}'
     });
-    thumbnail.classList.add('active');
+    {% endfor %}
+    
+    if (galleryImages.length === 0) return;
+    
+    currentImageIndex = index >= 0 ? index : 0;
+    
+    const gallery = document.getElementById('fullscreenGallery');
+    const fullscreenImage = document.getElementById('fullscreenImage');
+    
+    if (gallery && fullscreenImage) {
+        // Show gallery
+        gallery.style.display = 'flex';
+        setTimeout(() => gallery.classList.add('active'), 10);
+        
+        // Update image
+        updateFullscreenImage();
+        
+        // Prevent body scroll
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeFullscreen() {
+    const gallery = document.getElementById('fullscreenGallery');
+    if (gallery) {
+        gallery.classList.remove('active');
+        setTimeout(() => {
+            gallery.style.display = 'none';
+            document.body.style.overflow = '';
+        }, 300);
+    }
+}
+
+function nextFullscreenImage() {
+    if (galleryImages.length === 0) return;
+    currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+    updateFullscreenImage();
+}
+
+function prevFullscreenImage() {
+    if (galleryImages.length === 0) return;
+    currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+    updateFullscreenImage();
+}
+
+function updateFullscreenImage() {
+    const fullscreenImage = document.getElementById('fullscreenImage');
+    const previews = document.querySelectorAll('.fullscreen-preview');
+    
+    if (fullscreenImage && galleryImages[currentImageIndex]) {
+        fullscreenImage.src = galleryImages[currentImageIndex].url;
+        fullscreenImage.alt = galleryImages[currentImageIndex].caption;
+        
+        // Update active preview
+        previews.forEach((preview, index) => {
+            preview.classList.toggle('active', index === currentImageIndex);
+        });
+    }
+}
+
+function goToFullscreenImage(index) {
+    currentImageIndex = index;
+    updateFullscreenImage();
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    const gallery = document.getElementById('fullscreenGallery');
+    if (gallery && gallery.classList.contains('active')) {
+        switch(e.key) {
+            case 'Escape':
+                closeFullscreen();
+                break;
+            case 'ArrowLeft':
+                prevFullscreenImage();
+                break;
+            case 'ArrowRight':
+                nextFullscreenImage();
+                break;
+        }
+    }
+});
+
+// Touch/swipe support for fullscreen
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const fullscreenImage = document.getElementById('fullscreenImage');
+    if (fullscreenImage) {
+        fullscreenImage.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        fullscreenImage.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+    }
+});
+
+function handleSwipe() {
+    const swipeThreshold = 50;
+    const diff = touchStartX - touchEndX;
+    
+    if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+            nextFullscreenImage(); // Swipe left, go next
+        } else {
+            prevFullscreenImage(); // Swipe right, go prev
+        }
+    }
+}
+
+// Helper function to go to specific slide
+function goToSlide(carouselId, slideIndex) {
+    const carousel = document.getElementById(carouselId);
+    if (carousel) {
+        const bsCarousel = bootstrap.Carousel.getInstance(carousel);
+        if (bsCarousel) {
+            bsCarousel.to(slideIndex);
+        }
+        
+        // Update preview active states
+        const previews = carousel.parentElement.querySelectorAll('.carousel-preview');
+        previews.forEach((preview, index) => {
+            preview.classList.toggle('active', index === slideIndex);
+        });
+    }
 }
 
 // Toggle favorite

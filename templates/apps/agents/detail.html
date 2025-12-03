@@ -196,10 +196,39 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="property-card">
                         <div class="position-relative">
-                            {% if listing.images.first %}
-                            <img src="{{ listing.images.first.image_file.url }}" class="property-image" alt="{{ listing.title }}">
+                            {% if listing.images.count > 1 %}
+                            <!-- Carousel for multiple images -->
+                            <div id="agentCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    {% for image in listing.images.all %}
+                                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                        <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
+                                            <img src="{{ image.image_file.url }}" 
+                                                 class="d-block w-100 property-image" 
+                                                 alt="{{ image.caption|default:listing.title }}">
+                                        </a>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <!-- Carousel controls -->
+                                <button class="carousel-control-prev" type="button" data-bs-target="#agentCarousel-{{ listing.id }}" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#agentCarousel-{{ listing.id }}" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
                             {% else %}
-                            <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="property-image" alt="{{ listing.title }}">
+                            <!-- Single image -->
+                            {% if listing.images.first %}
+                            <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
+                                <img src="{{ listing.images.first.image_file.url }}" class="property-image" alt="{{ listing.title }}">
+                            </a>
+                            {% else %}
+                            <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
+                                <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="property-image" alt="{{ listing.title }}">
+                            </a>
+                            {% endif %}
                             {% endif %}
                             {% if listing.is_featured %}
                             <span class="badge badge-featured position-absolute top-0 end-0 m-2">
