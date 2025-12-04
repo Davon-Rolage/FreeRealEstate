@@ -3,12 +3,10 @@
 ## Future Plans & Ideas
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
-- [ ] Fix carousel background style (make it fade away, for "next" arrow)
+- [ ] In messaging app, make a socket connection to notify when a new message is sent, and get new messages without refreshing the page
+- [ ] Fix styling on the register page
 - [ ] Finish customizing listing card style (what is included, what not)
-- [ ] Add sorting for table layout
 - [ ] Finish the change avatar functionality (fix updating avatar if I'm not this user)
-- [ ] Add favicon and logo
-- [ ] Register functionality
 - [ ] Forgot password functionality
 - [ ] Reset password functionality
 - [ ] Test deactivate/delete account
@@ -19,6 +17,9 @@
 - [ ] ? On the profile page, finish notification settings
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
+- [x] Register functionality
+- [x] Add favicon and logo
+- [x] Fix carousel background style (make it fade away, for "next" arrow)
 - [x] Add carousel for listing images both on preview and on the detail page
 - [x] Change <pk> in the URL to either slugs for listings, or username for users
 - [x] Unify and join filter and layout forms to follow DRY

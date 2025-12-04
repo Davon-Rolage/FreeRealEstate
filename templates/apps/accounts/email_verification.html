@@ -1,0 +1,16 @@
+{% load i18n %}
+
+{% trans "Hello" %} {{ user.first_name|default:user.email }},
+
+{% trans "Thank you for registering at Real Estate Platform!" %}
+
+{% trans "Please click the link below to verify your email address and activate your account:" %}
+
+http://{{ domain }}{% url 'accounts:activate' uidb64=uid token=token %}
+
+{% trans "This link will expire in 24 hours." %}
+
+{% trans "If you did not create an account, please ignore this email." %}
+
+{% trans "Best regards," %}
+{% trans "The Real Estate Platform Team" %}

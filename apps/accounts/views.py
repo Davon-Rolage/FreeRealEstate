@@ -21,7 +21,7 @@ from django.db import transaction
 from django.db.models import Avg, Sum, Q
 
 from .models import User, UserProfile, Profile
-# from .forms import CustomUserCreationForm, UserUpdateForm, UserProfileUpdateForm
+from .forms import CustomUserCreationForm, UserUpdateForm, UserProfileUpdateForm
 from utils.helpers import send_email_notification
 
 
@@ -74,25 +74,38 @@ class CustomLogoutView(LogoutView):
 class SignUpView(CreateView):
     """User registration view"""
     model = User
-    # form_class = CustomUserCreationForm
+    form_class = CustomUserCreationForm
     template_name = 'apps/accounts/register.html'
     success_url = reverse_lazy('accounts:login')
     
     def form_valid(self, form):
         user = form.save(commit=False)
-        user.is_active = False  # User needs to verify email
+        
+        # In development (DEBUG=True), activate immediately
+        # In production (DEBUG=False), require email verification
+        user.is_active = settings.DEBUG
+        
+        # Set is_agent based on account_type selection
+        account_type = self.request.POST.get('account_type', 'user')
+        user.is_agent = (account_type == 'agent')
         user.save()
         
         # Create user profile
-        UserProfile.objects.create(user=user)
+        Profile.objects.create(user=user)
         
-        # Send verification email
-        self.send_verification_email(user)
+        # Send verification email (in production) or skip (in development)
+        if not settings.DEBUG:
+            self.send_verification_email(user)
+            messages.success(
+                self.request, 
+                'Registration successful! Please check your email to verify your account.'
+            )
+        else:
+            messages.success(
+                self.request, 
+                'Registration successful! You can now log in.'
+            )
         
-        messages.success(
-            self.request, 
-            'Registration successful! Please check your email to verify your account.'
-        )
         return super().form_valid(form)
     
     def send_verification_email(self, user):

@@ -115,39 +115,39 @@
                                     {% endif %}
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="password" class="form-label">{% trans "Password" %}</label>
+                                    <label for="password1" class="form-label">{% trans "Password" %}</label>
                                     <div class="input-group">
                                         <span class="input-group-text">
                                             <i class="bi bi-lock"></i>
                                         </span>
-                                        <input type="password" class="form-control" id="password" name="password" required>
-                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password')">
-                                            <i class="bi bi-eye" id="passwordIcon"></i>
+                                        <input type="password" class="form-control" id="password1" name="password1" required>
+                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password1')">
+                                            <i class="bi bi-eye" id="password1Icon"></i>
                                         </button>
                                     </div>
                                     <div class="form-text">{% trans "Minimum 8 characters" %}</div>
-                                    {% if form.password.errors %}
+                                    {% if form.password1.errors %}
                                         <div class="text-danger small mt-1">
-                                            {% for error in form.password.errors %}
+                                            {% for error in form.password1.errors %}
                                                 {{ error }}
                                             {% endfor %}
                                         </div>
                                     {% endif %}
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="confirm_password" class="form-label">{% trans "Confirm Password" %}</label>
+                                    <label for="password2" class="form-label">{% trans "Confirm Password" %}</label>
                                     <div class="input-group">
                                         <span class="input-group-text">
                                             <i class="bi bi-lock-fill"></i>
                                         </span>
-                                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
-                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('confirm_password')">
-                                            <i class="bi bi-eye" id="confirmPasswordIcon"></i>
+                                        <input type="password" class="form-control" id="password2" name="password2" required>
+                                        <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password2')">
+                                            <i class="bi bi-eye" id="password2Icon"></i>
                                         </button>
                                     </div>
-                                    {% if form.confirm_password.errors %}
+                                    {% if form.password2.errors %}
                                         <div class="text-danger small mt-1">
-                                            {% for error in form.confirm_password.errors %}
+                                            {% for error in form.password2.errors %}
                                                 {{ error }}
                                             {% endfor %}
                                         </div>
@@ -328,7 +328,7 @@ function togglePassword(fieldId) {
 }
 
 // Password strength checker
-document.getElementById('password').addEventListener('input', function() {
+document.getElementById('password1').addEventListener('input', function() {
     const password = this.value;
     const strength = checkPasswordStrength(password);
     updatePasswordStrength(strength);
@@ -362,13 +362,13 @@ function updatePasswordStrength(strength) {
         indicator.className = `form-text text-${strengthColor[strength]}`;
         indicator.textContent = `Password strength: ${strengthText[strength]}`;
         
-        document.getElementById('password').parentNode.appendChild(indicator);
+        document.getElementById('password1').parentNode.appendChild(indicator);
     }
 }
 
 // Real-time password confirmation
-document.getElementById('confirm_password').addEventListener('input', function() {
-    const password = document.getElementById('password').value;
+document.getElementById('password2').addEventListener('input', function() {
+    const password = document.getElementById('password1').value;
     const confirmPassword = this.value;
     
     // Remove existing validation message
@@ -416,8 +416,8 @@ document.getElementById('email').addEventListener('blur', function() {
 
 // Form validation
 document.getElementById('registrationForm').addEventListener('submit', function(e) {
-    const password = document.getElementById('password').value;
-    const confirmPassword = document.getElementById('confirm_password').value;
+    const password = document.getElementById('password1').value;
+    const confirmPassword = document.getElementById('password2').value;
     const termsAccepted = document.getElementById('terms_accepted').checked;
     
     if (password !== confirmPassword) {
@@ -465,6 +465,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('first_name').focus();
 });
 </script>
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/forms.css' %}">
