@@ -1,0 +1,212 @@
+import json
+from channels.generic.websocket import AsyncWebsocketConsumer
+from channels.db import database_sync_to_async
+from django.utils import timezone
+
+
+class ChatConsumer(AsyncWebsocketConsumer):
+    """WebSocket consumer for real-time messaging"""
+    
+    async def connect(self):
+        self.user = self.scope['user']
+        
+        if not self.user.is_authenticated:
+            await self.close()
+            return
+        
+        self.thread_id = self.scope['url_route']['kwargs']['thread_id']
+        self.room_group_name = f'chat_{self.thread_id}'
+        
+        # Verify user has access to this thread
+        has_access = await self.check_thread_access()
+        if not has_access:
+            await self.close()
+            return
+        
+        # Join room group
+        await self.channel_layer.group_add(
+            self.room_group_name,
+            self.channel_name
+        )
+        
+        await self.accept()
+    
+    async def disconnect(self, close_code):
+        # Leave room group
+        if hasattr(self, 'room_group_name'):
+            await self.channel_layer.group_discard(
+                self.room_group_name,
+                self.channel_name
+            )
+    
+    async def receive(self, text_data):
+        """Receive message from WebSocket"""
+        try:
+            data = json.loads(text_data)
+            message_type = data.get('type', 'chat_message')
+            
+            if message_type == 'chat_message':
+                content = data.get('content', '').strip()
+                if content:
+                    # Save message to database
+                    message_data = await self.save_message(content)
+                    
+                    # Send message to room group
+                    await self.channel_layer.group_send(
+                        self.room_group_name,
+                        {
+                            'type': 'chat_message',
+                            'message': message_data
+                        }
+                    )
+                    
+                    # Send notification to recipient's notification channel
+                    recipient_id = message_data.get('recipient_id')
+                    if recipient_id and recipient_id != self.user.id:
+                        await self.channel_layer.group_send(
+                            f'user_{recipient_id}_notifications',
+                            {
+                                'type': 'new_message_notification',
+                                'thread_id': message_data['thread_id'],
+                                'message': {
+                                    'id': message_data['id'],
+                                    'content': message_data['content'],
+                                    'created_at': message_data['created_at'],
+                                },
+                                'sender': {
+                                    'id': self.user.id,
+                                    'username': self.user.username,
+                                    'avatar': message_data.get('sender_avatar'),
+                                }
+                            }
+                        )
+            
+            elif message_type == 'typing':
+                # Broadcast typing indicator
+                await self.channel_layer.group_send(
+                    self.room_group_name,
+                    {
+                        'type': 'typing_indicator',
+                        'user_id': self.user.id,
+                        'username': self.user.username,
+                        'is_typing': data.get('is_typing', False)
+                    }
+                )
+            
+            elif message_type == 'mark_read':
+                await self.mark_messages_read()
+                
+        except json.JSONDecodeError:
+            pass
+    
+    async def chat_message(self, event):
+        """Send message to WebSocket"""
+        message = event['message']
+        
+        await self.send(text_data=json.dumps({
+            'type': 'chat_message',
+            'message': message
+        }))
+    
+    async def typing_indicator(self, event):
+        """Send typing indicator to WebSocket"""
+        # Don't send typing indicator to the user who is typing
+        if event['user_id'] != self.user.id:
+            await self.send(text_data=json.dumps({
+                'type': 'typing',
+                'username': event['username'],
+                'is_typing': event['is_typing']
+            }))
+    
+    @database_sync_to_async
+    def check_thread_access(self):
+        """Check if user has access to this thread"""
+        from .models import Thread
+        try:
+            thread = Thread.objects.get(id=self.thread_id, is_active=True)
+            return thread.sender == self.user or thread.recipient == self.user
+        except Thread.DoesNotExist:
+            return False
+    
+    @database_sync_to_async
+    def save_message(self, content):
+        """Save message to database and return message data"""
+        from .models import Thread, Message
+        
+        thread = Thread.objects.get(id=self.thread_id)
+        message = Message.objects.create(
+            thread=thread,
+            sender=self.user,
+            content=content
+        )
+        
+        # Get avatar URL
+        avatar_url = None
+        try:
+            if hasattr(self.user, 'profile') and self.user.profile.profile_picture:
+                avatar_url = self.user.profile.profile_picture.url
+        except:
+            pass
+        
+        # Determine recipient
+        recipient = thread.recipient if thread.sender == self.user else thread.sender
+        
+        return {
+            'id': message.id,
+            'content': message.content,
+            'sender_id': self.user.id,
+            'sender_username': self.user.username,
+            'sender_avatar': avatar_url,
+            'recipient_id': recipient.id,
+            'thread_id': thread.id,
+            'created_at': message.created_at.strftime('%H:%M'),
+            'created_at_full': message.created_at.isoformat(),
+            'is_read': False
+        }
+    
+    @database_sync_to_async
+    def mark_messages_read(self):
+        """Mark all messages in thread as read for current user"""
+        from .models import Thread
+        try:
+            thread = Thread.objects.get(id=self.thread_id)
+            thread.mark_as_read(self.user)
+        except Thread.DoesNotExist:
+            pass
+
+
+class UserNotificationConsumer(AsyncWebsocketConsumer):
+    """WebSocket consumer for user-level notifications (new messages in any thread)"""
+    
+    async def connect(self):
+        self.user = self.scope['user']
+        
+        if not self.user.is_authenticated:
+            await self.close()
+            return
+        
+        self.room_group_name = f'user_{self.user.id}_notifications'
+        
+        # Join user's notification group
+        await self.channel_layer.group_add(
+            self.room_group_name,
+            self.channel_name
+        )
+        
+        await self.accept()
+    
+    async def disconnect(self, close_code):
+        if hasattr(self, 'room_group_name'):
+            await self.channel_layer.group_discard(
+                self.room_group_name,
+                self.channel_name
+            )
+    
+    async def new_message_notification(self, event):
+        """Send new message notification to WebSocket"""
+        await self.send(text_data=json.dumps({
+            'type': 'new_message',
+            'thread_id': event['thread_id'],
+            'message': event['message'],
+            'sender': event['sender']
+        }))

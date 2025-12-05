@@ -84,17 +84,6 @@
         box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
     }
     
-    .review-card {
-        background: #f8f9fa;
-        padding: 1.5rem;
-        border-radius: 0.375rem;
-        margin-bottom: 1rem;
-    }
-    
-    .rating-stars {
-        color: #ffc107;
-    }
-    
     .map-container {
         height: 400px;
         border-radius: 0.375rem;
@@ -378,90 +367,13 @@
                             <div class="col-md-6 col-lg-4 mb-3">
                                 <div class="d-flex align-items-center">
                                     <i class="bi bi-eye text-info me-2"></i>
-                                    <span>{{ listing.view_count }} {% trans "Views" %}</span>
+                                    <span>{{ listing.view_count }} {% trans "View" %}{{ listing.view_count|pluralize }}</span>
                                 </div>
                             </div>
                         </div>
                         {% endif %}
                     </div>
                     
-                    <!-- Reviews -->
-                    <div class="mb-5">
-                        <h3 class="mb-3">{% trans "Reviews & Ratings" %}</h3>
-                        
-                        {% if reviews %}
-                        <div class="review-summary mb-4 p-3 bg-light rounded">
-                            <div class="row align-items-center">
-                                <div class="col-md-4 text-center">
-                                    <div class="display-4 fw-bold text-primary">{{ average_rating|floatformat:1 }}</div>
-                                    <div class="rating-stars mb-2">
-                                        {% for i in "12345" %}
-                                            {% if forloop.counter <= average_rating %}
-                                                <i class="bi bi-star-fill"></i>
-                                            {% else %}
-                                                <i class="bi bi-star"></i>
-                                            {% endif %}
-                                        {% endfor %}
-                                    </div>
-                                    <small class="text-muted">{{ reviews.count }} Review{{ reviews.count|pluralize }}</small>
-                                </div>
-                                <div class="col-md-8">
-                                    {% if user.is_authenticated %}
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
-                                        <i class="bi bi-star"></i> {% trans "Write a Review" %}
-                                    </button>
-                                    {% else %}
-                                    <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-primary">
-                                        <i class="bi bi-star"></i> {% trans "Login to Review" %}
-                                    </a>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="reviews-list">
-                            {% for review in reviews %}
-                            <div class="review-card">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <div>
-                                        <h6 class="mb-1">{{ review.title }}</h6>
-                                        <div class="rating-stars small">
-                                            {% for i in "12345" %}
-                                                {% if forloop.counter <= review.rating %}
-                                                    <i class="bi bi-star-fill"></i>
-                                                {% else %}
-                                                    <i class="bi bi-star"></i>
-                                                {% endif %}
-                                            {% endfor %}
-                                        </div>
-                                    </div>
-                                    <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
-                                </div>
-                                <p class="mb-0">{{ review.comment }}</p>
-                                <footer class="mt-2">
-                                    <small class="text-muted">by {{ review.user.username }}</small>
-                                </footer>
-                            </div>
-                            {% endfor %}
-                        </div>
-                        
-                        {% else %}
-                        <div class="text-center py-4 bg-light rounded">
-                            <i class="bi bi-star display-4 text-muted"></i>
-                            <h5 class="mt-3">{% trans "No Reviews Yet" %}</h5>
-                            <p class="text-muted">{% trans "Be the first to review this property!" %}</p>
-                            {% if user.is_authenticated %}
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
-                                <i class="bi bi-star"></i> {% trans "Write a Review" %}
-                            </button>
-                            {% else %}
-                            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-primary">
-                                <i class="bi bi-star"></i> {% trans "Login to Review" %}
-                            </a>
-                            {% endif %}
-                        </div>
-                        {% endif %}
-                    </div>
                 </div>
             </div>
             
@@ -612,47 +524,6 @@
         </div>
     </div>
 </section>
-
-<!-- Review Modal -->
-<div class="modal fade" id="reviewModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Write a Review</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <form method="POST" action="{% url 'reviews:property_review' listing.id %}">
-                {% csrf_token %}
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Rating</label>
-                        <div class="btn-group" role="group">
-                            {% for i in "12345" %}
-                            <input type="radio" class="btn-check" name="rating" id="rating{{ i }}" value="{{ i }}" required>
-                            <label class="btn btn-outline-warning" for="rating{{ i }}">
-                                <i class="bi bi-star"></i>
-                            </label>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Title</label>
-                        <input type="text" class="form-control" name="title" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Your Review</label>
-                        <textarea class="form-control" name="comment" rows="4" required></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Submit Review</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
 
 <!-- Personal Notes Modal -->
 <div class="modal fade" id="notesModal" tabindex="-1">
@@ -1036,24 +907,8 @@ function getCookie(name) {
     return cookieValue;
 }
 
-// Initialize rating buttons and contact modal
+// Initialize contact modal
 document.addEventListener('DOMContentLoaded', function() {
-    const ratingButtons = document.querySelectorAll('input[name="rating"]');
-    ratingButtons.forEach(button => {
-        button.addEventListener('change', function() {
-            ratingButtons.forEach(btn => {
-                const label = btn.nextElementSibling;
-                if (parseInt(btn.value) <= parseInt(this.value)) {
-                    label.classList.remove('btn-outline-warning');
-                    label.classList.add('btn-warning');
-                } else {
-                    label.classList.remove('btn-warning');
-                    label.classList.add('btn-outline-warning');
-                }
-            });
-        });
-    });
-
     // Auto-populate contact modal
     const contactModal = document.getElementById('contactModal');
     if (contactModal) {

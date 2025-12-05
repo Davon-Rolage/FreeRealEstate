@@ -9,7 +9,7 @@ from apps.search.admin import SavedSearchAdmin, SearchHistoryAdmin
 from apps.favorites.admin import FavoriteAdmin
 from apps.messaging.admin import ThreadAdmin, MessageAdmin, MessageAttachmentAdmin
 from apps.notifications.admin import NotificationAdmin, EmailNotificationAdmin
-from apps.reviews.admin import PropertyReviewAdmin, AgentReviewAdmin
+from apps.reviews.admin import AgentReviewAdmin
 
 # Import all models
 from apps.core.models import PropertyType, Availability, Listing, Image, PropertyFeature
@@ -19,7 +19,7 @@ from apps.search.models import SavedSearch, SearchHistory
 from apps.favorites.models import Favorite
 from apps.messaging.models import Thread, Message, MessageAttachment
 from apps.notifications.models import Notification, EmailNotification
-from apps.reviews.models import PropertyReview, AgentReview
+from apps.reviews.models import AgentReview
 
 # Register all models with the custom admin site
 admin_site.register(PropertyType, PropertyTypeAdmin)
@@ -46,5 +46,4 @@ admin_site.register(MessageAttachment, MessageAttachmentAdmin)
 admin_site.register(Notification, NotificationAdmin)
 admin_site.register(EmailNotification, EmailNotificationAdmin)
 
-admin_site.register(PropertyReview, PropertyReviewAdmin)
 admin_site.register(AgentReview, AgentReviewAdmin)

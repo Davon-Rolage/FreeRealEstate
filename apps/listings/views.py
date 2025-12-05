@@ -14,7 +14,6 @@ from django.views.decorators.csrf import csrf_exempt
 import json
 
 from apps.core.models import Listing, PropertyType, Availability, Image, PropertyFeature
-from apps.reviews.models import PropertyReview
 from apps.listings.forms import ListingForm
 from utils.mixins import AgentRequiredMixin, OwnerRequiredMixin, AjaxFormMixin
 from utils.helpers import get_client_ip, create_thumbnail
@@ -48,7 +47,6 @@ class IndexView(ListView):
             context.update({
                 'total_listings': Listing.objects.filter(is_active=True).count(),
                 'total_agents': Listing.objects.filter(is_active=True).values('user').distinct().count(),
-                'total_reviews': PropertyReview.objects.count(),
                 'total_cities': Listing.objects.filter(is_active=True).values('city').distinct().count(),
                 'property_types': PropertyType.objects.all(),
             })
@@ -56,7 +54,6 @@ class IndexView(ListView):
             context.update({
                 'total_listings': Listing.objects.filter(is_active=True, is_public=True).count(),
                 'total_agents': Listing.objects.filter(is_active=True, is_public=True).values('user').distinct().count(),
-                'total_reviews': PropertyReview.objects.count(),
                 'total_cities': Listing.objects.filter(is_active=True, is_public=True).values('city').distinct().count(),
                 'property_types': PropertyType.objects.all(),
             })
@@ -224,7 +221,7 @@ class ListingDetailView(DetailView):
         return Listing.objects.filter(is_active=True).select_related(
             'user', 'user__agent_profile', 'user__agent_profile__agency',
             'property_type', 'availability'
-        ).prefetch_related('images', 'reviews', 'propertyfeature_set')
+        ).prefetch_related('images', 'propertyfeature_set')
     
     def dispatch(self, request, *args, **kwargs):
         """Check access permissions for hidden listings"""
@@ -245,17 +242,12 @@ class ListingDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         listing = self.get_object()
         
-        # Increment view count
-        listing.view_count += 1
-        listing.save(update_fields=['view_count'])
-        
-        # Get reviews
-        reviews = listing.reviews.all()
-        context['reviews'] = reviews.order_by('-created_at')
-        
-        # Calculate average rating
-        avg_rating = reviews.aggregate(avg_rating=Avg('rating'))['avg_rating']
-        context['average_rating'] = avg_rating or 0
+        # Track unique views using session
+        session_key = f'viewed_listing_{listing.id}'
+        if not self.request.session.get(session_key):
+            listing.view_count += 1
+            listing.save(update_fields=['view_count'])
+            self.request.session[session_key] = True
         
         # Check if user has favorited this listing and get notes
         if self.request.user.is_authenticated:

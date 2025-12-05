@@ -27,6 +27,7 @@ class AgentListView(ListView):
     def get_queryset(self):
         queryset = AgentProfile.objects.filter(
             user__is_active=True,
+            user__is_superuser=False,
             is_verified=True
         ).select_related('user', 'agency').prefetch_related('user__listings')
         

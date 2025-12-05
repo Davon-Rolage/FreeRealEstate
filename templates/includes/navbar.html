@@ -105,11 +105,9 @@
                             <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">{% trans "Profile" %}</a></li>
                             <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a></li>
                             <li><a class="dropdown-item" href="{% url 'favorites:list' %}">{% trans "Favorites" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'messaging:inbox' %}">
+                            <li><a class="dropdown-item" href="{% url 'messaging:inbox' %}" id="navbarMessagesLink">
     {% trans "Messages" %}
-    {% if unread_messages_count > 0 %}
-        <span class="badge bg-danger ms-2">{{ unread_messages_count }}</span>
-    {% endif %}
+    <span class="badge bg-danger ms-2" id="navbarMessagesBadge" {% if not unread_messages_count or unread_messages_count == 0 %}style="display: none;"{% endif %}>{{ unread_messages_count|default:0 }}</span>
 </a></li>
                             {% if user.is_agent %}
                                 <li><hr class="dropdown-divider"></li>

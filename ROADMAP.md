@@ -3,17 +3,17 @@
 ## Future Plans & Ideas
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
-- [ ] Superuser is shown in the list of agents, not show them
-- [ ] Fix the property review functionality
-- [ ] In the property details page, fix the "No. views" stats to only show the number of unique visitors who viewed this property
-- [ ] In messaging app, make a socket connection to notify when a new message is sent, and get new messages without refreshing the page
-- [x] Finish customizing listing card style (what is included, what not)
 - [ ] Add tests
-- [ ] Style Index page
 - [ ] Finish internationalization
 - [ ] ? On the favorites page, add "Share list" functionality
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
+- [x] In messaging app, make a socket connection to notify when a new message is sent, and get new messages without refreshing the page
+- [x] Style Index page
+- [x] Superuser is shown in the list of agents, not show them
+- [x] Remove the property reviews functionality
+- [x] In the property details page, fix the "No. views" stats to only show the number of unique visitors who viewed this property
+- [x] Finish customizing listing card style (what is included, what not)
 - [x] Finish the change avatar functionality (fix updating avatar if I'm not this user)
 - [x] Test deactivate/delete account
 - [x] Forgot password functionality

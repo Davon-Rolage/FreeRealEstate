@@ -66,6 +66,13 @@
     <div id="messagesEnd"></div>
 </div>
 
+<!-- Typing Indicator Container - Fixed height to prevent layout shift -->
+<div class="typing-indicator-container" style="height: 30px; padding: 0 20px; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+    <div class="typing-indicator" id="typingIndicator" style="display: none; color: #6c757d; font-size: 13px; font-style: italic; line-height: 30px;">
+        <span id="typingUser"></span> {% trans "is typing..." %}
+    </div>
+</div>
+
 <!-- Message Input -->
 <div class="message-input-container">
     <form id="messageForm" class="message-input-form" method="post">

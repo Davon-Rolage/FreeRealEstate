@@ -45,7 +45,7 @@ body {
 }
 
 .messages-app {
-    height: 100%;
+    flex: 1;
     display: flex;
     flex-direction: column;
     background: #f8f9fa;
@@ -66,6 +66,8 @@ body {
 /* Conversations Sidebar */
 .conversations-sidebar {
     width: 380px;
+    min-width: 380px;
+    flex-shrink: 0;
     background: white;
     border-right: 1px solid #e9ecef;
     display: flex;
@@ -382,6 +384,9 @@ body {
     padding: 12px 18px;
     border-radius: 20px;
     word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transition: transform 0.2s ease;
 }
@@ -764,6 +769,8 @@ body {
 <script>
 let currentThreadId = null;
 let messagesEnd = null;
+let chatSocket = null;
+let typingTimeout = null;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', function() {
@@ -777,6 +784,100 @@ document.addEventListener('DOMContentLoaded', function() {
     // Setup search functionality
     setupSearch();
 });
+
+// WebSocket connection management
+function connectWebSocket(threadId) {
+    // Close existing connection if any
+    if (chatSocket) {
+        chatSocket.close();
+    }
+    
+    const wsScheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    const wsUrl = `${wsScheme}://${window.location.host}/ws/chat/${threadId}/`;
+    
+    chatSocket = new WebSocket(wsUrl);
+    
+    chatSocket.onopen = function(e) {
+        console.log('WebSocket connected');
+    };
+    
+    chatSocket.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        
+        if (data.type === 'chat_message') {
+            const message = data.message;
+            const isSent = message.sender_id === {{ request.user.id }};
+            
+            // Add message to chat
+            addMessageToChat({
+                message_id: message.id,
+                content: message.content,
+                sender: message.sender_username,
+                created_at: message.created_at
+            }, isSent);
+            
+            // Scroll to bottom
+            scrollToBottom();
+            
+            // If message is from someone else, mark as read
+            if (!isSent) {
+                // Update conversation list
+                updateConversationInList(currentThreadId, message.content, message.sender_username + ': ' + message.content);
+                
+                // Mark as read since we're viewing the conversation
+                if (chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+                    chatSocket.send(JSON.stringify({
+                        'type': 'mark_read'
+                    }));
+                }
+            }
+        } else if (data.type === 'typing') {
+            showTypingIndicator(data.username, data.is_typing);
+        }
+    };
+    
+    chatSocket.onclose = function(e) {
+        console.log('WebSocket closed');
+        // Attempt to reconnect after 3 seconds if we still have the same thread open
+        setTimeout(function() {
+            if (currentThreadId === threadId) {
+                console.log('Attempting to reconnect...');
+                connectWebSocket(threadId);
+            }
+        }, 3000);
+    };
+    
+    chatSocket.onerror = function(e) {
+        console.error('WebSocket error:', e);
+    };
+}
+
+// Show typing indicator
+function showTypingIndicator(username, isTyping) {
+    const typingIndicator = document.getElementById('typingIndicator');
+    const typingUser = document.getElementById('typingUser');
+    
+    if (typingIndicator) {
+        if (isTyping) {
+            if (typingUser) {
+                typingUser.textContent = username;
+            }
+            typingIndicator.style.display = 'block';
+        } else {
+            typingIndicator.style.display = 'none';
+        }
+    }
+}
+
+// Send typing indicator
+function sendTypingIndicator(isTyping) {
+    if (chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+        chatSocket.send(JSON.stringify({
+            'type': 'typing',
+            'is_typing': isTyping
+        }));
+    }
+}
 
 // Setup search functionality
 function setupSearch() {
@@ -832,6 +933,7 @@ function loadConversation(threadId) {
     .then(html => {
         chatArea.innerHTML = html;
         currentThreadId = threadId;
+        window.currentThreadId = threadId;  // Expose globally for notification system
         
         // Initialize chat functionality
         initializeChat();
@@ -850,6 +952,9 @@ function loadConversation(threadId) {
         if (messagesArea && messagesArea.children.length > 0) {
             scrollToBottom();
         }
+        
+        // Connect WebSocket for real-time updates
+        connectWebSocket(threadId);
     })
     .catch(error => {
         console.error('Error loading conversation:', error);
@@ -869,6 +974,12 @@ function initializeChat() {
     const messageInput = document.getElementById('messageInput');
     const sendButton = document.getElementById('sendButton');
     
+    // Hide typing indicator when loading new conversation
+    const typingIndicator = document.getElementById('typingIndicator');
+    if (typingIndicator) {
+        typingIndicator.style.display = 'none';
+    }
+    
     if (messageForm) {
         messageForm.addEventListener('submit', sendMessage);
         
@@ -876,6 +987,19 @@ function initializeChat() {
             messageInput.addEventListener('input', function() {
                 sendButton.disabled = !this.value.trim();
                 autoResize(this);
+                
+                // Send typing indicator
+                sendTypingIndicator(true);
+                
+                // Clear previous timeout
+                if (typingTimeout) {
+                    clearTimeout(typingTimeout);
+                }
+                
+                // Stop typing indicator after 2 seconds of no input
+                typingTimeout = setTimeout(function() {
+                    sendTypingIndicator(false);
+                }, 2000);
             });
             
             messageInput.addEventListener('keydown', function(e) {
@@ -901,54 +1025,78 @@ function sendMessage(e) {
     
     if (!content || !currentThreadId) return;
     
+    // Stop typing indicator
+    sendTypingIndicator(false);
+    if (typingTimeout) {
+        clearTimeout(typingTimeout);
+    }
+    
     // Disable send button
     sendButton.disabled = true;
     sendButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
     
-    // Create FormData manually
-    const formData = new FormData();
-    formData.append('content', content);
-    formData.append('csrfmiddlewaretoken', getCookie('csrftoken'));
-    
-    fetch(`/messages/send/${currentThreadId}/`, {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.json();
-    })
-    .then(data => {
-        if (data.success) {
-            // Add message to chat
-            addMessageToChat(data, true);
-            
-            // Update conversation list with new message
-            updateConversationInList(currentThreadId, data.content, 'You: ' + data.content);
-            
-            // Clear input
-            messageInput.value = '';
-            messageInput.style.height = 'auto';
-            sendButton.disabled = true;
-            
-            // Scroll to bottom
-            scrollToBottom();
-        } else {
-            throw new Error(data.error || 'Failed to send message');
-        }
-    })
-    .catch(error => {
-        console.error('Error sending message:', error);
-        alert('{% trans "Failed to send message. Please try again." %}');
-    })
-    .finally(() => {
+    // Try WebSocket first, fallback to HTTP
+    if (chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+        // Send via WebSocket
+        chatSocket.send(JSON.stringify({
+            'type': 'chat_message',
+            'content': content
+        }));
+        
+        // Clear input immediately (message will appear via WebSocket callback)
+        messageInput.value = '';
+        messageInput.style.height = 'auto';
+        sendButton.disabled = true;
         sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
-    });
+        
+        // Update conversation list
+        updateConversationInList(currentThreadId, content, 'You: ' + content);
+    } else {
+        // Fallback to HTTP POST
+        const formData = new FormData();
+        formData.append('content', content);
+        formData.append('csrfmiddlewaretoken', getCookie('csrftoken'));
+        
+        fetch(`/messages/send/${currentThreadId}/`, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // Add message to chat
+                addMessageToChat(data, true);
+                
+                // Update conversation list with new message
+                updateConversationInList(currentThreadId, data.content, 'You: ' + data.content);
+                
+                // Clear input
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+                sendButton.disabled = true;
+                
+                // Scroll to bottom
+                scrollToBottom();
+            } else {
+                throw new Error(data.error || 'Failed to send message');
+            }
+        })
+        .catch(error => {
+            console.error('Error sending message:', error);
+            alert('{% trans "Failed to send message. Please try again." %}');
+        })
+        .finally(() => {
+            sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
+        });
+    }
 }
 
 // Add message to chat
@@ -986,10 +1134,11 @@ function addMessageToChat(messageData, isSent) {
         </div>
     `;
     
+    // Always append to the end of messages area
     messagesArea.appendChild(messageDiv);
     
-    // Scroll to bottom after a short delay
-    setTimeout(scrollToBottom, 100);
+    // Scroll to bottom immediately
+    scrollToBottom();
 }
 
 // Update conversation in list
@@ -1068,5 +1217,62 @@ function getCookie(name) {
     }
     return cookieValue;
 }
+
+// Update conversation from notification (called from base.html notification system)
+function updateConversationFromNotification(data) {
+    const threadId = data.thread_id;
+    const conversationItem = document.querySelector(`[data-thread-id="${threadId}"]`);
+    const isViewingThisThread = currentThreadId && currentThreadId == threadId;
+    
+    if (conversationItem) {
+        // Update the message preview
+        const messageElement = conversationItem.querySelector('.conversation-message');
+        const timeElement = conversationItem.querySelector('.conversation-time');
+        
+        if (messageElement) {
+            const preview = data.message.content.substring(0, 50) + (data.message.content.length > 50 ? '...' : '');
+            messageElement.textContent = preview;
+        }
+        
+        if (timeElement) {
+            timeElement.textContent = '{% trans "Just now" %}';
+        }
+        
+        // Only update unread badge if not currently viewing this thread
+        if (!isViewingThisThread) {
+            let badge = conversationItem.querySelector('.unread-badge');
+            if (badge) {
+                const currentCount = parseInt(badge.textContent) || 0;
+                badge.textContent = currentCount + 1;
+            } else {
+                badge = document.createElement('div');
+                badge.className = 'unread-badge';
+                badge.textContent = '1';
+                conversationItem.appendChild(badge);
+            }
+        }
+        
+        // Move conversation to top
+        const conversationsList = document.getElementById('conversationsList');
+        if (conversationsList && conversationItem.parentNode === conversationsList) {
+            conversationsList.insertBefore(conversationItem, conversationsList.firstChild);
+        }
+        
+        // Add highlight effect if not viewing this thread
+        if (!isViewingThisThread) {
+            conversationItem.style.backgroundColor = '#e8f4ff';
+            setTimeout(() => {
+                conversationItem.style.backgroundColor = '';
+            }, 2000);
+        }
+    } else {
+        // Conversation not in list, reload the page to get new conversation
+        // Or we could dynamically create the conversation item
+        location.reload();
+    }
+}
+
+// Expose the function globally
+window.updateConversationFromNotification = updateConversationFromNotification;
 </script>
 {% endblock %}

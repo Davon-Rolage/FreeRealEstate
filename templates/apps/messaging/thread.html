@@ -81,6 +81,9 @@
     border-radius: 18px;
     position: relative;
     word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
 }
 
 .message.received .message-bubble {
@@ -221,12 +224,18 @@
     z-index: 0;
 }
 
+.typing-indicator-container {
+    height: 30px;
+    padding: 0 20px;
+    background: #f8f9fa;
+}
+
 .typing-indicator {
     display: none;
-    padding: 8px 0;
     color: #6c757d;
     font-size: 13px;
     font-style: italic;
+    line-height: 30px;
 }
 
 .loading-spinner {
@@ -385,6 +394,10 @@
             </div>
             {% endif %}
             
+        </div>
+        
+        <!-- Typing Indicator Container - Fixed height to prevent layout shift -->
+        <div class="typing-indicator-container">
             <div class="typing-indicator" id="typingIndicator">
                 <span id="typingUser"></span> is typing<div class="loading-spinner"></div>
             </div>
@@ -413,10 +426,88 @@
 {% block extra_js %}
 <script>
 const threadId = {{ thread.id }};
+window.currentThreadId = threadId;  // Expose globally for notification system
 const messageForm = document.getElementById('messageForm');
 const messageInput = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');
 const chatMessages = document.getElementById('chatMessages');
+let chatSocket = null;
+let typingTimeout = null;
+
+// WebSocket connection
+function connectWebSocket() {
+    const wsScheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    const wsUrl = `${wsScheme}://${window.location.host}/ws/chat/${threadId}/`;
+    
+    chatSocket = new WebSocket(wsUrl);
+    
+    chatSocket.onopen = function(e) {
+        console.log('WebSocket connected');
+    };
+    
+    chatSocket.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        
+        if (data.type === 'chat_message') {
+            const message = data.message;
+            const isSent = message.sender_id === {{ request.user.id }};
+            
+            // Add message to chat
+            addMessageToChat({
+                message_id: message.id,
+                content: message.content,
+                sender: message.sender_username,
+                created_at: message.created_at
+            }, isSent);
+            
+            // Scroll to bottom
+            scrollToBottom();
+            
+            // Mark as read if from someone else
+            if (!isSent && chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+                chatSocket.send(JSON.stringify({
+                    'type': 'mark_read'
+                }));
+            }
+        } else if (data.type === 'typing') {
+            showTypingIndicator(data.username, data.is_typing);
+        }
+    };
+    
+    chatSocket.onclose = function(e) {
+        console.log('WebSocket closed, reconnecting...');
+        setTimeout(connectWebSocket, 3000);
+    };
+    
+    chatSocket.onerror = function(e) {
+        console.error('WebSocket error:', e);
+    };
+}
+
+// Show typing indicator
+function showTypingIndicator(username, isTyping) {
+    const typingIndicator = document.getElementById('typingIndicator');
+    const typingUser = document.getElementById('typingUser');
+    
+    if (typingIndicator && typingUser) {
+        if (isTyping) {
+            typingUser.textContent = username;
+            typingIndicator.style.display = 'block';
+        } else {
+            typingIndicator.style.display = 'none';
+        }
+    }
+}
+
+// Send typing indicator
+function sendTypingIndicator(isTyping) {
+    if (chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+        chatSocket.send(JSON.stringify({
+            'type': 'typing',
+            'is_typing': isTyping
+        }));
+    }
+}
 
 // Auto-resize textarea
 function autoResize(textarea) {
@@ -433,6 +524,19 @@ function handleKeyDown(event) {
         event.preventDefault();
         sendMessage(event);
     }
+    
+    // Send typing indicator
+    sendTypingIndicator(true);
+    
+    // Clear previous timeout
+    if (typingTimeout) {
+        clearTimeout(typingTimeout);
+    }
+    
+    // Stop typing indicator after 2 seconds
+    typingTimeout = setTimeout(function() {
+        sendTypingIndicator(false);
+    }, 2000);
 }
 
 // Send message
@@ -442,45 +546,67 @@ function sendMessage(event) {
     const content = messageInput.value.trim();
     if (!content) return;
     
+    // Stop typing indicator
+    sendTypingIndicator(false);
+    if (typingTimeout) {
+        clearTimeout(typingTimeout);
+    }
+    
     // Disable send button
     sendBtn.disabled = true;
     sendBtn.innerHTML = '<div class="loading-spinner"></div>';
     
-    const formData = new FormData();
-    formData.append('content', content);
-    
-    fetch(`/messages/send/${threadId}/`, {
-        method: 'POST',
-        headers: {
-            'X-CSRFToken': getCookie('csrftoken'),
-        },
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            // Add message to chat
-            addMessageToChat(data, true);
-            
-            // Clear input
-            messageInput.value = '';
-            autoResize(messageInput);
-            
-            // Scroll to bottom
-            scrollToBottom();
-        } else {
-            alert('Error sending message: ' + data.message);
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('Error sending message');
-    })
-    .finally(() => {
-        // Re-enable send button
+    // Try WebSocket first, fallback to HTTP
+    if (chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+        // Send via WebSocket
+        chatSocket.send(JSON.stringify({
+            'type': 'chat_message',
+            'content': content
+        }));
+        
+        // Clear input immediately
+        messageInput.value = '';
+        autoResize(messageInput);
         sendBtn.disabled = false;
         sendBtn.innerHTML = '<i class="bi bi-send"></i>';
-    });
+    } else {
+        // Fallback to HTTP POST
+        const formData = new FormData();
+        formData.append('content', content);
+        
+        fetch(`/messages/send/${threadId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Add message to chat
+                addMessageToChat(data, true);
+                
+                // Clear input
+                messageInput.value = '';
+                autoResize(messageInput);
+                
+                // Scroll to bottom
+                scrollToBottom();
+            } else {
+                alert('Error sending message: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error sending message');
+        })
+        .finally(() => {
+            // Re-enable send button
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="bi bi-send"></i>';
+        });
+    }
 }
 
 // Add message to chat
@@ -496,7 +622,11 @@ function addMessageToChat(messageData, isSent) {
         </div>
     `;
     
+    // Always append to the end of chatMessages
     chatMessages.appendChild(messageDiv);
+    
+    // Scroll to bottom after adding message
+    scrollToBottom();
 }
 
 // Scroll to bottom
@@ -548,6 +678,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Focus input
     messageInput.focus();
+    
+    // Connect WebSocket for real-time updates
+    connectWebSocket();
     
     // Mark thread as read
     fetch(`/messages/mark-read/${threadId}/`, {

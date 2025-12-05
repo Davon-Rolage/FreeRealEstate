@@ -22,6 +22,7 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost', cast=lamb
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -32,6 +33,7 @@ INSTALLED_APPS = [
     'django.contrib.sitemaps',
     
     # Third-party
+    'channels',
     'rest_framework',
     'corsheaders',
     'crispy_forms',
@@ -83,6 +85,14 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'FreeRealEstate.wsgi.application'
+ASGI_APPLICATION = 'FreeRealEstate.asgi.application'
+
+# Channels configuration
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+    },
+}
 
 
 # Database
