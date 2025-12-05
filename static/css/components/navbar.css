@@ -22,9 +22,9 @@
     margin: 0 0.25rem;
 }
 
-/* Dropdown menu z-index fix */
+/* Dropdown menu z-index fix - higher than message toasts (9999) */
 .navbar .dropdown-menu {
-    z-index: 9999 !important;
+    z-index: 10001 !important;
 }
 
 /* Badge styling in dropdown */
@@ -63,6 +63,17 @@
 .dropdown-item:hover {
     background-color: var(--primary-color);
     color: white;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+.dropdown-item.active:hover {
+    background-color: #dee2e6;
+    color: #212529;
 }
 
 .navbar-toggler {

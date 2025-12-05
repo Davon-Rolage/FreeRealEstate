@@ -217,7 +217,7 @@
                                         <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                         {% endif %}
                                         {% if listing.rental_price %}
-                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                         {% endif %}
                                     </div>
                                     
@@ -385,9 +385,9 @@
 
                 <!-- Grid View -->
                 <div id="gridView" class="view-container" style="display: none;">
-                    <div class="row g-2">
+                    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
                         {% for listing in listings %}
-                        <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="col">
                             <div class="card property-card h-100">
                                 <div class="position-relative">
                                     {% if listing.images.count > 1 %}
@@ -474,7 +474,7 @@
                                         <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                         {% endif %}
                                         {% if listing.rental_price %}
-                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                         {% endif %}
                                     </div>
                                     <p class="card-text small text-muted mb-1">
@@ -555,7 +555,7 @@
                                             <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                             {% endif %}
                                             {% if listing.rental_price %}
-                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                             {% endif %}
                                         </div>
                                     </td>
@@ -676,7 +676,6 @@ document.getElementById('sortSelect').addEventListener('change', function() {
 // Toggle favorite
 function toggleFavorite(listingId, button) {
     const icon = button.querySelector('i');
-    const originalText = button.innerHTML.trim();
     const isAdding = !icon.classList.contains('bi-heart-fill');
     
     // Show loading state
@@ -693,21 +692,21 @@ function toggleFavorite(listingId, button) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            // Update button appearance
             if (isAdding) {
-                icon.classList.add('bi-heart-fill');
-                icon.classList.add('text-danger');
-                showToast('Added to favorites', 'success');
+                button.innerHTML = '<i class="bi bi-heart-fill text-danger"></i>';
+                showToast('{% trans "Added to favorites" %}', 'success');
             } else {
-                icon.classList.remove('bi-heart-fill');
-                icon.classList.remove('text-danger');
-                showToast('Removed from favorites', 'info');
+                button.innerHTML = '<i class="bi bi-heart"></i>';
+                showToast('{% trans "Removed from favorites" %}', 'info');
             }
+        } else {
+            button.innerHTML = isAdding ? '<i class="bi bi-heart"></i>' : '<i class="bi bi-heart-fill text-danger"></i>';
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        showToast('Error updating favorites. Please try again.', 'error');
+        button.innerHTML = isAdding ? '<i class="bi bi-heart"></i>' : '<i class="bi bi-heart-fill text-danger"></i>';
+        showToast('{% trans "Error updating favorites" %}', 'error');
     })
     .finally(() => {
         button.disabled = false;

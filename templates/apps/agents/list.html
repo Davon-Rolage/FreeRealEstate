@@ -12,7 +12,7 @@
         <div class="row align-items-center">
             <div class="col-md-6">
                 <h1 class="mb-0">{% trans "Find Real Estate Agents" %}</h1>
-                <p class="mb-0 opacity-75">{{ agents.count }} {% trans "verified agents available" %}</p>
+                <p class="mb-0 opacity-75">{{ total_count }} {% trans "verified agents available" %}</p>
             </div>
             <div class="col-md-6 text-md-end">
                 <form method="GET" action="{% url 'agents:list' %}" class="d-inline-flex gap-2 align-items-center">

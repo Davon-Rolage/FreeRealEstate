@@ -3,11 +3,27 @@
 ## Future Plans & Ideas
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
-- [ ] Add tests
-- [ ] Finish internationalization with other languages except Russian
+- [ ] Upon hovering on the navbar's profile dropdown menu, it blends in with the background, just don't change the language's text color
+- [ ] Add option to delete messages or conversations (one way or both)
+- [ ] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
+- [ ] Finish internationalization, including fixing Chinese
+- [ ] Embed Redis for caching and Celery for background tasks
+- [ ] ? Add Sentry for Error Tracking (explore the package first)
 - [ ] ? On the favorites page, add "Share list" functionality
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
+- [ ] On the profile page, add more notifications options
+- [x] On navbar, when I select a language, on hover it blends in with bg
+- [x] On the agents list page, on the bottom, there's a not working button "Become an Agent"
+- [x] Add {% trans ' ' %} tag to "/mo" for property rental price
+- [x] When I favorite a listing, it shows an icon "adding", shows a toast that it's successful, but the icon doesn't change to favorited unless I refresh a page
+- [x] On the favorites page, fix and add 'Add Notes' functionality to all view layouts, with confirmation modal on removal
+- [x] On the messages page, add icon to send a message, and center align the circle icon, now it's aligned to the bottom
+- [x] On the profile page, add option to disable pop up messages for new messages
+- [x] New message toast alert does not pop up
+- [x] Optimize database queries for large datasets (messaging, list of agents)
+- [x] Add `django-debug-toolbar` (dev only)
+- [x] XSS Vulnerability in Chat | thread.html:620 | This directly injects content into HTML. Use proper escaping or textContent.
 - [x] In messaging app, make a socket connection to notify when a new message is sent, and get new messages without refreshing the page
 - [x] Style Index page
 - [x] Superuser is shown in the list of agents, not show them

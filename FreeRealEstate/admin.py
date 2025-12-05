@@ -3,7 +3,7 @@ from apps.core.admin_site import admin_site
 
 # Import all admin classes
 from apps.core.admin import PropertyTypeAdmin, AvailabilityAdmin, ListingAdmin, ImageAdmin, PropertyFeatureAdmin
-from apps.accounts.admin import UserAdmin, UserProfileAdmin
+from apps.accounts.admin import UserAdmin, ProfileAdmin
 from apps.agents.admin import AgencyAdmin, AgentProfileAdmin
 from apps.search.admin import SavedSearchAdmin, SearchHistoryAdmin
 from apps.favorites.admin import FavoriteAdmin
@@ -13,7 +13,7 @@ from apps.reviews.admin import AgentReviewAdmin
 
 # Import all models
 from apps.core.models import PropertyType, Availability, Listing, Image, PropertyFeature
-from apps.accounts.models import User, UserProfile
+from apps.accounts.models import User, Profile
 from apps.agents.models import Agency, AgentProfile
 from apps.search.models import SavedSearch, SearchHistory
 from apps.favorites.models import Favorite
@@ -29,7 +29,7 @@ admin_site.register(Image, ImageAdmin)
 admin_site.register(PropertyFeature, PropertyFeatureAdmin)
 
 admin_site.register(User, UserAdmin)
-admin_site.register(UserProfile, UserProfileAdmin)
+admin_site.register(Profile, ProfileAdmin)
 
 admin_site.register(Agency, AgencyAdmin)
 admin_site.register(AgentProfile, AgentProfileAdmin)

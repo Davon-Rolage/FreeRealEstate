@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
-from django.db.models import Q, Count
+from django.db.models import Q, Count, OuterRef, Subquery, Max
 from django.http import JsonResponse, HttpResponseBadRequest
 from django.views.generic import ListView, DetailView, CreateView
 from django.urls import reverse_lazy
@@ -26,17 +26,36 @@ class InboxView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         """Get threads where user is either sender or recipient"""
         user = self.request.user
+        
+        # Subquery to get the last message for each thread
+        last_message_subquery = Message.objects.filter(
+            thread=OuterRef('pk')
+        ).order_by('-created_at').values('content')[:1]
+        
+        last_message_time_subquery = Message.objects.filter(
+            thread=OuterRef('pk')
+        ).order_by('-created_at').values('created_at')[:1]
+        
+        last_message_sender_subquery = Message.objects.filter(
+            thread=OuterRef('pk')
+        ).order_by('-created_at').values('sender__username')[:1]
+        
         queryset = Thread.objects.filter(
             Q(sender=user) | Q(recipient=user),
             is_active=True
-        ).select_related('sender', 'recipient').annotate(
-            last_message_content=Count('messages')
+        ).select_related(
+            'sender', 'recipient',
+            'sender__profile', 'recipient__profile'
+        ).annotate(
+            message_count=Count('messages'),
+            unread_count=Count(
+                'messages',
+                filter=Q(messages__is_read=False) & ~Q(messages__sender=user)
+            ),
+            last_message_content=Subquery(last_message_subquery),
+            last_message_time=Subquery(last_message_time_subquery),
+            last_message_sender=Subquery(last_message_sender_subquery),
         ).order_by('-updated_at')
-        
-        # Add unread count and last message for each thread
-        for thread in queryset:
-            thread.unread_count = thread.get_unread_count(user)
-            thread.last_message = thread.get_last_message()
         
         return queryset
     
@@ -236,14 +255,14 @@ def search_users(request):
             Q(last_name__icontains=query) |
             Q(email__icontains=query),
             is_active=True
-        ).exclude(id=request.user.id).order_by('username')[:10]
+        ).select_related('profile').exclude(id=request.user.id).order_by('username')[:10]
     
     user_data = []
     for user in users:
         avatar_url = None
         try:
-            if hasattr(user, 'userprofile') and user.userprofile.profile_picture:
-                avatar_url = user.userprofile.profile_picture.url
+            if hasattr(user, 'profile') and user.profile.profile_picture:
+                avatar_url = user.profile.profile_picture.url
         except:
             pass
         

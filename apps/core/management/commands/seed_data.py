@@ -11,7 +11,7 @@ from faker import Faker
 
 from apps.core.models import PropertyType, Availability, Listing, PropertyFeature, Image
 from apps.agents.models import Agency, AgentProfile
-from apps.accounts.models import UserProfile
+from apps.accounts.models import Profile
 
 User = get_user_model()
 fake = Faker()
@@ -110,7 +110,7 @@ class Command(BaseCommand):
         if created:
             admin_user.set_password('admin123')
             admin_user.save()
-            UserProfile.objects.create(user=admin_user)
+            Profile.objects.create(user=admin_user)
         
         # Create regular users
         for i in range(30):
@@ -132,9 +132,9 @@ class Command(BaseCommand):
             if created:
                 user.set_password('password123')
                 user.save()
-                UserProfile.objects.create(
+                Profile.objects.create(
                     user=user,
-                    preferred_language=random.choice(['en', 'es', 'fr']),
+                    preferred_language=random.choice(['en', 'th', 'ru']),
                     email_notifications=random.choice([True, False]),
                     push_notifications=random.choice([True, False]),
                 )
@@ -219,7 +219,7 @@ class Command(BaseCommand):
             if created:
                 user.set_password('password123')
                 user.save()
-                UserProfile.objects.create(user=user)
+                Profile.objects.create(user=user)
                 
                 # Create agent profile
                 agency = Agency.objects.order_by('?').first()

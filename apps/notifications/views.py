@@ -105,14 +105,11 @@ class NotificationSettingsView(LoginRequiredMixin, TemplateView):
         user = self.request.user
         
         # Get user's notification preferences
-        user_profile = getattr(user, 'userprofile', None)
+        profile = getattr(user, 'profile', None)
         
         context.update({
-            'email_notifications': user_profile.email_notifications if user_profile else True,
-            'property_alerts': user_profile.property_alerts if user_profile else True,
-            'message_notifications': user_profile.message_notifications if user_profile else True,
-            'review_notifications': user_profile.review_notifications if user_profile else True,
-            'price_alerts': user_profile.price_alerts if user_profile else True,
+            'email_notifications': profile.email_notifications if profile else True,
+            'push_notifications': profile.push_notifications if profile else True,
         })
         
         return context
@@ -219,20 +216,14 @@ def update_notification_settings(request):
     """Update notification preferences"""
     try:
         data = json.loads(request.body)
-        user_profile = getattr(request.user, 'userprofile', None)
-        
-        if not user_profile:
-            from apps.accounts.models import UserProfile
-            user_profile = UserProfile.objects.create(user=request.user)
+        from apps.accounts.models import Profile
+        profile, created = Profile.objects.get_or_create(user=request.user)
         
         # Update settings
-        user_profile.email_notifications = data.get('email_notifications', True)
-        user_profile.property_alerts = data.get('property_alerts', True)
-        user_profile.message_notifications = data.get('message_notifications', True)
-        user_profile.review_notifications = data.get('review_notifications', True)
-        user_profile.price_alerts = data.get('price_alerts', True)
+        profile.email_notifications = data.get('email_notifications', True)
+        profile.push_notifications = data.get('push_notifications', True)
         
-        user_profile.save()
+        profile.save()
         
         return JsonResponse({
             'success': True,

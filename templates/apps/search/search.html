@@ -599,9 +599,9 @@
 
                 <!-- Grid View -->
                 <div id="gridView" class="view-container" style="display: none;">
-                    <div class="row g-2" id="gridViewRow">
+                    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3" id="gridViewRow">
                         {% for listing in listings %}
-                        <div class="col-lg-2 col-md-4 col-sm-6 property-card-container">
+                        <div class="col property-card-container">
                             <div class="card property-card h-100">
                                 <div class="position-relative">
                                     {% if listing.images.count > 1 %}
@@ -1009,7 +1009,6 @@ document.addEventListener('DOMContentLoaded', function() {
 // Toggle favorite
 function toggleFavorite(listingId, button) {
     const icon = button.querySelector('i');
-    const originalText = button.innerHTML.trim();
     const isAdding = !icon.classList.contains('bi-heart-fill');
     
     button.disabled = true;
@@ -1026,18 +1025,21 @@ function toggleFavorite(listingId, button) {
     .then(data => {
         if (data.success) {
             if (isAdding) {
-                icon.classList.add('bi-heart-fill');
-                icon.classList.add('text-danger');
+                button.innerHTML = '<i class="bi bi-heart-fill text-danger"></i>';
                 showToast('{% trans "Added to favorites" %}', 'success');
             } else {
-                icon.classList.remove('bi-heart-fill');
-                icon.classList.remove('text-danger');
+                button.innerHTML = '<i class="bi bi-heart"></i>';
                 showToast('{% trans "Removed from favorites" %}', 'info');
             }
+        } else {
+            // Restore original state on failure
+            button.innerHTML = isAdding ? '<i class="bi bi-heart"></i>' : '<i class="bi bi-heart-fill text-danger"></i>';
         }
     })
     .catch(error => {
         console.error('Error:', error);
+        // Restore original state on error
+        button.innerHTML = isAdding ? '<i class="bi bi-heart"></i>' : '<i class="bi bi-heart-fill text-danger"></i>';
         showToast('{% trans "Error updating favorites" %}', 'error');
     })
     .finally(() => {

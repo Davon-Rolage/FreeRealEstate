@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
-from .models import User, Profile, UserProfile
+from .models import User, Profile
 
 
 class ProfileInline(admin.StackedInline):
@@ -27,13 +27,6 @@ class ProfileInline(admin.StackedInline):
             'fields': ('preferred_language', 'email_notifications', 'push_notifications', 'saved_searches')
         }),
     )
-
-
-class UserProfileInline(admin.StackedInline):
-    model = UserProfile
-    can_delete = False
-    verbose_name_plural = 'Legacy Profile'
-    fields = ['preferred_language', 'email_notifications', 'push_notifications', 'saved_searches']
 
 
 @admin.register(User)
@@ -115,18 +108,3 @@ class ProfileAdmin(admin.ModelAdmin):
     is_agent_profile.short_description = 'Is Agent'
 
 
-@admin.register(UserProfile)
-class UserProfileAdmin(admin.ModelAdmin):
-    list_display = [
-        'user', 'preferred_language', 'email_notifications', 
-        'push_notifications', 'saved_searches_count'
-    ]
-    list_filter = [
-        'preferred_language', 'email_notifications', 'push_notifications'
-    ]
-    search_fields = ['user__email', 'user__username', 'user__first_name', 'user__last_name']
-    
-    def saved_searches_count(self, obj):
-        count = len(obj.saved_searches) if obj.saved_searches else 0
-        return format_html('<span style="color: blue;">{}</span>', count)
-    saved_searches_count.short_description = 'Saved Searches'

@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'crispy_forms',
     'crispy_bootstrap5',
     'django_extensions',
+    'debug_toolbar',
     
     # Local Apps
     'apps.accounts',
@@ -53,15 +54,16 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'FreeRealEstate.urls'
@@ -140,7 +142,7 @@ LANGUAGES = [
     ('en', 'English'),
     ('th', 'ไทย'),
     ('ru', 'Русский'),
-    ('zh_Hans', '中文'),
+    ('zh-hans', '中文'),
 ]
 
 LOCALE_PATHS = [
@@ -225,15 +227,13 @@ MESSAGE_TAGS = {
     messages.ERROR: 'danger',
 }
 
-# Internationalization
-LANGUAGE_CODE = 'en'
-
-LANGUAGES = [
-    ('en', 'English'),
-    ('th', 'Thai'),
-    ('ru', 'Russian'),
+# Django Debug Toolbar (only in DEBUG mode)
+INTERNAL_IPS = [
+    '127.0.0.1',
+    'localhost',
 ]
 
-LOCALE_PATHS = [
-    BASE_DIR / 'locale',
-]
+DEBUG_TOOLBAR_CONFIG = {
+    'SHOW_TOOLBAR_CALLBACK': lambda request: DEBUG,
+}
+

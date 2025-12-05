@@ -168,7 +168,7 @@
                                             <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                             {% endif %}
                                             {% if listing.rental_price %}
-                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                             {% endif %}
                                         </div>
                                     </td>

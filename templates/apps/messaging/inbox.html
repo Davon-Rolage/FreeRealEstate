@@ -65,8 +65,8 @@ body {
 
 /* Conversations Sidebar */
 .conversations-sidebar {
-    width: 380px;
-    min-width: 380px;
+    width: 420px;
+    min-width: 420px;
     flex-shrink: 0;
     background: white;
     border-right: 1px solid #e9ecef;
@@ -443,7 +443,7 @@ body {
 .message-input-form {
     display: flex;
     gap: 15px;
-    align-items: flex-end;
+    align-items: center;
 }
 
 .message-input {
@@ -685,17 +685,17 @@ body {
                                         {% endif %}
                                     </h4>
                                     <span class="conversation-time">
-                                        {% if thread.last_message %}
-                                            {{ thread.last_message.created_at|timesince }} {% trans "ago" %}
+                                        {% if thread.last_message_time %}
+                                            {{ thread.last_message_time|timesince }} {% trans "ago" %}
                                         {% endif %}
                                     </span>
                                 </div>
                                 <p class="conversation-message">
-                                    {% if thread.last_message %}
-                                        {% if thread.last_message.sender == request.user %}
-                                            {% trans "You:" %} {{ thread.last_message.content|truncatechars:50 }}
+                                    {% if thread.last_message_content %}
+                                        {% if thread.last_message_sender == request.user.username %}
+                                            {% trans "You:" %} {{ thread.last_message_content|truncatechars:50 }}
                                         {% else %}
-                                            {{ thread.last_message.content|truncatechars:50 }}
+                                            {{ thread.last_message_content|truncatechars:50 }}
                                         {% endif %}
                                     {% else %}
                                         {% trans "No messages yet" %}
@@ -719,14 +719,14 @@ body {
                                         {% endif %}
                                     </h4>
                                     <span class="conversation-time">
-                                        {% if thread.last_message %}
-                                            {{ thread.last_message.created_at|timesince }} {% trans "ago" %}
+                                        {% if thread.last_message_time %}
+                                            {{ thread.last_message_time|timesince }} {% trans "ago" %}
                                         {% endif %}
                                     </span>
                                 </div>
                                 <p class="conversation-message">
-                                    {% if thread.last_message %}
-                                        {{ thread.last_message.content|truncatechars:50 }}
+                                    {% if thread.last_message_content %}
+                                        {{ thread.last_message_content|truncatechars:50 }}
                                     {% else %}
                                         {% trans "No messages yet" %}
                                     {% endif %}

@@ -29,7 +29,7 @@ class AgentListView(ListView):
             user__is_active=True,
             user__is_superuser=False,
             is_verified=True
-        ).select_related('user', 'agency').prefetch_related('user__listings')
+        ).select_related('user', 'agency')
         
         # Annotate stats for all agents
         queryset = queryset.annotate(
@@ -93,7 +93,8 @@ class AgentListView(ListView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['total_count'] = self.get_queryset().count()
+        # Use paginator's count to avoid duplicate query
+        context['total_count'] = context['paginator'].count if context.get('paginator') else 0
         return context
 
 
@@ -154,11 +155,15 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
     model = AgentProfile
     template_name = 'apps/agents/create.html'
     fields = [
-        'agency', 'license_number', 'experience_years', 'bio',
-        'location', 'phone_number', 'website', 'specialties',
-        'service_areas', 'languages_spoken', 'social_links'
+        'agency', 'license_number', 'years_of_experience', 'bio',
+        'phone', 'specialties', 'languages'
     ]
     success_url = reverse_lazy('agents:dashboard')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['agencies'] = Agency.objects.filter(is_active=True)
+        return context
     
     def form_valid(self, form):
         form.instance.user = self.request.user

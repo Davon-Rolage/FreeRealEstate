@@ -20,7 +20,7 @@ from django.views.decorators.http import require_POST
 from django.db import transaction
 from django.db.models import Avg, Sum, Q
 
-from .models import User, UserProfile, Profile
+from .models import User, Profile
 from .forms import CustomUserCreationForm, UserUpdateForm, UserProfileUpdateForm
 from utils.helpers import send_email_notification
 
@@ -197,14 +197,8 @@ class ProfileView(LoginRequiredMixin, DetailView):
                 profile.website = request.POST.get('website', '').strip()
             
             # Update notification settings
-            if 'email_notifications' in request.POST:
-                profile.email_notifications = request.POST.get('email_notifications') == 'on'
-            if 'push_notifications' in request.POST:
-                profile.push_notifications = request.POST.get('push_notifications') == 'on'
-            if 'message_notifications' in request.POST:
-                profile.message_notifications = request.POST.get('message_notifications') == 'on'
-            if 'property_alerts' in request.POST:
-                profile.property_alerts = request.POST.get('property_alerts') == 'on'
+            if 'message_popup_notifications' in request.POST:
+                profile.message_popup_notifications = request.POST.get('message_popup_notifications') == 'true'
             if 'preferred_language' in request.POST:
                 profile.preferred_language = request.POST.get('preferred_language', 'en')
             
@@ -448,19 +442,17 @@ def update_notification_settings(request):
     """Update user notification preferences"""
     try:
         data = json.loads(request.body)
-        user_profile = getattr(request.user, 'userprofile', None)
-        
-        if not user_profile:
-            user_profile = UserProfile.objects.create(user=request.user)
+        profile, created = Profile.objects.get_or_create(user=request.user)
         
         # Update notification settings
-        user_profile.email_notifications = data.get('email_notifications', True)
-        user_profile.property_alerts = data.get('property_alerts', True)
-        user_profile.message_notifications = data.get('message_notifications', True)
-        user_profile.review_notifications = data.get('review_notifications', True)
-        user_profile.price_alerts = data.get('price_alerts', True)
+        if 'email_notifications' in data:
+            profile.email_notifications = data.get('email_notifications', True)
+        if 'push_notifications' in data:
+            profile.push_notifications = data.get('push_notifications', True)
+        if 'message_popup_notifications' in data:
+            profile.message_popup_notifications = data.get('message_popup_notifications', True)
         
-        user_profile.save()
+        profile.save()
         
         return JsonResponse({
             'success': True,

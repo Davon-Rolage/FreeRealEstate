@@ -2604,7 +2604,7 @@ msgstr "Пожалуйста, выберите получателя"
 #: .\templates\apps\messaging\inbox.html:654
 #: .\templates\apps\messaging\inbox_old.html:511
 msgid "Search conversations..."
-msgstr "Поиск переписок..."
+msgstr "Поиск сообщений..."
 
 #: .\templates\apps\messaging\inbox.html:696
 #: .\templates\apps\messaging\inbox_old.html:552

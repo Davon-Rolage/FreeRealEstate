@@ -29,7 +29,7 @@
                                 {% if listing.sale_price %}
                                 <p class="mb-0 fw-bold text-primary">${{ listing.sale_price|floatformat:0|intcomma }}</p>
                                 {% elif listing.rental_price %}
-                                <p class="mb-0 fw-bold color-purple">${{ listing.rental_price|floatformat:0|intcomma }}/mo</p>
+                                <p class="mb-0 fw-bold color-purple">${{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</p>
                                 {% endif %}
                             </div>
                         </div>

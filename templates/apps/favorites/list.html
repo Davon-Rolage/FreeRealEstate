@@ -47,9 +47,9 @@
             
             <!-- Grid View -->
             <div id="gridView" class="view-container" style="display: none;">
-                <div class="row g-4">
+                <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
                     {% for favorite in favorites %}
-                <div class="col-lg-4 col-md-6">
+                <div class="col">
                     <div class="card property-card h-100 favorite-card" data-favorite-id="{{ favorite.id }}">
                         <div class="position-relative">
                             {% if favorite.listing.images.count > 1 %}
@@ -97,11 +97,11 @@
                             {% endif %}
                             
                             <!-- Quick Actions -->
-                            <div class="position-absolute bottom-0 start-0 m-2">
-                                <button type="button" class="btn btn-sm btn-light me-1" onclick="toggleFavorite({{ favorite.listing.id }}, this)">
+                            <div class="position-absolute bottom-0 start-0 m-2" style="z-index: 10;">
+                                <button type="button" class="btn btn-sm btn-light me-1" onclick="event.stopPropagation(); toggleFavorite({{ favorite.listing.id }}, this)">
                                     <i class="bi bi-heart-fill text-danger"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm btn-light" onclick="shareProperty({{ favorite.listing.id }})">
+                                <button type="button" class="btn btn-sm btn-light" onclick="event.stopPropagation(); shareProperty({{ favorite.listing.id }})">
                                     <i class="bi bi-share"></i>
                                 </button>
                             </div>
@@ -172,12 +172,12 @@
                                     {% if favorite.listing.sale_price and favorite.listing.rental_price %}
                                         <div class="property-price both-prices" style="flex-direction: column; align-items: flex-start;">
                                             <span class="price-sale fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
-                                            <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                            <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                         </div>
                                     {% elif favorite.listing.sale_price %}
                                         <span class="price-sale fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
                                     {% elif favorite.listing.rental_price %}
-                                        <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                        <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                     {% endif %}
                                 </p>
                                 <div class="d-flex gap-3 text-muted small mb-2">
@@ -193,7 +193,7 @@
                                 {% if favorite.notes %}
                                 <div class="mb-2">
                                     <small class="text-muted"><strong>Notes:</strong></small>
-                                    <p class="text-muted small mb-0" data-notes="{{ favorite.notes }}">{{ favorite.notes }}</p>
+                                    <p class="text-muted small mb-0 text-truncate" style="max-width: 200px;" data-notes="{{ favorite.notes }}" title="{{ favorite.notes }}">{{ favorite.notes|truncatechars:50 }}</p>
                                 </div>
                                 {% endif %}
                                 <div class="mb-2">
@@ -212,6 +212,15 @@
                             <div class="col-md-2 text-end">
                                 <div class="d-grid gap-2">
                                     <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                                    {% if favorite.notes %}
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="editNotes({{ favorite.id }}, '{{ favorite.notes|escapejs }}')" title="Edit notes">
+                                        <i class="bi bi-pencil"></i> Edit Notes
+                                    </button>
+                                    {% else %}
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="editNotes({{ favorite.id }}, '')" title="Add notes">
+                                        <i class="bi bi-plus"></i> Add Notes
+                                    </button>
+                                    {% endif %}
                                     <button type="button" class="btn btn-outline-danger btn-sm" onclick="toggleFavorite({{ favorite.listing.id }}, this)">
                                         <i class="bi bi-heart"></i> Remove
                                     </button>
@@ -380,10 +389,19 @@
                                 </td>
                                 <td>
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-outline-primary">
+                                        <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-outline-primary" title="View Details">
                                             <i class="bi bi-eye"></i>
                                         </a>
-                                        <button type="button" class="btn btn-outline-danger" onclick="toggleFavorite({{ favorite.listing.id }}, this)">
+                                        {% if favorite.notes %}
+                                        <button type="button" class="btn btn-outline-secondary" onclick="editNotes({{ favorite.id }}, '{{ favorite.notes|escapejs }}')" title="Edit notes">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        {% else %}
+                                        <button type="button" class="btn btn-outline-secondary" onclick="editNotes({{ favorite.id }}, '')" title="Add notes">
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+                                        {% endif %}
+                                        <button type="button" class="btn btn-outline-danger" onclick="toggleFavorite({{ favorite.listing.id }}, this)" title="Remove from favorites">
                                             <i class="bi bi-heart-fill"></i>
                                         </button>
                                     </div>
@@ -440,6 +458,30 @@
                     <button type="submit" class="btn btn-primary">Save Notes</button>
                 </div>
             </form>
+        </div>
+    </div>
+</div>
+
+<!-- Remove Favorite Confirmation Modal -->
+<div class="modal fade" id="removeFavoriteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-heart me-2"></i>{% trans "Remove from Favorites" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "Would you like to remove this property from your favorites?" %}</p>
+                <p class="text-muted small mb-0">
+                    <i class="bi bi-info-circle me-1"></i>{% trans "Any personal notes for this property will also be removed." %}
+                </p>
+            </div>
+            <div class="modal-footer">
+                <input type="hidden" id="removeFavoriteListingId">
+                <input type="hidden" id="removeFavoriteButton">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-primary" onclick="confirmRemoveFavorite()">{% trans "Yes, Remove" %}</button>
+            </div>
         </div>
     </div>
 </div>
@@ -507,33 +549,28 @@ function sortFavorites(sortBy) {
     window.location = url.toString();
 }
 
-// Initialize layout on page load
-document.addEventListener('DOMContentLoaded', function() {
-    // Hide all views first
-    document.querySelectorAll('.view-container').forEach(view => {
-        view.style.display = 'none';
-    });
-    
-    // Remove active class from all buttons
-    document.querySelectorAll('#cardViewBtn, #listViewBtn, #gridViewBtn, #tableViewBtn').forEach(btn => {
-        btn.classList.remove('active');
-    });
-    
-    // Set card view as default and activate button
-    const cardView = document.getElementById('cardView');
-    const cardViewBtn = document.getElementById('cardViewBtn');
-    
-    if (cardView) {
-        cardView.style.display = 'block';
-    }
-    
-    if (cardViewBtn) {
-        cardViewBtn.classList.add('active');
-    }
-});
+// Layout is handled by shared-layout-sort.js which uses localStorage
 
-// Toggle favorite
+// Show remove favorite confirmation modal
 function toggleFavorite(listingId, buttonElement = null) {
+    // Store the listing ID and button reference
+    document.getElementById('removeFavoriteListingId').value = listingId;
+    window.removeFavoriteButtonElement = buttonElement;
+    
+    // Show the modal
+    const modal = new bootstrap.Modal(document.getElementById('removeFavoriteModal'));
+    modal.show();
+}
+
+// Confirm and execute favorite removal
+function confirmRemoveFavorite() {
+    const listingId = document.getElementById('removeFavoriteListingId').value;
+    const buttonElement = window.removeFavoriteButtonElement;
+    
+    // Hide the modal
+    bootstrap.Modal.getInstance(document.getElementById('removeFavoriteModal')).hide();
+    
+    // Execute the removal
     fetch(`/favorites/toggle/${listingId}/`, {
         method: 'POST',
         headers: {
@@ -545,26 +582,22 @@ function toggleFavorite(listingId, buttonElement = null) {
     .then(data => {
         if (data.success) {
             // Show success feedback
-            showToast('Property removed from favorites', 'success');
+            showToast('{% trans "Property removed from favorites" %}', 'success');
             
             // Find and remove the favorite card from the current view
-            // Try multiple selectors to find the card in different layouts
-            let favoriteCard = document.querySelector(`[data-favorite-id="${listingId}"]`);
+            let favoriteCard = buttonElement ? buttonElement.closest('.favorite-card, .result-item, tr, .property-card-container, .col-lg-4') : null;
             
-            // If not found by data attribute, try finding by button context
-            if (!favoriteCard && buttonElement) {
-                // Navigate up to find the card container
-                favoriteCard = buttonElement.closest('.favorite-card, .result-item, tr');
-            }
-            
-            // If still not found, try searching for any element containing the listing ID
+            // If not found, try by data attribute
             if (!favoriteCard) {
-                const allCards = document.querySelectorAll('.favorite-card, .result-item, tr');
-                for (let card of allCards) {
-                    if (card.innerHTML.includes(`toggleFavorite(${listingId})`) || 
-                        card.innerHTML.includes(`toggleFavorite(${listingId},`)) {
-                        favoriteCard = card;
-                        break;
+                favoriteCard = document.querySelector(`[data-favorite-id]`);
+                if (favoriteCard) {
+                    const allCards = document.querySelectorAll('.favorite-card, .result-item, tr');
+                    for (let card of allCards) {
+                        if (card.innerHTML.includes(`toggleFavorite(${listingId})`) || 
+                            card.innerHTML.includes(`toggleFavorite(${listingId},`)) {
+                            favoriteCard = card;
+                            break;
+                        }
                     }
                 }
             }
@@ -576,22 +609,21 @@ function toggleFavorite(listingId, buttonElement = null) {
                 const remainingCards = document.querySelectorAll('.favorite-card, .result-item');
                 if (remainingCards.length === 0) {
                     setTimeout(() => {
-                        location.reload(); // Reload to show empty state
-                    }, 1500); // Delay to allow user to see the toast
+                        location.reload();
+                    }, 1500);
                 }
             } else {
-                // Fallback: reload page if card can't be found
                 setTimeout(() => {
                     location.reload();
                 }, 1500);
             }
         } else {
-            showToast('Failed to remove from favorites', 'error');
+            showToast('{% trans "Failed to remove from favorites" %}', 'error');
         }
     })
     .catch(error => {
         console.error('Error toggling favorite:', error);
-        showToast('An error occurred', 'error');
+        showToast('{% trans "An error occurred" %}', 'error');
     });
 }
 
@@ -671,20 +703,24 @@ function getCookie(name) {
     return cookieValue;
 }
 
-// Add notes
-function addToNotes(favoriteId) {
+// Add/Edit notes
+function editNotes(favoriteId, existingNotes) {
     document.getElementById('favoriteId').value = favoriteId;
-    
-    // Load existing notes into the modal
-    const notesElement = document.querySelector(`[data-favorite-id="${favoriteId}"] [data-notes]`);
     const textarea = document.querySelector('#notesModal textarea[name="notes"]');
     
-    if (notesElement && textarea) {
-        textarea.value = notesElement.getAttribute('data-notes') || '';
+    if (textarea) {
+        textarea.value = existingNotes || '';
     }
     
     const modal = new bootstrap.Modal(document.getElementById('notesModal'));
     modal.show();
+}
+
+// Legacy function - redirect to editNotes
+function addToNotes(favoriteId) {
+    const notesElement = document.querySelector(`[data-favorite-id="${favoriteId}"] [data-notes]`);
+    const existingNotes = notesElement ? notesElement.getAttribute('data-notes') || '' : '';
+    editNotes(favoriteId, existingNotes);
 }
 
 // Set price alert
@@ -770,6 +806,7 @@ document.getElementById('notesForm').addEventListener('submit', function(e) {
     
     const formData = new FormData(this);
     const favoriteId = document.getElementById('favoriteId').value;
+    const notes = formData.get('notes');
     
     fetch(`/favorites/notes/${favoriteId}/`, {
         method: 'POST',
@@ -783,7 +820,12 @@ document.getElementById('notesForm').addEventListener('submit', function(e) {
     .then(data => {
         if (data.success) {
             bootstrap.Modal.getInstance(document.getElementById('notesModal')).hide();
-            location.reload();
+            showToast('{% trans "Notes saved successfully" %}', 'success');
+            
+            // Reload page to show all changes
+            setTimeout(() => {
+                location.reload();
+            }, 500);
         }
     });
 });

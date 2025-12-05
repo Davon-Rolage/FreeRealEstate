@@ -42,6 +42,7 @@
     <style>
     .message-toast-container {
         position: fixed;
+        top: 80px;
         right: 20px;
         z-index: 9999;
         max-width: 350px;
@@ -169,7 +170,7 @@
     }
     </style>
     
-    <div class="message-toast-container" id="messageToastContainer"></div>
+    <div class="message-toast-container" id="messageToastContainer" data-popup-enabled="{% if user.profile.message_popup_notifications %}true{% else %}false{% endif %}"></div>
     
     <script>
     (function() {
@@ -225,6 +226,9 @@
         function showMessageToast(data) {
             const container = document.getElementById('messageToastContainer');
             if (!container) return;
+            
+            // Check if popup notifications are enabled
+            if (container.dataset.popupEnabled === 'false') return;
             
             const toast = document.createElement('div');
             toast.className = 'message-toast';

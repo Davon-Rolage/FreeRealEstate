@@ -318,8 +318,8 @@ def get_popular_searches(limit=10):
 def create_user_profile(sender, instance, created, **kwargs):
     """Create user profile when user is created"""
     if created:
-        from apps.accounts.models import UserProfile
-        UserProfile.objects.create(user=instance)
+        from apps.accounts.models import Profile
+        Profile.objects.create(user=instance)
 
 
 def get_listing_stats():

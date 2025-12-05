@@ -69,6 +69,16 @@ class Listing(models.Model):
         verbose_name = _('Listing')
         verbose_name_plural = _('Listings')
         ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['city']),
+            models.Index(fields=['property_type']),
+            models.Index(fields=['is_public', 'is_active']),
+            models.Index(fields=['-created_at']),
+            models.Index(fields=['sale_price']),
+            models.Index(fields=['rental_price']),
+            models.Index(fields=['is_public', 'is_active', '-created_at'], name='listing_public_active_created'),
+            models.Index(fields=['city', 'property_type'], name='listing_city_type'),
+        ]
 
     def get_absolute_url(self):
         return reverse('listings:detail', kwargs={'slug': self.slug})

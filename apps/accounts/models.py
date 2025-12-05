@@ -1,4 +1,5 @@
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -52,7 +53,8 @@ class Profile(models.Model):
                                    help_text=_("List of service areas/regions"))
     commission_rate = models.DecimalField(max_digits=5, decimal_places=2, 
                                         null=True, blank=True,
-                                        help_text=_("Commission rate percentage"))
+                                        validators=[MinValueValidator(0), MaxValueValidator(100)],
+                                        help_text=_("Commission rate percentage (0-100)"))
     
     # Verification and Performance Fields
     is_verified_agent = models.BooleanField(default=False,
@@ -72,6 +74,8 @@ class Profile(models.Model):
                                             help_text=_("Receive email notifications"))
     push_notifications = models.BooleanField(default=True,
                                            help_text=_("Receive push notifications"))
+    message_popup_notifications = models.BooleanField(default=True,
+                                                     help_text=_("Show popup notifications for new messages"))
     saved_searches = models.JSONField(default=list, blank=True,
                                     help_text=_("Saved property searches"))
     
@@ -119,17 +123,3 @@ class Profile(models.Model):
         return []
 
 
-# Keep the old models for backward compatibility during migration
-class UserProfile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='userprofile_old')
-    preferred_language = models.CharField(max_length=10, default='en')
-    email_notifications = models.BooleanField(default=True)
-    push_notifications = models.BooleanField(default=True)
-    saved_searches = models.JSONField(default=list, blank=True)
-
-    class Meta:
-        verbose_name = _('User Profile (Legacy)')
-        verbose_name_plural = _('User Profiles (Legacy)')
-
-    def __str__(self):
-        return f"{self.user.email} Profile (Legacy)"

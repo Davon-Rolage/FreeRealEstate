@@ -233,12 +233,12 @@
                         {% if listing.sale_price and listing.rental_price %}
                             <div class="d-flex flex-column">
                                 <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
-                                <span class="fs-4 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                <span class="fs-4 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                             </div>
                         {% elif listing.sale_price %}
                             <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                         {% elif listing.rental_price %}
-                            <span class="fs-2 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                            <span class="fs-2 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                         {% endif %}
                     </div>
                     
@@ -511,9 +511,6 @@
                             <div class="text-center py-4">
                                 <i class="bi bi-sticky display-4 text-muted mb-3"></i>
                                 <p class="text-muted mb-3">{% trans "Add this property to favorites to save personal notes" %}</p>
-                                <button type="button" class="btn btn-outline-primary" onclick="toggleFavorite({{ listing.id }}, document.querySelector('[onclick*=\"toggleFavorite\"]'))">
-                                    <i class="bi bi-heart"></i> {% trans "Add to Favorites" %}
-                                </button>
                             </div>
                         {% endif %}
                     </div>

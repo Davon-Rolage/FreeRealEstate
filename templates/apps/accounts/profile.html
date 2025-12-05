@@ -352,12 +352,48 @@
                                 <input type="text" class="form-control" name="social_media" id="id_social_media" value="{{ user.agent_profile.social_media }}" placeholder="{% trans 'LinkedIn, Facebook, etc.' %}">
                             </div>
                             {% endif %}
+                            
+                            <!-- Hidden field for notification setting -->
+                            <input type="hidden" name="message_popup_notifications" id="messagePopupNotificationsHidden" value="{% if profile.message_popup_notifications %}true{% else %}false{% endif %}">
                         </div>
                     </form>
                 </div>
             </div>
 
         {% if user == profile_user %}
+                <!-- Notification Settings -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">{% trans "Notification Settings" %}</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input notification-toggle" type="checkbox" id="messagePopupNotifications" 
+                                       {% if profile.message_popup_notifications %}checked{% endif %} disabled>
+                                <label class="form-check-label" for="messagePopupNotifications">
+                                    <strong>{% trans "Message Popup Notifications" %}</strong>
+                                </label>
+                            </div>
+                            <small class="text-muted d-block mt-1">
+                                {% trans "Show popup notifications when you receive new messages" %}
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="emailNotifications" disabled>
+                                <label class="form-check-label text-muted" for="emailNotifications">
+                                    <strong>{% trans "Email Notifications" %}</strong>
+                                    <span class="badge bg-secondary ms-2">{% trans "Coming Soon" %}</span>
+                                </label>
+                            </div>
+                            <small class="text-muted d-block mt-1">
+                                {% trans "Receive email notifications for important updates" %}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Security Settings -->
                 <div class="card mb-4">
                     <div class="card-header">
@@ -594,6 +630,10 @@ function toggleEditMode() {
     if (firstInput) {
         firstInput.focus();
     }
+    
+    // Enable notification toggles
+    const notificationToggles = document.querySelectorAll('.notification-toggle');
+    notificationToggles.forEach(toggle => toggle.disabled = false);
 }
 
 function cancelEdit() {
@@ -621,6 +661,10 @@ function cancelEdit() {
     if (avatarRemoveBtn) {
         avatarRemoveBtn.classList.add('d-none');
     }
+    
+    // Disable notification toggles
+    const notificationToggles = document.querySelectorAll('.notification-toggle');
+    notificationToggles.forEach(toggle => toggle.disabled = true);
 }
 
 function saveProfile() {
@@ -830,5 +874,17 @@ function updatePasswordStrength(strength) {
         }
     }
 }
+
+// Sync notification toggle with hidden form field
+document.addEventListener('DOMContentLoaded', function() {
+    const messagePopupToggle = document.getElementById('messagePopupNotifications');
+    const hiddenField = document.getElementById('messagePopupNotificationsHidden');
+    
+    if (messagePopupToggle && hiddenField) {
+        messagePopupToggle.addEventListener('change', function() {
+            hiddenField.value = this.checked ? 'true' : 'false';
+        });
+    }
+});
 </script>
 {% endblock %}

@@ -4,18 +4,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(messaging): add real-time WebSocket notifications and toast alerts&#10;&#10;- Add WebSocket consumer for user-level notifications across all threads&#10;- Implement toast notification system for new messages with click-to-navigate&#10;- Add real-time unread badge updates in navbar dropdown&#10;- Update conversation list dynamically when new messages arrive&#10;- Add typing indicator with fixed-height container to prevent layout shift&#10;- Fix message bubble word-wrap for long messages&#10;- Configure Django Channels with Redis for WebSocket support&#10;- Remove property reviews functionality">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FreeRealEstate/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FreeRealEstate/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FreeRealEstate/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/accounts/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/accounts/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/agents/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core/management/commands/seed_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/management/commands/seed_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/messaging/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/notifications/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/notifications/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/zh_Hans/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/zh_Hans/LC_MESSAGES/django.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/components/navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/navbar.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/profile.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/agents/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/compare.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/compare.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/detail.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/messaging/thread.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/thread.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/reviews/create_property_review.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/reviews/create_property_review.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/helpers.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/helpers.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -143,7 +162,8 @@
       <workItem from="1764828083971" duration="1632000" />
       <workItem from="1764895419444" duration="3066000" />
       <workItem from="1764910066914" duration="7089000" />
-      <workItem from="1764933064950" duration="17234000" />
+      <workItem from="1764933064950" duration="17557000" />
+      <workItem from="1764951959309" duration="9824000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -257,7 +277,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764941037812</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="feat(i18n): add translation tags to availability badges and complete Russian translations&#10;&#10;- Add {% trans %} tags to availability status badges in list.html and search.html&#10;- Wrap all 10 availability statuses (For Sale, For Rent, Pending, Sold, etc.) with translation tags&#10;- Add translation tags to JavaScript toast messages and UI strings&#10;- Update and compile Russian translation file with complete translations&#10;- Remove hardcoded top positioning from sticky filter elements for better layout">
+      <option name="closed" value="true" />
+      <created>1764951623470</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1764951623470</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -288,6 +316,7 @@
     <MESSAGE value="feat(auth): add password reset, account management, and login improvements&#10;&#10;- Add forgot/reset password functionality with DEBUG mode bypass&#10;- Implement deactivate account feature with auto-reactivation on login&#10;- Add delete account with password confirmation and data anonymization&#10;- Enable login with email or username via custom auth backend&#10;- Add username field to registration form&#10;- Add MESSAGE_TAGS setting for Bootstrap alert compatibility&#10;- Display login errors for failed authentication attempts" />
     <MESSAGE value="fix(ui): improve dashboard, search page layout, and profile display&#10;&#10;- Remove &quot;Recent Messages&quot; section from agent dashboard&#10;- Fix search page card/list/grid view HTML structure by removing&#10;  redundant carousel preview conditionals&#10;- Enhance list view with detailed property info (parking, amenities)&#10;- Add user avatar to navbar dropdown&#10;- Refactor profile page layout and structure&#10;- Update shared-layout-sort.js for consistent view switching" />
     <MESSAGE value="feat(messaging): add real-time WebSocket notifications and toast alerts&#10;&#10;- Add WebSocket consumer for user-level notifications across all threads&#10;- Implement toast notification system for new messages with click-to-navigate&#10;- Add real-time unread badge updates in navbar dropdown&#10;- Update conversation list dynamically when new messages arrive&#10;- Add typing indicator with fixed-height container to prevent layout shift&#10;- Fix message bubble word-wrap for long messages&#10;- Configure Django Channels with Redis for WebSocket support&#10;- Remove property reviews functionality" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(messaging): add real-time WebSocket notifications and toast alerts&#10;&#10;- Add WebSocket consumer for user-level notifications across all threads&#10;- Implement toast notification system for new messages with click-to-navigate&#10;- Add real-time unread badge updates in navbar dropdown&#10;- Update conversation list dynamically when new messages arrive&#10;- Add typing indicator with fixed-height container to prevent layout shift&#10;- Fix message bubble word-wrap for long messages&#10;- Configure Django Channels with Redis for WebSocket support&#10;- Remove property reviews functionality" />
+    <MESSAGE value="feat(i18n): add translation tags to availability badges and complete Russian translations&#10;&#10;- Add {% trans %} tags to availability status badges in list.html and search.html&#10;- Wrap all 10 availability statuses (For Sale, For Rent, Pending, Sold, etc.) with translation tags&#10;- Add translation tags to JavaScript toast messages and UI strings&#10;- Update and compile Russian translation file with complete translations&#10;- Remove hardcoded top positioning from sticky filter elements for better layout" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(i18n): add translation tags to availability badges and complete Russian translations&#10;&#10;- Add {% trans %} tags to availability status badges in list.html and search.html&#10;- Wrap all 10 availability statuses (For Sale, For Rent, Pending, Sold, etc.) with translation tags&#10;- Add translation tags to JavaScript toast messages and UI strings&#10;- Update and compile Russian translation file with complete translations&#10;- Remove hardcoded top positioning from sticky filter elements for better layout" />
   </component>
 </project>
