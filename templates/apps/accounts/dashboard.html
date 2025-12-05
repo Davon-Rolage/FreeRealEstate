@@ -31,13 +31,8 @@
                         </div>
                         <div class="col-md-4 text-md-end">
                             <div class="d-flex gap-2 justify-content-md-end">
-                                {% if user.is_agent or user.is_superuser %}
-                                <a href="{% url 'listings:create' %}" class="btn btn-light">
-                                    <i class="bi bi-plus-lg"></i> {% trans "Add Property" %}
-                                </a>
-                                {% endif %}
                                 <a href="{% url 'accounts:profile' %}" class="btn btn-outline-light">
-                                    <i class="bi bi-person"></i> {% trans "Edit Profile" %}
+                                    <i class="bi bi-person"></i> {% trans "View Profile" %}
                                 </a>
                             </div>
                         </div>
@@ -49,8 +44,8 @@
 
     <!-- Stats Cards -->
     <div class="row mb-4">
-        {% if user.is_agent %}
-        <!-- Agent Stats -->
+        {% if user.is_agent or user.is_superuser %}
+        <!-- Agent/Admin Stats -->
         <div class="col-md-3 mb-3">
             <div class="card">
                 <div class="card-body text-center">
@@ -120,8 +115,8 @@
     </div>
 
     <div class="row">
-        {% if user.is_agent %}
-        <!-- Agent Content -->
+        {% if user.is_agent or user.is_superuser %}
+        <!-- Agent/Admin Content -->
         <div class="col-lg-8">
             <!-- Recent Listings -->
             <div class="card mb-4">
@@ -210,63 +205,6 @@
                     {% endif %}
                 </div>
             </div>
-
-        <div class="col-lg-12">
-            <!-- Recent Messages -->
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">{% trans "Recent Messages" %}</h5>
-                    <a href="{% url 'messaging:inbox' %}" class="btn btn-sm btn-outline-primary">
-                        {% trans "View All" %}
-                    </a>
-                </div>
-                <div class="card-body">
-                    {% if recent_messages %}
-                    <div class="list-group list-group-flush">
-                        {% for message in recent_messages %}
-                        <div class="list-group-item">
-                            <div class="d-flex align-items-center">
-                                <img src="{% if message.sender.profile.profile_picture %}{{ message.sender.profile.profile_picture.url }}{% else %}{% static 'images/placeholders/avatar-placeholder.jpg' %}{% endif %}" 
-                                     class="rounded-circle me-3" width="40" height="40" alt="User">
-                                <div class="flex-grow-1">
-                                    <h6 class="mb-1">
-                                    {% if message.sender.is_agent %}
-                                        {{ message.sender.get_full_name|default:message.sender.username }} (@{{ message.sender.username }})
-                                    {% else %}
-                                        {{ message.sender.get_full_name|default:message.sender.username }}
-                                    {% endif %}
-                                </h6>
-                                    <p class="mb-1 text-muted">{{ message.content|truncatechars:50 }}</p>
-                                    <small class="text-muted">{{ message.created_at|timesince }} {% trans "ago" %}</small>
-                                </div>
-                                <a href="{% url 'messaging:thread' message.thread.id %}" class="btn btn-sm btn-outline-primary">
-                                    {% trans "Reply" %}
-                                </a>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                    {% else %}
-                    <div class="text-center py-4">
-                        <i class="bi bi-envelope display-1 text-muted"></i>
-                        <h5 class="mt-3">{% trans "No messages yet" %}</h5>
-                        <p class="text-muted">{% trans "Messages from interested clients will appear here." %}</p>
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-
-            <!-- Performance Chart - Commented out for future use -->
-            <!--
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0">{% trans "Performance" %}</h5>
-                </div>
-                <div class="card-body">
-                    <canvas id="performanceChart" height="200"></canvas>
-                </div>
-            </div>
-            -->
         </div>
         {% else %}
         <!-- User Content -->

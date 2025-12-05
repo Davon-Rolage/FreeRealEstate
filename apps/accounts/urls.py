@@ -36,6 +36,7 @@ urlpatterns = [
     
     # Profile actions
     path('change-photo/', views.change_profile_photo, name='change_photo'),
+    path('remove-photo/', views.remove_profile_photo, name='remove_photo'),
     path('change-password/', views.change_password, name='change_password'),
     path('deactivate/', views.deactivate_account, name='deactivate'),
     path('delete/', views.delete_account, name='delete'),

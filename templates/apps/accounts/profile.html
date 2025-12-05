@@ -6,11 +6,82 @@
 {% block title %}Profile - Real Estate Platform{% endblock %}
 
 {% block extra_css %}
-<!-- Cropper.js CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
 <link rel="stylesheet" href="{% static 'css/components/navbar.css' %}">
 <link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
 <link rel="stylesheet" href="{% static 'css/utilities.css' %}">
+<style>
+    .avatar-container {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+    }
+    .avatar-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #dee2e6;
+    }
+    .avatar-placeholder {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background-color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #dee2e6;
+    }
+    .avatar-placeholder i {
+        font-size: 4rem;
+        color: white;
+    }
+    .avatar-overlay {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #0d6efd;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 2px solid white;
+        transition: background-color 0.2s;
+    }
+    .avatar-overlay:hover {
+        background: #0b5ed7;
+    }
+    .avatar-overlay i {
+        color: white;
+        font-size: 1rem;
+    }
+    .avatar-remove {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: #dc3545;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 2px solid white;
+        transition: background-color 0.2s;
+    }
+    .avatar-remove:hover {
+        background: #bb2d3b;
+    }
+    .avatar-remove i {
+        color: white;
+        font-size: 0.8rem;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -21,13 +92,24 @@
             <div class="card mb-4">
                 <div class="card-body text-center">
                     <div class="mb-3">
-                        <div class="image-preview">
+                        <div class="avatar-container">
                             {% if profile.profile_picture %}
-                            <img src="{{ profile.profile_picture.url }}" id="currentProfilePic" alt="Profile Picture">
+                            <img src="{{ profile.profile_picture.url }}" class="avatar-image" id="avatarImage" alt="Profile Picture">
                             {% else %}
-                            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center w-100 h-100">
-                                <i class="bi bi-person text-white font-size-3rem"></i>
+                            <div class="avatar-placeholder" id="avatarPlaceholder">
+                                <i class="bi bi-person"></i>
                             </div>
+                            {% endif %}
+                            {% if is_own_profile %}
+                            <label for="avatarInput" class="avatar-overlay d-none" id="avatarEditBtn" title="{% trans 'Change Photo' %}">
+                                <i class="bi bi-camera"></i>
+                            </label>
+                            <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/gif" class="d-none">
+                            {% if profile.profile_picture %}
+                            <button type="button" class="avatar-remove d-none" id="avatarRemoveBtn" title="{% trans 'Remove Photo' %}">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                            {% endif %}
                             {% endif %}
                         </div>
                     </div>
@@ -37,23 +119,17 @@
                     {% else %}
                         {{ profile_user.get_full_name|default:profile_user.username }}
                     {% endif %}
-                </h4>
+                    </h4>
                     <p class="text-muted">{{ profile_user.email }}</p>
-                    
-                    <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#changePhotoModal">
-                            <i class="bi bi-camera"></i> {% trans "Change Photo" %}
-                        </button>
-                    </div>
                     {% if profile_user.is_agent and profile_user.agent_profile %}
-                    <div class="mt-3">
-                        {% if profile_user.agent_profile.is_verified %}
-                        <span class="badge bg-success me-1">Verified Agent</span>
-                        {% endif %}
-                        {% if profile_user.agent_profile.agency %}
-                        <span class="badge bg-info">{{ profile_user.agent_profile.agency.name }}</span>
-                        {% endif %}
-                    </div>
+                        <div class="mt-3">
+                            {% if profile_user.agent_profile.is_verified %}
+                            <span class="badge bg-success me-1">Verified Agent</span>
+                            {% endif %}
+                            {% if profile_user.agent_profile.agency %}
+                            <span class="badge bg-info">{{ profile_user.agent_profile.agency.name }}</span>
+                            {% endif %}
+                        </div>
                     {% endif %}
                 </div>
             </div>
@@ -282,58 +358,6 @@
             </div>
 
         {% if user == profile_user %}
-                <!-- Notification Settings -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="mb-0">{% trans "Notification Settings" %}</h5>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{% url 'accounts:update_notifications' %}">
-                            {% csrf_token %}
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-check form-switch mb-3">
-                                        <input class="form-check-input" type="checkbox" name="email_notifications" id="id_email_notifications" {% if user.userprofile.email_notifications %}checked{% endif %}>
-                                        <label class="form-check-label" for="id_email_notifications">
-                                            {% trans "Email Notifications" %}
-                                        </label>
-                                        <small class="form-text text-muted d-block">{% trans "Receive email updates about your account activity" %}</small>
-                                    </div>
-
-                                    <div class="form-check form-switch mb-3">
-                                        <input class="form-check-input" type="checkbox" name="push_notifications" id="id_push_notifications" {% if user.userprofile.push_notifications %}checked{% endif %}>
-                                        <label class="form-check-label" for="id_push_notifications">
-                                            {% trans "Push Notifications" %}
-                                        </label>
-                                        <small class="form-text text-muted d-block">{% trans "Receive browser notifications when available" %}</small>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-check form-switch mb-3">
-                                        <input class="form-check-input" type="checkbox" name="message_notifications" id="id_message_notifications" {% if user.userprofile.message_notifications %}checked{% endif %}>
-                                        <label class="form-check-label" for="id_message_notifications">
-                                            {% trans "Message Notifications" %}
-                                        </label>
-                                        <small class="form-text text-muted d-block">{% trans "Get notified when you receive new messages" %}</small>
-                                    </div>
-
-                                    <div class="form-check form-switch mb-3">
-                                        <input class="form-check-input" type="checkbox" name="property_alerts" id="id_property_alerts" {% if user.userprofile.property_alerts %}checked{% endif %}>
-                                        <label class="form-check-label" for="id_property_alerts">
-                                            {% trans "Property Alerts" %}
-                                        </label>
-                                        <small class="form-text text-muted d-block">{% trans "Notifications for new matching properties" %}</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <button type="submit" class="btn btn-outline-primary">
-                                <i class="bi bi-bell"></i> {% trans "Update Notification Settings" %}
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
                 <!-- Security Settings -->
                 <div class="card mb-4">
                     <div class="card-header">
@@ -388,32 +412,7 @@
     </div>
 </div>
 
-<!-- Change Photo Modal -->
-<div class="modal fade" id="changePhotoModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{% trans "Change Profile Photo" %}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <form method="POST" enctype="multipart/form-data" action="{% url 'accounts:change_photo' %}">
-                {% csrf_token %}
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="id_profile_picture" class="form-label">{% trans "Select Photo" %}</label>
-                        <input type="file" class="form-control" name="profile_picture" id="id_profile_picture" accept="image/*" required>
-                        <small class="form-text text-muted">{% trans "JPG, PNG or GIF. Max size 5MB." %}</small>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                    <button type="submit" class="btn btn-primary">{% trans "Upload Photo" %}</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
+{% if is_own_profile %}
 <!-- Change Password Modal -->
 <div class="modal fade" id="changePasswordModal" tabindex="-1">
     <div class="modal-dialog">
@@ -558,65 +557,19 @@
     </div>
 </div>
 
-<!-- Image Cropping Modal -->
-<div class="modal fade crop-modal" id="changePhotoModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{% trans "Change Profile Photo" %}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="crop-container">
-                            <img id="imageToCrop" class="img-max-width-100">
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <h6>{% trans "Preview" %}</h6>
-                        <div class="image-preview img-width-150px img-height-150px">
-                            <canvas id="previewCanvas"></canvas>
-                        </div>
-                        <div class="mt-3">
-                            <label for="imageInput" class="btn btn-outline-primary w-100">
-                                <i class="bi bi-upload"></i> {% trans "Choose Photo" %}
-                            </label>
-                            <input type="file" id="imageInput" accept="image/*" class="display-none">
-                        </div>
-                        <div class="mt-2">
-                            <small class="text-muted">
-                                • {% trans "JPG, PNG, GIF files" %}<br>
-                                • {% trans "Maximum size: 5MB" %}<br>
-                                • {% trans "Recommended: Square image" %}
-                            </small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                <button type="button" class="btn btn-primary" id="cropAndSaveBtn" disabled>
-                    <i class="bi bi-check-lg"></i> {% trans "Crop & Save" %}
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}
-<!-- Cropper.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
 <script>
-let cropper = null;
-
+// Profile Edit Mode Functions
 function toggleEditMode() {
     const displayMode = document.getElementById('profileDisplay');
     const editForm = document.getElementById('profileEditForm');
     const editBtn = document.getElementById('editProfileBtn');
     const saveBtn = document.getElementById('saveProfileBtn');
     const cancelBtn = document.getElementById('cancelEditBtn');
+    const avatarEditBtn = document.getElementById('avatarEditBtn');
     
     // Hide display mode and show edit form
     displayMode.classList.add('d-none');
@@ -626,6 +579,15 @@ function toggleEditMode() {
     editBtn.classList.add('d-none');
     saveBtn.classList.remove('d-none');
     cancelBtn.classList.remove('d-none');
+    
+    // Show avatar edit button and remove button
+    if (avatarEditBtn) {
+        avatarEditBtn.classList.remove('d-none');
+    }
+    const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
+    if (avatarRemoveBtn) {
+        avatarRemoveBtn.classList.remove('d-none');
+    }
     
     // Focus first input field
     const firstInput = editForm.querySelector('input:not([readonly])');
@@ -640,6 +602,7 @@ function cancelEdit() {
     const editBtn = document.getElementById('editProfileBtn');
     const saveBtn = document.getElementById('saveProfileBtn');
     const cancelBtn = document.getElementById('cancelEditBtn');
+    const avatarEditBtn = document.getElementById('avatarEditBtn');
     
     // Show display mode and hide edit form
     displayMode.classList.remove('d-none');
@@ -649,167 +612,129 @@ function cancelEdit() {
     editBtn.classList.remove('d-none');
     saveBtn.classList.add('d-none');
     cancelBtn.classList.add('d-none');
+    
+    // Hide avatar edit button and remove button
+    if (avatarEditBtn) {
+        avatarEditBtn.classList.add('d-none');
+    }
+    const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
+    if (avatarRemoveBtn) {
+        avatarRemoveBtn.classList.add('d-none');
+    }
 }
 
 function saveProfile() {
     const editForm = document.getElementById('profileEditForm');
-    
-    // Submit the form
     editForm.submit();
 }
 
-// Image Cropping Functions
-function initializeCropper(image) {
-    // Destroy existing cropper if it exists
-    if (cropper) {
-        cropper.destroy();
+// Avatar Upload Function
+function uploadAvatar(file) {
+    // Validate file size (5MB max)
+    if (file.size > 5 * 1024 * 1024) {
+        alert('{% trans "Photo size must be less than 5MB" %}');
+        return;
     }
     
-    // Initialize new cropper
-    cropper = new Cropper(image, {
-        aspectRatio: 1, // Square aspect ratio for profile picture
-        viewMode: 1,
-        guides: true,
-        center: true,
-        highlight: false,
-        background: true,
-        autoCrop: true,
-        autoCropArea: 0.8,
-        movable: true,
-        rotatable: true,
-        scalable: true,
-        zoomable: true,
-        cropBoxMovable: true,
-        cropBoxResizable: true,
-        crop: function(event) {
-            updatePreview();
+    // Validate file type
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+    if (!allowedTypes.includes(file.type)) {
+        alert('{% trans "Only JPG, PNG, and GIF files are allowed" %}');
+        return;
+    }
+    
+    const formData = new FormData();
+    formData.append('profile_picture', file);
+    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+    
+    // Show loading state
+    const avatarContainer = document.querySelector('.avatar-container');
+    const originalContent = avatarContainer.innerHTML;
+    avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
+    
+    fetch('{% url "accounts:change_photo" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
         }
+    })
+    .then(response => response.json().then(data => ({ok: response.ok, data})))
+    .then(({ok, data}) => {
+        if (ok && data.success) {
+            // Reload to show new avatar
+            window.location.reload();
+        } else {
+            // Restore original content on error
+            avatarContainer.innerHTML = originalContent;
+            alert(data.error || '{% trans "Error uploading photo. Please try again." %}');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        avatarContainer.innerHTML = originalContent;
+        alert('{% trans "Error uploading photo. Please try again." %}');
     });
 }
 
-function updatePreview() {
-    if (!cropper) return;
-    
-    const canvas = document.getElementById('previewCanvas');
-    const context = canvas.getContext('2d');
-    const cropBoxData = cropper.getCropBoxData();
-    
-    // Set canvas size
-    canvas.width = 150;
-    canvas.height = 150;
-    
-    // Get cropped canvas and draw to preview
-    const croppedCanvas = cropper.getCroppedCanvas({
-        width: 150,
-        height: 150,
-        imageSmoothingEnabled: true,
-        imageSmoothingQuality: 'high'
-    });
-    
-    if (croppedCanvas) {
-        context.clearRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(croppedCanvas, 0, 0);
+// Avatar Remove Function
+function removeAvatar() {
+    if (!confirm('{% trans "Are you sure you want to remove your profile photo?" %}')) {
+        return;
     }
-}
-
-function uploadCroppedImage() {
-    if (!cropper) return;
     
-    // Get cropped canvas
-    const canvas = cropper.getCroppedCanvas({
-        width: 400,
-        height: 400,
-        imageSmoothingEnabled: true,
-        imageSmoothingQuality: 'high'
+    const formData = new FormData();
+    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+    
+    // Show loading state
+    const avatarContainer = document.querySelector('.avatar-container');
+    const originalContent = avatarContainer.innerHTML;
+    avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
+    
+    fetch('{% url "accounts:remove_photo" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json().then(data => ({ok: response.ok, data})))
+    .then(({ok, data}) => {
+        if (ok && data.success) {
+            window.location.reload();
+        } else {
+            avatarContainer.innerHTML = originalContent;
+            alert(data.error || '{% trans "Error removing photo. Please try again." %}');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        avatarContainer.innerHTML = originalContent;
+        alert('{% trans "Error removing photo. Please try again." %}');
     });
-    
-    if (!canvas) return;
-    
-    // Convert to blob
-    canvas.toBlob(function(blob) {
-        if (!blob) return;
-        
-        // Create form data
-        const formData = new FormData();
-        formData.append('profile_picture', blob, 'profile-picture.jpg');
-        formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
-        
-        // Upload via fetch
-        fetch('{% url "accounts:change_photo" %}', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-                // Close modal and reload page to show new image
-                const modal = bootstrap.Modal.getInstance(document.getElementById('changePhotoModal'));
-                modal.hide();
-                window.location.reload();
-            } else {
-                alert('Error uploading image. Please try again.');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error uploading image. Please try again.');
-        });
-    }, 'image/jpeg', 0.9);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Image input handler
-    document.getElementById('imageInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        
-        // Validate file size (5MB max)
-        if (file.size > 5 * 1024 * 1024) {
-            alert('File size must be less than 5MB');
+    // Avatar input handler
+    const avatarInput = document.getElementById('avatarInput');
+    if (avatarInput) {
+        avatarInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadAvatar(file);
+            }
+            // Reset input so same file can be selected again
             e.target.value = '';
-            return;
-        }
-        
-        // Validate file type
-        if (!file.type.match('image.*')) {
-            alert('Please select an image file');
-            e.target.value = '';
-            return;
-        }
-        
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const image = document.getElementById('imageToCrop');
-            image.src = e.target.result;
-            
-            // Initialize cropper when image loads
-            image.onload = function() {
-                initializeCropper(image);
-                document.getElementById('cropAndSaveBtn').disabled = false;
-            };
-        };
-        reader.readAsDataURL(file);
-    });
+        });
+    }
     
-    // Crop and save button handler
-    document.getElementById('cropAndSaveBtn').addEventListener('click', uploadCroppedImage);
+    // Avatar remove handler
+    const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
+    if (avatarRemoveBtn) {
+        avatarRemoveBtn.addEventListener('click', removeAvatar);
+    }
     
-    // Modal reset when closed
-    document.getElementById('changePhotoModal').addEventListener('hidden.bs.modal', function() {
-        if (cropper) {
-            cropper.destroy();
-            cropper = null;
-        }
-        document.getElementById('imageInput').value = '';
-        document.getElementById('cropAndSaveBtn').disabled = true;
-        document.getElementById('imageToCrop').src = '';
-        
-        // Clear preview canvas
-        const canvas = document.getElementById('previewCanvas');
-        const context = canvas.getContext('2d');
-        context.clearRect(0, 0, canvas.width, canvas.height);
-    });
-    
-    // Form validation
+    // Form validation for password change
     const forms = document.querySelectorAll('form');
     forms.forEach(form => {
         form.addEventListener('submit', function(e) {
@@ -819,30 +744,30 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 if (newPassword !== confirmPassword) {
                     e.preventDefault();
-                    alert('New passwords do not match!');
+                    alert('{% trans "New passwords do not match!" %}');
                     return false;
                 }
                 
                 if (newPassword.length < 8) {
                     e.preventDefault();
-                    alert('Password must be at least 8 characters long!');
+                    alert('{% trans "Password must be at least 8 characters long!" %}');
                     return false;
                 }
             }
         });
     });
     
-    // Password strength checker for change password modal
+    // Password strength checker
     const newPasswordInput = document.getElementById('id_new_password');
     if (newPasswordInput) {
         newPasswordInput.addEventListener('input', function() {
             const password = this.value;
-            const strength = checkChangePasswordStrength(password);
-            updateChangePasswordStrength(strength);
+            const strength = checkPasswordStrength(password);
+            updatePasswordStrength(strength);
         });
     }
     
-    // Password match checker for change password modal
+    // Password match checker
     const confirmPasswordInput = document.getElementById('id_confirm_password');
     if (confirmPasswordInput) {
         confirmPasswordInput.addEventListener('input', function() {
@@ -850,13 +775,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const confirmPassword = this.value;
             const container = document.getElementById('changePasswordMatchContainer');
             
-            if (confirmPassword) {
+            if (container && confirmPassword) {
                 if (password === confirmPassword) {
-                    container.innerHTML = '<div class="form-text text-success"><i class="bi bi-check-circle"></i> Passwords match</div>';
+                    container.innerHTML = '<div class="form-text text-success"><i class="bi bi-check-circle"></i> {% trans "Passwords match" %}</div>';
                 } else {
-                    container.innerHTML = '<div class="form-text text-danger"><i class="bi bi-x-circle"></i> Passwords do not match</div>';
+                    container.innerHTML = '<div class="form-text text-danger"><i class="bi bi-x-circle"></i> {% trans "Passwords do not match" %}</div>';
                 }
-            } else {
+            } else if (container) {
                 container.innerHTML = '';
             }
         });
@@ -868,19 +793,21 @@ function togglePasswordVisibility(fieldId) {
     const field = document.getElementById(fieldId);
     const icon = document.getElementById(fieldId + '_icon');
     
-    if (field.type === 'password') {
-        field.type = 'text';
-        icon.classList.remove('bi-eye');
-        icon.classList.add('bi-eye-slash');
-    } else {
-        field.type = 'password';
-        icon.classList.remove('bi-eye-slash');
-        icon.classList.add('bi-eye');
+    if (field && icon) {
+        if (field.type === 'password') {
+            field.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            field.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
     }
 }
 
 // Password strength checker
-function checkChangePasswordStrength(password) {
+function checkPasswordStrength(password) {
     let strength = 0;
     if (password.length >= 8) strength++;
     if (password.match(/[a-z]/)) strength++;
@@ -890,14 +817,14 @@ function checkChangePasswordStrength(password) {
     return strength;
 }
 
-function updateChangePasswordStrength(strength) {
+function updatePasswordStrength(strength) {
     const strengthText = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
     const strengthColor = ['', 'danger', 'warning', 'info', 'success', 'success'];
     const container = document.getElementById('changePasswordStrengthContainer');
     
     if (container) {
         if (strength > 0) {
-            container.innerHTML = `<div class="form-text text-${strengthColor[strength]}">Password strength: ${strengthText[strength]}</div>`;
+            container.innerHTML = `<div class="form-text text-${strengthColor[strength]}">{% trans "Password strength" %}: ${strengthText[strength]}</div>`;
         } else {
             container.innerHTML = '';
         }

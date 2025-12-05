@@ -16,52 +16,38 @@ function handleSortChange(event) {
 
 // Layout switching functionality
 function setLayout(layoutType) {
-    // Hide all views
+    // Hide all views - remove display-none class and set style
     document.querySelectorAll('.view-container').forEach(view => {
+        view.classList.add('display-none');
         view.style.display = 'none';
     });
     
     // Remove active class from all buttons
-    const allButtons = ['#cardViewBtn', '#listViewBtn', '#gridViewBtn', '#tableViewBtn'];
+    const allButtons = ['cardViewBtn', 'listViewBtn', 'gridViewBtn', 'tableViewBtn'];
     allButtons.forEach(btnId => {
-        const btn = document.getElementById(btnId.replace('#', ''));
+        const btn = document.getElementById(btnId);
         if (btn) btn.classList.remove('active');
     });
     
     // Show selected view and activate button
-    switch(layoutType) {
-        case 'card':
-            const cardView = document.getElementById('cardView');
-            if (cardView) {
-                cardView.style.display = 'block';
-                const cardBtn = document.getElementById('cardViewBtn');
-                if (cardBtn) cardBtn.classList.add('active');
-            }
-            break;
-        case 'list':
-            const listView = document.getElementById('listView');
-            if (listView) {
-                listView.style.display = 'block';
-                const listBtn = document.getElementById('listViewBtn');
-                if (listBtn) listBtn.classList.add('active');
-            }
-            break;
-        case 'grid':
-            const gridView = document.getElementById('gridView');
-            if (gridView) {
-                gridView.style.display = 'block';
-                const gridBtn = document.getElementById('gridViewBtn');
-                if (gridBtn) gridBtn.classList.add('active');
-            }
-            break;
-        case 'table':
-            const tableView = document.getElementById('tableView');
-            if (tableView) {
-                tableView.style.display = 'block';
-                const tableBtn = document.getElementById('tableViewBtn');
-                if (tableBtn) tableBtn.classList.add('active');
-            }
-            break;
+    const viewMap = {
+        'card': { viewId: 'cardView', btnId: 'cardViewBtn' },
+        'list': { viewId: 'listView', btnId: 'listViewBtn' },
+        'grid': { viewId: 'gridView', btnId: 'gridViewBtn' },
+        'table': { viewId: 'tableView', btnId: 'tableViewBtn' }
+    };
+    
+    const config = viewMap[layoutType];
+    if (config) {
+        const view = document.getElementById(config.viewId);
+        const btn = document.getElementById(config.btnId);
+        if (view) {
+            view.classList.remove('display-none');
+            view.style.display = 'block';
+        }
+        if (btn) {
+            btn.classList.add('active');
+        }
     }
     
     // Save preference to localStorage
@@ -70,18 +56,6 @@ function setLayout(layoutType) {
 
 // Load saved layout preference
 function loadLayoutPreference() {
-    // Hide all views first
-    document.querySelectorAll('.view-container').forEach(view => {
-        view.style.display = 'none';
-    });
-    
-    // Remove active class from all buttons
-    const allButtons = ['#cardViewBtn', '#listViewBtn', '#gridViewBtn', '#tableViewBtn'];
-    allButtons.forEach(btnId => {
-        const btn = document.getElementById(btnId.replace('#', ''));
-        if (btn) btn.classList.remove('active');
-    });
-    
     const savedLayout = localStorage.getItem('preferredLayout');
     // Default to card view if no preference saved
     const layoutToLoad = savedLayout || 'card';

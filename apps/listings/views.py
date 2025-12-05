@@ -145,6 +145,11 @@ class ListingListView(ListView):
         if featured:
             queryset = queryset.filter(is_featured=True)
         
+        # Agent filter (by username)
+        agent = self.request.GET.get('agent')
+        if agent:
+            queryset = queryset.filter(user__username=agent)
+        
         # Sorting
         sort = self.request.GET.get('sort', '-created_at')
         if sort == 'newest':
@@ -194,6 +199,18 @@ class ListingListView(ListView):
             'property_types': PropertyType.objects.all(),
             'availabilities': Availability.objects.all(),
         })
+        
+        # Add agent filter info to context
+        agent_username = self.request.GET.get('agent')
+        if agent_username:
+            from django.contrib.auth import get_user_model
+            User = get_user_model()
+            try:
+                agent_user = User.objects.get(username=agent_username)
+                context['filtered_agent'] = agent_user
+            except User.DoesNotExist:
+                pass
+        
         return context
 
 

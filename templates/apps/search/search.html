@@ -289,8 +289,8 @@
             
             <!-- Property Listings -->
             {% if listings %}
-                <!-- Card View (Default) -->
-                <div id="cardView" class="view-container">
+                <!-- Card View (Default) - hidden by default, JS will show correct view -->
+                <div id="cardView" class="view-container" style="display: none;">
                     <div class="row g-4" id="cardViewRow">
                 {% for listing in listings %}
                 <div class="col-lg-4 col-md-6 property-card-container">
@@ -317,18 +317,15 @@
                                 <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ listing.id }}" data-bs-slide="next">
                                     <span class="carousel-control-next-icon"></span>
                                 </button>
+                            </div>
+                            <!-- Image previews -->
+                            <div class="carousel-previews">
+                                {% for image in listing.images.all %}
+                                <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
+                                     onclick="goToSlide('carousel-{{ listing.id }}', {{ forloop.counter0 }})">
+                                    <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
                                 </div>
-                                <!-- Image previews -->
-                                {% if listing.images.count > 1 %}
-                                <div class="carousel-previews">
-                                    {% for image in listing.images.all %}
-                                    <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
-                                         onclick="goToSlide('carousel-{{ listing.id }}', {{ forloop.counter0 }})">
-                                        <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
-                                    </div>
-                                    {% endfor %}
-                                </div>
-                                {% endif %}
+                                {% endfor %}
                             </div>
                             {% else %}
                             <!-- Single image -->
@@ -417,7 +414,7 @@
                 </div>
             
                 <!-- List View -->
-                <div id="listView" class="view-container display-none">
+                <div id="listView" class="view-container" style="display: none;">
                     <div class="row">
                         {% for listing in listings %}
                         <div class="col-12 mb-3">
@@ -447,7 +444,6 @@
                                             </button>
                                         </div>
                                         <!-- Image previews -->
-                                        {% if listing.images.count > 1 %}
                                         <div class="carousel-previews">
                                             {% for image in listing.images.all %}
                                             <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
@@ -456,7 +452,6 @@
                                             </div>
                                             {% endfor %}
                                         </div>
-                                        {% endif %}
                                         {% else %}
                                         <!-- Single image -->
                                         <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
@@ -487,19 +482,61 @@
                                                     {% endif %}
                                                 </div>
                                             </div>
-                                            <p class="card-text">{{ listing.description|truncatechars:200 }}</p>
-                                            <p class="card-text small text-muted">
+                                            <p class="card-text text-muted mb-2">{{ listing.description|truncatechars:150 }}</p>
+                                            <p class="card-text small text-muted mb-2">
                                                 <i class="bi bi-geo-alt"></i> {{ listing.address|default:listing.city }}, {{ listing.city }}
                                             </p>
-                                            <div class="d-flex gap-3 small">
-                                                {% if listing.bedrooms %}
-                                                <span><i class="bi bi-door-closed"></i> {{ listing.bedrooms }} {% trans "bedrooms" %}</span>
+                                            
+                                            <!-- Property Details Grid -->
+                                            <div class="row g-2 mb-2">
+                                                <div class="col-6 col-lg-3">
+                                                    <div class="d-flex align-items-center text-muted small">
+                                                        <i class="bi bi-door-closed me-1"></i>
+                                                        <span>{{ listing.bedrooms|default:"-" }} {% trans "beds" %}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 col-lg-3">
+                                                    <div class="d-flex align-items-center text-muted small">
+                                                        <i class="bi bi-droplet me-1"></i>
+                                                        <span>{{ listing.bathrooms|default:"-" }} {% trans "baths" %}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 col-lg-3">
+                                                    <div class="d-flex align-items-center text-muted small">
+                                                        <i class="bi bi-rulers me-1"></i>
+                                                        <span>{% if listing.square_meters and listing.square_meters > 0 %}{{ listing.square_meters|floatformat:0 }}m²{% else %}-{% endif %}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 col-lg-3">
+                                                    <div class="d-flex align-items-center text-muted small">
+                                                        <i class="bi bi-car-front me-1"></i>
+                                                        <span>{{ listing.parking_spaces|default:"-" }} {% trans "parking" %}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Additional Info -->
+                                            <div class="d-flex flex-wrap gap-2">
+                                                {% if listing.property_type %}
+                                                <span class="badge bg-light text-dark"><i class="bi bi-house me-1"></i>{{ listing.property_type.name }}</span>
                                                 {% endif %}
-                                                {% if listing.bathrooms %}
-                                                <span><i class="bi bi-droplet"></i> {{ listing.bathrooms }} {% trans "bathrooms" %}</span>
+                                                {% if listing.year_built %}
+                                                <span class="badge bg-light text-dark"><i class="bi bi-calendar me-1"></i>{% trans "Built" %} {{ listing.year_built }}</span>
                                                 {% endif %}
-                                                {% if listing.square_meters and listing.square_meters > 0 %}
-                                                <span><i class="bi bi-rulers"></i> {{ listing.square_meters|floatformat:0 }}m²</span>
+                                                {% if listing.garage %}
+                                                <span class="badge bg-light text-dark"><i class="bi bi-building me-1"></i>{% trans "Garage" %}</span>
+                                                {% endif %}
+                                                {% if listing.pool %}
+                                                <span class="badge bg-info text-white"><i class="bi bi-water me-1"></i>{% trans "Pool" %}</span>
+                                                {% endif %}
+                                                {% if listing.garden %}
+                                                <span class="badge bg-success text-white"><i class="bi bi-tree me-1"></i>{% trans "Garden" %}</span>
+                                                {% endif %}
+                                                {% if listing.furnished %}
+                                                <span class="badge bg-warning text-dark"><i class="bi bi-lamp me-1"></i>{% trans "Furnished" %}</span>
+                                                {% endif %}
+                                                {% if listing.pet_friendly %}
+                                                <span class="badge bg-secondary text-white"><i class="bi bi-heart me-1"></i>{% trans "Pet Friendly" %}</span>
                                                 {% endif %}
                                             </div>
                                         </div>
@@ -537,7 +574,7 @@
                 </div>
 
                 <!-- Grid View -->
-                <div id="gridView" class="view-container display-none">
+                <div id="gridView" class="view-container" style="display: none;">
                     <div class="row g-2" id="gridViewRow">
                         {% for listing in listings %}
                         <div class="col-lg-2 col-md-4 col-sm-6 property-card-container">
@@ -566,7 +603,6 @@
                                         </button>
                                     </div>
                                     <!-- Image previews -->
-                                    {% if listing.images.count > 1 %}
                                     <div class="carousel-previews">
                                         {% for image in listing.images.all %}
                                         <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
@@ -575,7 +611,6 @@
                                         </div>
                                         {% endfor %}
                                     </div>
-                                    {% endif %}
                                     {% else %}
                                     <!-- Single image -->
                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
@@ -645,7 +680,7 @@
                 </div>
 
                 <!-- Table View -->
-                <div id="tableView" class="view-container display-none">
+                <div id="tableView" class="view-container" style="display: none;">
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead class="table-light">

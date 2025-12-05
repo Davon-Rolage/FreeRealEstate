@@ -337,23 +337,25 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         from apps.messaging.models import Thread, Message
         
         # Get unread messages count
-        unread_threads = Thread.objects.filter(
-            recipient=user,
+        # Count unread messages (messages not sent by user and not read)
+        unread_count = Message.objects.filter(
+            thread__in=Thread.objects.filter(
+                Q(sender=user) | Q(recipient=user),
+                is_active=True
+            ),
+            is_read=False
+        ).exclude(sender=user).count()
+        
+        # Get recent threads with their last message for display
+        recent_threads = Thread.objects.filter(
+            Q(sender=user) | Q(recipient=user),
             is_active=True
-        ).exclude(
-            messages__sender=user,
-            messages__read_at__isnull=False
-        ).distinct()
+        ).order_by('-updated_at')[:5]
         
         context.update({
-            'unread_messages': unread_threads.count(),
+            'unread_messages': unread_count,
             'sent_messages': Thread.objects.filter(sender=user, is_active=True).count(),
-            'recent_messages': Message.objects.filter(
-                thread__in=Thread.objects.filter(
-                    Q(sender=user) | Q(recipient=user),
-                    is_active=True
-                ).distinct()
-            ).order_by('-created_at')[:5],
+            'recent_threads': recent_threads,
         })
         
         # Get user statistics
@@ -526,8 +528,12 @@ def register(request):
 @require_POST
 def change_profile_photo(request):
     """Change user profile photo"""
+    from django.http import JsonResponse
+    
     try:
         if 'profile_picture' not in request.FILES:
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({'error': 'No photo uploaded'}, status=400)
             messages.error(request, 'No photo uploaded')
             return redirect('accounts:profile')
         
@@ -535,28 +541,72 @@ def change_profile_photo(request):
         
         # Validate file size (5MB max)
         if profile_picture.size > 5 * 1024 * 1024:
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({'error': 'Photo size must be less than 5MB'}, status=400)
             messages.error(request, 'Photo size must be less than 5MB')
             return redirect('accounts:profile')
         
         # Validate file type
         allowed_types = ['image/jpeg', 'image/png', 'image/gif']
         if profile_picture.content_type not in allowed_types:
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({'error': 'Only JPG, PNG, and GIF files are allowed'}, status=400)
             messages.error(request, 'Only JPG, PNG, and GIF files are allowed')
             return redirect('accounts:profile')
         
-        # Delete old photo if exists
-        if request.user.profile_picture:
-            request.user.profile_picture.delete(save=True)
+        # Get or create the user's profile
+        profile, created = Profile.objects.get_or_create(user=request.user)
         
-        # Save new photo to User model (not UserProfile)
-        request.user.profile_picture = profile_picture
-        request.user.save()
+        # Delete old photo if exists
+        if profile.profile_picture:
+            profile.profile_picture.delete(save=False)
+        
+        # Save new photo to Profile model
+        profile.profile_picture = profile_picture
+        profile.save()
+        
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({'success': True, 'message': 'Profile photo updated successfully!'})
         
         messages.success(request, 'Profile photo updated successfully!')
         return redirect('accounts:profile')
         
     except Exception as e:
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({'error': f'Error uploading photo: {str(e)}'}, status=500)
         messages.error(request, f'Error uploading photo: {str(e)}')
+        return redirect('accounts:profile')
+
+
+@login_required
+@require_POST
+def remove_profile_photo(request):
+    """Remove user profile photo"""
+    from django.http import JsonResponse
+    
+    try:
+        profile, created = Profile.objects.get_or_create(user=request.user)
+        
+        if profile.profile_picture:
+            profile.profile_picture.delete(save=False)
+            profile.profile_picture = None
+            profile.save()
+            
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({'success': True, 'message': 'Profile photo removed successfully!'})
+            
+            messages.success(request, 'Profile photo removed successfully!')
+        else:
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({'error': 'No photo to remove'}, status=400)
+            messages.info(request, 'No photo to remove')
+        
+        return redirect('accounts:profile')
+        
+    except Exception as e:
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({'error': f'Error removing photo: {str(e)}'}, status=500)
+        messages.error(request, f'Error removing photo: {str(e)}')
         return redirect('accounts:profile')
 
 

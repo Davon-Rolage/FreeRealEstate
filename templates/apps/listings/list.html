@@ -32,8 +32,24 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-12">
+                {% if filtered_agent %}
+                <h1 class="mb-0">
+                    {% if filtered_agent == user %}
+                    {% trans "My Properties" %}
+                    {% else %}
+                    {% blocktrans with name=filtered_agent.get_full_name|default:filtered_agent.username %}Properties by {{ name }}{% endblocktrans %}
+                    {% endif %}
+                </h1>
+                <p class="mb-0 opacity-75">
+                    {{ page_obj.paginator.count }} {% trans "properties" %}
+                    {% if filtered_agent == user %}
+                    <a href="{% url 'listings:list' %}" class="text-white ms-2"><i class="bi bi-x-circle"></i> {% trans "Clear filter" %}</a>
+                    {% endif %}
+                </p>
+                {% else %}
                 <h1 class="mb-0">{% trans "Browse Properties" %}</h1>
                 <p class="mb-0 opacity-75">{{ page_obj.paginator.count }} {% trans "properties found" %}</p>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -111,8 +127,8 @@
                     </div>
                 </div>
 
-                <!-- Card View (Default) -->
-                <div id="cardView" class="view-container">
+                <!-- Card View (Default) - hidden by default, JS will show correct view -->
+                <div id="cardView" class="view-container" style="display: none;">
                     <div class="row">
                         {% for listing in listings %}
                         <div class="col-lg-4 col-md-6 mb-4">
@@ -314,12 +330,12 @@
                                     <div class="col-md-3">
                                         <div class="card-body d-flex flex-column h-100 list-view">
                                             <div class="text-end mb-auto">
-                                                <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                                                <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices-list{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                                     {% if listing.sale_price %}
                                                     <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                                     {% endif %}
                                                     {% if listing.rental_price %}
-                                                    <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</span>
+                                                    <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                                     {% endif %}
                                                 </div>
                                             </div>
