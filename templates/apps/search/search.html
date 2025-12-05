@@ -3,7 +3,7 @@
 {% load humanize %}
 {% load i18n %}
 
-{% block title %}Advanced Search - Real Estate Platform{% endblock %}
+{% block title %}{% trans "Advanced Search" %} - {% trans "Real Estate Platform" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
@@ -28,7 +28,7 @@
 <section class="container mb-4">
     <div class="row" style="position: relative;">
         <!-- Filters Sidebar -->
-        <div class="col-lg-3" id="filterSidebar" style="position: fixed; left: 15px; top: 80px; width: 280px; z-index: 1000; transition: transform 0.3s ease; background: white; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border-radius: 0.5rem;">
+        <div class="col-lg-3" id="filterSidebar" style="position: fixed; left: 15px; width: 280px; z-index: 1000; transition: transform 0.3s ease; background: white; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border-radius: 0.5rem;">
             <div class="search-filters">
                 <!-- Toggle Filter Button -->
                 <div class="d-flex justify-content-end mb-2">
@@ -164,7 +164,7 @@
                                            value="{{ request.GET.square_meters }}" placeholder="{% trans 'Min' %}">
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label small">{% trans "Built From" %}</label>
+                                    <label class="form-label small">{% trans "Year Built" %}</label>
                                     <input type="number" class="form-control form-control-sm" name="year_built" 
                                            value="{{ request.GET.year_built }}" placeholder="{% trans 'Year' %}">
                                 </div>
@@ -367,7 +367,19 @@
                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                                 </h5>
                                 {% if listing.availability %}
-                                <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
+                                <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">
+                                    {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
+                                    {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
+                                    {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
+                                    {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
+                                    {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
+                                    {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
+                                    {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
+                                    {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
+                                    {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
+                                    {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                    {% else %}{{ listing.availability.name }}{% endif %}
+                                </span>
                                 {% endif %}
                             </div>
                             
@@ -478,7 +490,19 @@
                                                     </span>
                                                     {% endif %}
                                                     {% if listing.availability %}
-                                                    <span class="badge badge-availability" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
+                                                    <span class="badge badge-availability" style="background-color: {{ listing.availability.color }}; color: white;">
+                                                        {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
+                                                        {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
+                                                        {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
+                                                        {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
+                                                        {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
+                                                        {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
+                                                        {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
+                                                        {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
+                                                        {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
+                                                        {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                                        {% else %}{{ listing.availability.name }}{% endif %}
+                                                    </span>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -554,13 +578,13 @@
                                                 </div>
                                             </div>
                                             <div class="d-grid gap-2">
-                                                <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary btn-sm">View Details</a>
+                                                <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
                                                 {% if user.is_authenticated %}
                                                 <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleFavorite({{ listing.id }}, this)">
-                                                    <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i> Save
+                                                    <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i> {% trans "Save" %}
                                                 </button>
                                                 <button type="button" class="btn btn-outline-secondary btn-sm" onclick="compareListing({{ listing.id }})" title="compare">
-                                                    <i class="bi bi-columns-gap"></i> Compare
+                                                    <i class="bi bi-columns-gap"></i> {% trans "Compare" %}
                                                 </button>
                                                 {% endif %}
                                             </div>
@@ -634,7 +658,17 @@
                                     {% if listing.availability %}
                                     <span class="badge badge-availability position-absolute top-0 end-0 m-1 font-size-07rem" 
                                           style="background-color: {{ listing.availability.color }}; color: white;">
-                                        {{ listing.availability.name }}
+                                        {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
+                                        {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
+                                        {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
+                                        {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
+                                        {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
+                                        {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
+                                        {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
+                                        {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
+                                        {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
+                                        {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                        {% else %}{{ listing.availability.name }}{% endif %}
                                     </span>
                                     {% endif %}
                                     
@@ -718,7 +752,19 @@
                                                     </span>
                                                     {% endif %}
                                                     {% if listing.availability %}
-                                                    <span class="badge badge-availability font-size-07rem" style="background-color: {{ listing.availability.color }}; color: white;">{{ listing.availability.name }}</span>
+                                                    <span class="badge badge-availability font-size-07rem" style="background-color: {{ listing.availability.color }}; color: white;">
+                                                        {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
+                                                        {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
+                                                        {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
+                                                        {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
+                                                        {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
+                                                        {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
+                                                        {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
+                                                        {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
+                                                        {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
+                                                        {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                                        {% else %}{{ listing.availability.name }}{% endif %}
+                                                    </span>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -982,17 +1028,17 @@ function toggleFavorite(listingId, button) {
             if (isAdding) {
                 icon.classList.add('bi-heart-fill');
                 icon.classList.add('text-danger');
-                showToast('Added to favorites', 'success');
+                showToast('{% trans "Added to favorites" %}', 'success');
             } else {
                 icon.classList.remove('bi-heart-fill');
                 icon.classList.remove('text-danger');
-                showToast('Removed from favorites', 'info');
+                showToast('{% trans "Removed from favorites" %}', 'info');
             }
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        showToast('Error updating favorites', 'error');
+        showToast('{% trans "Error updating favorites" %}', 'error');
     })
     .finally(() => {
         button.disabled = false;
@@ -1004,12 +1050,12 @@ function shareListing(listingId) {
     const url = window.location.origin + '/listings/' + listingId + '/';
     if (navigator.share) {
         navigator.share({
-            title: 'Check out this property',
+            title: '{% trans "Check out this property" %}',
             url: url
         });
     } else {
         navigator.clipboard.writeText(url);
-        showToast('Property link copied to clipboard!', 'success');
+        showToast('{% trans "Property link copied to clipboard!" %}', 'success');
     }
 }
 
@@ -1020,14 +1066,14 @@ function compareListing(listingId) {
     const index = compareList.indexOf(listingId);
     if (index > -1) {
         compareList.splice(index, 1);
-        showToast('Removed from comparison', 'info');
+        showToast('{% trans "Removed from comparison" %}', 'info');
     } else {
         if (compareList.length >= 3) {
-            showToast('You can compare up to 3 properties at a time', 'warning');
+            showToast('{% trans "You can compare up to 3 properties at a time" %}', 'warning');
             return;
         }
         compareList.push(listingId);
-        showToast('Added to comparison', 'success');
+        showToast('{% trans "Added to comparison" %}', 'success');
     }
     updateComparePanel();
 }
@@ -1039,7 +1085,7 @@ function updateComparePanel() {
     
     if (compareList.length > 0) {
         panel.style.display = 'block';
-        count.textContent = `${compareList.length} properties selected`;
+        count.textContent = `${compareList.length} {% trans "properties selected" %}`;
         if (compareBtn) {
             compareBtn.disabled = compareList.length < 2;
         }
@@ -1050,7 +1096,7 @@ function updateComparePanel() {
 
 function clearCompare() {
     compareList = [];
-    showToast('Comparison cleared', 'info');
+    showToast('{% trans "Comparison cleared" %}', 'info');
     updateComparePanel();
 }
 

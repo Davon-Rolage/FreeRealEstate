@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
 {% load agent_helpers %}
+{% load i18n %}
 
-{% block title %}Real Estate Agents - Real Estate Platform{% endblock %}
+{% block title %}{% trans "Real Estate Agents" %} - {% trans "Real Estate Platform" %}{% endblock %}
 
 {% block content %}
 <!-- Header Section -->
@@ -10,17 +11,17 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6">
-                <h1 class="mb-0">Find Real Estate Agents</h1>
-                <p class="mb-0 opacity-75">{{ agents.count }} verified agents available</p>
+                <h1 class="mb-0">{% trans "Find Real Estate Agents" %}</h1>
+                <p class="mb-0 opacity-75">{{ agents.count }} {% trans "verified agents available" %}</p>
             </div>
             <div class="col-md-6 text-md-end">
                 <form method="GET" action="{% url 'agents:list' %}" class="d-inline-flex gap-2 align-items-center">
-                    <label class="mb-0">Sort by:</label>
+                    <label class="mb-0">{% trans "Sort by:" %}</label>
                     <select class="form-select form-select-sm" name="sort" style="width: auto;" onchange="this.form.submit()">
-                        <option value="-rating" {% if request.GET.sort == '-rating' or not request.GET.sort %}selected{% endif %}>Highest Rated</option>
-                        <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>Name: A to Z</option>
-                        <option value="experience" {% if request.GET.sort == 'experience' %}selected{% endif %}>Most Experienced</option>
-                        <option value="-listings_count" {% if request.GET.sort == '-listings_count' %}selected{% endif %}>Most Listings</option>
+                        <option value="-rating" {% if request.GET.sort == '-rating' or not request.GET.sort %}selected{% endif %}>{% trans "Highest Rated" %}</option>
+                        <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>{% trans "Name: A to Z" %}</option>
+                        <option value="experience" {% if request.GET.sort == 'experience' %}selected{% endif %}>{% trans "Most Experienced" %}</option>
+                        <option value="-listings_count" {% if request.GET.sort == '-listings_count' %}selected{% endif %}>{% trans "Most Listings" %}</option>
                     </select>
                     <!-- Preserve other filter parameters -->
                     {% for key, value in request.GET.items %}
@@ -45,30 +46,30 @@
                             <i class="bi bi-search"></i>
                         </span>
                         <input type="text" class="form-control" name="search" value="{{ request.GET.search }}" 
-                               placeholder="Search by name, agency, or location...">
+                               placeholder="{% trans 'Search by name, agency, or location...' %}">
                     </div>
                 </div>
                 <div class="col-md-3">
                     <select class="form-select" name="specialties">
-                        <option value="">All Specialties</option>
-                        <option value="residential" {% if request.GET.specialties == 'residential' %}selected{% endif %}>Residential</option>
-                        <option value="commercial" {% if request.GET.specialties == 'commercial' %}selected{% endif %}>Commercial</option>
-                        <option value="luxury" {% if request.GET.specialties == 'luxury' %}selected{% endif %}>Luxury Properties</option>
-                        <option value="investment" {% if request.GET.specialties == 'investment' %}selected{% endif %}>Investment</option>
-                        <option value="foreclosure" {% if request.GET.specialties == 'foreclosure' %}selected{% endif %}>Foreclosure</option>
+                        <option value="">{% trans "All Specialties" %}</option>
+                        <option value="residential" {% if request.GET.specialties == 'residential' %}selected{% endif %}>{% trans "Residential" %}</option>
+                        <option value="commercial" {% if request.GET.specialties == 'commercial' %}selected{% endif %}>{% trans "Commercial" %}</option>
+                        <option value="luxury" {% if request.GET.specialties == 'luxury' %}selected{% endif %}>{% trans "Luxury Properties" %}</option>
+                        <option value="investment" {% if request.GET.specialties == 'investment' %}selected{% endif %}>{% trans "Investment" %}</option>
+                        <option value="foreclosure" {% if request.GET.specialties == 'foreclosure' %}selected{% endif %}>{% trans "Foreclosure" %}</option>
                     </select>
                 </div>
                 <div class="col-md-2">
                     <select class="form-select" name="experience">
-                        <option value="">Any Experience</option>
-                        <option value="1" {% if request.GET.experience == '1' %}selected{% endif %}>1+ Years</option>
-                        <option value="5" {% if request.GET.experience == '5' %}selected{% endif %}>5+ Years</option>
-                        <option value="10" {% if request.GET.experience == '10' %}selected{% endif %}>10+ Years</option>
-                        <option value="15" {% if request.GET.experience == '15' %}selected{% endif %}>15+ Years</option>
+                        <option value="">{% trans "Any Experience" %}</option>
+                        <option value="1" {% if request.GET.experience == '1' %}selected{% endif %}>{% trans "1+ Years" %}</option>
+                        <option value="5" {% if request.GET.experience == '5' %}selected{% endif %}>{% trans "5+ Years" %}</option>
+                        <option value="10" {% if request.GET.experience == '10' %}selected{% endif %}>{% trans "10+ Years" %}</option>
+                        <option value="15" {% if request.GET.experience == '15' %}selected{% endif %}>{% trans "15+ Years" %}</option>
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <input type="text" class="form-control" name="location" placeholder="Service Area" 
+                    <input type="text" class="form-control" name="location" placeholder="{% trans 'Service Area' %}" 
                            value="{{ request.GET.location }}">
                 </div>
                 <div class="col-md-1">
@@ -86,15 +87,15 @@
             <div class="mt-3">
                 <div class="form-check form-check-inline">
                     <input class="form-check-input" type="checkbox" name="verified_only" id="verifiedOnly" {% if request.GET.verified_only %}checked{% endif %}>
-                    <label class="form-check-label" for="verifiedOnly">Verified Agents Only</label>
+                    <label class="form-check-label" for="verifiedOnly">{% trans "Verified Agents Only" %}</label>
                 </div>
                 <div class="form-check form-check-inline">
                     <input class="form-check-input" type="checkbox" name="top_rated" id="topRated" {% if request.GET.top_rated %}checked{% endif %}>
-                    <label class="form-check-label" for="topRated">Top Rated Only</label>
+                    <label class="form-check-label" for="topRated">{% trans "Top Rated Only" %}</label>
                 </div>
                 {% if request.GET %}
                 <a href="{% url 'agents:list' %}" class="btn btn-outline-danger btn-sm ms-2">
-                    <i class="bi bi-x-circle"></i> Clear Filters
+                    <i class="bi bi-x-circle"></i> {% trans "Clear Filters" %}
                 </a>
                 {% endif %}
             </div>
@@ -117,7 +118,7 @@
                                  class="agent-avatar" alt="{{ agent.user.username }}">
                             {% if agent.is_verified %}
                             <span class="badge bg-success position-absolute bottom-0 end-0">
-                                <i class="bi bi-patch-check-fill"></i> Verified
+                                <i class="bi bi-patch-check-fill"></i> {% trans "Verified" %}
                             </span>
                             {% endif %}
                         </div>
@@ -140,10 +141,10 @@
                                     {% endif %}
                                 {% endfor %}
                             </div>
-                            <small class="text-muted">{{ agent.reviews_count }} Review{{ agent.reviews_count|pluralize }}</small>
+                            <small class="text-muted">{{ agent.reviews_count }} {% trans "reviews" %}</small>
                             {% else %}
                             <div class="text-muted">
-                                <i class="bi bi-star"></i> No Reviews Yet
+                                <i class="bi bi-star"></i> {% trans "No Reviews Yet" %}
                             </div>
                             {% endif %}
                         </div>
@@ -187,15 +188,15 @@
                         <div class="agent-stats">
                             <div class="stat">
                                 <div class="stat-value">{{ agent.experience_years|default:0 }}</div>
-                                <div class="stat-label">Years Exp</div>
+                                <div class="stat-label">{% trans "Years Exp" %}</div>
                             </div>
                             <div class="stat">
                                 <div class="stat-value">{{ agent.listings_count|default:0 }}</div>
-                                <div class="stat-label">Listings</div>
+                                <div class="stat-label">{% trans "Listings" %}</div>
                             </div>
                             <div class="stat">
                                 <div class="stat-value">{{ agent.sold_properties|default:0 }}</div>
-                                <div class="stat-label">Sold</div>
+                                <div class="stat-label">{% trans "Sold" %}</div>
                             </div>
                         </div>
                         
@@ -211,14 +212,14 @@
                     
                     <div class="card-footer bg-transparent">
                         <div class="d-grid gap-2">
-                            <a href="{% url 'agents:detail' agent.user.username %}" class="btn btn-outline-primary btn-sm">View Profile</a>
+                            <a href="{% url 'agents:detail' agent.user.username %}" class="btn btn-outline-primary btn-sm">{% trans "View Profile" %}</a>
                             {% if user.is_authenticated %}
                             <button type="button" class="btn btn-primary btn-sm" onclick="contactAgent({{ agent.user.id }})">
-                                <i class="bi bi-envelope"></i> Contact Agent
+                                <i class="bi bi-envelope"></i> {% trans "Contact Agent" %}
                             </button>
                             {% else %}
                             <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-primary btn-sm">
-                                <i class="bi bi-envelope"></i> Login to Contact
+                                <i class="bi bi-envelope"></i> {% trans "Login to Contact" %}
                             </a>
                             {% endif %}
                         </div>
@@ -234,9 +235,9 @@
         {% else %}
         <div class="text-center py-5">
             <i class="bi bi-people display-1 text-muted"></i>
-            <h3 class="mt-3">No agents found</h3>
-            <p class="text-muted">Try adjusting your search criteria or browse all agents.</p>
-            <a href="{% url 'agents:list' %}" class="btn btn-primary">Clear Filters</a>
+            <h3 class="mt-3">{% trans "No agents found" %}</h3>
+            <p class="text-muted">{% trans "Try adjusting your search criteria or browse all agents." %}</p>
+            <a href="{% url 'agents:list' %}" class="btn btn-primary">{% trans "Clear Filters" %}</a>
         </div>
         {% endif %}
     </div>
@@ -247,21 +248,21 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-8">
-                <h3>Are you a real estate agent?</h3>
-                <p class="text-muted">Join our platform and connect with thousands of potential buyers and sellers.</p>
+                <h3>{% trans "Are you a real estate agent?" %}</h3>
+                <p class="text-muted">{% trans "Join our platform and connect with thousands of potential buyers and sellers." %}</p>
             </div>
             <div class="col-md-4 text-md-end">
                 {% if user.is_authenticated and user.is_agent %}
                 <a href="{% url 'agents:dashboard' %}" class="btn btn-primary btn-lg">
-                    <i class="bi bi-speedometer2"></i> Agent Dashboard
+                    <i class="bi bi-speedometer2"></i> {% trans "Agent Dashboard" %}
                 </a>
                 {% elif user.is_authenticated %}
                 <a href="{% url 'agents:profile_create' %}" class="btn btn-primary btn-lg">
-                    <i class="bi bi-person-plus"></i> Become an Agent
+                    <i class="bi bi-person-plus"></i> {% trans "Become an Agent" %}
                 </a>
                 {% else %}
                 <a href="{% url 'accounts:agent_register' %}" class="btn btn-primary btn-lg">
-                    <i class="bi bi-person-plus"></i> Register as Agent
+                    <i class="bi bi-person-plus"></i> {% trans "Register as Agent" %}
                 </a>
                 {% endif %}
             </div>

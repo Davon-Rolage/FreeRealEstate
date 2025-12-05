@@ -4,7 +4,7 @@
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
 - [ ] Add tests
-- [ ] Finish internationalization
+- [ ] Finish internationalization with other languages except Russian
 - [ ] ? On the favorites page, add "Share list" functionality
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality

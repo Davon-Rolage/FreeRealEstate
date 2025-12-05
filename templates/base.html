@@ -42,7 +42,6 @@
     <style>
     .message-toast-container {
         position: fixed;
-        top: 80px;
         right: 20px;
         z-index: 9999;
         max-width: 350px;
@@ -242,7 +241,7 @@
                 <div class="message-toast-header">
                     <div class="message-toast-header-title">
                         <i class="bi bi-envelope-fill"></i>
-                        New Message Received
+                        {% trans "New Message Received" %}
                     </div>
                     <button class="message-toast-close" onclick="event.stopPropagation(); this.closest('.message-toast').remove();">&times;</button>
                 </div>

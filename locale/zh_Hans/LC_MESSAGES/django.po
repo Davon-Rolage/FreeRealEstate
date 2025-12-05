@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-29 20:36+0700\n"
+"POT-Creation-Date: 2025-12-05 23:03+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,60 +18,189 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: .\apps\accounts\admin.py:31
+#: .\apps\accounts\admin.py:55
 msgid "Personal info"
 msgstr "个人信息"
 
-#: .\apps\accounts\admin.py:32
+#: .\apps\accounts\admin.py:56
 msgid "Permissions"
 msgstr "权限"
 
-#: .\apps\accounts\admin.py:35
+#: .\apps\accounts\admin.py:59
 msgid "Important dates"
 msgstr "重要日期"
+
+#: .\apps\accounts\forms.py:10 .\templates\apps\accounts\password_reset.html:23
+#: .\templates\apps\accounts\profile.html:204
+#: .\templates\apps\accounts\profile.html:286
+#: .\templates\apps\accounts\register.html:114
+msgid "Email Address"
+msgstr "电子邮件地址"
+
+#: .\apps\accounts\forms.py:18 .\templates\apps\accounts\profile.html:194
+#: .\templates\apps\accounts\profile.html:276
+#: .\templates\apps\accounts\register.html:64
+msgid "First Name"
+msgstr "名字"
+
+#: .\apps\accounts\forms.py:26 .\templates\apps\accounts\profile.html:198
+#: .\templates\apps\accounts\profile.html:280
+#: .\templates\apps\accounts\register.html:76
+msgid "Last Name"
+msgstr "姓氏"
+
+#: .\apps\accounts\forms.py:34 .\templates\apps\accounts\profile.html:210
+#: .\templates\apps\accounts\profile.html:292
+msgid "Phone Number"
+msgstr "电话号码"
+
+#: .\apps\accounts\forms.py:43
+msgid "Date of Birth"
+msgstr "出生日期"
+
+#: .\apps\accounts\forms.py:51 .\templates\apps\accounts\login.html:51
+#: .\templates\apps\accounts\register.html:134
+msgid "Password"
+msgstr "密码"
+
+#: .\apps\accounts\forms.py:58 .\templates\apps\accounts\register.html:155
+msgid "Confirm Password"
+msgstr "确认密码"
+
+#: .\apps\accounts\forms.py:72
+msgid "A user with this email already exists."
+msgstr "使用此电子邮件的用户已存在。"
 
 #: .\apps\accounts\models.py:7
 msgid "email address"
 msgstr "电子邮件地址"
 
-#: .\apps\accounts\models.py:23
+#: .\apps\accounts\models.py:19
+#: .\templates\apps\messaging\partials\thread_content_old.html:358
+#: .\templates\apps\messaging\thread.html:323
 msgid "User"
 msgstr "用户"
 
-#: .\apps\accounts\models.py:24
+#: .\apps\accounts\models.py:20
 msgid "Users"
 msgstr "用户"
 
-#: .\apps\accounts\models.py:38
-msgid "User Profile"
+#: .\apps\accounts\models.py:40
+#, fuzzy
+#| msgid "Register as Agent"
+msgid "Required for agents"
+msgstr "注册为经纪人"
+
+#: .\apps\accounts\models.py:44
+msgid "Optional for agents"
+msgstr "经纪人可选"
+
+#: .\apps\accounts\models.py:46
+#, fuzzy
+#| msgid "Years of Experience"
+msgid "Years of professional experience"
+msgstr "经验年限"
+
+#: .\apps\accounts\models.py:48
+#, fuzzy
+#| msgid "Saved Properties"
+msgid "Comma-separated specialties"
+msgstr "保存的房产"
+
+#: .\apps\accounts\models.py:50
+msgid "Comma-separated languages"
+msgstr "用逗号分隔的语言"
+
+#: .\apps\accounts\models.py:52
+msgid "List of service areas/regions"
+msgstr "服务区域/地区列表"
+
+#: .\apps\accounts\models.py:55
+msgid "Commission rate percentage"
+msgstr "佣金率百分比"
+
+#: .\apps\accounts\models.py:59
+msgid "Whether this agent is verified"
+msgstr "此经纪人是否已验证"
+
+#: .\apps\accounts\models.py:61
+#, fuzzy
+#| msgid "Update Notification Settings"
+msgid "Uploaded verification documents"
+msgstr "更新通知设置"
+
+#: .\apps\accounts\models.py:64
+#, fuzzy
+#| msgid "Rating"
+msgid "Average rating from reviews"
+msgstr "评分"
+
+#: .\apps\accounts\models.py:66
+msgid "Total number of sales completed"
+msgstr "完成的销售总数"
+
+#: .\apps\accounts\models.py:70
+msgid "Preferred interface language"
+msgstr "首选界面语言"
+
+#: .\apps\accounts\models.py:72
+#, fuzzy
+#| msgid "Email Notifications"
+msgid "Receive email notifications"
+msgstr "邮件通知"
+
+#: .\apps\accounts\models.py:74
+#, fuzzy
+#| msgid "Push Notifications"
+msgid "Receive push notifications"
+msgstr "推送通知"
+
+#: .\apps\accounts\models.py:76
+#, fuzzy
+#| msgid "Saved Properties"
+msgid "Saved property searches"
+msgstr "保存的房产"
+
+#: .\apps\accounts\models.py:83 .\templates\includes\navbar.html:105
+msgid "Profile"
+msgstr "个人资料"
+
+#: .\apps\accounts\models.py:84
+#, fuzzy
+#| msgid "Profile"
+msgid "Profiles"
+msgstr "个人资料"
+
+#: .\apps\accounts\models.py:131
+#, fuzzy
+#| msgid "User Profile"
+msgid "User Profile (Legacy)"
 msgstr "用户资料"
 
-#: .\apps\accounts\models.py:39
-msgid "User Profiles"
+#: .\apps\accounts\models.py:132
+#, fuzzy
+#| msgid "User Profiles"
+msgid "User Profiles (Legacy)"
 msgstr "用户资料"
 
-#: .\apps\agents\models.py:20 .\templates\apps\accounts\profile.html:242
-#: .\templates\apps\accounts\profile.html:324
+#: .\apps\agents\models.py:21 .\templates\apps\accounts\profile.html:248
+#: .\templates\apps\accounts\profile.html:330
 msgid "Agency"
 msgstr "代理机构"
 
-#: .\apps\agents\models.py:21
+#: .\apps\agents\models.py:22
 #, fuzzy
 #| msgid "Agency"
 msgid "Agencies"
 msgstr "代理机构"
 
-#: .\apps\agents\models.py:47
-#, fuzzy
-#| msgid "User Profile"
-msgid "Agent Profile"
-msgstr "用户资料"
-
 #: .\apps\agents\models.py:48
-#, fuzzy
-#| msgid "User Profiles"
+msgid "Agent Profile"
+msgstr "经纪人资料"
+
+#: .\apps\agents\models.py:49
 msgid "Agent Profiles"
-msgstr "用户资料"
+msgstr "经纪人资料"
 
 #: .\apps\core\admin_site.py:6
 #, fuzzy
@@ -89,382 +218,541 @@ msgstr "房地产经纪人"
 msgid "Welcome to Free Real Estate Admin Portal"
 msgstr "欢迎使用免费房地产管理门户"
 
-#: .\apps\core\models.py:13 .\templates\apps\listings\create.html:217
-#: .\templates\apps\listings\create.html:528
-#: .\templates\apps\listings\edit.html:217
-#: .\templates\apps\listings\edit.html:528
-#: .\templates\apps\listings\index.html:68
-#, fuzzy
-#| msgid "Property"
+#: .\apps\core\models.py:14 .\apps\listings\forms.py:82
+#: .\templates\apps\listings\compare.html:86
+#: .\templates\apps\listings\create.html:262
+#: .\templates\apps\listings\create.html:598
+#: .\templates\apps\listings\index.html:69
+#: .\templates\apps\listings\list.html:73
+#: .\templates\apps\search\search.html:178
 msgid "Property Type"
-msgstr "房产"
+msgstr "房产类型"
 
-#: .\apps\core\models.py:14
-#, fuzzy
-#| msgid "Property Alerts"
+#: .\apps\core\models.py:15
 msgid "Property Types"
-msgstr "房产提醒"
+msgstr "房产类型"
 
-#: .\apps\core\models.py:25 .\templates\apps\listings\create.html:226
-#: .\templates\apps\listings\edit.html:226
+#: .\apps\core\models.py:26 .\apps\listings\forms.py:83
+#: .\templates\apps\listings\compare.html:173
+#: .\templates\apps\listings\create.html:271
+#: .\templates\apps\search\search.html:73
 msgid "Availability"
 msgstr "可用性"
 
-#: .\apps\core\models.py:26
+#: .\apps\core\models.py:27
 msgid "Availabilities"
 msgstr "可用性"
 
-#: .\apps\core\models.py:70
-#, fuzzy
-#| msgid "Listings"
+#: .\apps\core\models.py:69
 msgid "Listing"
 msgstr "房源"
 
-#: .\apps\core\models.py:71 .\templates\apps\accounts\profile.html:146
+#: .\apps\core\models.py:70 .\templates\apps\accounts\profile.html:145
+#: .\templates\apps\agents\list.html:195
 msgid "Listings"
 msgstr "房源"
 
-#: .\apps\core\models.py:94
+#: .\apps\core\models.py:124
 msgid "Image"
 msgstr "图片"
 
-#: .\apps\core\models.py:95
+#: .\apps\core\models.py:125
 msgid "Images"
 msgstr "图片"
 
-#: .\apps\core\models.py:109
+#: .\apps\core\models.py:139
 msgid "Property Feature"
 msgstr "房产特色"
 
-#: .\apps\core\models.py:110
+#: .\apps\core\models.py:140
 msgid "Property Features"
 msgstr "房产特色"
 
-#: .\apps\favorites\models.py:17
+#: .\apps\favorites\models.py:17 .\templates\apps\listings\compare.html:253
+#: .\templates\apps\listings\compare.html:335
 msgid "Favorite"
 msgstr "收藏"
 
-#: .\apps\favorites\models.py:18 .\templates\includes\navbar.html:39
+#: .\apps\favorites\models.py:18 .\templates\includes\navbar.html:107
 msgid "Favorites"
 msgstr "收藏"
 
-#: .\apps\messaging\models.py:17
-msgid "Thread"
-msgstr "对话"
-
-#: .\apps\messaging\models.py:18
-msgid "Threads"
-msgstr "对话"
-
-#: .\apps\messaging\models.py:33
-msgid "Message"
-msgstr "消息"
-
-#: .\apps\messaging\models.py:34 .\templates\apps\accounts\dashboard.html:386
-#: .\templates\includes\navbar.html:40
-msgid "Messages"
-msgstr "消息"
-
-#: .\apps\messaging\models.py:48
-msgid "Message Attachment"
-msgstr "消息附件"
-
-#: .\apps\messaging\models.py:49
+#: .\apps\listings\forms.py:19
 #, fuzzy
-#| msgid "Message Attachment"
-msgid "Message Attachments"
-msgstr "消息附件"
+#| msgid "Property Alerts"
+msgid "Enter property title"
+msgstr "房产提醒"
+
+#: .\apps\listings\forms.py:22
+msgid "URL-friendly version of title"
+msgstr "标题的URL友好版本"
+
+#: .\apps\listings\forms.py:27
+msgid "Describe your property..."
+msgstr "描述您的房产..."
+
+#: .\apps\listings\forms.py:59
+msgid "Enter street address"
+msgstr "输入街道地址"
+
+#: .\apps\listings\forms.py:62
+msgid "Enter city"
+msgstr "输入城市"
+
+#: .\apps\listings\forms.py:65
+msgid "Enter state/province"
+msgstr "输入省/州"
+
+#: .\apps\listings\forms.py:68
+#, fuzzy
+#| msgid "Please enter a valid postal code."
+msgid "Enter postal code"
+msgstr "请输入有效的邮政编码。"
+
+#: .\apps\listings\forms.py:71
+msgid "Enter country"
+msgstr "输入国家"
+
+#: .\apps\listings\forms.py:79 .\templates\apps\listings\create.html:250
+#: .\templates\apps\listings\create.html:597
+msgid "Property Title"
+msgstr "房产标题"
+
+#: .\apps\listings\forms.py:80 .\templates\apps\listings\create.html:256
+msgid "URL Slug"
+msgstr "URL Slug"
+
+#: .\apps\listings\forms.py:81 .\templates\apps\listings\compare.html:187
+#: .\templates\apps\listings\create.html:280
+#: .\templates\apps\listings\detail.html:259
+msgid "Description"
+msgstr "描述"
+
+#: .\apps\listings\forms.py:84
+#, fuzzy
+#| msgid "Price"
+msgid "Sale Price (฿)"
+msgstr "价格"
+
+#: .\apps\listings\forms.py:85
+msgid "Monthly Rent (฿)"
+msgstr "月租金 (฿)"
+
+#: .\apps\listings\forms.py:86 .\templates\apps\listings\compare.html:117
+#: .\templates\apps\listings\create.html:310
+#: .\templates\apps\listings\detail.html:279
+#: .\templates\apps\listings\list.html:504
+#: .\templates\apps\search\search.html:138
+msgid "Bedrooms"
+msgstr "卧室"
+
+#: .\apps\listings\forms.py:87 .\templates\apps\listings\compare.html:131
+#: .\templates\apps\listings\create.html:314
+#: .\templates\apps\listings\detail.html:287
+#: .\templates\apps\listings\list.html:505
+#: .\templates\apps\search\search.html:149
+msgid "Bathrooms"
+msgstr "浴室"
+
+#: .\apps\listings\forms.py:88 .\templates\apps\listings\create.html:318
+msgid "Square Meters"
+msgstr "平方米"
+
+#: .\apps\listings\forms.py:89 .\templates\apps\listings\compare.html:145
+#: .\templates\apps\listings\create.html:322
+#: .\templates\apps\search\search.html:167
+msgid "Year Built"
+msgstr "建造年份"
+
+#: .\apps\listings\forms.py:90 .\templates\apps\listings\create.html:326
+#: .\templates\apps\listings\detail.html:336
+msgid "Parking Spaces"
+msgstr "停车位"
+
+#: .\apps\listings\forms.py:91 .\templates\apps\listings\create.html:335
+#: .\templates\apps\listings\detail.html:345
+#: .\templates\apps\search\search.html:213
+#: .\templates\apps\search\search.html:560
+msgid "Furnished"
+msgstr "带家具"
+
+#: .\apps\listings\forms.py:92 .\templates\apps\listings\create.html:343
+#: .\templates\apps\listings\detail.html:354
+#: .\templates\apps\listings\index.html:191
+#: .\templates\apps\listings\list.html:228
+#: .\templates\apps\listings\my_listings.html:89
+#: .\templates\apps\search\search.html:220
+#: .\templates\apps\search\search.html:563
+msgid "Pet Friendly"
+msgstr "允许宠物"
+
+#: .\apps\listings\forms.py:93 .\templates\apps\listings\create.html:351
+msgid "Featured Listing"
+msgstr "精选房源"
+
+#: .\apps\listings\forms.py:94 .\templates\apps\listings\create.html:359
+msgid "Show on website"
+msgstr "在网站上显示"
+
+#: .\apps\listings\forms.py:95 .\templates\apps\listings\create.html:374
+msgid "Street Address"
+msgstr "街道地址"
+
+#: .\apps\listings\forms.py:96 .\templates\apps\listings\create.html:379
+msgid "City"
+msgstr "城市"
+
+#: .\apps\listings\forms.py:97
+msgid "State/Province"
+msgstr "省/州"
+
+#: .\apps\listings\forms.py:98 .\templates\apps\listings\create.html:387
+msgid "Postal Code"
+msgstr "邮政编码"
+
+#: .\apps\listings\forms.py:99 .\templates\apps\listings\create.html:391
+msgid "Country"
+msgstr "国家"
+
+#: .\apps\listings\forms.py:110 .\templates\apps\listings\create.html:297
+msgid "Leave blank if for rent only"
+msgstr "如果仅出租请留空"
+
+#: .\apps\listings\forms.py:111 .\templates\apps\listings\create.html:306
+msgid "Monthly rent, leave blank if for sale only"
+msgstr "月租金，如果仅出售请留空"
+
+#: .\apps\listings\forms.py:112
+#, fuzzy
+#| msgid "Property listings"
+msgid "Year the property was built"
+msgstr "房产房源"
+
+#: .\apps\listings\forms.py:113 .\templates\apps\listings\create.html:361
+msgid "Visible to others on the website"
+msgstr "在网站上对他人可见"
+
+#: .\apps\listings\forms.py:114 .\templates\apps\listings\create.html:259
+msgid ""
+"URL-friendly version. Will be auto-generated from title if left blank. "
+"Unique suffix will be added if needed."
+msgstr "URL友好版本。如果留空将从标题自动生成。如需要将添加唯一后缀。"
+
+#: .\apps\listings\forms.py:128
+#, fuzzy
+#| msgid "Please enter a valid postal code."
+msgid "Please set either a sale price or rental price."
+msgstr "请输入有效的邮政编码。"
+
+#: .\apps\listings\forms.py:136
+#, fuzzy
+#| msgid "Price must be greater than 0."
+msgid "Sale price must be greater than 0."
+msgstr "价格必须大于0。"
+
+#: .\apps\listings\forms.py:142
+#, fuzzy
+#| msgid "Price must be greater than 0."
+msgid "Rental price must be greater than 0."
+msgstr "价格必须大于0。"
+
+#: .\apps\listings\forms.py:152
+#, fuzzy
+#| msgid "Bio cannot be longer than 1000 characters."
+msgid "Slug cannot be empty or contain only special characters."
+msgstr "个人简介不能超过1000个字符。"
 
 #: .\apps\notifications\models.py:34
-#, fuzzy
-#| msgid "Push Notifications"
 msgid "Notification"
-msgstr "推送通知"
+msgstr "通知"
 
 #: .\apps\notifications\models.py:35
-#, fuzzy
-#| msgid "Push Notifications"
 msgid "Notifications"
-msgstr "推送通知"
+msgstr "通知"
 
 #: .\apps\notifications\models.py:50
-#, fuzzy
-#| msgid "Email Notifications"
 msgid "Email Notification"
 msgstr "邮件通知"
 
-#: .\apps\notifications\models.py:51 .\templates\apps\accounts\profile.html:367
+#: .\apps\notifications\models.py:51
 msgid "Email Notifications"
 msgstr "邮件通知"
 
-#: .\apps\reviews\models.py:20
-#, fuzzy
-#| msgid "Property Seeker"
-msgid "Property Review"
-msgstr "房产寻找者"
-
-#: .\apps\reviews\models.py:21
-#, fuzzy
-#| msgid "Properties"
-msgid "Property Reviews"
-msgstr "房产"
-
-#: .\apps\reviews\models.py:44
-#, fuzzy
-#| msgid "My Reviews"
+#: .\apps\reviews\models.py:24
 msgid "Agent Review"
-msgstr "我的评论"
+msgstr "经纪人评论"
 
-#: .\apps\reviews\models.py:45
-#, fuzzy
-#| msgid "My Reviews"
+#: .\apps\reviews\models.py:25
 msgid "Agent Reviews"
-msgstr "我的评论"
+msgstr "经纪人评论"
 
 #: .\apps\search\models.py:14
-#, fuzzy
-#| msgid "Saved Searches"
 msgid "Saved Search"
 msgstr "保存的搜索"
 
-#: .\apps\search\models.py:15 .\templates\apps\accounts\dashboard.html:100
-#: .\templates\apps\accounts\dashboard.html:389
+#: .\apps\search\models.py:15 .\templates\apps\accounts\dashboard.html:92
+#: .\templates\apps\accounts\dashboard.html:329
 msgid "Saved Searches"
 msgstr "保存的搜索"
 
 #: .\apps\search\models.py:28
-#, fuzzy
-#| msgid "Search"
 msgid "Search History"
-msgstr "搜索"
+msgstr "搜索历史"
 
 #: .\apps\search\models.py:29
 msgid "Search Histories"
 msgstr "搜索历史"
 
-#: .\templates\apps\accounts\dashboard.html:17
+#: .\templates\apps\accounts\dashboard.html:6
+#: .\templates\includes\navbar.html:106
+msgid "Dashboard"
+msgstr "仪表板"
+
+#: .\templates\apps\accounts\dashboard.html:6
+#: .\templates\apps\agents\list.html:6 .\templates\apps\search\search.html:6
+msgid "Real Estate Platform"
+msgstr "房产平台"
+
+#: .\templates\apps\accounts\dashboard.html:23
 msgid "Welcome back,"
 msgstr "欢迎回来,"
 
 # Dashboard Translations
-#: .\templates\apps\accounts\dashboard.html:20
+#: .\templates\apps\accounts\dashboard.html:26
 msgid "Agent Dashboard - Manage your properties and client inquiries"
 msgstr "经纪人仪表板 - 管理您的房产和客户咨询"
 
-#: .\templates\apps\accounts\dashboard.html:22
+#: .\templates\apps\accounts\dashboard.html:28
 msgid "User Dashboard - Track your saved properties and searches"
 msgstr "用户仪表板 - 跟踪您保存的房产和搜索"
 
-#: .\templates\apps\accounts\dashboard.html:30
-#: .\templates\apps\accounts\dashboard.html:197
-#: .\templates\includes\navbar.html:44
-msgid "Add Property"
-msgstr "添加房产"
-
-#: .\templates\apps\accounts\dashboard.html:34
-#: .\templates\apps\accounts\dashboard.html:261
-#: .\templates\apps\accounts\dashboard.html:392
-#: .\templates\apps\accounts\profile.html:173
+#: .\templates\apps\accounts\dashboard.html:35
+#: .\templates\apps\agents\list.html:215
 #, fuzzy
-#| msgid "Profile"
-msgid "Edit Profile"
-msgstr "个人资料"
+#| msgid "User Profile"
+msgid "View Profile"
+msgstr "用户资料"
 
-#: .\templates\apps\accounts\dashboard.html:53
+#: .\templates\apps\accounts\dashboard.html:54
 msgid "Total Listings"
 msgstr "总房源"
 
-#: .\templates\apps\accounts\dashboard.html:62
-#: .\templates\apps\accounts\profile.html:158
+#: .\templates\apps\accounts\dashboard.html:63
+#: .\templates\apps\accounts\profile.html:157
 msgid "Total Views"
 msgstr "总浏览量"
 
-#: .\templates\apps\accounts\dashboard.html:71
-#, fuzzy
-#| msgid "View Messages"
+#: .\templates\apps\accounts\dashboard.html:72
 msgid "Unread Messages"
-msgstr "查看消息"
+msgstr "未读消息"
 
-#: .\templates\apps\accounts\dashboard.html:80
-#, fuzzy
-#| msgid "Rating"
-msgid "Average Rating"
-msgstr "评分"
-
-#: .\templates\apps\accounts\dashboard.html:91
+#: .\templates\apps\accounts\dashboard.html:83
 msgid "Saved Properties"
 msgstr "保存的房产"
 
-#: .\templates\apps\accounts\dashboard.html:109
+#: .\templates\apps\accounts\dashboard.html:101
 msgid "Messages Sent"
 msgstr "已发送消息"
 
-#: .\templates\apps\accounts\dashboard.html:118
+#: .\templates\apps\accounts\dashboard.html:110
 msgid "Reviews Written"
 msgstr "已写评论"
 
-#: .\templates\apps\accounts\dashboard.html:132
+#: .\templates\apps\accounts\dashboard.html:124
 msgid "My Recent Listings"
 msgstr "我最近的房源"
 
-#: .\templates\apps\accounts\dashboard.html:134
-msgid "Add New"
-msgstr "添加新"
-
-#: .\templates\apps\accounts\dashboard.html:143
-msgid "Property"
-msgstr "房产"
-
-#: .\templates\apps\accounts\dashboard.html:144
-msgid "Type"
-msgstr "类型"
-
-#: .\templates\apps\accounts\dashboard.html:145
-#: .\templates\apps\listings\create.html:536
-#: .\templates\apps\listings\edit.html:536
-msgid "Price"
-msgstr "价格"
-
-#: .\templates\apps\accounts\dashboard.html:146
-msgid "Status"
-msgstr "状态"
-
-#: .\templates\apps\accounts\dashboard.html:147
-#: .\templates\apps\listings\detail.html:252
-msgid "Views"
-msgstr "浏览量"
-
-#: .\templates\apps\accounts\dashboard.html:148
-#: .\templates\apps\listings\detail.html:419
-msgid "Actions"
-msgstr "操作"
-
-#: .\templates\apps\accounts\dashboard.html:194
-msgid "No listings yet"
-msgstr "暂无房源"
-
-#: .\templates\apps\accounts\dashboard.html:195
-msgid "Start by adding your first property listing."
-msgstr "从添加您的第一个房产列表开始。"
-
-#: .\templates\apps\accounts\dashboard.html:207
-msgid "Recent Messages"
-msgstr "最近消息"
-
-#: .\templates\apps\accounts\dashboard.html:209
-#: .\templates\apps\accounts\dashboard.html:285
+#: .\templates\apps\accounts\dashboard.html:127
+#: .\templates\apps\accounts\dashboard.html:217
 msgid "View All"
 msgstr "查看全部"
 
-#: .\templates\apps\accounts\dashboard.html:223
-#: .\templates\apps\accounts\dashboard.html:351
-#: .\templates\apps\listings\index.html:140
-msgid "ago"
-msgstr "前"
+#: .\templates\apps\accounts\dashboard.html:130
+msgid "Add New"
+msgstr "添加新"
 
-#: .\templates\apps\accounts\dashboard.html:226
-msgid "Reply"
-msgstr "回复"
+#: .\templates\apps\accounts\dashboard.html:140
+#: .\templates\apps\listings\list.html:501
+#: .\templates\apps\search\search.html:722
+msgid "Property"
+msgstr "房产"
 
-#: .\templates\apps\accounts\dashboard.html:235
-msgid "No messages yet"
-msgstr "暂无消息"
+#: .\templates\apps\accounts\dashboard.html:141
+#: .\templates\apps\search\search.html:723
+msgid "Type"
+msgstr "类型"
 
-#: .\templates\apps\accounts\dashboard.html:236
-msgid "Messages from interested clients will appear here."
-msgstr "感兴趣客户的消息将显示在这里。"
+#: .\templates\apps\accounts\dashboard.html:142
+#: .\templates\apps\listings\compare.html:66
+#: .\templates\apps\listings\create.html:606
+#: .\templates\apps\listings\list.html:502
+#: .\templates\apps\search\search.html:725
+msgid "Price"
+msgstr "价格"
 
-#: .\templates\apps\accounts\dashboard.html:247
-#: .\templates\apps\accounts\dashboard.html:375
-#, fuzzy
-#| msgid "Quick Links"
-msgid "Quick Actions"
-msgstr "快速链接"
+#: .\templates\apps\accounts\dashboard.html:143
+msgid "Status"
+msgstr "状态"
 
-#: .\templates\apps\accounts\dashboard.html:252
-msgid "Add New Property"
-msgstr "添加新房产"
+#: .\templates\apps\accounts\dashboard.html:144
+msgid "Views"
+msgstr "浏览量"
 
-#: .\templates\apps\accounts\dashboard.html:255
-msgid "View Messages"
-msgstr "查看消息"
+#: .\templates\apps\accounts\dashboard.html:145
+#: .\templates\apps\listings\compare.html:244
+#: .\templates\apps\listings\detail.html:453
+#: .\templates\apps\listings\list.html:507
+#: .\templates\apps\search\search.html:729
+msgid "Actions"
+msgstr "操作"
 
-#: .\templates\apps\accounts\dashboard.html:258
-msgid "My Reviews"
-msgstr "我的评论"
+#: .\templates\apps\accounts\dashboard.html:199
+msgid "No listings yet"
+msgstr "暂无房源"
 
-#: .\templates\apps\accounts\dashboard.html:270
-msgid "Performance"
-msgstr "表现"
+#: .\templates\apps\accounts\dashboard.html:200
+msgid "Start by adding your first property listing."
+msgstr "从添加您的第一个房产列表开始。"
 
-#: .\templates\apps\accounts\dashboard.html:283
+#: .\templates\apps\accounts\dashboard.html:202
+#: .\templates\includes\navbar.html:115
+msgid "Add Property"
+msgstr "添加房产"
+
+#: .\templates\apps\accounts\dashboard.html:215
 msgid "Favorite Properties"
 msgstr "收藏的房产"
 
-#: .\templates\apps\accounts\dashboard.html:314
-#: .\templates\apps\favorites\list.html:143
-#: .\templates\apps\listings\list.html:222
+#: .\templates\apps\accounts\dashboard.html:250
+#: .\templates\apps\listings\confirm_delete.html:29
+msgid "month"
+msgstr "月"
+
+#: .\templates\apps\accounts\dashboard.html:254
+#: .\templates\apps\listings\compare.html:249
+#: .\templates\apps\listings\list.html:254
+#: .\templates\apps\search\search.html:419
+#: .\templates\apps\search\search.html:581
 msgid "View Details"
 msgstr "查看详情"
 
-#: .\templates\apps\accounts\dashboard.html:325
-#, fuzzy
-#| msgid "Favorite Properties"
+#: .\templates\apps\accounts\dashboard.html:265
 msgid "No favorite properties yet"
-msgstr "收藏的房产"
+msgstr "还没有收藏的房产"
 
-#: .\templates\apps\accounts\dashboard.html:326
+#: .\templates\apps\accounts\dashboard.html:266
 msgid "Start browsing and save properties you're interested in."
 msgstr "开始浏览并保存您感兴趣的房产。"
 
-#: .\templates\apps\accounts\dashboard.html:328
-#: .\templates\apps\accounts\dashboard.html:380
-#: .\templates\apps\favorites\list.html:259
-#: .\templates\apps\listings\list.html:14
-#, fuzzy
-#| msgid "Browse and save properties"
+#: .\templates\apps\accounts\dashboard.html:268
+#: .\templates\apps\accounts\dashboard.html:320
+#: .\templates\apps\favorites\list.html:409
+#: .\templates\apps\listings\compare.html:272
+#: .\templates\apps\listings\list.html:50
 msgid "Browse Properties"
-msgstr "浏览和保存房产"
+msgstr "浏览房产"
 
-#: .\templates\apps\accounts\dashboard.html:338
+#: .\templates\apps\accounts\dashboard.html:278
 msgid "Recent Searches"
 msgstr "最近搜索"
 
-#: .\templates\apps\accounts\dashboard.html:340
+#: .\templates\apps\accounts\dashboard.html:280
 msgid "Manage"
 msgstr "管理"
 
-#: .\templates\apps\accounts\dashboard.html:354
+#: .\templates\apps\accounts\dashboard.html:291
+#: .\templates\apps\listings\index.html:198
+#: .\templates\apps\listings\list.html:251
+#: .\templates\apps\messaging\inbox.html:689
+#: .\templates\apps\messaging\inbox.html:723
+#: .\templates\apps\search\search.html:417
+msgid "ago"
+msgstr "前"
+
+#: .\templates\apps\accounts\dashboard.html:294
 msgid "Run Again"
 msgstr "再次运行"
 
-#: .\templates\apps\accounts\dashboard.html:363
-#, fuzzy
-#| msgid "Recent Searches"
+#: .\templates\apps\accounts\dashboard.html:303
 msgid "No recent searches"
-msgstr "最近搜索"
+msgstr "没有最近的搜索"
 
-#: .\templates\apps\accounts\dashboard.html:364
-#, fuzzy
-#| msgid "Messages from interested clients will appear here."
+#: .\templates\apps\accounts\dashboard.html:304
 msgid "Your recent property searches will appear here."
-msgstr "感兴趣客户的消息将显示在这里。"
+msgstr "您最近的房产搜索将显示在这里。"
 
-#: .\templates\apps\accounts\dashboard.html:383
+#: .\templates\apps\accounts\dashboard.html:315
+msgid "Quick Actions"
+msgstr "快速操作"
+
+#: .\templates\apps\accounts\dashboard.html:323
 msgid "My Favorites"
 msgstr "我的收藏"
 
-#: .\templates\apps\accounts\dashboard.html:401
+#: .\templates\apps\accounts\dashboard.html:326
+#: .\templates\apps\messaging\inbox.html:5
+#: .\templates\apps\messaging\inbox_old.html:5
+#: .\templates\apps\messaging\inbox_old.html:487
+#: .\templates\apps\messaging\inbox_old.html:502
+#: .\templates\includes\navbar.html:109
+msgid "Messages"
+msgstr "消息"
+
+#: .\templates\apps\accounts\dashboard.html:332
+#: .\templates\apps\accounts\profile.html:178
+msgid "Edit Profile"
+msgstr "编辑个人资料"
+
+#: .\templates\apps\accounts\dashboard.html:341
 msgid "Recommended for You"
 msgstr "为您推荐"
 
-#: .\templates\apps\accounts\dashboard.html:414
+#: .\templates\apps\accounts\dashboard.html:356
+#: .\templates\apps\listings\detail.html:370
+#: .\templates\apps\listings\my_listings.html:99
+#: .\templates\apps\search\search.html:707
 msgid "View"
 msgstr "查看"
 
-#: .\templates\apps\accounts\dashboard.html:420
+#: .\templates\apps\accounts\dashboard.html:362
 msgid "Browse more properties to get recommendations"
 msgstr "浏览更多房产以获得推荐"
+
+#: .\templates\apps\accounts\email_verification.html:3
+#: .\templates\apps\accounts\password_reset_email.html:3
+msgid "Hello"
+msgstr "您好"
+
+#: .\templates\apps\accounts\email_verification.html:5
+#, fuzzy
+#| msgid "Create Property Listing - Real Estate Platform"
+msgid "Thank you for registering at Real Estate Platform!"
+msgstr "创建房产信息 - 房地产平台"
+
+#: .\templates\apps\accounts\email_verification.html:7
+msgid ""
+"Please click the link below to verify your email address and activate your "
+"account:"
+msgstr "请点击下面的链接验证您的电子邮件地址并激活您的帐户："
+
+#: .\templates\apps\accounts\email_verification.html:11
+#: .\templates\apps\accounts\password_reset_email.html:13
+msgid "This link will expire in 24 hours."
+msgstr "此链接将在24小时后过期。"
+
+#: .\templates\apps\accounts\email_verification.html:13
+msgid "If you did not create an account, please ignore this email."
+msgstr "如果您没有创建帐户，请忽略此电子邮件。"
+
+#: .\templates\apps\accounts\email_verification.html:15
+msgid "Best regards,"
+msgstr "此致敬礼，"
+
+#: .\templates\apps\accounts\email_verification.html:16
+#, fuzzy
+#| msgid "Home - Real Estate Platform"
+msgid "The Real Estate Platform Team"
+msgstr "首页 - 房地产平台"
 
 # Form Fields and Labels
 #: .\templates\apps\accounts\login.html:15
@@ -475,409 +763,586 @@ msgstr "欢迎回来"
 msgid "Sign in to your account"
 msgstr "登录您的账户"
 
-#: .\templates\apps\accounts\login.html:27
-#: .\templates\apps\accounts\profile.html:198
-#: .\templates\apps\accounts\profile.html:280
-#: .\templates\apps\accounts\register.html:99
-msgid "Email Address"
-msgstr "电子邮件地址"
+#: .\templates\apps\accounts\login.html:32
+msgid "Email or Username"
+msgstr "电子邮件或用户名"
 
-#: .\templates\apps\accounts\login.html:34
-#: .\templates\apps\accounts\register.html:106
-msgid "your@email.com"
+#: .\templates\apps\accounts\login.html:39
+#, fuzzy
+#| msgid "your@email.com"
+msgid "your@email.com or username"
 msgstr "您的@email.com"
 
-#: .\templates\apps\accounts\login.html:46
-#: .\templates\apps\accounts\register.html:118
-#, fuzzy
-#| msgid "New Password"
-msgid "Password"
-msgstr "新密码"
-
-#: .\templates\apps\accounts\login.html:52
+#: .\templates\apps\accounts\login.html:57
 msgid "Enter your password"
 msgstr "输入您的密码"
 
-#: .\templates\apps\accounts\login.html:70
+#: .\templates\apps\accounts\login.html:75
 msgid "Remember me"
 msgstr "记住我"
 
-#: .\templates\apps\accounts\login.html:74
+#: .\templates\apps\accounts\login.html:79
 msgid "Forgot password?"
 msgstr "忘记密码？"
 
-#: .\templates\apps\accounts\login.html:80
+#: .\templates\apps\accounts\login.html:85
 msgid "Sign In"
 msgstr "登录"
 
-#: .\templates\apps\accounts\login.html:85
+#: .\templates\apps\accounts\login.html:90
 msgid "Don't have an account?"
 msgstr "没有账户？"
 
-#: .\templates\apps\accounts\login.html:87
+#: .\templates\apps\accounts\login.html:92
 msgid "Create an account"
 msgstr "创建账户"
 
-#: .\templates\apps\accounts\login.html:93
+#: .\templates\apps\accounts\login.html:98
 msgid "OR"
 msgstr "或"
 
-#: .\templates\apps\accounts\login.html:100
+#: .\templates\apps\accounts\login.html:105
 msgid "Continue with Google"
 msgstr "使用 Google 继续"
 
-#: .\templates\apps\accounts\login.html:103
+#: .\templates\apps\accounts\login.html:108
 msgid "Continue with Facebook"
 msgstr "使用 Facebook 继续"
 
-#: .\templates\apps\accounts\login.html:116
+#: .\templates\apps\accounts\login.html:121
+#: .\templates\apps\agents\list.html:265
 msgid "Register as Agent"
 msgstr "注册为经纪人"
 
-#: .\templates\apps\accounts\login.html:119
+#: .\templates\apps\accounts\login.html:124
 msgid "Help"
 msgstr "帮助"
 
-#: .\templates\apps\accounts\login.html:133
+#: .\templates\apps\accounts\login.html:138
 msgid "Security Notice:"
 msgstr "安全通知："
 
-#: .\templates\apps\accounts\login.html:133
+#: .\templates\apps\accounts\login.html:138
 msgid "Your login is encrypted and secure."
 msgstr "您的登录已加密且安全。"
 
-#: .\templates\apps\accounts\login.html:134
+#: .\templates\apps\accounts\login.html:139
 msgid "We never store your password in plain text."
 msgstr "我们从不以明文形式存储您的密码。"
 
-#: .\templates\apps\accounts\profile.html:122
+#: .\templates\apps\accounts\password_reset.html:5
+#: .\templates\apps\accounts\password_reset.html:15
+#: .\templates\apps\accounts\password_reset_confirm.html:70
+#, fuzzy
+#| msgid "New Password"
+msgid "Reset Password"
+msgstr "新密码"
+
+#: .\templates\apps\accounts\password_reset.html:16
+msgid ""
+"Enter your email address and we'll send you a link to reset your password."
+msgstr "输入您的电子邮件地址，我们将向您发送重置密码的链接。"
+
+#: .\templates\apps\accounts\password_reset.html:29
+#: .\templates\apps\accounts\register.html:121
+msgid "your@email.com"
+msgstr "您的@email.com"
+
+#: .\templates\apps\accounts\password_reset.html:42
+msgid "Send Reset Link"
+msgstr "发送重置链接"
+
+#: .\templates\apps\accounts\password_reset.html:48
+#: .\templates\apps\accounts\password_reset_confirm.html:90
+#: .\templates\apps\accounts\password_reset_done.html:37
+msgid "Back to Login"
+msgstr "返回登录"
+
+#: .\templates\apps\accounts\password_reset_complete.html:5
+#: .\templates\apps\accounts\password_reset_complete.html:14
+msgid "Password Reset Complete"
+msgstr "密码重置完成"
+
+#: .\templates\apps\accounts\password_reset_complete.html:16
+msgid "Your password has been successfully reset."
+msgstr "您的密码已成功重置。"
+
+#: .\templates\apps\accounts\password_reset_complete.html:19
+msgid "You can now log in with your new password."
+msgstr "您现在可以使用新密码登录。"
+
+#: .\templates\apps\accounts\password_reset_complete.html:24
+msgid "Log In"
+msgstr "登录"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:5
+#: .\templates\apps\accounts\password_reset_confirm.html:16
+#, fuzzy
+#| msgid "New Password"
+msgid "Set New Password"
+msgstr "新密码"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:17
+#, fuzzy
+#| msgid "Enter your password"
+msgid "Please enter your new password below."
+msgstr "输入您的密码"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:24
+#: .\templates\apps\accounts\profile.html:437
+msgid "New Password"
+msgstr "新密码"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:35
+#: .\templates\apps\accounts\profile.html:444
+#: .\templates\apps\accounts\register.html:144
+msgid "Minimum 8 characters"
+msgstr "最少8个字符"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:47
+#: .\templates\apps\accounts\profile.html:448
+msgid "Confirm New Password"
+msgstr "确认新密码"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:77
+msgid "Invalid Link"
+msgstr "无效链接"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:79
+msgid "This password reset link is invalid or has expired."
+msgstr "此密码重置链接无效或已过期。"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:82
+msgid "Please request a new password reset link."
+msgstr "请申请新的密码重置链接。"
+
+#: .\templates\apps\accounts\password_reset_confirm.html:87
+msgid "Request New Link"
+msgstr "请求新链接"
+
+#: .\templates\apps\accounts\password_reset_done.html:5
+msgid "Password Reset Sent"
+msgstr "密码重置已发送"
+
+#: .\templates\apps\accounts\password_reset_done.html:14
+msgid "Check Your Email"
+msgstr "检查您的电子邮件"
+
+#: .\templates\apps\accounts\password_reset_done.html:18
+msgid "DEBUG MODE"
+msgstr "调试模式"
+
+#: .\templates\apps\accounts\password_reset_done.html:19
+msgid "Click the link below to reset your password:"
+msgstr "点击下面的链接重置您的密码："
+
+#: .\templates\apps\accounts\password_reset_done.html:21
+#, fuzzy
+#| msgid "New Password"
+msgid "Reset Password Now"
+msgstr "新密码"
+
+#: .\templates\apps\accounts\password_reset_done.html:26
+msgid "We've sent you an email with instructions to reset your password."
+msgstr "我们已向您发送了包含重置密码说明的电子邮件。"
+
+#: .\templates\apps\accounts\password_reset_done.html:29
+msgid ""
+"If you don't receive an email within a few minutes, check your spam folder "
+"or try again."
+msgstr "如果您在几分钟内没有收到电子邮件，请检查垃圾邮件文件夹或重试。"
+
+#: .\templates\apps\accounts\password_reset_done.html:40
+msgid "Didn't receive the email? Try again"
+msgstr "没有收到电子邮件？重试"
+
+#: .\templates\apps\accounts\password_reset_email.html:5
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"account at"
+msgstr "您收到此电子邮件是因为您请求重置您在以下网站的帐户密码"
+
+#: .\templates\apps\accounts\password_reset_email.html:7
+msgid "Please click the link below to reset your password:"
+msgstr "请点击下面的链接重置您的密码："
+
+#: .\templates\apps\accounts\password_reset_email.html:11
+msgid ""
+"If you didn't request this password reset, you can safely ignore this email."
+msgstr "如果您没有请求重置密码，可以安全地忽略此电子邮件。"
+
+#: .\templates\apps\accounts\password_reset_email.html:15
+msgid "Thanks,"
+msgstr "谢谢，"
+
+#: .\templates\apps\accounts\password_reset_email.html:16
+msgid "Team"
+msgstr "团队"
+
+#: .\templates\apps\accounts\password_reset_subject.txt:1
+#, python-format
+msgid "Password Reset for %(site_name)s"
+msgstr "%(site_name)s 的密码重置"
+
+#: .\templates\apps\accounts\profile.html:104
 msgid "Change Photo"
 msgstr "更改照片"
 
-#: .\templates\apps\accounts\profile.html:142
+#: .\templates\apps\accounts\profile.html:109
+#, fuzzy
+#| msgid "Choose Photo"
+msgid "Remove Photo"
+msgstr "选择照片"
+
+#: .\templates\apps\accounts\profile.html:141
 msgid "Agent Stats"
 msgstr "经纪人统计"
 
-#: .\templates\apps\accounts\profile.html:150
+#: .\templates\apps\accounts\profile.html:149
 msgid "Rating"
 msgstr "评分"
 
-#: .\templates\apps\accounts\profile.html:154
+#: .\templates\apps\accounts\profile.html:153
 msgid "Years Exp."
 msgstr "经验年限"
 
 # Profile Page Translations
-#: .\templates\apps\accounts\profile.html:170
+#: .\templates\apps\accounts\profile.html:169
 msgid "Profile Information"
 msgstr "个人资料信息"
 
-#: .\templates\apps\accounts\profile.html:176
+#: .\templates\apps\accounts\profile.html:173
+msgid "Message"
+msgstr "消息"
+
+#: .\templates\apps\accounts\profile.html:181
 msgid "Save Changes"
 msgstr "保存更改"
 
-#: .\templates\apps\accounts\profile.html:179
-#: .\templates\apps\accounts\profile.html:477
-#: .\templates\apps\accounts\profile.html:510
-#: .\templates\apps\accounts\profile.html:531
-#: .\templates\apps\accounts\profile.html:565
-#: .\templates\apps\accounts\profile.html:612
+#: .\templates\apps\accounts\profile.html:184
+#: .\templates\apps\accounts\profile.html:459
+#: .\templates\apps\accounts\profile.html:499
+#: .\templates\apps\accounts\profile.html:550
+#: .\templates\apps\listings\confirm_delete.html:44
+#: .\templates\apps\listings\detail.html:551
+#: .\templates\apps\listings\edit.html:544
+#: .\templates\apps\listings\edit.html:578
+#: .\templates\apps\messaging\compose.html:468
 msgid "Cancel"
 msgstr "取消"
 
-#: .\templates\apps\accounts\profile.html:188
-#: .\templates\apps\accounts\profile.html:270
-#: .\templates\apps\accounts\register.html:68
-msgid "First Name"
-msgstr "名字"
-
-#: .\templates\apps\accounts\profile.html:192
-#: .\templates\apps\accounts\profile.html:274
-#: .\templates\apps\accounts\register.html:80
-msgid "Last Name"
-msgstr "姓氏"
-
-#: .\templates\apps\accounts\profile.html:200
-#: .\templates\apps\accounts\profile.html:282
+#: .\templates\apps\accounts\profile.html:206
+#: .\templates\apps\accounts\profile.html:288
 msgid "Contact support to change your email address."
 msgstr "联系支持以更改您的电子邮件地址。"
 
-#: .\templates\apps\accounts\profile.html:204
-#: .\templates\apps\accounts\profile.html:286
-msgid "Phone Number"
-msgstr "电话号码"
-
-#: .\templates\apps\accounts\profile.html:209
-#: .\templates\apps\accounts\profile.html:291
+#: .\templates\apps\accounts\profile.html:215
+#: .\templates\apps\accounts\profile.html:297
 msgid "Bio"
 msgstr "个人简介"
 
-#: .\templates\apps\accounts\profile.html:211
-#: .\templates\apps\accounts\profile.html:293
+#: .\templates\apps\accounts\profile.html:217
+#: .\templates\apps\accounts\profile.html:299
 msgid "Tell us about yourself. This will be visible on your public profile."
 msgstr "告诉我们关于您自己的信息。这将显示在您的公开个人资料中。"
 
-#: .\templates\apps\accounts\profile.html:215
-#: .\templates\apps\accounts\profile.html:297
-#: .\templates\apps\listings\create.html:191
-#: .\templates\apps\listings\detail.html:260
-#: .\templates\apps\listings\edit.html:191
-#: .\templates\apps\listings\index.html:64
+#: .\templates\apps\accounts\profile.html:221
+#: .\templates\apps\accounts\profile.html:303
+#: .\templates\apps\listings\create.html:230
+#: .\templates\apps\listings\edit.html:429
+#: .\templates\apps\listings\list.html:506
+#: .\templates\apps\search\search.html:724
 msgid "Location"
 msgstr "位置"
 
-#: .\templates\apps\accounts\profile.html:217
-#: .\templates\apps\accounts\profile.html:299
+#: .\templates\apps\accounts\profile.html:223
+#: .\templates\apps\accounts\profile.html:305
 msgid "City, State/Country"
 msgstr "城市，州/国家"
 
-#: .\templates\apps\accounts\profile.html:222
-#: .\templates\apps\accounts\profile.html:304
+#: .\templates\apps\accounts\profile.html:228
+#: .\templates\apps\accounts\profile.html:310
 msgid "Agent Information"
 msgstr "经纪人信息"
 
-#: .\templates\apps\accounts\profile.html:225
-#: .\templates\apps\accounts\profile.html:307
+#: .\templates\apps\accounts\profile.html:231
+#: .\templates\apps\accounts\profile.html:313
 msgid "License Number"
 msgstr "执照号码"
 
-#: .\templates\apps\accounts\profile.html:231
-#: .\templates\apps\accounts\profile.html:313
+#: .\templates\apps\accounts\profile.html:237
+#: .\templates\apps\accounts\profile.html:319
 msgid "Years of Experience"
 msgstr "经验年限"
 
-#: .\templates\apps\accounts\profile.html:235
-#: .\templates\apps\accounts\profile.html:317
+#: .\templates\apps\accounts\profile.html:241
+#: .\templates\apps\accounts\profile.html:323
+#: .\templates\apps\agents\detail.html:148
 msgid "Specialties"
 msgstr "专业领域"
 
-#: .\templates\apps\accounts\profile.html:237
-#: .\templates\apps\accounts\profile.html:319
+#: .\templates\apps\accounts\profile.html:243
+#: .\templates\apps\accounts\profile.html:325
 msgid "e.g., Residential, Commercial, Luxury"
 msgstr "例如：住宅、商业、豪华"
 
-#: .\templates\apps\accounts\profile.html:247
-#: .\templates\apps\accounts\profile.html:334
+#: .\templates\apps\accounts\profile.html:253
+#: .\templates\apps\accounts\profile.html:340
+#: .\templates\apps\agents\detail.html:163
 msgid "Languages"
 msgstr "语言"
 
-#: .\templates\apps\accounts\profile.html:249
-#: .\templates\apps\accounts\profile.html:336
+#: .\templates\apps\accounts\profile.html:255
+#: .\templates\apps\accounts\profile.html:342
 msgid "e.g., English, Spanish, French"
 msgstr "例如：英语、西班牙语、法语"
 
-#: .\templates\apps\accounts\profile.html:253
-#: .\templates\apps\accounts\profile.html:340
+#: .\templates\apps\accounts\profile.html:259
+#: .\templates\apps\accounts\profile.html:346
 msgid "Website"
 msgstr "网站"
 
-#: .\templates\apps\accounts\profile.html:258
-#: .\templates\apps\accounts\profile.html:345
+#: .\templates\apps\accounts\profile.html:264
+#: .\templates\apps\accounts\profile.html:351
 msgid "Social Media"
 msgstr "社交媒体"
 
-#: .\templates\apps\accounts\profile.html:326
+#: .\templates\apps\accounts\profile.html:332
 msgid "Independent Agent"
 msgstr "独立经纪人"
 
-#: .\templates\apps\accounts\profile.html:346
+#: .\templates\apps\accounts\profile.html:352
 msgid "LinkedIn, Facebook, etc."
 msgstr "领英、脸书等"
 
-#: .\templates\apps\accounts\profile.html:357
-msgid "Notification Settings"
-msgstr "通知设置"
-
-#: .\templates\apps\accounts\profile.html:369
-msgid "Receive email updates about your account activity"
-msgstr "接收关于您账户活动的邮件更新"
-
-#: .\templates\apps\accounts\profile.html:375
-msgid "Push Notifications"
-msgstr "推送通知"
-
-#: .\templates\apps\accounts\profile.html:377
-msgid "Receive browser notifications when available"
-msgstr "在可用时接收浏览器通知"
-
-#: .\templates\apps\accounts\profile.html:384
-msgid "Message Notifications"
-msgstr "消息通知"
-
-#: .\templates\apps\accounts\profile.html:386
-msgid "Get notified when you receive new messages"
-msgstr "当您收到新消息时获得通知"
-
-#: .\templates\apps\accounts\profile.html:392
-msgid "Property Alerts"
-msgstr "房产提醒"
-
-#: .\templates\apps\accounts\profile.html:394
-msgid "Notifications for new matching properties"
-msgstr "新匹配房产的通知"
-
-#: .\templates\apps\accounts\profile.html:400
-msgid "Update Notification Settings"
-msgstr "更新通知设置"
-
-#: .\templates\apps\accounts\profile.html:409
+#: .\templates\apps\accounts\profile.html:364
 msgid "Security Settings"
 msgstr "安全设置"
 
-#: .\templates\apps\accounts\profile.html:414
-#: .\templates\apps\accounts\profile.html:417
-#: .\templates\apps\accounts\profile.html:490
-#: .\templates\apps\accounts\profile.html:511
+#: .\templates\apps\accounts\profile.html:369
+#: .\templates\apps\accounts\profile.html:372
+#: .\templates\apps\accounts\profile.html:421
+#: .\templates\apps\accounts\profile.html:460
 msgid "Change Password"
 msgstr "更改密码"
 
-#: .\templates\apps\accounts\profile.html:415
+#: .\templates\apps\accounts\profile.html:370
 msgid "Last changed:"
 msgstr "上次更改："
 
-#: .\templates\apps\accounts\profile.html:421
+#: .\templates\apps\accounts\profile.html:376
 msgid "Two-Factor Authentication"
 msgstr "双因素认证"
 
-#: .\templates\apps\accounts\profile.html:422
+#: .\templates\apps\accounts\profile.html:377
 msgid "Add an extra layer of security to your account"
 msgstr "为您的账户添加额外的安全层"
 
-#: .\templates\apps\accounts\profile.html:424
+#: .\templates\apps\accounts\profile.html:379
 msgid "Enable 2FA"
 msgstr "启用 2FA"
 
-#: .\templates\apps\accounts\profile.html:434
+#: .\templates\apps\accounts\profile.html:389
 msgid "Account Actions"
 msgstr "账户操作"
 
-#: .\templates\apps\accounts\profile.html:440
-#: .\templates\apps\accounts\profile.html:523
-#: .\templates\apps\accounts\profile.html:534
+#: .\templates\apps\accounts\profile.html:395
+#: .\templates\apps\accounts\profile.html:472
+#: .\templates\apps\accounts\profile.html:503
 msgid "Deactivate Account"
 msgstr "停用账户"
 
-#: .\templates\apps\accounts\profile.html:445
-#: .\templates\apps\accounts\profile.html:546
+#: .\templates\apps\accounts\profile.html:400
+#: .\templates\apps\accounts\profile.html:516
 msgid "Delete Account"
 msgstr "删除账户"
 
-#: .\templates\apps\accounts\profile.html:450
-#: .\templates\apps\accounts\profile.html:551
+#: .\templates\apps\accounts\profile.html:405
+#: .\templates\apps\accounts\profile.html:524
+#: .\templates\apps\listings\confirm_delete.html:19
+#: .\templates\apps\listings\edit.html:568
 msgid "Warning:"
 msgstr "警告："
 
-#: .\templates\apps\accounts\profile.html:450
+#: .\templates\apps\accounts\profile.html:405
 msgid "Deleting your account is permanent and cannot be undone."
 msgstr "删除您的账户是永久性的，无法撤销。"
 
-#: .\templates\apps\accounts\profile.html:451
+#: .\templates\apps\accounts\profile.html:406
 msgid ""
 "All your data including listings, messages, and reviews will be permanently "
 "removed."
 msgstr "您的所有数据包括房源、消息和评论将被永久删除。"
 
-#: .\templates\apps\accounts\profile.html:464
-#: .\templates\apps\accounts\profile.html:580
-msgid "Change Profile Photo"
-msgstr "更改个人资料照片"
-
-#: .\templates\apps\accounts\profile.html:471
-msgid "Select Photo"
-msgstr "选择照片"
-
-#: .\templates\apps\accounts\profile.html:473
-msgid "JPG, PNG or GIF. Max size 5MB."
-msgstr "JPG、PNG 或 GIF。最大大小 5MB。"
-
-#: .\templates\apps\accounts\profile.html:478
-msgid "Upload Photo"
-msgstr "上传照片"
-
-#: .\templates\apps\accounts\profile.html:497
+#: .\templates\apps\accounts\profile.html:428
 msgid "Current Password"
 msgstr "当前密码"
 
-#: .\templates\apps\accounts\profile.html:501
-msgid "New Password"
-msgstr "新密码"
+#: .\templates\apps\accounts\profile.html:476
+#, fuzzy
+#| msgid "Deactivate Account"
+msgid "Why deactivate your account?"
+msgstr "停用账户"
 
-#: .\templates\apps\accounts\profile.html:505
-msgid "Confirm New Password"
-msgstr "确认新密码"
+#: .\templates\apps\accounts\profile.html:478
+msgid "Hide your profile and listings from public view"
+msgstr "从公开视图中隐藏您的个人资料和房源"
 
-#: .\templates\apps\accounts\profile.html:527
-msgid "Are you sure you want to deactivate your account?"
-msgstr "您确定要停用您的账户吗？"
+#: .\templates\apps\accounts\profile.html:479
+msgid "Take a temporary break from the platform"
+msgstr "暂时离开平台"
 
-#: .\templates\apps\accounts\profile.html:528
+#: .\templates\apps\accounts\profile.html:480
+msgid "Pause all notifications and messages"
+msgstr "暂停所有通知和消息"
+
+#: .\templates\apps\accounts\profile.html:481
+msgid "Going on vacation or busy period"
+msgstr "度假或忙碌时期"
+
+#: .\templates\apps\accounts\profile.html:486
+msgid "Good news!"
+msgstr "好消息！"
+
+#: .\templates\apps\accounts\profile.html:487
 msgid ""
-"Your account will be temporarily disabled. You can reactivate it later by "
-"logging back in."
-msgstr "您的账户将被暂时禁用。您可以稍后通过重新登录来重新激活它。"
+"You can easily reactivate your account anytime by simply logging back in "
+"with your credentials."
+msgstr "您可以随时通过重新登录轻松重新激活您的帐户。"
 
-#: .\templates\apps\accounts\profile.html:551
+#: .\templates\apps\accounts\profile.html:490
+msgid "Your data will be preserved:"
+msgstr "您的数据将被保留："
+
+#: .\templates\apps\accounts\profile.html:492
+msgid "All your listings and property data"
+msgstr "您的所有房源和房产数据"
+
+#: .\templates\apps\accounts\profile.html:493
+#, fuzzy
+#| msgid "Messages and conversations"
+msgid "Messages and conversation history"
+msgstr "消息和对话"
+
+#: .\templates\apps\accounts\profile.html:494
+msgid "Favorites and saved searches"
+msgstr "收藏和保存的搜索"
+
+#: .\templates\apps\accounts\profile.html:495
+#, fuzzy
+#| msgid "Profile information"
+msgid "Profile information and settings"
+msgstr "个人资料信息"
+
+#: .\templates\apps\accounts\profile.html:524
 msgid "This action cannot be undone!"
 msgstr "此操作无法撤销！"
 
-#: .\templates\apps\accounts\profile.html:553
+#: .\templates\apps\accounts\profile.html:527
 msgid "Are you sure you want to permanently delete your account?"
 msgstr "您确定要永久删除您的账户吗？"
 
-#: .\templates\apps\accounts\profile.html:554
-msgid "All your data including:"
-msgstr "您的所有数据包括："
+#: .\templates\apps\accounts\profile.html:529
+#, fuzzy
+#| msgid ""
+#| "All your data including listings, messages, and reviews will be "
+#| "permanently removed."
+msgid "All your data will be permanently removed:"
+msgstr "您的所有数据包括房源、消息和评论将被永久删除。"
 
-#: .\templates\apps\accounts\profile.html:556
+#: .\templates\apps\accounts\profile.html:531
 msgid "Property listings"
 msgstr "房产房源"
 
-#: .\templates\apps\accounts\profile.html:557
+#: .\templates\apps\accounts\profile.html:532
 msgid "Messages and conversations"
 msgstr "消息和对话"
 
-#: .\templates\apps\accounts\profile.html:558
+#: .\templates\apps\accounts\profile.html:533
 msgid "Reviews and ratings"
 msgstr "评论和评分"
 
-#: .\templates\apps\accounts\profile.html:559
+#: .\templates\apps\accounts\profile.html:534
 msgid "Saved searches and favorites"
 msgstr "保存的搜索和收藏"
 
-#: .\templates\apps\accounts\profile.html:560
+#: .\templates\apps\accounts\profile.html:535
 msgid "Profile information"
 msgstr "个人资料信息"
 
-#: .\templates\apps\accounts\profile.html:562
-msgid "will be permanently removed and cannot be recovered."
-msgstr "将被永久删除，无法恢复。"
+#: .\templates\apps\accounts\profile.html:542
+#, fuzzy
+#| msgid "Confirm New Password"
+msgid "Confirm with your password"
+msgstr "确认新密码"
 
-#: .\templates\apps\accounts\profile.html:568
+#: .\templates\apps\accounts\profile.html:545
+#, fuzzy
+#| msgid "Enter your password"
+msgid "Enter your password to confirm"
+msgstr "输入您的密码"
+
+#: .\templates\apps\accounts\profile.html:546
+msgid "For security, please enter your password to confirm deletion."
+msgstr "为了安全起见，请输入您的密码以确认删除。"
+
+#: .\templates\apps\accounts\profile.html:552
 msgid "Delete Account Permanently"
 msgstr "永久删除账户"
 
-#: .\templates\apps\accounts\profile.html:591
-msgid "Preview"
-msgstr "预览"
+#: .\templates\apps\accounts\profile.html:635
+#, fuzzy
+#| msgid "Message cannot be longer than 5000 characters."
+msgid "Photo size must be less than 5MB"
+msgstr "消息不能超过5000个字符。"
 
-#: .\templates\apps\accounts\profile.html:597
-msgid "Choose Photo"
-msgstr "选择照片"
-
-#: .\templates\apps\accounts\profile.html:603
-msgid "JPG, PNG, GIF files"
+#: .\templates\apps\accounts\profile.html:642
+#, fuzzy
+#| msgid "JPG, PNG, GIF files"
+msgid "Only JPG, PNG, and GIF files are allowed"
 msgstr "JPG、PNG、GIF 文件"
 
-#: .\templates\apps\accounts\profile.html:604
-msgid "Maximum size: 5MB"
-msgstr "最大大小：5MB"
+#: .\templates\apps\accounts\profile.html:670
+#: .\templates\apps\accounts\profile.html:676
+msgid "Error uploading photo. Please try again."
+msgstr "上传照片出错。请重试。"
 
-#: .\templates\apps\accounts\profile.html:605
-msgid "Recommended: Square image"
-msgstr "建议：方形图片"
+#: .\templates\apps\accounts\profile.html:682
+#, fuzzy
+#| msgid "Are you sure you want to deactivate your account?"
+msgid "Are you sure you want to remove your profile photo?"
+msgstr "您确定要停用您的账户吗？"
 
-#: .\templates\apps\accounts\profile.html:614
-msgid "Crop & Save"
-msgstr "裁剪并保存"
+#: .\templates\apps\accounts\profile.html:707
+#: .\templates\apps\accounts\profile.html:713
+msgid "Error removing photo. Please try again."
+msgstr "删除照片出错。请重试。"
+
+#: .\templates\apps\accounts\profile.html:747
+msgid "New passwords do not match!"
+msgstr "新密码不匹配！"
+
+#: .\templates\apps\accounts\profile.html:753
+#, fuzzy
+#| msgid "Message must be at least 10 characters long."
+msgid "Password must be at least 8 characters long!"
+msgstr "消息必须至少10个字符长。"
+
+#: .\templates\apps\accounts\profile.html:780
+#, fuzzy
+#| msgid "New Password"
+msgid "Passwords match"
+msgstr "新密码"
+
+#: .\templates\apps\accounts\profile.html:782
+msgid "Passwords do not match"
+msgstr "密码不匹配"
+
+#: .\templates\apps\accounts\profile.html:827
+#, fuzzy
+#| msgid "New Password"
+msgid "Password strength"
+msgstr "新密码"
 
 #: .\templates\apps\accounts\register.html:15
 msgid "Create Account"
@@ -887,694 +1352,1114 @@ msgstr "创建账户"
 msgid "Join our real estate community"
 msgstr "加入我们的房地产社区"
 
-#: .\templates\apps\accounts\register.html:28
+#: .\templates\apps\accounts\register.html:24
 msgid "Account Type"
 msgstr "账户类型"
 
-#: .\templates\apps\accounts\register.html:38
+#: .\templates\apps\accounts\register.html:34
 msgid "Property Seeker"
 msgstr "房产寻找者"
 
-#: .\templates\apps\accounts\register.html:39
+#: .\templates\apps\accounts\register.html:35
 msgid "Browse and save properties"
 msgstr "浏览和保存房产"
 
-#: .\templates\apps\accounts\register.html:53
-#: .\templates\apps\agents\detail.html:6
+#: .\templates\apps\accounts\register.html:49
+#: .\templates\apps\agents\detail.html:7
+#: .\templates\apps\messaging\partials\thread_content_old.html:352
+#: .\templates\apps\messaging\thread.html:317
 msgid "Real Estate Agent"
 msgstr "房地产经纪人"
 
-#: .\templates\apps\accounts\register.html:54
+#: .\templates\apps\accounts\register.html:50
 msgid "List and manage properties"
 msgstr "发布和管理房产"
 
-#: .\templates\apps\accounts\register.html:65
+#: .\templates\apps\accounts\register.html:61
 msgid "Personal Information"
 msgstr "个人信息"
 
-#: .\templates\apps\accounts\register.html:96
+#: .\templates\apps\accounts\register.html:92
 msgid "Account Details"
 msgstr "账户详情"
 
-#: .\templates\apps\accounts\register.html:108
+#: .\templates\apps\accounts\register.html:95
+#, fuzzy
+#| msgid "User"
+msgid "Username"
+msgstr "用户"
+
+#: .\templates\apps\accounts\register.html:102
+msgid "johndoe"
+msgstr "johndoe"
+
+#: .\templates\apps\accounts\register.html:104
+msgid "Choose a unique username"
+msgstr "选择一个唯一的用户名"
+
+#: .\templates\apps\accounts\register.html:123
 msgid "We'll send a confirmation email to this address"
 msgstr "我们将向此地址发送确认邮件"
 
-#: .\templates\apps\accounts\register.html:128
-msgid "Minimum 8 characters"
-msgstr "最少8个字符"
-
-#: .\templates\apps\accounts\register.html:138
-msgid "Confirm Password"
-msgstr "确认密码"
-
-#: .\templates\apps\agents\detail.html:108
-#, fuzzy
-#| msgid "License Number"
+#: .\templates\apps\agents\detail.html:31
 msgid "License:"
-msgstr "执照号码"
+msgstr "执照："
 
-#: .\templates\apps\agents\detail.html:112
+#: .\templates\apps\agents\detail.html:35
 msgid "Verified Agent"
 msgstr "认证经纪人"
 
-#: .\templates\apps\agents\detail.html:115
-#, fuzzy
-#| msgid "Years of Experience"
+#: .\templates\apps\agents\detail.html:38
 msgid "years experience"
-msgstr "经验年限"
+msgstr "年经验"
 
-#: .\templates\apps\agents\detail.html:134
-#, fuzzy
-#| msgid "Preview"
-msgid "review"
-msgstr "预览"
+#: .\templates\apps\agents\detail.html:47
+#: .\templates\apps\listings\detail.html:106
+#: .\templates\includes\footer.html:15 .\templates\includes\navbar.html:24
+msgid "Properties"
+msgstr "房产"
 
-#: .\templates\apps\agents\detail.html:138
-#: .\templates\apps\listings\detail.html:361
-#, fuzzy
-#| msgid "Contact Us"
+#: .\templates\apps\agents\detail.html:48
+#: .\templates\apps\agents\detail.html:75
+#: .\templates\apps\agents\detail.html:192
+msgid "Active Listings"
+msgstr "活跃房源"
+
+#: .\templates\apps\agents\detail.html:54 .\templates\apps\agents\list.html:218
+#: .\templates\apps\listings\detail.html:385
 msgid "Contact Agent"
 msgstr "联系经纪人"
 
-#: .\templates\apps\agents\detail.html:142
+#: .\templates\apps\agents\detail.html:59 .\templates\apps\agents\list.html:222
 msgid "Login to Contact"
 msgstr "登录以联系"
 
-#: .\templates\apps\agents\detail.html:157
-#: .\templates\apps\agents\detail.html:219
-#, fuzzy
-#| msgid "Listings"
-msgid "Active Listings"
-msgstr "房源"
-
-#: .\templates\apps\agents\detail.html:163
-#, fuzzy
-#| msgid "Properties"
+#: .\templates\apps\agents\detail.html:81
 msgid "Properties Sold"
-msgstr "房产"
+msgstr "已售房产"
 
-#: .\templates\apps\agents\detail.html:169
-#, fuzzy
-#| msgid "Years of Experience"
+#: .\templates\apps\agents\detail.html:87
 msgid "Years Experience"
-msgstr "经验年限"
+msgstr "年经验"
 
-#: .\templates\apps\agents\detail.html:175
-#: .\templates\apps\agents\detail.html:277
-#, fuzzy
-#| msgid "My Reviews"
-msgid "Client Reviews"
-msgstr "我的评论"
-
-#: .\templates\apps\agents\detail.html:188
-#, fuzzy
-#| msgid "Agent Information"
+#: .\templates\apps\agents\detail.html:100
 msgid "Contact Information"
-msgstr "经纪人信息"
+msgstr "联系信息"
 
-#: .\templates\apps\agents\detail.html:190
-msgid "Phone:"
+#: .\templates\apps\agents\detail.html:109
+#, fuzzy
+#| msgid "Phone:"
+msgid "Phone"
 msgstr "电话："
 
-#: .\templates\apps\agents\detail.html:192
-msgid "Email:"
+#: .\templates\apps\agents\detail.html:121
+#, fuzzy
+#| msgid "Email:"
+msgid "Email"
 msgstr "电子邮件："
 
-#: .\templates\apps\agents\detail.html:194
-msgid "Service Areas:"
+#: .\templates\apps\agents\detail.html:133
+#, fuzzy
+#| msgid "Service Areas:"
+msgid "Service Areas"
 msgstr "服务区域："
 
-#: .\templates\apps\agents\detail.html:200
-#, fuzzy
-#| msgid "Personal info"
+#: .\templates\apps\agents\detail.html:144
 msgid "Professional Info"
-msgstr "个人信息"
+msgstr "专业信息"
 
-#: .\templates\apps\agents\detail.html:202
+#: .\templates\apps\agents\detail.html:176
 #, fuzzy
-#| msgid "Specialties"
-msgid "Specialties:"
-msgstr "专业领域"
+#| msgid "License Number"
+msgid "License"
+msgstr "执照号码"
 
-#: .\templates\apps\agents\detail.html:208
-#, fuzzy
-#| msgid "Languages"
-msgid "Languages:"
-msgstr "语言"
-
-#: .\templates\apps\agents\detail.html:232
-#: .\templates\apps\listings\detail.html:136
-#: .\templates\apps\listings\index.html:114
-#: .\templates\apps\listings\list.html:145
+#: .\templates\apps\agents\detail.html:235
+#: .\templates\apps\favorites\list.html:89
+#: .\templates\apps\favorites\list.html:241
+#: .\templates\apps\listings\detail.html:134
+#: .\templates\apps\listings\detail.html:192
+#: .\templates\apps\listings\index.html:145
+#: .\templates\apps\listings\list.html:170
+#: .\templates\apps\listings\list.html:312
+#: .\templates\apps\listings\list.html:426
+#: .\templates\apps\listings\list.html:524
+#: .\templates\apps\listings\my_listings.html:44
+#: .\templates\apps\search\search.html:344
+#: .\templates\apps\search\search.html:484
+#: .\templates\apps\search\search.html:648
+#: .\templates\apps\search\search.html:746
 msgid "Featured"
 msgstr "精选"
 
-#: .\templates\apps\agents\detail.html:246
-#: .\templates\apps\listings\create.html:543
-#: .\templates\apps\listings\edit.html:543
-#: .\templates\apps\listings\index.html:131
-#: .\templates\apps\listings\list.html:194
+#: .\templates\apps\agents\detail.html:240
+#: .\templates\apps\listings\index.html:150
+#: .\templates\apps\listings\list.html:174
+#: .\templates\apps\listings\list.html:317
+#: .\templates\apps\listings\list.html:432
+#: .\templates\apps\listings\list.html:529
+#: .\templates\apps\search\search.html:340
+#: .\templates\apps\search\search.html:489
+#: .\templates\apps\search\search.html:654
+#: .\templates\apps\search\search.html:751
+msgid "Hidden"
+msgstr "隐藏"
+
+#: .\templates\apps\agents\detail.html:255
+#: .\templates\apps\favorites\list.html:132
+#: .\templates\apps\favorites\list.html:277
+#: .\templates\apps\favorites\list.html:356
+#: .\templates\apps\listings\list.html:362
+#: .\templates\apps\listings\my_listings.html:61
+#: .\templates\apps\search\search.html:391
+#: .\templates\apps\search\search.html:576
+#: .\templates\apps\search\search.html:693
+#: .\templates\apps\search\search.html:788
+msgid "mo"
+msgstr "月"
+
+#: .\templates\apps\agents\detail.html:259
+#: .\templates\apps\favorites\list.html:139
+#: .\templates\apps\listings\create.html:613
+#: .\templates\apps\listings\index.html:188
+#: .\templates\apps\listings\list.html:225
+#: .\templates\apps\listings\list.html:484
+#: .\templates\apps\listings\my_listings.html:74
+#: .\templates\apps\search\search.html:396
+#: .\templates\apps\search\search.html:519
+#: .\templates\apps\search\search.html:700
 msgid "beds"
 msgstr "卧室"
 
-#: .\templates\apps\agents\detail.html:247
-#: .\templates\apps\listings\create.html:544
-#: .\templates\apps\listings\edit.html:544
-#: .\templates\apps\listings\index.html:132
-#: .\templates\apps\listings\list.html:195
+#: .\templates\apps\agents\detail.html:260
+#: .\templates\apps\favorites\list.html:140
+#: .\templates\apps\listings\create.html:614
+#: .\templates\apps\listings\index.html:189
+#: .\templates\apps\listings\list.html:226
+#: .\templates\apps\listings\list.html:485
+#: .\templates\apps\listings\my_listings.html:79
+#: .\templates\apps\search\search.html:397
+#: .\templates\apps\search\search.html:525
+#: .\templates\apps\search\search.html:701
 msgid "baths"
 msgstr "浴室"
 
-#: .\templates\apps\agents\detail.html:261
-#, fuzzy
-#| msgid "Total Listings"
-msgid "View All Listings"
-msgstr "总房源"
+#: .\templates\apps\agents\detail.html:274
+msgid "See All Listings of This Agent"
+msgstr "查看此经纪人的所有房源"
 
-#: .\templates\apps\agents\detail.html:268
+#: .\templates\apps\agents\detail.html:280
 msgid "No active listings at the moment."
 msgstr "目前没有活跃的房源。"
 
-#: .\templates\apps\agents\detail.html:311
-msgid "No reviews yet. Be the first to review this agent!"
-msgstr "还没有评论。成为第一个评论这个经纪人的人！"
+#: .\templates\apps\agents\list.html:6
+msgid "Real Estate Agents"
+msgstr "房产经纪人"
 
-#: .\templates\apps\favorites\list.html:152
+#: .\templates\apps\agents\list.html:14
 #, fuzzy
-#| msgid "Views"
-msgid "views"
-msgstr "浏览量"
+#| msgid "Real Estate Agent"
+msgid "Find Real Estate Agents"
+msgstr "房地产经纪人"
+
+#: .\templates\apps\agents\list.html:15
+#, fuzzy
+#| msgid "Price not available"
+msgid "verified agents available"
+msgstr "价格不可用"
+
+#: .\templates\apps\agents\list.html:19
+msgid "Sort by:"
+msgstr "排序："
+
+#: .\templates\apps\agents\list.html:21
+msgid "Highest Rated"
+msgstr "评分最高"
+
+#: .\templates\apps\agents\list.html:22
+msgid "Name: A to Z"
+msgstr "名称：A到Z"
+
+#: .\templates\apps\agents\list.html:23
+msgid "Most Experienced"
+msgstr "经验最丰富"
+
+#: .\templates\apps\agents\list.html:24
+msgid "Most Listings"
+msgstr "房源最多"
+
+#: .\templates\apps\agents\list.html:49
+msgid "Search by name, agency, or location..."
+msgstr "按名称、机构或位置搜索..."
+
+#: .\templates\apps\agents\list.html:54
+msgid "All Specialties"
+msgstr "所有专业"
+
+#: .\templates\apps\agents\list.html:55
+msgid "Residential"
+msgstr "住宅"
+
+#: .\templates\apps\agents\list.html:56
+msgid "Commercial"
+msgstr "商业"
+
+#: .\templates\apps\agents\list.html:57
+msgid "Luxury Properties"
+msgstr "豪华房产"
+
+#: .\templates\apps\agents\list.html:58
+msgid "Investment"
+msgstr "投资"
+
+#: .\templates\apps\agents\list.html:59
+msgid "Foreclosure"
+msgstr "止赎"
+
+#: .\templates\apps\agents\list.html:64
+msgid "Any Experience"
+msgstr "任何经验"
+
+#: .\templates\apps\agents\list.html:65
+msgid "1+ Years"
+msgstr "1年以上"
+
+#: .\templates\apps\agents\list.html:66
+msgid "5+ Years"
+msgstr "5年以上"
+
+#: .\templates\apps\agents\list.html:67
+msgid "10+ Years"
+msgstr "10年以上"
+
+#: .\templates\apps\agents\list.html:68
+msgid "15+ Years"
+msgstr "15年以上"
+
+#: .\templates\apps\agents\list.html:72
+msgid "Service Area"
+msgstr "服务区域"
+
+#: .\templates\apps\agents\list.html:90
+#, fuzzy
+#| msgid "Verified Agents"
+msgid "Verified Agents Only"
+msgstr "认证经纪人"
+
+#: .\templates\apps\agents\list.html:94
+msgid "Top Rated Only"
+msgstr "仅高评分"
+
+#: .\templates\apps\agents\list.html:98 .\templates\apps\agents\list.html:240
+#, fuzzy
+#| msgid "Clear filter"
+msgid "Clear Filters"
+msgstr "清除筛选"
+
+#: .\templates\apps\agents\list.html:121
+#: .\templates\apps\listings\detail.html:415
+#, fuzzy
+#| msgid "Verified Agent"
+msgid "Verified"
+msgstr "认证经纪人"
+
+#: .\templates\apps\agents\list.html:144
+msgid "reviews"
+msgstr "评论"
+
+#: .\templates\apps\agents\list.html:147
+msgid "No Reviews Yet"
+msgstr "暂无评论"
+
+#: .\templates\apps\agents\list.html:191
+msgid "Years Exp"
+msgstr "年经验"
+
+#: .\templates\apps\agents\list.html:199
+#: .\templates\apps\listings\detail.html:147
+#: .\templates\apps\listings\detail.html:205
+#: .\templates\apps\listings\index.html:162
+#: .\templates\apps\listings\list.html:204
+#: .\templates\apps\listings\list.html:326
+#: .\templates\apps\listings\list.html:443
+#: .\templates\apps\listings\list.html:538
+#: .\templates\apps\search\search.html:375
+#: .\templates\apps\search\search.html:498
+#: .\templates\apps\search\search.html:665
+#: .\templates\apps\search\search.html:760
+msgid "Sold"
+msgstr "已售"
+
+#: .\templates\apps\agents\list.html:238
+#, fuzzy
+#| msgid "Properties"
+msgid "No agents found"
+msgstr "房产"
+
+#: .\templates\apps\agents\list.html:239
+#, fuzzy
+#| msgid "Try adjusting your search criteria or browse all properties."
+msgid "Try adjusting your search criteria or browse all agents."
+msgstr "尝试调整您的搜索条件或浏览所有房产。"
+
+#: .\templates\apps\agents\list.html:251
+msgid "Are you a real estate agent?"
+msgstr "您是房产经纪人吗？"
+
+#: .\templates\apps\agents\list.html:252
+msgid ""
+"Join our platform and connect with thousands of potential buyers and sellers."
+msgstr "加入我们的平台，与数千名潜在买家和卖家建立联系。"
+
+#: .\templates\apps\agents\list.html:257 .\templates\includes\navbar.html:114
+msgid "Agent Dashboard"
+msgstr "经纪人仪表板"
+
+#: .\templates\apps\agents\list.html:261
+msgid "Become an Agent"
+msgstr "成为经纪人"
+
+#: .\templates\apps\listings\compare.html:6
+#: .\templates\apps\listings\compare.html:21
+#: .\templates\apps\listings\list.html:654
+#: .\templates\apps\search\search.html:896
+msgid "Compare Properties"
+msgstr "比较房产"
+
+#: .\templates\apps\listings\compare.html:24
+#, fuzzy
+#| msgid "Property"
+msgid "propert"
+msgstr "房产"
+
+#: .\templates\apps\listings\compare.html:24
+msgid "selected for comparison"
+msgstr "已选择进行比较"
+
+#: .\templates\apps\listings\compare.html:26
+#, fuzzy
+#| msgid "Properties"
+msgid "No properties selected for comparison"
+msgstr "房产"
+
+#: .\templates\apps\listings\compare.html:31
+#, fuzzy
+#| msgid "Listings"
+msgid "Back to Listings"
+msgstr "房源"
+
+#: .\templates\apps\listings\compare.html:43
+#: .\templates\apps\listings\compare.html:199
+#: .\templates\apps\listings\create.html:631
+#: .\templates\apps\listings\edit.html:405
+#: .\templates\apps\search\search.html:204
+msgid "Features"
+msgstr "特色"
+
+#: .\templates\apps\listings\compare.html:72
+#: .\templates\apps\listings\detail.html:139
+#: .\templates\apps\listings\detail.html:197
+#: .\templates\apps\listings\index.html:154
+#: .\templates\apps\listings\list.html:200
+#: .\templates\apps\listings\list.html:322
+#: .\templates\apps\listings\list.html:439
+#: .\templates\apps\listings\list.html:534
+#: .\templates\apps\search\search.html:371
+#: .\templates\apps\search\search.html:494
+#: .\templates\apps\search\search.html:661
+#: .\templates\apps\search\search.html:756
+msgid "For Sale"
+msgstr "出售"
+
+#: .\templates\apps\listings\compare.html:75
+#: .\templates\apps\listings\detail.html:141
+#: .\templates\apps\listings\detail.html:199
+#: .\templates\apps\listings\index.html:156
+#: .\templates\apps\listings\list.html:201
+#: .\templates\apps\listings\list.html:323
+#: .\templates\apps\listings\list.html:440
+#: .\templates\apps\listings\list.html:535
+#: .\templates\apps\search\search.html:372
+#: .\templates\apps\search\search.html:495
+#: .\templates\apps\search\search.html:662
+#: .\templates\apps\search\search.html:757
+msgid "For Rent"
+msgstr "出租"
+
+#: .\templates\apps\listings\compare.html:77
+msgid "Price not available"
+msgstr "价格不可用"
+
+#: .\templates\apps\listings\compare.html:92
+#: .\templates\apps\listings\compare.html:109
+#: .\templates\apps\listings\compare.html:179
+msgid "Not specified"
+msgstr "未指定"
+
+#: .\templates\apps\listings\compare.html:100
+#: .\templates\apps\listings\list.html:503
+#: .\templates\apps\search\search.html:726
+msgid "Size"
+msgstr "大小"
+
+#: .\templates\apps\listings\compare.html:123
+#: .\templates\apps\listings\compare.html:137
+#: .\templates\apps\listings\compare.html:151
+#: .\templates\apps\listings\compare.html:165
+#: .\templates\apps\listings\list.html:571
+#: .\templates\apps\listings\list.html:578
+#: .\templates\apps\search\search.html:777
+msgid "N/A"
+msgstr "不适用"
+
+#: .\templates\apps\listings\compare.html:159
+#: .\templates\apps\listings\list.html:244
+msgid "Parking"
+msgstr "停车位"
+
+#: .\templates\apps\listings\compare.html:163
+msgid "space"
+msgstr "车位"
+
+#: .\templates\apps\listings\compare.html:209
+msgid "No features listed"
+msgstr "没有列出的特色"
+
+#: .\templates\apps\listings\compare.html:217
+#, fuzzy
+#| msgid "Listings"
+msgid "Listed By"
+msgstr "发布于"
+
+#: .\templates\apps\listings\compare.html:226
+#, fuzzy
+#| msgid "Agents"
+msgid "Agent"
+msgstr "经纪人"
+
+#: .\templates\apps\listings\compare.html:234
+#, fuzzy
+#| msgid "Listings"
+msgid "Listed On"
+msgstr "发布于"
+
+#: .\templates\apps\listings\compare.html:267
+#, fuzzy
+#| msgid "Properties"
+msgid "No Properties to Compare"
+msgstr "房产"
+
+#: .\templates\apps\listings\compare.html:269
+msgid ""
+"Please select properties from the listings page to compare them side by side."
+msgstr "请从房源页面选择房产进行并排比较。"
+
+#: .\templates\apps\listings\compare.html:333
+msgid "Remove"
+msgstr "删除"
+
+#: .\templates\apps\listings\confirm_delete.html:5
+#, fuzzy
+#| msgid "Create Property Listing - Real Estate Platform"
+msgid "Delete Listing - Real Estate Platform"
+msgstr "创建房产信息 - 房地产平台"
+
+#: .\templates\apps\listings\confirm_delete.html:14
+#: .\templates\apps\listings\confirm_delete.html:47
+#: .\templates\apps\listings\edit.html:536
+#: .\templates\apps\listings\edit.html:562
+#: .\templates\apps\listings\edit.html:583
+#, fuzzy
+#| msgid "Total Listings"
+msgid "Delete Listing"
+msgstr "总房源"
+
+#: .\templates\apps\listings\confirm_delete.html:22
+#: .\templates\apps\listings\edit.html:570
+#, fuzzy
+#| msgid "Are you sure you want to deactivate your account?"
+msgid ""
+"Are you sure you want to delete this listing? This action cannot be undone."
+msgstr "您确定要停用您的账户吗？"
+
+#: .\templates\apps\listings\confirm_delete.html:26
+#, fuzzy
+#| msgid "Property"
+msgid "Property Type:"
+msgstr "房产"
+
+#: .\templates\apps\listings\confirm_delete.html:27
+#, fuzzy
+#| msgid "Price"
+msgid "Price:"
+msgstr "价格"
+
+#: .\templates\apps\listings\confirm_delete.html:31
+#, fuzzy
+#| msgid "Location"
+msgid "Location:"
+msgstr "位置"
+
+#: .\templates\apps\listings\confirm_delete.html:36
+msgid "This will also delete"
+msgstr "这也将删除"
+
+#: .\templates\apps\listings\confirm_delete.html:36
+msgid "image(s)"
+msgstr "张图片"
 
 #: .\templates\apps\listings\create.html:5
 msgid "Create Property Listing - Real Estate Platform"
 msgstr "创建房产信息 - 房地产平台"
 
-#: .\templates\apps\listings\create.html:175
-#, fuzzy
-#| msgid "Property listings"
+#: .\templates\apps\listings\create.html:214
 msgid "Create Property Listing"
-msgstr "房产房源"
+msgstr "创建房产信息"
 
-#: .\templates\apps\listings\create.html:176
+#: .\templates\apps\listings\create.html:215
 msgid "List your property in just a few simple steps"
 msgstr "只需几个简单步骤即可发布您的房产"
 
-#: .\templates\apps\listings\create.html:183
-#: .\templates\apps\listings\edit.html:183
+#: .\templates\apps\listings\create.html:222
 msgid "Basic Info"
 msgstr "基本信息"
 
-#: .\templates\apps\listings\create.html:187
-#: .\templates\apps\listings\create.html:245
-#: .\templates\apps\listings\create.html:546
-#: .\templates\apps\listings\edit.html:187
-#: .\templates\apps\listings\edit.html:245
-#: .\templates\apps\listings\edit.html:546
-#, fuzzy
-#| msgid "Property Alerts"
+#: .\templates\apps\listings\create.html:226
+#: .\templates\apps\listings\create.html:289
+#: .\templates\apps\listings\create.html:616
+#: .\templates\apps\listings\detail.html:273
+#: .\templates\apps\listings\edit.html:350
+#: .\templates\apps\search\search.html:132
 msgid "Property Details"
-msgstr "房产提醒"
+msgstr "房产详情"
 
-#: .\templates\apps\listings\create.html:195
-#: .\templates\apps\listings\edit.html:195
+#: .\templates\apps\listings\create.html:234
 msgid "Photos"
-msgstr ""
+msgstr "照片"
 
-#: .\templates\apps\listings\create.html:199
-#: .\templates\apps\listings\edit.html:199
-#, fuzzy
-#| msgid "Reviews Written"
+#: .\templates\apps\listings\create.html:238
 msgid "Review & Submit"
-msgstr "已写评论"
+msgstr "审核并提交"
 
 # Profile Page Translations
-#: .\templates\apps\listings\create.html:208
-#: .\templates\apps\listings\edit.html:208
-#, fuzzy
-#| msgid "Profile Information"
+#: .\templates\apps\listings\create.html:247
+#: .\templates\apps\listings\edit.html:226
 msgid "Basic Information"
-msgstr "个人资料信息"
+msgstr "基本信息"
 
-#: .\templates\apps\listings\create.html:211
-#: .\templates\apps\listings\create.html:527
-#: .\templates\apps\listings\edit.html:211
-#: .\templates\apps\listings\edit.html:527
-#, fuzzy
-#| msgid "Property Alerts"
-msgid "Property Title"
-msgstr "房产提醒"
-
-#: .\templates\apps\listings\create.html:213
-#: .\templates\apps\listings\edit.html:213
+#: .\templates\apps\listings\create.html:252
 msgid "e.g., Modern 3-Bedroom House in Downtown"
-msgstr ""
+msgstr "例如：市中心现代3卧室房屋"
 
-#: .\templates\apps\listings\create.html:214
-#: .\templates\apps\listings\edit.html:214
+#: .\templates\apps\listings\create.html:253
 msgid "Make your title descriptive and appealing"
-msgstr ""
+msgstr "使您的标题具有描述性和吸引力"
 
-#: .\templates\apps\listings\create.html:219
-#: .\templates\apps\listings\edit.html:219
-#, fuzzy
-#| msgid "Select Photo"
+#: .\templates\apps\listings\create.html:258
+msgid "e.g., modern-3-bedroom-house-downtown"
+msgstr "例如：现代-3卧室-房屋-市中心"
+
+#: .\templates\apps\listings\create.html:264
 msgid "Select Property Type"
-msgstr "选择照片"
+msgstr "选择房产类型"
 
-#: .\templates\apps\listings\create.html:228
-#: .\templates\apps\listings\edit.html:228
+#: .\templates\apps\listings\create.html:273
 msgid "Select Availability"
-msgstr ""
+msgstr "选择可用性"
 
-#: .\templates\apps\listings\create.html:235
-#: .\templates\apps\listings\detail.html:207
-#: .\templates\apps\listings\edit.html:235
-msgid "Description"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:237
-#: .\templates\apps\listings\edit.html:237
+#: .\templates\apps\listings\create.html:282
 msgid ""
 "Describe your property in detail. Include unique features, recent "
 "renovations, neighborhood highlights, etc."
-msgstr ""
+msgstr "详细描述您的房产。包括独特特色、近期装修、社区亮点等。"
 
-#: .\templates\apps\listings\create.html:238
-#: .\templates\apps\listings\edit.html:238
-#, fuzzy
-#| msgid "Minimum 8 characters"
-msgid "Minimum 50 characters"
-msgstr "最少8个字符"
+#: .\templates\apps\listings\create.html:292
+msgid "Sale Price"
+msgstr "售价"
 
-#: .\templates\apps\listings\create.html:248
-#: .\templates\apps\listings\edit.html:248
+#: .\templates\apps\listings\create.html:292
+msgid "or Rental Price required"
+msgstr "或需要租金价格"
+
+#: .\templates\apps\listings\create.html:301
+msgid "Rental Price"
+msgstr "租金"
+
+#: .\templates\apps\listings\create.html:301
 #, fuzzy
 #| msgid "Price"
-msgid "Sale Price"
+msgid "or Sale Price required"
 msgstr "价格"
 
-#: .\templates\apps\listings\create.html:253
-#: .\templates\apps\listings\edit.html:253
-msgid "Leave blank if for rent only"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:256
-#: .\templates\apps\listings\edit.html:256
-msgid "Rental Price"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:261
-#: .\templates\apps\listings\edit.html:261
-msgid "Monthly rent, leave blank if for sale only"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:264
-#: .\templates\apps\listings\edit.html:264
-msgid "Bedrooms"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:268
-#: .\templates\apps\listings\edit.html:268
-msgid "Bathrooms"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:272
-#: .\templates\apps\listings\edit.html:272
-#: .\templates\apps\listings\list.html:103
-msgid "Square Meters"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:276
-#: .\templates\apps\listings\edit.html:276
-msgid "Year Built"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:280
-#: .\templates\apps\listings\detail.html:221
-#: .\templates\apps\listings\edit.html:280
-msgid "Parking Spaces"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:289
-#: .\templates\apps\listings\detail.html:228
-#: .\templates\apps\listings\edit.html:289
-#: .\templates\apps\listings\list.html:119
-msgid "Furnished"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:297
-#: .\templates\apps\listings\detail.html:235
-#: .\templates\apps\listings\edit.html:297
-#: .\templates\apps\listings\list.html:123
-msgid "Pet Friendly"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:305
-#: .\templates\apps\listings\edit.html:305
-#, fuzzy
-#| msgid "Total Listings"
-msgid "Featured Listing"
-msgstr "总房源"
-
 # Profile Page Translations
-#: .\templates\apps\listings\create.html:316
-#: .\templates\apps\listings\edit.html:316
-#, fuzzy
-#| msgid "Profile Information"
+#: .\templates\apps\listings\create.html:371
 msgid "Location Information"
-msgstr "个人资料信息"
+msgstr "位置信息"
 
-#: .\templates\apps\listings\create.html:319
-#: .\templates\apps\listings\edit.html:319
-msgid "Street Address"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:321
-#: .\templates\apps\listings\edit.html:321
+#: .\templates\apps\listings\create.html:376
 msgid "123 Main Street"
-msgstr ""
+msgstr "主街123号"
 
-#: .\templates\apps\listings\create.html:324
-#: .\templates\apps\listings\edit.html:324
-#: .\templates\apps\listings\list.html:107
-#: .\templates\apps\listings\list.html:108
-msgid "City"
-msgstr ""
+#: .\templates\apps\listings\create.html:380
+msgid "Phuket Town"
+msgstr "普吉镇"
 
-#: .\templates\apps\listings\create.html:325
-#: .\templates\apps\listings\edit.html:325
-#, fuzzy
-#| msgid "New Password"
-msgid "New York"
-msgstr "新密码"
+#: .\templates\apps\listings\create.html:383
+msgid "Province"
+msgstr "省份"
 
-#: .\templates\apps\listings\create.html:328
-#: .\templates\apps\listings\edit.html:328
-#, fuzzy
-#| msgid "Status"
-msgid "State"
-msgstr "状态"
+#: .\templates\apps\listings\create.html:384
+msgid "Phuket"
+msgstr "普吉"
 
-#: .\templates\apps\listings\create.html:329
-#: .\templates\apps\listings\edit.html:329
-msgid "NY"
-msgstr ""
+#: .\templates\apps\listings\create.html:388
+msgid "80000"
+msgstr "80000"
 
-#: .\templates\apps\listings\create.html:332
-#: .\templates\apps\listings\edit.html:332
-msgid "Postal Code"
-msgstr ""
+#: .\templates\apps\listings\create.html:392
+msgid "Thailand"
+msgstr "泰国"
 
-#: .\templates\apps\listings\create.html:333
-#: .\templates\apps\listings\edit.html:333
-msgid "10001"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:336
-#: .\templates\apps\listings\edit.html:336
-msgid "Country"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:343
-#: .\templates\apps\listings\edit.html:343
+#: .\templates\apps\listings\create.html:398
 msgid "Get coordinates automatically"
-msgstr ""
+msgstr "自动获取坐标"
 
-#: .\templates\apps\listings\create.html:352
-#: .\templates\apps\listings\edit.html:352
-#, fuzzy
-#| msgid "Property Alerts"
+#: .\templates\apps\listings\create.html:407
 msgid "Property Photos"
-msgstr "房产提醒"
+msgstr "房产照片"
 
-#: .\templates\apps\listings\create.html:354
-#: .\templates\apps\listings\edit.html:354
-#, fuzzy
-#| msgid "Images"
+#: .\templates\apps\listings\create.html:409
 msgid "Upload Images"
-msgstr "图片"
+msgstr "上传图片"
 
-#: .\templates\apps\listings\create.html:357
-#: .\templates\apps\listings\edit.html:357
+#: .\templates\apps\listings\create.html:412
 msgid "Drag & Drop Images Here"
-msgstr "将图片拖放到此处"
+msgstr "拖放图片到这里"
 
-#: .\templates\apps\listings\create.html:358
-#: .\templates\apps\listings\edit.html:358
+#: .\templates\apps\listings\create.html:413
 msgid "or click to browse"
 msgstr "或点击浏览"
 
-#: .\templates\apps\listings\create.html:359
-#: .\templates\apps\listings\edit.html:359
+#: .\templates\apps\listings\create.html:414
 msgid "Choose Files"
 msgstr "选择文件"
 
-#: .\templates\apps\listings\create.html:362
-#: .\templates\apps\listings\edit.html:362
+#: .\templates\apps\listings\create.html:417
 msgid ""
 "Upload up to 20 images. First image will be the primary photo. Supported "
 "formats: JPG, PNG, WEBP. Max size: 5MB per image."
 msgstr ""
+"最多上传20张图片。第一张图片将作为主图。支持格式：JPG、PNG、WEBP。每张图片最"
+"大：5MB。"
 
-#: .\templates\apps\listings\create.html:371
-#: .\templates\apps\listings\edit.html:371
-#, fuzzy
-#| msgid "Reviews Written"
+#: .\templates\apps\listings\create.html:426
 msgid "Review Your Listing"
-msgstr "已写评论"
+msgstr "审核您的房源"
 
-#: .\templates\apps\listings\create.html:373
-#: .\templates\apps\listings\edit.html:373
+#: .\templates\apps\listings\create.html:428
 msgid ""
 "Please review all information before submitting. You can edit your listing "
 "after submission."
-msgstr ""
+msgstr "提交前请检查所有信息。提交后您可以编辑您的房源。"
 
-#: .\templates\apps\listings\create.html:381
-#: .\templates\apps\listings\edit.html:381
+#: .\templates\apps\listings\create.html:436
 msgid "I agree to the"
 msgstr "我同意"
 
-#: .\templates\apps\listings\create.html:381
-#: .\templates\apps\listings\create.html:413
-#: .\templates\apps\listings\edit.html:381
-#: .\templates\apps\listings\edit.html:413
-#, fuzzy
-#| msgid "Messages and conversations"
+#: .\templates\apps\listings\create.html:436
+#: .\templates\apps\listings\create.html:468
 msgid "Terms and Conditions"
-msgstr "消息和对话"
+msgstr "条款和条件"
 
-#: .\templates\apps\listings\create.html:382
-#: .\templates\apps\listings\edit.html:382
+#: .\templates\apps\listings\create.html:437
 msgid "and confirm that all information provided is accurate."
 msgstr "并确认所有提供的信息都是准确的。"
 
-#: .\templates\apps\listings\create.html:390
-#: .\templates\apps\listings\edit.html:390
+#: .\templates\apps\listings\create.html:445
+#: .\templates\apps\listings\list.html:618
+#: .\templates\apps\listings\my_listings.html:126
+#: .\templates\apps\search\search.html:838
 #: .\templates\includes\pagination.html:10
 msgid "Previous"
 msgstr "上一页"
 
-#: .\templates\apps\listings\create.html:394
-#: .\templates\apps\listings\edit.html:394
+#: .\templates\apps\listings\create.html:449
+#: .\templates\apps\listings\list.html:636
+#: .\templates\apps\listings\my_listings.html:144
+#: .\templates\apps\search\search.html:856
 #: .\templates\includes\pagination.html:28
 msgid "Next"
 msgstr "下一页"
 
-#: .\templates\apps\listings\create.html:397
-#, fuzzy
-#| msgid "Total Listings"
+#: .\templates\apps\listings\create.html:452
 msgid "Submit Listing"
-msgstr "总房源"
+msgstr "提交房源"
 
-#: .\templates\apps\listings\create.html:436
-#: .\templates\apps\listings\edit.html:436
+#: .\templates\apps\listings\create.html:491
 msgid "Close"
 msgstr "关闭"
 
-#: .\templates\apps\listings\create.html:511
-#: .\templates\apps\listings\edit.html:511
-#, fuzzy
-#| msgid "Message must be at least 10 characters long."
-msgid "Description must be at least 50 characters long."
-msgstr "消息必须至少10个字符长。"
-
-#: .\templates\apps\listings\create.html:516
-#: .\templates\apps\listings\edit.html:516
-msgid "Please fill in all required fields."
-msgstr "请填写所有必填字段。"
-
-#: .\templates\apps\listings\create.html:527
-#: .\templates\apps\listings\create.html:536
-#: .\templates\apps\listings\create.html:546
-#: .\templates\apps\listings\edit.html:527
-#: .\templates\apps\listings\edit.html:536
-#: .\templates\apps\listings\edit.html:546
+#: .\templates\apps\listings\create.html:597
+#: .\templates\apps\listings\create.html:606
+#: .\templates\apps\listings\create.html:616
 msgid "Not provided"
 msgstr "未提供"
 
-#: .\templates\apps\listings\create.html:528
-#: .\templates\apps\listings\edit.html:528
+#: .\templates\apps\listings\create.html:598
 msgid "Not selected"
 msgstr "未选择"
 
-#: .\templates\apps\listings\create.html:549
-#: .\templates\apps\listings\edit.html:549
-#, fuzzy
-#| msgid "Email Address"
+#: .\templates\apps\listings\create.html:619
 msgid "Address"
-msgstr "电子邮件地址"
+msgstr "地址"
 
-#: .\templates\apps\listings\create.html:561
-#: .\templates\apps\listings\edit.html:561
-#, fuzzy
-#| msgid "Property Features"
-msgid "Features"
-msgstr "房产特色"
-
-#: .\templates\apps\listings\create.html:630
+#: .\templates\apps\listings\create.html:724
 msgid "Submitting..."
 msgstr "提交中..."
 
-#: .\templates\apps\listings\detail.html:140
-#: .\templates\apps\listings\index.html:117
-#: .\templates\apps\listings\list.html:69
-#: .\templates\apps\listings\list.html:149
-msgid "For Sale"
-msgstr "出售"
+#: .\templates\apps\listings\detail.html:105
+#: .\templates\includes\footer.html:14 .\templates\includes\navbar.html:21
+msgid "Home"
+msgstr "首页"
 
 #: .\templates\apps\listings\detail.html:143
-#: .\templates\apps\listings\index.html:119
-#: .\templates\apps\listings\list.html:70
-#: .\templates\apps\listings\list.html:152
-msgid "For Rent"
-msgstr "出租"
+#: .\templates\apps\listings\detail.html:201
+#: .\templates\apps\listings\index.html:158
+#: .\templates\apps\listings\list.html:202
+#: .\templates\apps\listings\list.html:324
+#: .\templates\apps\listings\list.html:441
+#: .\templates\apps\listings\list.html:536
+#: .\templates\apps\search\search.html:373
+#: .\templates\apps\search\search.html:496
+#: .\templates\apps\search\search.html:663
+#: .\templates\apps\search\search.html:758
+#, fuzzy
+#| msgid "For Sale"
+msgid "For Sale/Rent"
+msgstr "出售"
 
-#: .\templates\apps\listings\detail.html:199
+#: .\templates\apps\listings\detail.html:145
+#: .\templates\apps\listings\detail.html:203
+#: .\templates\apps\listings\index.html:160
+#: .\templates\apps\listings\list.html:203
+#: .\templates\apps\listings\list.html:325
+#: .\templates\apps\listings\list.html:442
+#: .\templates\apps\listings\list.html:537
+#: .\templates\apps\search\search.html:374
+#: .\templates\apps\search\search.html:497
+#: .\templates\apps\search\search.html:664
+#: .\templates\apps\search\search.html:759
+msgid "Pending"
+msgstr "待处理"
+
+#: .\templates\apps\listings\detail.html:149
+#: .\templates\apps\listings\detail.html:207
+#: .\templates\apps\listings\index.html:164
+#: .\templates\apps\listings\list.html:205
+#: .\templates\apps\listings\list.html:327
+#: .\templates\apps\listings\list.html:444
+#: .\templates\apps\listings\list.html:539
+#: .\templates\apps\search\search.html:376
+#: .\templates\apps\search\search.html:499
+#: .\templates\apps\search\search.html:666
+#: .\templates\apps\search\search.html:761
+msgid "Rented"
+msgstr "已租"
+
+#: .\templates\apps\listings\detail.html:151
+#: .\templates\apps\listings\detail.html:209
+#: .\templates\apps\listings\index.html:166
+#: .\templates\apps\listings\list.html:206
+#: .\templates\apps\listings\list.html:328
+#: .\templates\apps\listings\list.html:445
+#: .\templates\apps\listings\list.html:540
+#: .\templates\apps\search\search.html:377
+#: .\templates\apps\search\search.html:500
+#: .\templates\apps\search\search.html:667
+#: .\templates\apps\search\search.html:762
+msgid "Off Market"
+msgstr "下架"
+
+#: .\templates\apps\listings\detail.html:153
+#: .\templates\apps\listings\detail.html:211
+#: .\templates\apps\listings\index.html:168
+#: .\templates\apps\listings\list.html:207
+#: .\templates\apps\listings\list.html:329
+#: .\templates\apps\listings\list.html:446
+#: .\templates\apps\listings\list.html:541
+#: .\templates\apps\search\search.html:378
+#: .\templates\apps\search\search.html:501
+#: .\templates\apps\search\search.html:668
+#: .\templates\apps\search\search.html:763
+#, fuzzy
+#| msgid "Login to Contact"
+msgid "Under Contract"
+msgstr "登录以联系"
+
+#: .\templates\apps\listings\detail.html:155
+#: .\templates\apps\listings\detail.html:213
+#: .\templates\apps\listings\index.html:170
 #: .\templates\apps\listings\list.html:208
-msgid "Built"
-msgstr "建成"
+#: .\templates\apps\listings\list.html:330
+#: .\templates\apps\listings\list.html:447
+#: .\templates\apps\listings\list.html:542
+#: .\templates\apps\search\search.html:379
+#: .\templates\apps\search\search.html:502
+#: .\templates\apps\search\search.html:669
+#: .\templates\apps\search\search.html:764
+msgid "Coming Soon"
+msgstr "即将推出"
 
+#: .\templates\apps\listings\detail.html:157
 #: .\templates\apps\listings\detail.html:215
+#: .\templates\apps\listings\index.html:172
+#: .\templates\apps\listings\list.html:209
+#: .\templates\apps\listings\list.html:331
+#: .\templates\apps\listings\list.html:448
+#: .\templates\apps\listings\list.html:543
+#: .\templates\apps\search\search.html:380
+#: .\templates\apps\search\search.html:503
+#: .\templates\apps\search\search.html:670
+#: .\templates\apps\search\search.html:765
+msgid "Price Reduced"
+msgstr "降价"
+
+#: .\templates\apps\listings\detail.html:227
+#, fuzzy
+#| msgid "Total Listings"
+msgid "Hidden Listing"
+msgstr "总房源"
+
+#: .\templates\apps\listings\detail.html:267
 msgid "Features & Amenities"
 msgstr "特色与便利设施"
 
-#: .\templates\apps\listings\detail.html:247
-#: .\templates\apps\listings\index.html:140
+#: .\templates\apps\listings\detail.html:303
+#: .\templates\apps\listings\list.html:240
+#: .\templates\apps\search\search.html:410
+#: .\templates\apps\search\search.html:548
+msgid "Built"
+msgstr "建成"
+
+#: .\templates\apps\listings\detail.html:319
+#: .\templates\apps\listings\index.html:198
+#: .\templates\apps\listings\list.html:251
+#: .\templates\apps\search\search.html:417
 #, fuzzy
 #| msgid "Listings"
 msgid "Listed"
 msgstr "发布于"
 
-#: .\templates\apps\listings\detail.html:270
-msgid "Interactive Map"
-msgstr "互动地图"
+#: .\templates\apps\listings\detail.html:330
+msgid "Additional Features"
+msgstr "附加特色"
 
-#: .\templates\apps\listings\detail.html:271
-msgid "Map integration will be available here"
-msgstr "地图集成将在此处可用"
-
-#: .\templates\apps\listings\detail.html:278
+#: .\templates\apps\listings\detail.html:365
 #, fuzzy
-#| msgid "Reviews and ratings"
-msgid "Reviews & Ratings"
-msgstr "评论和评分"
+#| msgid "Property Alerts"
+msgid "Property Stats"
+msgstr "房产提醒"
 
-#: .\templates\apps\listings\detail.html:299
-#: .\templates\apps\listings\detail.html:343
-#, fuzzy
-#| msgid "My Reviews"
-msgid "Write a Review"
-msgstr "写评论"
+#: .\templates\apps\listings\detail.html:418
+msgid "years exp."
+msgstr "年经验"
 
-#: .\templates\apps\listings\detail.html:303
-#: .\templates\apps\listings\detail.html:347
-#, fuzzy
-#| msgid "My Reviews"
-msgid "Login to Review"
-msgstr "登录评论"
-
-#: .\templates\apps\listings\detail.html:339
-#, fuzzy
-#| msgid "My Reviews"
-msgid "No Reviews Yet"
-msgstr "暂无评论"
-
-#: .\templates\apps\listings\detail.html:340
-#, fuzzy
-#| msgid "No reviews yet. Be the first to review this agent!"
-msgid "Be the first to review this property!"
-msgstr "成为第一个评论此房产的人！"
-
-#: .\templates\apps\listings\detail.html:399
-#: .\templates\apps\listings\detail.html:614
+#: .\templates\apps\listings\detail.html:433
+#: .\templates\apps\messaging\compose.html:471
 #, fuzzy
 #| msgid "View Messages"
 msgid "Send Message"
 msgstr "发送消息"
 
-#: .\templates\apps\listings\detail.html:403
+#: .\templates\apps\listings\detail.html:437
 #, fuzzy
 #| msgid "Login to Contact"
 msgid "Login to Contact Agent"
 msgstr "登录以联系"
 
-#: .\templates\apps\listings\detail.html:410
+#: .\templates\apps\listings\detail.html:444
 msgid "Your contact information is kept private"
 msgstr "您的联系信息将被保密"
 
-#: .\templates\apps\listings\detail.html:424
+#: .\templates\apps\listings\detail.html:457
+#, fuzzy
+#| msgid "Add Property"
+msgid "Edit Property"
+msgstr "添加房产"
+
+#: .\templates\apps\listings\detail.html:463
+#: .\templates\apps\listings\detail.html:795
 #, fuzzy
 #| msgid "My Favorites"
 msgid "Remove from Favorites"
 msgstr "从收藏中移除"
 
-#: .\templates\apps\listings\detail.html:424
+#: .\templates\apps\listings\detail.html:463
+#: .\templates\apps\listings\detail.html:515
+#: .\templates\apps\listings\detail.html:797
 #, fuzzy
 #| msgid "Favorites"
 msgid "Add to Favorites"
 msgstr "添加到收藏"
 
-#: .\templates\apps\listings\detail.html:427
+#: .\templates\apps\listings\detail.html:466
 #, fuzzy
 #| msgid "Saved Properties"
 msgid "Share Property"
 msgstr "分享房产"
 
-#: .\templates\apps\listings\detail.html:430
+#: .\templates\apps\listings\detail.html:469
 #, fuzzy
 #| msgid "Property Alerts"
 msgid "Print Details"
 msgstr "打印详情"
 
-#: .\templates\apps\listings\detail.html:434
+#: .\templates\apps\listings\detail.html:473
 #, fuzzy
 #| msgid "Login to Contact"
 msgid "Login to Save"
 msgstr "登录保存"
 
+#: .\templates\apps\listings\detail.html:485
+#: .\templates\apps\listings\detail.html:534
+#, fuzzy
+#| msgid "Personal info"
+msgid "Personal Notes"
+msgstr "个人信息"
+
+#: .\templates\apps\listings\detail.html:494
+#: .\templates\apps\listings\detail.html:546
+msgid "Private notes only visible to you"
+msgstr "仅您可见的私人备注"
+
+#: .\templates\apps\listings\detail.html:497
+#: .\templates\apps\listings\detail.html:954
+#, fuzzy
+#| msgid "Profile"
+msgid "Edit Notes"
+msgstr "个人资料"
+
+#: .\templates\apps\listings\detail.html:504
+msgid "Keep track of your thoughts about this property"
+msgstr "记录您对此房产的想法"
+
+#: .\templates\apps\listings\detail.html:506
+#: .\templates\apps\listings\detail.html:957
+#, fuzzy
+#| msgid "Add New"
+msgid "Add Notes"
+msgstr "添加新"
+
+#: .\templates\apps\listings\detail.html:513
+msgid "Add this property to favorites to save personal notes"
+msgstr "将此房产添加到收藏以保存个人备注"
+
+#: .\templates\apps\listings\detail.html:543
+msgid "Your Notes"
+msgstr "您的备注"
+
+#: .\templates\apps\listings\detail.html:544
+msgid "Add your thoughts about this property..."
+msgstr "添加您对此房产的想法..."
+
+#: .\templates\apps\listings\detail.html:553
+#: .\templates\apps\listings\detail.html:958
+#, fuzzy
+#| msgid "Saved Properties"
+msgid "Save Notes"
+msgstr "保存的房产"
+
+#: .\templates\apps\listings\detail.html:781
+msgid "Processing..."
+msgstr "处理中..."
+
+#: .\templates\apps\listings\detail.html:880
+#: .\templates\apps\search\search.html:1053
+msgid "Check out this property"
+msgstr "查看此房产"
+
+#: .\templates\apps\listings\detail.html:885
+#: .\templates\apps\search\search.html:1058
+msgid "Property link copied to clipboard!"
+msgstr "房产链接已复制到剪贴板！"
+
+#: .\templates\apps\listings\detail.html:955
+#, fuzzy
+#| msgid "Total Listings"
+msgid "Update Notes"
+msgstr "总房源"
+
+#: .\templates\apps\listings\detail.html:974
+msgid "Saving..."
+msgstr "保存中..."
+
 #: .\templates\apps\listings\edit.html:5
 msgid "Edit Property Listing - Real Estate Platform"
 msgstr "编辑房产信息 - 房地产平台"
 
-#: .\templates\apps\listings\edit.html:175
-#, fuzzy
-#| msgid "Property listings"
+#: .\templates\apps\listings\edit.html:217
 msgid "Edit Property Listing"
-msgstr "房产房源"
+msgstr "编辑房产信息"
 
-#: .\templates\apps\listings\edit.html:176
-msgid "Update your property information"
-msgstr "更新您的房产信息"
+#: .\templates\apps\listings\edit.html:315
+msgid "Pricing"
+msgstr "价格"
 
-#: .\templates\apps\listings\edit.html:397
+#: .\templates\apps\listings\edit.html:481
 #, fuzzy
-#| msgid "Total Listings"
-msgid "Update Listing"
-msgstr "总房源"
+#| msgid "Property Alerts"
+msgid "Property Images"
+msgstr "房产提醒"
 
-#: .\templates\apps\listings\edit.html:630
+#: .\templates\apps\listings\edit.html:486
+msgid "Upload New Images"
+msgstr "上传新图片"
+
+#: .\templates\apps\listings\edit.html:487
+msgid "Click to browse or drag and drop images here"
+msgstr "点击浏览或拖放图片到这里"
+
+#: .\templates\apps\listings\edit.html:490
+#, fuzzy
+#| msgid "JPG, PNG or GIF. Max size 5MB."
+msgid "Supported formats: JPG, PNG, GIF. Max size: 5MB per image."
+msgstr "JPG、PNG 或 GIF。最大大小 5MB。"
+
+#: .\templates\apps\listings\edit.html:497
+#, fuzzy
+#| msgid "Current Password"
+msgid "Current Images"
+msgstr "当前密码"
+
+#: .\templates\apps\listings\edit.html:514
+msgid "Delete"
+msgstr "删除"
+
+#: .\templates\apps\listings\edit.html:525
+msgid "No images uploaded yet. Add your first property image above!"
+msgstr "尚未上传图片。在上方添加您的第一张房产图片！"
+
+#: .\templates\apps\listings\edit.html:541
+msgid "Update Listing"
+msgstr "更新房源"
+
+#: .\templates\apps\listings\edit.html:571
+#, fuzzy
+#| msgid "Listings"
+msgid "Listing:"
+msgstr "房源"
+
+#: .\templates\apps\listings\edit.html:573
+msgid "Images to be deleted:"
+msgstr "要删除的图片："
+
+#: .\templates\apps\listings\edit.html:683
+#, fuzzy
+#| msgid "Are you sure you want to deactivate your account?"
+msgid "Are you sure you want to delete this image?"
+msgstr "您确定要停用您的账户吗？"
+
+#: .\templates\apps\listings\edit.html:712
 msgid "Updating..."
 msgstr "更新中..."
 
@@ -1582,291 +2467,670 @@ msgstr "更新中..."
 msgid "Home - Real Estate Platform"
 msgstr "首页 - 房地产平台"
 
-#: .\templates\apps\listings\index.html:51
+#: .\templates\apps\listings\index.html:52
 msgid "Find Your Dream Home"
 msgstr "找到您的梦想家园"
 
-#: .\templates\apps\listings\index.html:52
+#: .\templates\apps\listings\index.html:53
 msgid ""
 "Discover the perfect property from our extensive collection of homes, "
 "apartments, and commercial spaces."
-msgstr ""
+msgstr "从我们丰富的住宅、公寓和商业空间收藏中发现完美的房产。"
 
 #: .\templates\apps\listings\index.html:65
-#, fuzzy
-#| msgid "City, State/Country"
-msgid "City, State, or ZIP"
-msgstr "城市，州/国家"
+#: .\templates\apps\listings\list.html:66
+#: .\templates\apps\listings\list.html:103 .\templates\includes\navbar.html:27
+msgid "Search"
+msgstr "搜索"
 
-#: .\templates\apps\listings\index.html:70
-#: .\templates\apps\listings\list.html:42
-#, fuzzy
-#| msgid "Type"
-msgid "All Types"
-msgstr "类型"
+#: .\templates\apps\listings\index.html:66
+msgid "Location, property type, keywords..."
+msgstr "位置、房产类型、关键词..."
 
 #: .\templates\apps\listings\index.html:71
-#: .\templates\apps\listings\list.html:43
-msgid "House"
-msgstr "房屋"
+#: .\templates\apps\listings\list.html:75
+msgid "All Types"
+msgstr "所有类型"
 
-#: .\templates\apps\listings\index.html:72
-#: .\templates\apps\listings\list.html:44
-msgid "Apartment"
-msgstr "公寓"
-
-#: .\templates\apps\listings\index.html:73
-#: .\templates\apps\listings\list.html:45
-msgid "Condo"
-msgstr "康斗"
-
-#: .\templates\apps\listings\index.html:74
-#: .\templates\apps\listings\list.html:46
-msgid "Townhouse"
-msgstr "联排别墅"
-
-#: .\templates\apps\listings\index.html:78
-#: .\templates\apps\listings\list.html:95
+#: .\templates\apps\listings\index.html:80
+#: .\templates\apps\listings\list.html:86
 #, fuzzy
 #| msgid "Price"
-msgid "Min Price"
+msgid "Min Sale Price"
 msgstr "价格"
 
-#: .\templates\apps\listings\index.html:79
-#: .\templates\apps\listings\list.html:96
+#: .\templates\apps\listings\index.html:81
+#: .\templates\apps\search\search.html:108
+#: .\templates\apps\search\search.html:120
+#: .\templates\apps\search\search.html:164
 msgid "Min"
 msgstr "最小"
 
-#: .\templates\apps\listings\index.html:82
-#: .\templates\apps\listings\list.html:99
+#: .\templates\apps\listings\index.html:84
+#: .\templates\apps\listings\list.html:93
 #, fuzzy
 #| msgid "Price"
-msgid "Max Price"
+msgid "Max Sale Price"
 msgstr "价格"
 
-#: .\templates\apps\listings\index.html:83
-#: .\templates\apps\listings\list.html:100
+#: .\templates\apps\listings\index.html:85
+#: .\templates\apps\search\search.html:111
+#: .\templates\apps\search\search.html:123
 msgid "Max"
 msgstr "最大"
 
-#: .\templates\apps\listings\index.html:89
-#, fuzzy
-#| msgid "Saved Properties"
+#: .\templates\apps\listings\index.html:91
 msgid "Search Properties"
-msgstr "保存的房产"
+msgstr "搜索房产"
 
-#: .\templates\apps\listings\index.html:102
-#, fuzzy
-#| msgid "Saved Properties"
+#: .\templates\apps\listings\index.html:104
+#: .\templates\apps\search\search.html:248
 msgid "Featured Properties"
-msgstr "保存的房产"
+msgstr "精选房产"
 
-#: .\templates\apps\listings\index.html:103
+#: .\templates\apps\listings\index.html:105
 msgid "Hand-picked properties that might interest you"
-msgstr ""
+msgstr "精心挑选的可能让您感兴趣的房产"
 
-#: .\templates\apps\listings\index.html:148
+#: .\templates\apps\listings\index.html:206
 msgid "No featured properties available"
-msgstr ""
+msgstr "没有精选房产"
 
-#: .\templates\apps\listings\index.html:149
+#: .\templates\apps\listings\index.html:207
 msgid "Check back later for new listings!"
-msgstr ""
+msgstr "稍后再来查看新房源！"
 
-#: .\templates\apps\listings\index.html:157
-#, fuzzy
-#| msgid "Properties"
+#: .\templates\apps\listings\index.html:215
 msgid "View All Properties"
-msgstr "房产"
+msgstr "查看所有房产"
 
-#: .\templates\apps\listings\index.html:171
-#, fuzzy
-#| msgid "Properties"
+#: .\templates\apps\listings\index.html:229
 msgid "Total Properties"
-msgstr "房产"
+msgstr "总房产数"
 
-#: .\templates\apps\listings\index.html:178
+#: .\templates\apps\listings\index.html:236
 msgid "Verified Agents"
-msgstr ""
+msgstr "认证经纪人"
 
-#: .\templates\apps\listings\index.html:185
-#, fuzzy
-#| msgid "My Reviews"
+#: .\templates\apps\listings\index.html:243
 msgid "Customer Reviews"
-msgstr "我的评论"
+msgstr "客户评论"
 
-#: .\templates\apps\listings\index.html:192
+#: .\templates\apps\listings\index.html:250
 msgid "Cities Covered"
-msgstr ""
+msgstr "覆盖城市"
 
-#: .\templates\apps\listings\index.html:203
+#: .\templates\apps\listings\index.html:261
 msgid "Why Choose Us"
-msgstr ""
+msgstr "为什么选择我们"
 
-#: .\templates\apps\listings\index.html:204
+#: .\templates\apps\listings\index.html:262
 msgid "We provide the best real estate services"
-msgstr ""
+msgstr "我们提供最好的房地产服务"
 
-#: .\templates\apps\listings\index.html:211
-#, fuzzy
-#| msgid "Listings"
+#: .\templates\apps\listings\index.html:269
 msgid "Verified Listings"
-msgstr "房源"
+msgstr "认证房源"
 
-#: .\templates\apps\listings\index.html:212
+#: .\templates\apps\listings\index.html:270
 msgid ""
 "All properties are verified by our team to ensure authenticity and accuracy."
-msgstr ""
+msgstr "所有房产均由我们的团队验证，以确保真实性和准确性。"
 
-#: .\templates\apps\listings\index.html:218
+#: .\templates\apps\listings\index.html:276
 msgid "High Quality Photos"
-msgstr ""
+msgstr "高质量照片"
 
-#: .\templates\apps\listings\index.html:219
+#: .\templates\apps\listings\index.html:277
 msgid ""
 "Professional photography and virtual tours for better property visualization."
-msgstr ""
+msgstr "专业摄影和虚拟导览，更好地展示房产。"
 
-#: .\templates\apps\listings\index.html:225
+#: .\templates\apps\listings\index.html:283
 msgid "24/7 Support"
-msgstr ""
+msgstr "24/7支持"
 
-#: .\templates\apps\listings\index.html:226
+#: .\templates\apps\listings\index.html:284
 msgid ""
 "Round-the-clock customer support to help you with your real estate needs."
-msgstr ""
+msgstr "全天候客户支持，帮助您满足房地产需求。"
 
 #: .\templates\apps\listings\list.html:6
 msgid "Properties - Real Estate Platform"
 msgstr "房产 - 房地产平台"
 
-#: .\templates\apps\listings\list.html:15
+#: .\templates\apps\listings\list.html:38
+msgid "My Properties"
+msgstr "我的房产"
+
+#: .\templates\apps\listings\list.html:40
+#, fuzzy, python-format
+#| msgid "Properties"
+msgid "Properties by %(name)s"
+msgstr "房产"
+
+#: .\templates\apps\listings\list.html:44
+#: .\templates\apps\listings\list.html:121
+msgid "properties"
+msgstr "房产"
+
+#: .\templates\apps\listings\list.html:46
+msgid "Clear filter"
+msgstr "清除筛选"
+
+#: .\templates\apps\listings\list.html:51
+#: .\templates\apps\search\search.html:273
 #, fuzzy
 #| msgid "Properties"
 msgid "properties found"
 msgstr "房产"
 
-#: .\templates\apps\listings\list.html:19
-msgid "Sort by:"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:21
-msgid "Newest First"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:22
-#, fuzzy
-#| msgid "Price seems too high."
-msgid "Price: Low to High"
-msgstr "价格似乎太高了。"
-
-#: .\templates\apps\listings\list.html:23
-msgid "Price: High to Low"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:24
-msgid "Title: A to Z"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:38
-msgid "Search by keyword..."
-msgstr ""
-
-#: .\templates\apps\listings\list.html:51
-msgid "Any Beds"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:60
-msgid "Any Baths"
-msgstr ""
-
 #: .\templates\apps\listings\list.html:68
 #, fuzzy
-#| msgid "Status"
-msgid "All Status"
-msgstr "状态"
+#| msgid "Select Photo"
+msgid "Search by location, property type..."
+msgstr "选择照片"
 
-#: .\templates\apps\listings\list.html:83
-msgid "Advanced Filters"
-msgstr ""
+#: .\templates\apps\listings\list.html:121
+msgid "Showing"
+msgstr "显示"
 
-#: .\templates\apps\listings\list.html:87
-#: .\templates\apps\listings\list.html:239
-msgid "Clear Filters"
-msgstr ""
+#: .\templates\apps\listings\list.html:121
+msgid "of"
+msgstr "共"
 
-#: .\templates\apps\listings\list.html:104
-msgid "Min m²"
-msgstr ""
+#: .\templates\apps\listings\list.html:343
+msgid "bedrooms"
+msgstr "卧室"
 
-#: .\templates\apps\listings\list.html:115
-msgid "Featured Only"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:212
-msgid "Parking"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:219
-#, python-format
-msgid "Listed %(listing.listed_date|timesince)s ago"
-msgstr "%(listing.listed_date|timesince)s前发布"
-
-#: .\templates\apps\listings\list.html:237
+#: .\templates\apps\listings\list.html:346
 #, fuzzy
-#| msgid "Properties"
-msgid "No properties found"
-msgstr "房产"
+#| msgid "baths"
+msgid "bathrooms"
+msgstr "浴室"
 
-#: .\templates\apps\listings\list.html:238
-msgid "Try adjusting your search criteria or browse all properties."
-msgstr ""
+#: .\templates\apps\listings\list.html:615
+#: .\templates\apps\listings\my_listings.html:123
+#: .\templates\apps\search\search.html:835
+#: .\templates\includes\pagination.html:7
+msgid "First"
+msgstr "第一页"
 
-#: .\templates\apps\listings\list.html:249
-#, fuzzy
-#| msgid "Saved Properties"
-msgid "Compare Properties"
-msgstr "保存的房产"
+#: .\templates\apps\listings\list.html:639
+#: .\templates\apps\listings\my_listings.html:147
+#: .\templates\apps\search\search.html:859
+#: .\templates\includes\pagination.html:31
+msgid "Last"
+msgstr "最后一页"
 
-#: .\templates\apps\listings\list.html:250
+#: .\templates\apps\listings\list.html:655
+#: .\templates\apps\search\search.html:897
+#: .\templates\apps\search\search.html:1088
 #, fuzzy
 #| msgid "Properties"
 msgid "properties selected"
 msgstr "房产"
 
-#: .\templates\apps\listings\list.html:252
+#: .\templates\apps\listings\list.html:657
+#: .\templates\apps\search\search.html:587
+#: .\templates\apps\search\search.html:899
 msgid "Compare"
-msgstr ""
+msgstr "比较"
 
-#: .\templates\apps\listings\list.html:253
+#: .\templates\apps\listings\list.html:658
+#: .\templates\apps\search\search.html:900
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
-#: .\templates\apps\listings\list.html:375
-msgid "Check out this property"
-msgstr ""
+#: .\templates\apps\listings\my_listings.html:6
+#: .\templates\apps\listings\my_listings.html:18
+msgid "My Listings"
+msgstr "我的房源"
 
-#: .\templates\apps\listings\list.html:380
-msgid "Property link copied to clipboard!"
-msgstr ""
+#: .\templates\apps\listings\my_listings.html:16
+msgid "All Listings"
+msgstr "所有房源"
 
-#: .\templates\apps\listings\list.html:395
-msgid "You can compare up to 3 properties at a time."
-msgstr ""
+#: .\templates\apps\listings\my_listings.html:22
+msgid "Add New Property"
+msgstr "添加新房产"
 
-#: .\templates\apps\listings\list.html:408
+#: .\templates\apps\listings\my_listings.html:47
+msgid "Inactive"
+msgstr "未激活"
+
+#: .\templates\apps\listings\my_listings.html:63
+msgid "Price not set"
+msgstr "价格未设置"
+
+#: .\templates\apps\listings\my_listings.html:102
+msgid "Edit"
+msgstr "编辑"
+
+#: .\templates\apps\listings\my_listings.html:158
 #, fuzzy
-#| msgid "Property"
-msgid "propert"
+#| msgid "Properties"
+msgid "No properties found in the system"
 msgstr "房产"
 
-#: .\templates\apps\listings\list.html:408
-msgid "selected"
-msgstr ""
+#: .\templates\apps\listings\my_listings.html:160
+#, fuzzy
+#| msgid "Favorite Properties"
+msgid "You haven't listed any properties yet"
+msgstr "收藏的房产"
 
-#: .\templates\apps\listings\list.html:423
-msgid "Please select at least 2 properties to compare."
+#: .\templates\apps\listings\my_listings.html:165
+#, fuzzy
+#| msgid "Start by adding your first property listing."
+msgid "Start by creating your first property listing"
+msgstr "从添加您的第一个房产列表开始。"
+
+#: .\templates\apps\listings\my_listings.html:167
+#, fuzzy
+#| msgid "Start by adding your first property listing."
+msgid "Create your first property listing to get started"
+msgstr "从添加您的第一个房产列表开始。"
+
+#: .\templates\apps\listings\my_listings.html:171
+#, fuzzy
+#| msgid "Property listings"
+msgid "Create Your First Listing"
+msgstr "房产房源"
+
+#: .\templates\apps\messaging\compose.html:5
+#: .\templates\apps\messaging\compose.html:403
+#: .\templates\apps\messaging\inbox.html:659
+msgid "New Message"
+msgstr "新消息"
+
+#: .\templates\apps\messaging\compose.html:404
+msgid "Start a conversation with anyone in the community"
+msgstr "与社区中的任何人开始对话"
+
+#: .\templates\apps\messaging\compose.html:414
+msgid "To:"
+msgstr "收件人："
+
+#: .\templates\apps\messaging\compose.html:420
+msgid "Search by username, name or email..."
+msgstr "按用户名、姓名或电子邮件搜索..."
+
+#: .\templates\apps\messaging\compose.html:452
+#, fuzzy
+#| msgid "Message"
+msgid "Message:"
+msgstr "消息"
+
+#: .\templates\apps\messaging\compose.html:457
+msgid "Type your message here..."
+msgstr "在此输入您的消息..."
+
+#: .\templates\apps\messaging\compose.html:484
+msgid ""
+"You can edit your message before sending. After sending, you will be "
+"redirected to our internal messaging app to continue the conversation."
 msgstr ""
+"您可以在发送前编辑消息。发送后，您将被重定向到我们的内部消息应用程序继续对"
+"话。"
+
+#: .\templates\apps\messaging\compose.html:543
+#, fuzzy
+#| msgid "Properties"
+msgid "No users found"
+msgstr "房产"
+
+#: .\templates\apps\messaging\compose.html:628
+msgid "Please select a recipient"
+msgstr "请选择收件人"
+
+#: .\templates\apps\messaging\inbox.html:654
+#: .\templates\apps\messaging\inbox_old.html:511
+msgid "Search conversations..."
+msgstr "搜索对话..."
+
+#: .\templates\apps\messaging\inbox.html:696
+#: .\templates\apps\messaging\inbox_old.html:552
+#: .\templates\apps\messaging\inbox_old.html:583
+msgid "You:"
+msgstr "您："
+
+#: .\templates\apps\messaging\inbox.html:701
+#: .\templates\apps\messaging\inbox.html:731
+#: .\templates\apps\messaging\inbox_old.html:557
+#: .\templates\apps\messaging\inbox_old.html:588
+msgid "No messages yet"
+msgstr "暂无消息"
+
+#: .\templates\apps\messaging\inbox.html:745
+#: .\templates\apps\messaging\inbox_old.html:603
+msgid "No conversations yet"
+msgstr "还没有对话"
+
+#: .\templates\apps\messaging\inbox.html:746
+msgid "Start a new conversation to see it here"
+msgstr "开始新对话以在此处查看"
+
+#: .\templates\apps\messaging\inbox.html:748
+msgid "Send your first message"
+msgstr "发送您的第一条消息"
+
+#: .\templates\apps\messaging\inbox.html:759
+#: .\templates\apps\messaging\inbox_old.html:621
+msgid "Select a conversation"
+msgstr "选择对话"
+
+#: .\templates\apps\messaging\inbox.html:760
+#: .\templates\apps\messaging\inbox_old.html:622
+msgid "Choose a conversation from the list to start messaging"
+msgstr "从列表中选择对话开始发送消息"
+
+#: .\templates\apps\messaging\inbox.html:921
+#: .\templates\apps\messaging\inbox_old.html:709
+msgid "Loading conversation..."
+msgstr "加载对话中..."
+
+#: .\templates\apps\messaging\inbox.html:964
+#: .\templates\apps\messaging\inbox_old.html:748
+msgid "Error loading conversation"
+msgstr "加载对话出错"
+
+#: .\templates\apps\messaging\inbox.html:965
+msgid "Please try again later"
+msgstr "请稍后重试"
+
+#: .\templates\apps\messaging\inbox.html:1094
+msgid "Failed to send message. Please try again."
+msgstr "发送消息失败。请重试。"
+
+#: .\templates\apps\messaging\inbox.html:1238
+msgid "Just now"
+msgstr "刚刚"
+
+#: .\templates\apps\messaging\inbox_old.html:488
+msgid "Connect with others and start meaningful conversations"
+msgstr "与他人联系并开始有意义的对话"
+
+#: .\templates\apps\messaging\inbox_old.html:504
+#, fuzzy
+#| msgid "Add New"
+msgid "New"
+msgstr "添加新"
+
+#: .\templates\apps\messaging\inbox_old.html:516
+msgid "unread"
+msgstr "未读"
+
+#: .\templates\apps\messaging\inbox_old.html:518
+#, fuzzy
+#| msgid "Messages and conversations"
+msgid "conversations"
+msgstr "消息和对话"
+
+#: .\templates\apps\messaging\inbox_old.html:604
+msgid "Start a new conversation to see messages here"
+msgstr "开始新对话以在此处查看消息"
+
+#: .\templates\apps\messaging\inbox_old.html:606
+msgid "Start Conversation"
+msgstr "开始对话"
+
+#: .\templates\apps\messaging\inbox_old.html:749
+msgid "Please try again"
+msgstr "请重试"
+
+#: .\templates\apps\messaging\partials\thread_content.html:62
+#, fuzzy
+#| msgid "Messages and conversations"
+msgid "Start the conversation"
+msgstr "消息和对话"
+
+#: .\templates\apps\messaging\partials\thread_content.html:63
+msgid "Send your first message to "
+msgstr "发送您的第一条消息给 "
+
+#: .\templates\apps\messaging\partials\thread_content.html:72
+msgid "is typing..."
+msgstr "正在输入..."
+
+#: .\templates\apps\messaging\partials\thread_content.html:84
+#: .\templates\apps\messaging\partials\thread_content_old.html:421
+#: .\templates\apps\messaging\thread.html:412
+msgid "Type a message..."
+msgstr "输入消息..."
+
+#: .\templates\apps\messaging\partials\thread_content_old.html:354
+#: .\templates\apps\messaging\thread.html:319
+msgid "Staff"
+msgstr "员工"
+
+#: .\templates\apps\messaging\partials\thread_content_old.html:356
+#: .\templates\apps\messaging\thread.html:321
+msgid "Administrator"
+msgstr "管理员"
+
+#: .\templates\apps\messaging\partials\thread_content_old.html:410
+#: .\templates\apps\messaging\thread.html:393
+msgid "No messages yet. Start the conversation!"
+msgstr "还没有消息。开始对话！"
+
+#: .\templates\apps\messaging\partials\thread_content_old.html:557
+#: .\templates\apps\messaging\thread.html:639
+msgid "Are you sure you want to delete this conversation?"
+msgstr "您确定要删除此对话吗？"
+
+#: .\templates\apps\messaging\thread.html:402
+msgid "is typing"
+msgstr "正在输入"
+
+#: .\templates\apps\partials\sort_options.html:4
+msgid "Newest First"
+msgstr "最新优先"
+
+#: .\templates\apps\partials\sort_options.html:5
+msgid "Oldest First"
+msgstr "最旧优先"
+
+#: .\templates\apps\partials\sort_options.html:6
+#, fuzzy
+#| msgid "Price seems too high."
+msgid "Sale Price: Low to High"
+msgstr "价格似乎太高了。"
+
+#: .\templates\apps\partials\sort_options.html:7
+#, fuzzy
+#| msgid "Price"
+msgid "Sale Price: High to Low"
+msgstr "价格"
+
+#: .\templates\apps\partials\sort_options.html:8
+#, fuzzy
+#| msgid "Price seems too high."
+msgid "Rent Price: Low to High"
+msgstr "价格似乎太高了。"
+
+#: .\templates\apps\partials\sort_options.html:9
+msgid "Rent Price: High to Low"
+msgstr "租金：从高到低"
+
+#: .\templates\apps\partials\sort_options.html:11
+msgid "Title: A to Z"
+msgstr "标题：A到Z"
+
+#: .\templates\apps\partials\sort_options.html:12
+msgid "Title: Z to A"
+msgstr "标题：Z到A"
+
+#: .\templates\apps\partials\sort_options.html:15
+msgid "Most Bedrooms"
+msgstr "最多卧室"
+
+#: .\templates\apps\partials\sort_options.html:16
+msgid "Most Bathrooms"
+msgstr "最多浴室"
+
+#: .\templates\apps\partials\sort_options.html:17
+msgid "Largest Size"
+msgstr "最大面积"
+
+#: .\templates\apps\partials\sort_options.html:18
+msgid "Newest Built"
+msgstr "最新建造"
+
+#: .\templates\apps\partials\sort_options.html:21
+msgid "Size: Large to Small"
+msgstr "面积：从大到小"
+
+#: .\templates\apps\partials\sort_options.html:22
+msgid "Size: Small to Large"
+msgstr "面积：从小到大"
+
+#: .\templates\apps\partials\sort_options.html:25
+msgid "Date Added"
+msgstr "添加日期"
+
+#: .\templates\apps\search\search.html:6
+msgid "Advanced Search"
+msgstr "高级搜索"
+
+#: .\templates\apps\search\search.html:20
+msgid "Find Your Perfect Property"
+msgstr "找到您理想的房产"
+
+#: .\templates\apps\search\search.html:21
+msgid "Search through our extensive collection of properties"
+msgstr "搜索我们丰富的房产收藏"
+
+#: .\templates\apps\search\search.html:44
+msgid "Apply Filters"
+msgstr "应用筛选"
+
+#: .\templates\apps\search\search.html:51
+msgid "Clear All Filters"
+msgstr "清除所有筛选"
+
+#: .\templates\apps\search\search.html:58
+msgid "Quick Search"
+msgstr "快速搜索"
+
+#: .\templates\apps\search\search.html:65
+msgid "Location, keywords..."
+msgstr "位置、关键词..."
+
+#: .\templates\apps\search\search.html:99
+msgid "Price Ranges"
+msgstr "价格范围"
+
+#: .\templates\apps\search\search.html:105
+msgid "Sale Price Range"
+msgstr "售价范围"
+
+#: .\templates\apps\search\search.html:117
+msgid "Rent Price Range"
+msgstr "租金范围"
+
+#: .\templates\apps\search\search.html:140
+#: .\templates\apps\search\search.html:151
+#, fuzzy
+#| msgid "Agency"
+msgid "Any"
+msgstr "代理机构"
+
+#: .\templates\apps\search\search.html:162
+msgid "Min Size (m²)"
+msgstr "最小面积 (m²)"
+
+#: .\templates\apps\search\search.html:169
+msgid "Year"
+msgstr "年份"
+
+#: .\templates\apps\search\search.html:227
+#: .\templates\apps\search\search.html:551
+msgid "Garage"
+msgstr "车库"
+
+#: .\templates\apps\search\search.html:234
+#: .\templates\apps\search\search.html:554
+msgid "Pool"
+msgstr "游泳池"
+
+#: .\templates\apps\search\search.html:241
+#: .\templates\apps\search\search.html:557
+msgid "Garden"
+msgstr "花园"
+
+#: .\templates\apps\search\search.html:276
+msgid "Showing results for"
+msgstr "显示结果"
+
+#: .\templates\apps\search\search.html:537
+msgid "parking"
+msgstr "停车"
+
+#: .\templates\apps\search\search.html:584
+msgid "Save"
+msgstr "保存"
+
+#: .\templates\apps\search\search.html:727
+msgid "Beds"
+msgstr "卧室"
+
+#: .\templates\apps\search\search.html:728
+#, fuzzy
+#| msgid "baths"
+msgid "Baths"
+msgstr "浴室"
+
+#: .\templates\apps\search\search.html:870
+msgid "No properties found"
+msgstr "未找到房产"
+
+#: .\templates\apps\search\search.html:873
+msgid "Try adjusting your search criteria or browse all properties."
+msgstr "尝试调整您的搜索条件或浏览所有房产。"
+
+#: .\templates\apps\search\search.html:875
+msgid "Start by entering a location or using the filters to find properties."
+msgstr "首先输入位置或使用筛选器查找房产。"
+
+#: .\templates\apps\search\search.html:880
+msgid "Clear Search"
+msgstr "清除搜索"
+
+#: .\templates\apps\search\search.html:883
+msgid "Browse All Properties"
+msgstr "浏览所有房产"
+
+#: .\templates\apps\search\search.html:1031
+msgid "Added to favorites"
+msgstr "已添加到收藏"
+
+#: .\templates\apps\search\search.html:1035
+msgid "Removed from favorites"
+msgstr "已从收藏中移除"
+
+#: .\templates\apps\search\search.html:1041
+msgid "Error updating favorites"
+msgstr "更新收藏时出错"
+
+#: .\templates\apps\search\search.html:1069
+msgid "Removed from comparison"
+msgstr "已从比较中移除"
+
+#: .\templates\apps\search\search.html:1072
+msgid "You can compare up to 3 properties at a time"
+msgstr "您一次最多可以比较3个房产"
+
+#: .\templates\apps\search\search.html:1076
+msgid "Added to comparison"
+msgstr "已添加到比较"
+
+#: .\templates\apps\search\search.html:1099
+msgid "Comparison cleared"
+msgstr "比较已清除"
+
+#: .\templates\base.html:245
+msgid "New Message Received"
+msgstr "收到新消息"
 
 #: .\templates\includes\footer.html:9
 msgid "Your trusted platform for finding the perfect property."
@@ -1876,19 +3140,11 @@ msgstr "您值得信赖的完美房产寻找平台。"
 msgid "Quick Links"
 msgstr "快速链接"
 
-#: .\templates\includes\footer.html:14 .\templates\includes\navbar.html:17
-msgid "Home"
-msgstr "首页"
-
-#: .\templates\includes\footer.html:15 .\templates\includes\navbar.html:20
-msgid "Properties"
-msgstr "房产"
-
-#: .\templates\includes\footer.html:16 .\templates\includes\navbar.html:26
+#: .\templates\includes\footer.html:16 .\templates\includes\navbar.html:30
 msgid "Agents"
 msgstr "经纪人"
 
-#: .\templates\includes\footer.html:17 .\templates\includes\navbar.html:62
+#: .\templates\includes\footer.html:17 .\templates\includes\navbar.html:133
 msgid "Register"
 msgstr "注册"
 
@@ -1900,43 +3156,19 @@ msgstr "联系我们"
 msgid "RealEstate Platform. All rights reserved."
 msgstr "房地产平台。保留所有权利。"
 
-#: .\templates\includes\navbar.html:23
-msgid "Search"
-msgstr "搜索"
-
-#: .\templates\includes\navbar.html:37
-msgid "Profile"
-msgstr "个人资料"
-
-#: .\templates\includes\navbar.html:38
-msgid "Dashboard"
-msgstr "仪表板"
-
-#: .\templates\includes\navbar.html:43
-msgid "Agent Dashboard"
-msgstr "经纪人仪表板"
-
-#: .\templates\includes\navbar.html:51
+#: .\templates\includes\navbar.html:122
 msgid "Logout"
 msgstr "退出"
 
-#: .\templates\includes\navbar.html:59
+#: .\templates\includes\navbar.html:130
 msgid "Login"
 msgstr "登录"
 
-#: .\templates\includes\pagination.html:7
-msgid "First"
-msgstr "第一页"
-
-#: .\templates\includes\pagination.html:31
-msgid "Last"
-msgstr "最后一页"
-
-#: .\utils\validators.py:12 .\utils\validators.py:188
+#: .\utils\validators.py:12 .\utils\validators.py:189
 msgid "Please enter a valid phone number."
 msgstr "请输入有效的电话号码。"
 
-#: .\utils\validators.py:20 .\utils\validators.py:193
+#: .\utils\validators.py:20 .\utils\validators.py:194
 msgid "Please enter a valid postal code."
 msgstr "请输入有效的邮政编码。"
 
@@ -1964,7 +3196,7 @@ msgstr "价格必须大于0。"
 msgid "Price seems too high."
 msgstr "价格似乎太高了。"
 
-#: .\utils\validators.py:60 .\utils\validators.py:198
+#: .\utils\validators.py:60 .\utils\validators.py:199
 msgid "Please enter a valid license number."
 msgstr "请输入有效的许可证号码。"
 
@@ -1990,108 +3222,278 @@ msgstr "评分必须在1到5之间。"
 
 #: .\utils\validators.py:100
 msgid "Search parameters must be a valid JSON object."
-msgstr ""
+msgstr "搜索参数必须是有效的JSON对象。"
 
-#: .\utils\validators.py:108
+#: .\utils\validators.py:109
 #, python-brace-format
 msgid "Invalid search parameter: {key}"
-msgstr ""
+msgstr "无效的搜索参数：{key}"
 
-#: .\utils\validators.py:116
+#: .\utils\validators.py:117
 msgid "Service areas must be a list."
-msgstr ""
+msgstr "服务区域必须是列表。"
 
-#: .\utils\validators.py:119
+#: .\utils\validators.py:120
 msgid "Cannot have more than 50 service areas."
-msgstr ""
+msgstr "服务区域不能超过50个。"
 
-#: .\utils\validators.py:123
+#: .\utils\validators.py:124
 #, fuzzy
 #| msgid "Message must be at least 10 characters long."
 msgid "Each service area must be a string with at least 2 characters."
 msgstr "消息必须至少10个字符长。"
 
-#: .\utils\validators.py:131
+#: .\utils\validators.py:132
 msgid "Social links must be a dictionary."
-msgstr ""
+msgstr "社交链接必须是字典。"
 
-#: .\utils\validators.py:137
+#: .\utils\validators.py:138
 #, python-brace-format
 msgid "Unsupported platform: {platform}"
-msgstr ""
+msgstr "不支持的平台：{platform}"
 
-#: .\utils\validators.py:140
+#: .\utils\validators.py:141
 #, fuzzy, python-brace-format
 #| msgid "Website URL must start with http:// or https://"
 msgid "Invalid URL for {platform}. URL must start with http:// or https://"
 msgstr "网站URL必须以http://或https://开头"
 
-#: .\utils\validators.py:148
+#: .\utils\validators.py:149
 msgid "Coordinates must be a dictionary with latitude and longitude."
-msgstr ""
+msgstr "坐标必须是包含纬度和经度的字典。"
 
-#: .\utils\validators.py:151
+#: .\utils\validators.py:152
 msgid "Coordinates must include both latitude and longitude."
-msgstr ""
+msgstr "坐标必须同时包含纬度和经度。"
 
-#: .\utils\validators.py:157
+#: .\utils\validators.py:158
 #, fuzzy
 #| msgid "Rating must be between 1 and 5."
 msgid "Latitude must be between -90 and 90."
 msgstr "评分必须在1到5之间。"
 
-#: .\utils\validators.py:160
+#: .\utils\validators.py:161
 #, fuzzy
 #| msgid "Rating must be between 1 and 5."
 msgid "Longitude must be between -180 and 180."
 msgstr "评分必须在1到5之间。"
 
-#: .\utils\validators.py:170
+#: .\utils\validators.py:171
 #, fuzzy
 #| msgid "Message cannot be longer than 5000 characters."
 msgid "Image size cannot be larger than 5MB."
 msgstr "消息不能超过5000个字符。"
 
-#: .\utils\validators.py:180
+#: .\utils\validators.py:181
 msgid "Image must be in JPEG, PNG, or WEBP format."
-msgstr ""
+msgstr "图片必须是JPEG、PNG或WEBP格式。"
 
-#: .\utils\validators.py:204
+#: .\utils\validators.py:205
 #, fuzzy
 #| msgid "Message must be at least 10 characters long."
 msgid "Listing title must be at least 10 characters long."
 msgstr "消息必须至少10个字符长。"
 
-#: .\utils\validators.py:206
+#: .\utils\validators.py:207
 #, fuzzy
 #| msgid "Message cannot be longer than 5000 characters."
 msgid "Listing title cannot be longer than 255 characters."
 msgstr "消息不能超过5000个字符。"
 
-#: .\utils\validators.py:213
+#: .\utils\validators.py:214
 #, fuzzy
 #| msgid "Message must be at least 10 characters long."
 msgid "Listing description must be at least 50 characters long."
 msgstr "消息必须至少10个字符长。"
 
-#: .\utils\validators.py:215
+#: .\utils\validators.py:216
 #, fuzzy
 #| msgid "Bio cannot be longer than 1000 characters."
 msgid "Listing description cannot be longer than 10,000 characters."
 msgstr "个人简介不能超过1000个字符。"
 
-#: .\utils\validators.py:227
+#: .\utils\validators.py:228
 #, fuzzy
 #| msgid "Bio cannot be longer than 1000 characters."
 msgid "Cannot have more than 10 specialties."
 msgstr "个人简介不能超过1000个字符。"
 
-#: .\utils\validators.py:231
+#: .\utils\validators.py:232
 #, fuzzy
 #| msgid "Message must be at least 10 characters long."
 msgid "Each specialty must be at least 2 characters long."
 msgstr "消息必须至少10个字符长。"
 
-#: .\utils\validators.py:244
+#: .\utils\validators.py:245
 msgid "Cannot list more than 10 languages."
-msgstr ""
+msgstr "不能列出超过10种语言。"
+
+#, fuzzy
+#~ msgid "Built From"
+#~ msgstr "建成"
+
+#~ msgid "Threads"
+#~ msgstr "对话"
+
+#~ msgid "Message Attachment"
+#~ msgstr "消息附件"
+
+#~ msgid "Message Attachments"
+#~ msgstr "消息附件"
+
+#~ msgid "Property Review"
+#~ msgstr "房产评论"
+
+#~ msgid "Property Reviews"
+#~ msgstr "房产评论"
+
+#~ msgid "Recent Messages"
+#~ msgstr "最近消息"
+
+#~ msgid "Reply"
+#~ msgstr "回复"
+
+#~ msgid "Messages from interested clients will appear here."
+#~ msgstr "感兴趣客户的消息将显示在这里。"
+
+#~ msgid "My Reviews"
+#~ msgstr "我的评论"
+
+#~ msgid "Performance"
+#~ msgstr "表现"
+
+#~ msgid "Notification Settings"
+#~ msgstr "通知设置"
+
+#~ msgid "Receive email updates about your account activity"
+#~ msgstr "接收关于您账户活动的邮件更新"
+
+#~ msgid "Receive browser notifications when available"
+#~ msgstr "在可用时接收浏览器通知"
+
+#~ msgid "Message Notifications"
+#~ msgstr "消息通知"
+
+#~ msgid "Get notified when you receive new messages"
+#~ msgstr "当您收到新消息时获得通知"
+
+#~ msgid "Property Alerts"
+#~ msgstr "房产提醒"
+
+#~ msgid "Notifications for new matching properties"
+#~ msgstr "新匹配房产的通知"
+
+#~ msgid "Change Profile Photo"
+#~ msgstr "更改个人资料照片"
+
+#~ msgid "Select Photo"
+#~ msgstr "选择照片"
+
+#~ msgid "Upload Photo"
+#~ msgstr "上传照片"
+
+#~ msgid ""
+#~ "Your account will be temporarily disabled. You can reactivate it later by "
+#~ "logging back in."
+#~ msgstr "您的账户将被暂时禁用。您可以稍后通过重新登录来重新激活它。"
+
+#~ msgid "All your data including:"
+#~ msgstr "您的所有数据包括："
+
+#~ msgid "will be permanently removed and cannot be recovered."
+#~ msgstr "将被永久删除，无法恢复。"
+
+#~ msgid "Preview"
+#~ msgstr "预览"
+
+#~ msgid "Maximum size: 5MB"
+#~ msgstr "最大大小：5MB"
+
+#~ msgid "Recommended: Square image"
+#~ msgstr "建议：方形图片"
+
+#~ msgid "Crop & Save"
+#~ msgstr "裁剪并保存"
+
+#~ msgid "Client Reviews"
+#~ msgstr "客户评论"
+
+#~ msgid "Specialties:"
+#~ msgstr "专业领域："
+
+#~ msgid "Languages:"
+#~ msgstr "语言："
+
+#~ msgid "No reviews yet. Be the first to review this agent!"
+#~ msgstr "还没有评论。成为第一个评论这个经纪人的人！"
+
+#~ msgid "views"
+#~ msgstr "浏览量"
+
+#~ msgid "Minimum 50 characters"
+#~ msgstr "最少50个字符"
+
+#, fuzzy
+#~ msgid "New York"
+#~ msgstr "新密码"
+
+#~ msgid "State"
+#~ msgstr "省/州"
+
+#, fuzzy
+#~ msgid "Description must be at least 50 characters long."
+#~ msgstr "消息必须至少10个字符长。"
+
+#~ msgid "Please fill in all required fields."
+#~ msgstr "请填写所有必填字段。"
+
+#~ msgid "Map integration will be available here"
+#~ msgstr "地图集成将在此处可用"
+
+#, fuzzy
+#~ msgid "Reviews & Ratings"
+#~ msgstr "评论和评分"
+
+#, fuzzy
+#~ msgid "Write a Review"
+#~ msgstr "写评论"
+
+#, fuzzy
+#~ msgid "Login to Review"
+#~ msgstr "登录评论"
+
+#, fuzzy
+#~ msgid "Be the first to review this property!"
+#~ msgstr "成为第一个评论此房产的人！"
+
+#~ msgid "Update your property information"
+#~ msgstr "更新您的房产信息"
+
+#, fuzzy
+#~ msgid "City, State, or ZIP"
+#~ msgstr "城市，州/国家"
+
+#~ msgid "House"
+#~ msgstr "房屋"
+
+#~ msgid "Apartment"
+#~ msgstr "公寓"
+
+#~ msgid "Condo"
+#~ msgstr "康斗"
+
+#~ msgid "Townhouse"
+#~ msgstr "联排别墅"
+
+#~ msgid "Min Price"
+#~ msgstr "最低价"
+
+#~ msgid "Max Price"
+#~ msgstr "最高价"
+
+#~ msgid "All Status"
+#~ msgstr "所有状态"
+
+#, python-format
+#~ msgid "Listed %(listing.listed_date|timesince)s ago"
+#~ msgstr "%(listing.listed_date|timesince)s前发布"

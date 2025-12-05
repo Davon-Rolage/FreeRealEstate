@@ -102,8 +102,8 @@
 <nav aria-label="breadcrumb" class="bg-light py-2">
     <div class="container">
         <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="{% url 'listings:index' %}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{% url 'listings:list' %}">Properties</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'listings:index' %}">{% trans "Home" %}</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'listings:list' %}">{% trans "Properties" %}</a></li>
             <li class="breadcrumb-item active">{{ listing.title }}</li>
         </ol>
     </div>
@@ -412,10 +412,10 @@
                                     </small>
                                     <div class="mt-1">
                                         {% if listing.user.agent_profile.is_verified %}
-                                        <span class="badge bg-success me-1">Verified</span>
+                                        <span class="badge bg-success me-1">{% trans "Verified" %}</span>
                                         {% endif %}
                                         {% if listing.user.agent_profile.years_of_experience %}
-                                        <span class="badge bg-info me-1">{{ listing.user.agent_profile.years_of_experience }} years exp.</span>
+                                        <span class="badge bg-info me-1">{{ listing.user.agent_profile.years_of_experience }} {% trans "years exp." %}</span>
                                         {% endif %}
                                         {% if listing.user.agent_profile.average_rating %}
                                         <span class="badge bg-warning">
@@ -778,7 +778,7 @@ function toggleFavorite(listingId, button) {
     
     // Show loading state
     button.disabled = true;
-    button.innerHTML = '<i class="bi bi-hourglass-split"></i> Processing...';
+    button.innerHTML = '<i class="bi bi-hourglass-split"></i> {% trans "Processing..." %}';
     
     fetch(`/favorites/toggle/${listingId}/`, {
         method: 'POST',
@@ -877,12 +877,12 @@ function shareListing() {
     if (navigator.share) {
         navigator.share({
             title: '{{ listing.title }}',
-            text: 'Check out this property',
+            text: '{% trans "Check out this property" %}',
             url: url
         });
     } else {
         navigator.clipboard.writeText(url);
-        alert('Property link copied to clipboard!');
+        alert('{% trans "Property link copied to clipboard!" %}');
     }
 }
 
