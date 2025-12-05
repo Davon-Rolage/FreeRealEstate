@@ -158,10 +158,10 @@
 /* Overlay styling */
 .messages-overlay {
     position: fixed;
-    top: 0;
+    top: 56px; /* Below navbar */
     left: 0;
     right: 0;
-    z-index: 9999;
+    z-index: 1050; /* Above content but below navbar dropdowns */
     padding: 10px;
     pointer-events: none;
 }

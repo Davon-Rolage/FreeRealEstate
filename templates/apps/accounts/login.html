@@ -16,22 +16,27 @@
                         <p class="text-muted">{% trans "Sign in to your account" %}</p>
                     </div>
                     
-                    {% if messages %}
-                        {% include "includes/messages.html" %}
-                    {% endif %}
-                    
                     <form method="POST">
                         {% csrf_token %}
                         
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger" role="alert">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                {% for error in form.non_field_errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        
                         <div class="mb-3">
-                            <label for="id_username" class="form-label">{% trans "Email Address" %}</label>
+                            <label for="id_username" class="form-label">{% trans "Email or Username" %}</label>
                             <div class="input-group">
                                 <span class="input-group-text">
-                                    <i class="bi bi-envelope"></i>
+                                    <i class="bi bi-person"></i>
                                 </span>
-                                <input type="email" class="form-control" id="id_username" name="username" 
+                                <input type="text" class="form-control" id="id_username" name="username" 
                                        value="{{ form.username.value|default:'' }}" required 
-                                       placeholder="{% trans 'your@email.com' %}">
+                                       placeholder="{% trans 'your@email.com or username' %}">
                             </div>
                             {% if form.username.errors %}
                                 <div class="text-danger small mt-1">
@@ -162,27 +167,19 @@ function socialLogin(provider) {
     window.location.href = `/accounts/oauth/${provider}/`;
 }
 
-// Auto-focus email field
+// Auto-focus username field
 document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('email').focus();
+    document.getElementById('id_username').focus();
 });
 
 // Form validation
 document.querySelector('form').addEventListener('submit', function(e) {
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
+    const username = document.getElementById('id_username').value;
+    const password = document.getElementById('id_password').value;
     
-    if (!email || !password) {
+    if (!username || !password) {
         e.preventDefault();
         alert('Please fill in all required fields.');
-        return;
-    }
-    
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-        e.preventDefault();
-        alert('Please enter a valid email address.');
         return;
     }
 });

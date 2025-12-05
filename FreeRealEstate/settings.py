@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 from decouple import config
+from django.contrib.messages import constants as messages
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -199,6 +200,20 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 5242880  # 5MB
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'listings:index'
 LOGOUT_REDIRECT_URL = 'listings:index'
+
+# Authentication backends
+AUTHENTICATION_BACKENDS = [
+    'apps.accounts.backends.EmailOrUsernameBackend',
+]
+
+# Message tags for Bootstrap compatibility
+MESSAGE_TAGS = {
+    messages.DEBUG: 'secondary',
+    messages.INFO: 'info',
+    messages.SUCCESS: 'success',
+    messages.WARNING: 'warning',
+    messages.ERROR: 'danger',
+}
 
 # Internationalization
 LANGUAGE_CODE = 'en'

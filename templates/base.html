@@ -22,9 +22,9 @@
     {% include 'includes/navbar.html' %}
     
     <main class="main-content">
-{#        {% if messages %}#}
-{#            {% include 'includes/messages.html' %}#}
-{#        {% endif %}#}
+        {% if messages %}
+            {% include 'includes/messages.html' %}
+        {% endif %}
         
         {% block content %}{% endblock %}
     </main>

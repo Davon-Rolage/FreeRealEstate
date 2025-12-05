@@ -3,7 +3,7 @@ from django.contrib.auth.views import LoginView, LogoutView, PasswordResetView, 
 from django.contrib.auth.forms import AuthenticationForm
 from django.views.generic import CreateView, UpdateView, DetailView, TemplateView, View
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout, authenticate, update_session_auth_hash
 from django.contrib import messages
 from django.urls import reverse_lazy, reverse
 from django.contrib.sites.shortcuts import get_current_site
@@ -26,19 +26,14 @@ from utils.helpers import send_email_notification
 
 
 class CustomAuthenticationForm(AuthenticationForm):
-    """Custom authentication form that uses email instead of username"""
+    """Custom authentication form that accepts email or username"""
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['username'].label = 'Email Address'
+        self.fields['username'].label = 'Email or Username'
         self.fields['username'].widget.attrs.update({
             'autofocus': True,
-            'placeholder': 'your@email.com'
+            'placeholder': 'your@email.com or username'
         })
-    
-    def clean_username(self):
-        username = self.cleaned_data.get('username')
-        # User model uses email as username
-        return username
 
 
 class CustomLoginView(LoginView):
@@ -54,7 +49,16 @@ class CustomLoginView(LoginView):
         else:
             self.request.session.set_expiry(1209600)  # 2 weeks
         
-        messages.success(self.request, f'Welcome back, {form.get_user().get_full_name() or form.get_user().email}!')
+        # Check if account was just reactivated
+        if self.request.session.pop('account_reactivated', False):
+            messages.success(
+                self.request, 
+                f'Welcome back, {form.get_user().get_full_name() or form.get_user().email}! '
+                'Your account has been reactivated.'
+            )
+        else:
+            messages.success(self.request, f'Welcome back, {form.get_user().get_full_name() or form.get_user().email}!')
+        
         return super().form_valid(form)
     
     def get_success_url(self):
@@ -384,13 +388,40 @@ class DashboardView(LoginRequiredMixin, TemplateView):
 
 
 class CustomPasswordResetView(PasswordResetView):
-    """Custom password reset view"""
+    """Custom password reset view with DEBUG mode bypass"""
     template_name = 'apps/accounts/password_reset.html'
     email_template_name = 'apps/accounts/password_reset_email.html'
     subject_template_name = 'apps/accounts/password_reset_subject.txt'
     success_url = reverse_lazy('accounts:password_reset_done')
     
     def form_valid(self, form):
+        email = form.cleaned_data.get('email')
+        
+        # In DEBUG mode, bypass email and redirect directly to reset link
+        if settings.DEBUG:
+            try:
+                user = User.objects.get(email__iexact=email)
+                # Generate token and uid
+                token = default_token_generator.make_token(user)
+                uid = urlsafe_base64_encode(force_bytes(user.pk))
+                
+                # Build reset URL
+                reset_url = self.request.build_absolute_uri(
+                    reverse('accounts:password_reset_confirm', kwargs={'uidb64': uid, 'token': token})
+                )
+                
+                messages.info(
+                    self.request,
+                    f'DEBUG MODE: Reset link generated. Click here or copy this URL: {reset_url}'
+                )
+                # Store the URL in session for display
+                self.request.session['debug_reset_url'] = reset_url
+                return HttpResponseRedirect(self.success_url)
+            except User.DoesNotExist:
+                messages.error(self.request, 'No account found with that email address.')
+                return self.form_invalid(form)
+        
+        # Production: send actual email
         messages.success(
             self.request, 
             'Password reset link has been sent to your email address.'
@@ -444,33 +475,36 @@ def update_notification_settings(request):
 @login_required
 @require_POST
 def delete_account(request):
-    """Delete user account"""
+    """Delete user account permanently"""
     try:
         password = request.POST.get('password')
-        if not request.user.check_password(password):
-            return JsonResponse({
-                'success': False,
-                'message': 'Incorrect password'
-            }, status=400)
         
-        # Soft delete by deactivating account
+        if not password:
+            messages.error(request, 'Password is required to delete your account.')
+            return redirect('accounts:profile')
+        
+        if not request.user.check_password(password):
+            messages.error(request, 'Incorrect password. Please try again.')
+            return redirect('accounts:profile')
+        
+        # Soft delete by deactivating and anonymizing account
         user = request.user
         user.is_active = False
-        user.email = f'deleted_{user.email}'
+        user.email = f'deleted_{user.pk}_{user.email}'
+        user.username = f'deleted_{user.pk}'
+        user.first_name = ''
+        user.last_name = ''
         user.save()
         
-        logout(request)
+        from django.contrib.auth import logout as auth_logout
+        auth_logout(request)
         
-        return JsonResponse({
-            'success': True,
-            'message': 'Account deleted successfully'
-        })
+        messages.success(request, 'Your account has been permanently deleted.')
+        return redirect('listings:index')
     
     except Exception as e:
-        return JsonResponse({
-            'success': False,
-            'message': str(e)
-        }, status=400)
+        messages.error(request, f'Error deleting account: {str(e)}')
+        return redirect('accounts:profile')
 
 
 def login(request):
@@ -537,68 +571,55 @@ def change_password(request):
         
         # Validate input
         if not current_password or not new_password or not confirm_password:
-            return JsonResponse({
-                'success': False,
-                'message': 'All fields are required'
-            }, status=400)
+            messages.error(request, 'All fields are required')
+            return redirect('accounts:profile')
         
         # Check current password
         if not request.user.check_password(current_password):
-            return JsonResponse({
-                'success': False,
-                'message': 'Current password is incorrect'
-            }, status=400)
+            messages.error(request, 'Current password is incorrect')
+            return redirect('accounts:profile')
         
         # Check if new passwords match
         if new_password != confirm_password:
-            return JsonResponse({
-                'success': False,
-                'message': 'New passwords do not match'
-            }, status=400)
+            messages.error(request, 'New passwords do not match')
+            return redirect('accounts:profile')
         
         # Validate password strength
         if len(new_password) < 8:
-            return JsonResponse({
-                'success': False,
-                'message': 'Password must be at least 8 characters long'
-            }, status=400)
+            messages.error(request, 'Password must be at least 8 characters long')
+            return redirect('accounts:profile')
         
         # Change password
-        request.user.set_password(new_password)
-        request.user.save()
+        user = request.user
+        user.set_password(new_password)
+        user.save()
+        
+        # Re-authenticate user to keep them logged in
+        update_session_auth_hash(request, user)
         
         messages.success(request, 'Password changed successfully!')
-        
-        return JsonResponse({
-            'success': True,
-            'message': 'Password changed successfully'
-        })
+        return redirect('accounts:profile')
         
     except Exception as e:
-        return JsonResponse({
-            'success': False,
-            'message': str(e)
-        }, status=400)
+        messages.error(request, f'Error changing password: {str(e)}')
+        return redirect('accounts:profile')
 
 
 @login_required
 @require_POST
 def deactivate_account(request):
-    """Deactivate user account"""
+    """Deactivate user account temporarily"""
     try:
-        # Instead of deleting, set is_active to False
-        request.user.is_active = False
-        request.user.save()
+        user = request.user
+        user.is_active = False
+        user.save()
         
-        logout(request)
+        from django.contrib.auth import logout as auth_logout
+        auth_logout(request)
         
-        return JsonResponse({
-            'success': True,
-            'message': 'Account deactivated successfully'
-        })
+        messages.info(request, 'Your account has been deactivated. You can reactivate it anytime by logging in again.')
+        return redirect('listings:index')
         
     except Exception as e:
-        return JsonResponse({
-            'success': False,
-            'message': str(e)
-        }, status=400)
+        messages.error(request, f'Error deactivating account: {str(e)}')
+        return redirect('accounts:profile')

@@ -176,18 +176,45 @@ img[src^="data:image"] {
 }
 
 /* Form visibility fixes */
-.form-control, .form-select, textarea, input[type="text"], input[type="number"], input[type="email"], input[type="tel"] {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 100% !important;
-    height: auto !important;
-    border: 2px solid #e9ecef !important;
-    border-radius: 0.375rem !important;
-    padding: 0.75rem !important;
-    font-size: 1rem !important;
-    background: white !important;
-    color: #495057 !important;
+.form-control, .form-select, textarea {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    border: 2px solid #e9ecef;
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    font-size: 1rem;
+    background: white;
+    color: #495057;
+}
+
+/* Ensure input-group works correctly with Bootstrap */
+.input-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+}
+
+.input-group .form-control {
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+}
+
+.input-group .input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    border: 2px solid #e9ecef;
+    border-radius: 0.375rem 0 0 0.375rem;
+    background-color: #f8f9fa;
+}
+
+.input-group .form-control {
+    border-radius: 0;
+}
+
+.input-group .btn {
+    border-radius: 0 0.375rem 0.375rem 0;
 }
 
 .form-check-input {

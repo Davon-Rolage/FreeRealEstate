@@ -4,15 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(ui): add image carousels with previews and fullscreen gallery on property listings (initial styling, needs further polish)">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(accounts): implement user registration with email verification&#10;&#10;- Enable SignUpView with proper form handling and profile creation&#10;- Auto-activate users in development (DEBUG=True), require email&#10;  verification in production&#10;- Add favicon and logo branding assets">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/FreeRealEstate/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/accounts/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/components/carousel.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/carousel.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/components/navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/navbar.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/components/notifications.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/notifications.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/pages/forms.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/pages/forms.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/profile.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/accounts/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/register.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/includes/navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/navbar.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -134,7 +138,8 @@
       <workItem from="1764792803728" duration="4115000" />
       <workItem from="1764796983429" duration="563000" />
       <workItem from="1764824135760" duration="1640000" />
-      <workItem from="1764828083971" duration="1448000" />
+      <workItem from="1764828083971" duration="1632000" />
+      <workItem from="1764895419444" duration="2770000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -216,7 +221,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764797273091</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="feat(accounts): implement user registration with email verification&#10;&#10;- Enable SignUpView with proper form handling and profile creation&#10;- Auto-activate users in development (DEBUG=True), require email&#10;  verification in production&#10;- Add favicon and logo branding assets">
+      <option name="closed" value="true" />
+      <created>1764829679633</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1764829679633</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -243,6 +256,7 @@
     <MESSAGE value="feat(favorites): unify layout system and improve card styling across platform&#10;&#10;- Create reusable layout_buttons.html and sort_options.html partials&#10;- Add shared-layout-sort.js for consistent layout switching functionality&#10;- Update favorites page with all 4 view types (card, list, grid, table)&#10;- Set card view as default on favorites page with compact grid view option&#10;- Implement improved card styling with featured badges and hover effects&#10;- Fix favorite toggle functionality to work across all layouts&#10;- Replace JavaScript alerts with toast notifications&#10;- Add data-favorite-id attributes for consistent card removal&#10;- Apply unified card style to search and listings pages&#10;- Remove duplicate code and follow DRY principles" />
     <MESSAGE value="feat(security): replace primary keys with slugs and usernames for URLs&#10;&#10;- Update URL patterns to use &lt;slug:slug&gt; for listings and &lt;str:username&gt; for users&#10;- Make slug field editable in admin and forms with auto-generation logic&#10;- Update all templates to use slugs instead of primary keys&#10;&#10;feat: Refactor featured badge styling and improve search UX&#10;&#10;- Create reusable `.badge-featured` CSS class and update all templates&#10;- Add featured properties filter to advanced search sidebar&#10;- Fix double scrollbar and make filter sidebar true overlay&#10;- Update layouts: 3 cards/row (card view), 6 cards/row (grid view)" />
     <MESSAGE value="feat(ui): add image carousels with previews and fullscreen gallery on property listings (initial styling, needs further polish)" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(ui): add image carousels with previews and fullscreen gallery on property listings (initial styling, needs further polish)" />
+    <MESSAGE value="feat(accounts): implement user registration with email verification&#10;&#10;- Enable SignUpView with proper form handling and profile creation&#10;- Auto-activate users in development (DEBUG=True), require email&#10;  verification in production&#10;- Add favicon and logo branding assets" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(accounts): implement user registration with email verification&#10;&#10;- Enable SignUpView with proper form handling and profile creation&#10;- Auto-activate users in development (DEBUG=True), require email&#10;  verification in production&#10;- Add favicon and logo branding assets" />
   </component>
 </project>

@@ -422,20 +422,38 @@
                 <h5 class="modal-title">{% trans "Change Password" %}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form method="POST" action="{% url 'accounts:change_password' %}">
+            <form method="POST" action="{% url 'accounts:change_password' %}" id="changePasswordForm">
                 {% csrf_token %}
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="id_current_password" class="form-label">{% trans "Current Password" %}</label>
-                        <input type="password" class="form-control" name="current_password" id="id_current_password" required>
+                        <div class="input-group">
+                            <input type="password" class="form-control" name="current_password" id="id_current_password" required>
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('id_current_password')">
+                                <i class="bi bi-eye" id="id_current_password_icon"></i>
+                            </button>
+                        </div>
                     </div>
                     <div class="mb-3">
                         <label for="id_new_password" class="form-label">{% trans "New Password" %}</label>
-                        <input type="password" class="form-control" name="new_password" id="id_new_password" required>
+                        <div class="input-group">
+                            <input type="password" class="form-control" name="new_password" id="id_new_password" required>
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('id_new_password')">
+                                <i class="bi bi-eye" id="id_new_password_icon"></i>
+                            </button>
+                        </div>
+                        <div class="form-text">{% trans "Minimum 8 characters" %}</div>
+                        <div id="changePasswordStrengthContainer"></div>
                     </div>
                     <div class="mb-3">
                         <label for="id_confirm_password" class="form-label">{% trans "Confirm New Password" %}</label>
-                        <input type="password" class="form-control" name="confirm_password" id="id_confirm_password" required>
+                        <div class="input-group">
+                            <input type="password" class="form-control" name="confirm_password" id="id_confirm_password" required>
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('id_confirm_password')">
+                                <i class="bi bi-eye" id="id_confirm_password_icon"></i>
+                            </button>
+                        </div>
+                        <div id="changePasswordMatchContainer"></div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -451,19 +469,40 @@
 <div class="modal fade" id="deactivateModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{% trans "Deactivate Account" %}</h5>
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title"><i class="bi bi-pause-circle me-2"></i>{% trans "Deactivate Account" %}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <p>{% trans "Are you sure you want to deactivate your account?" %}</p>
-                <p class="text-muted">{% trans "Your account will be temporarily disabled. You can reactivate it later by logging back in." %}</p>
+                <p class="fw-bold">{% trans "Why deactivate your account?" %}</p>
+                <ul class="text-muted mb-4">
+                    <li><i class="bi bi-eye-slash text-warning me-2"></i>{% trans "Hide your profile and listings from public view" %}</li>
+                    <li><i class="bi bi-clock text-warning me-2"></i>{% trans "Take a temporary break from the platform" %}</li>
+                    <li><i class="bi bi-shield text-warning me-2"></i>{% trans "Pause all notifications and messages" %}</li>
+                    <li><i class="bi bi-calendar-x text-warning me-2"></i>{% trans "Going on vacation or busy period" %}</li>
+                </ul>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>{% trans "Good news!" %}</strong> 
+                    {% trans "You can easily reactivate your account anytime by simply logging back in with your credentials." %}
+                </div>
+                
+                <p class="mb-0">{% trans "Your data will be preserved:" %}</p>
+                <ul class="text-muted small">
+                    <li>{% trans "All your listings and property data" %}</li>
+                    <li>{% trans "Messages and conversation history" %}</li>
+                    <li>{% trans "Favorites and saved searches" %}</li>
+                    <li>{% trans "Profile information and settings" %}</li>
+                </ul>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                <form method="POST" action="{% url 'accounts:deactivate' %}" class="display-inline">
+                <form method="POST" action="{% url 'accounts:deactivate' %}" class="d-inline">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-warning">{% trans "Deactivate Account" %}</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-pause-circle me-1"></i>{% trans "Deactivate Account" %}
+                    </button>
                 </form>
             </div>
         </div>
@@ -474,32 +513,47 @@
 <div class="modal fade" id="deleteModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{% trans "Delete Account" %}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2"></i>{% trans "Delete Account" %}</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body">
-                <div class="alert alert-danger">
-                    <strong>{% trans "Warning:" %}</strong> {% trans "This action cannot be undone!" %}
+            <form method="POST" action="{% url 'accounts:delete' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-octagon me-2"></i>
+                        <strong>{% trans "Warning:" %}</strong> {% trans "This action cannot be undone!" %}
+                    </div>
+                    
+                    <p>{% trans "Are you sure you want to permanently delete your account?" %}</p>
+                    
+                    <p class="text-muted mb-2">{% trans "All your data will be permanently removed:" %}</p>
+                    <ul class="text-muted small">
+                        <li><i class="bi bi-house text-danger me-1"></i>{% trans "Property listings" %}</li>
+                        <li><i class="bi bi-chat text-danger me-1"></i>{% trans "Messages and conversations" %}</li>
+                        <li><i class="bi bi-star text-danger me-1"></i>{% trans "Reviews and ratings" %}</li>
+                        <li><i class="bi bi-heart text-danger me-1"></i>{% trans "Saved searches and favorites" %}</li>
+                        <li><i class="bi bi-person text-danger me-1"></i>{% trans "Profile information" %}</li>
+                    </ul>
+                    
+                    <hr>
+                    
+                    <div class="mb-3">
+                        <label for="delete_password" class="form-label fw-bold">
+                            <i class="bi bi-lock me-1"></i>{% trans "Confirm with your password" %}
+                        </label>
+                        <input type="password" class="form-control" id="delete_password" name="password" 
+                               required placeholder="{% trans 'Enter your password to confirm' %}">
+                        <div class="form-text">{% trans "For security, please enter your password to confirm deletion." %}</div>
+                    </div>
                 </div>
-                <p>{% trans "Are you sure you want to permanently delete your account?" %}</p>
-                <p class="text-muted">{% trans "All your data including:" %}</p>
-                <ul class="text-muted">
-                    <li>{% trans "Property listings" %}</li>
-                    <li>{% trans "Messages and conversations" %}</li>
-                    <li>{% trans "Reviews and ratings" %}</li>
-                    <li>{% trans "Saved searches and favorites" %}</li>
-                    <li>{% trans "Profile information" %}</li>
-                </ul>
-                <p class="text-muted">{% trans "will be permanently removed and cannot be recovered." %}</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                <form method="POST" action="{% url 'accounts:delete' %}" class="display-inline">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-danger">{% trans "Delete Account Permanently" %}</button>
-                </form>
-            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>{% trans "Delete Account Permanently" %}
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -777,6 +831,77 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+    
+    // Password strength checker for change password modal
+    const newPasswordInput = document.getElementById('id_new_password');
+    if (newPasswordInput) {
+        newPasswordInput.addEventListener('input', function() {
+            const password = this.value;
+            const strength = checkChangePasswordStrength(password);
+            updateChangePasswordStrength(strength);
+        });
+    }
+    
+    // Password match checker for change password modal
+    const confirmPasswordInput = document.getElementById('id_confirm_password');
+    if (confirmPasswordInput) {
+        confirmPasswordInput.addEventListener('input', function() {
+            const password = document.getElementById('id_new_password').value;
+            const confirmPassword = this.value;
+            const container = document.getElementById('changePasswordMatchContainer');
+            
+            if (confirmPassword) {
+                if (password === confirmPassword) {
+                    container.innerHTML = '<div class="form-text text-success"><i class="bi bi-check-circle"></i> Passwords match</div>';
+                } else {
+                    container.innerHTML = '<div class="form-text text-danger"><i class="bi bi-x-circle"></i> Passwords do not match</div>';
+                }
+            } else {
+                container.innerHTML = '';
+            }
+        });
+    }
 });
+
+// Toggle password visibility
+function togglePasswordVisibility(fieldId) {
+    const field = document.getElementById(fieldId);
+    const icon = document.getElementById(fieldId + '_icon');
+    
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+    } else {
+        field.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+    }
+}
+
+// Password strength checker
+function checkChangePasswordStrength(password) {
+    let strength = 0;
+    if (password.length >= 8) strength++;
+    if (password.match(/[a-z]/)) strength++;
+    if (password.match(/[A-Z]/)) strength++;
+    if (password.match(/[0-9]/)) strength++;
+    if (password.match(/[^a-zA-Z0-9]/)) strength++;
+    return strength;
+}
+
+function updateChangePasswordStrength(strength) {
+    const strengthText = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+    const strengthColor = ['', 'danger', 'warning', 'info', 'success', 'success'];
+    const container = document.getElementById('changePasswordStrengthContainer');
+    
+    if (container) {
+        if (strength > 0) {
+            container.innerHTML = `<div class="form-text text-${strengthColor[strength]}">Password strength: ${strengthText[strength]}</div>`;
+        } else {
+            container.innerHTML = '';
+        }
+    }
+}
 </script>
 {% endblock %}

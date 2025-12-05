@@ -3,13 +3,10 @@
 ## Future Plans & Ideas
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
+- [ ] Add notifications functionality to the profile page
 - [ ] In messaging app, make a socket connection to notify when a new message is sent, and get new messages without refreshing the page
-- [ ] Fix styling on the register page
 - [ ] Finish customizing listing card style (what is included, what not)
 - [ ] Finish the change avatar functionality (fix updating avatar if I'm not this user)
-- [ ] Forgot password functionality
-- [ ] Reset password functionality
-- [ ] Test deactivate/delete account
 - [ ] Add tests
 - [ ] Style Index page
 - [ ] Finish internationalization
@@ -17,6 +14,10 @@
 - [ ] ? On the profile page, finish notification settings
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
+- [x] Test deactivate/delete account
+- [x] Forgot password functionality
+- [x] Reset password functionality
+- [x] Fix styling on the register page
 - [x] Register functionality
 - [x] Add favicon and logo
 - [x] Fix carousel background style (make it fade away, for "next" arrow)
