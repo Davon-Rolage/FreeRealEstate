@@ -5,640 +5,7 @@
 {% block title %}{% trans "Messages" %} - {{ block.super }}{% endblock %}
 
 {% block extra_css %}
-<style>
-/* Modern Messaging App - Complete Rewrite */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* Remove any potential global artifacts */
-.messages-app::before,
-.messages-app::after,
-.chat-area::before,
-.chat-area::after,
-.message-input-container::before,
-.message-input-container::after {
-    display: none !important;
-    content: none !important;
-}
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    overflow-x: hidden;
-    margin: 0;
-    padding: 0;
-}
-
-.messages-wrapper {
-    min-height: calc(100vh - 120px);
-    max-height: calc(100vh - 120px);
-    display: flex;
-    flex-direction: column;
-    margin: 15px auto;
-    padding: 0 15px;
-    max-width: 1400px;
-    position: relative;
-    z-index: 1;
-}
-
-.messages-app {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    background: #f8f9fa;
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-}
-
-/* Main Content */
-.messages-container {
-    flex: 1;
-    display: flex;
-    overflow: hidden;
-    background: white;
-}
-
-/* Conversations Sidebar */
-.conversations-sidebar {
-    width: 420px;
-    min-width: 420px;
-    flex-shrink: 0;
-    background: white;
-    border-right: 1px solid #e9ecef;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.sidebar-header {
-    padding: 20px;
-    border-bottom: 1px solid #e9ecef;
-    background: #f8f9fa;
-}
-
-.search-and-new-container {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.search-container {
-    position: relative;
-    flex: 1;
-}
-
-.search-input {
-    width: 100%;
-    padding: 12px 45px 12px 20px;
-    border: 2px solid #e9ecef;
-    border-radius: 25px;
-    font-size: 15px;
-    background: white;
-    transition: all 0.3s ease;
-    outline: none;
-}
-
-.search-input:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-    transform: translateY(-1px);
-}
-
-.search-icon {
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #6c757d;
-    font-size: 18px;
-}
-
-.sidebar-new-message-btn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border: none;
-    color: white;
-    padding: 12px 16px;
-    border-radius: 25px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-    font-size: 14px;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.sidebar-new-message-btn:hover {
-    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-    text-decoration: none;
-    color: white;
-}
-
-/* Conversations List */
-.conversations-list {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    background: white;
-}
-
-.conversation-item {
-    display: flex;
-    padding: 16px 20px;
-    border-bottom: 1px solid #f1f3f4;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-    background: white;
-    min-width: 0;
-    width: 100%;
-}
-
-.conversation-item:hover {
-    background: #f8f9fa;
-    transform: translateX(0);
-}
-
-.conversation-item.active {
-    background: linear-gradient(135deg, #f0f4ff 0%, #e8f0ff 100%);
-    border-left: 4px solid #667eea;
-}
-
-.conversation-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 15px;
-    object-fit: cover;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 600;
-    font-size: 18px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-    flex-shrink: 0;
-}
-
-.conversation-content {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.conversation-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-    min-width: 0;
-}
-
-.conversation-name {
-    font-weight: 600;
-    font-size: 16px;
-    color: #212529;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-}
-
-.conversation-time {
-    font-size: 12px;
-    color: #6c757d;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-left: 8px;
-}
-
-.conversation-message {
-    font-size: 14px;
-    color: #6c757d;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin: 0;
-    min-width: 0;
-}
-
-.unread-badge {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 50%;
-    width: 22px;
-    height: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-}
-
-/* Chat Area */
-.chat-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    background: white;
-}
-
-.chat-header {
-    padding: 20px 25px;
-    border-bottom: 1px solid #e9ecef;
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.chat-user-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.chat-user-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 600;
-    font-size: 16px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.chat-user-details h3 {
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0;
-    color: #212529;
-}
-
-.chat-user-details p {
-    font-size: 13px;
-    color: #28a745;
-    margin: 0;
-}
-
-.chat-actions {
-    display: flex;
-    gap: 10px;
-}
-
-.chat-action-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: none;
-    background: #f8f9fa;
-    color: #6c757d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.chat-action-btn:hover {
-    background: #e9ecef;
-    color: #495057;
-    transform: scale(1.1);
-}
-
-/* Messages Area */
-.messages-area {
-    flex: 1;
-    overflow-y: auto;
-    padding: 25px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.message {
-    display: flex;
-    gap: 12px;
-    max-width: 70%;
-    animation: messageSlide 0.3s ease;
-}
-
-.message.sent {
-    align-self: flex-end;
-    flex-direction: row-reverse;
-}
-
-.message-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 600;
-    font-size: 14px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    flex-shrink: 0;
-}
-
-.message-content {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.message-bubble {
-    padding: 12px 18px;
-    border-radius: 20px;
-    word-wrap: break-word;
-    word-break: break-word;
-    overflow-wrap: break-word;
-    max-width: 100%;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s ease;
-}
-
-.message-bubble:hover {
-    transform: scale(1.02);
-}
-
-.message.received .message-bubble {
-    background: white;
-    color: #212529;
-    border: 1px solid #e9ecef;
-}
-
-.message.sent .message-bubble {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border: none;
-}
-
-.message-text {
-    margin: 0;
-    line-height: 1.5;
-    font-size: 14px;
-    white-space: pre-wrap;
-}
-
-.message-time {
-    font-size: 11px;
-    color: #6c757d;
-    margin: 0;
-    padding: 0 8px;
-}
-
-.message.sent .message-time {
-    text-align: right;
-    color: #6c757d;
-}
-
-.message.received .message-time {
-    text-align: left;
-    color: #6c757d;
-}
-
-/* Message Input */
-.message-input-container {
-    padding: 20px 25px;
-    border-top: 1px solid #e9ecef;
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
-    position: relative;
-}
-
-.message-input-form {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-
-.message-input {
-    flex: 1;
-    min-height: 50px;
-    max-height: 120px;
-    padding: 15px 20px;
-    border: 2px solid #e9ecef;
-    border-radius: 25px;
-    font-size: 15px;
-    line-height: 1.4;
-    background: white;
-    resize: none;
-    outline: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    font-family: inherit;
-    overflow: hidden;
-    scrollbar-width: none;  /* Firefox */
-    -ms-overflow-style: none;  /* IE and Edge */
-}
-
-.message-input::-webkit-scrollbar {
-    display: none;  /* Chrome, Safari, Opera */
-}
-
-.message-input:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25), 0 4px 15px rgba(102, 126, 234, 0.15);
-    transform: translateY(-2px);
-}
-
-.message-input::placeholder {
-    color: #adb5bd;
-    font-style: italic;
-}
-
-.send-button {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    border: none;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-    font-size: 18px;
-    flex-shrink: 0;
-    outline: none;
-}
-
-.send-button i {
-    color: white;
-    font-size: 18px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-.send-button:hover {
-    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-    transform: scale(1.05);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-}
-
-.send-button:active {
-    transform: scale(0.95);
-}
-
-.send-button:disabled {
-    background: #6c757d;
-    cursor: not-allowed;
-    transform: scale(1);
-    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.2);
-}
-
-/* Empty State */
-.empty-state {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 60px 20px;
-    text-align: center;
-    color: #6c757d;
-}
-
-.empty-icon {
-    font-size: 80px;
-    margin-bottom: 20px;
-    opacity: 0.3;
-}
-
-.empty-title {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #495057;
-}
-
-.empty-text {
-    font-size: 16px;
-    margin-bottom: 30px;
-    max-width: 400px;
-}
-
-.empty-action {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 12px 30px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-}
-
-.empty-action:hover {
-    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-    text-decoration: none;
-    color: white;
-}
-
-/* Scrollbars */
-.conversations-list::-webkit-scrollbar,
-.messages-area::-webkit-scrollbar {
-    width: 8px;
-}
-
-.conversations-list::-webkit-scrollbar-track,
-.messages-area::-webkit-scrollbar-track {
-    background: #f8f9fa;
-    border-radius: 4px;
-}
-
-.conversations-list::-webkit-scrollbar-thumb,
-.messages-area::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-radius: 4px;
-    border: 1px solid #e9ecef;
-    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.2);
-}
-
-.conversations-list::-webkit-scrollbar-thumb:hover,
-.messages-area::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-    box-shadow: 0 3px 8px rgba(102, 126, 234, 0.3);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .conversations-sidebar {
-        width: 100%;
-        position: absolute;
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-    }
-    
-    .conversations-sidebar.show {
-        transform: translateX(0);
-    }
-    
-    .chat-area {
-        width: 100%;
-    }
-    
-    .message {
-        max-width: 85%;
-    }
-    
-    .header-title h1 {
-        font-size: 24px;
-    }
-    
-    .messages-header {
-        padding: 15px 20px;
-    }
-}
-
-@keyframes messageSlide {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-</style>
+<link rel="stylesheet" href="{% static 'css/pages/messaging.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -663,12 +30,41 @@ body {
                 
                 <div class="conversations-list" id="conversationsList">
                     {% for thread in threads %}
-                    <div class="conversation-item {% if thread.unread_count > 0 %}unread{% endif %}" 
+                    <div class="conversation-item {% if thread.unread_count > 0 %}unread{% endif %} {% if thread.is_pinned %}pinned{% endif %}" 
                          onclick="loadConversation({{ thread.pk }})"
-                         data-thread-id="{{ thread.pk }}">
+                         oncontextmenu="showConversationContextMenu(event, {{ thread.pk }}, {{ thread.is_pinned|yesno:'true,false' }})"
+                         data-thread-id="{{ thread.pk }}"
+                         data-is-pinned="{{ thread.is_pinned|yesno:'true,false' }}">
+                        
+                        <!-- Pin indicator -->
+                        {% if thread.is_pinned %}
+                        <div class="pin-indicator" title="{% trans 'Pinned' %}">📌</div>
+                        {% endif %}
                         
                         <!-- Avatar -->
-                        {% if thread.sender == request.user %}
+                        {% if thread.is_saved_messages %}
+                            <!-- Saved Messages (conversation with self) -->
+                            <div class="conversation-avatar saved-messages-avatar">
+                                <i class="fas fa-bookmark"></i>
+                            </div>
+                            <div class="conversation-content">
+                                <div class="conversation-header">
+                                    <h4 class="conversation-name">{% trans "Saved Messages" %}</h4>
+                                    <span class="conversation-time">
+                                        {% if thread.last_message_time %}
+                                            {{ thread.last_message_time|timesince }} {% trans "ago" %}
+                                        {% endif %}
+                                    </span>
+                                </div>
+                                <p class="conversation-message">
+                                    {% if thread.last_message_content %}
+                                        {{ thread.last_message_content|truncatechars:50 }}
+                                    {% else %}
+                                        {% trans "No messages yet" %}
+                                    {% endif %}
+                                </p>
+                            </div>
+                        {% elif thread.sender == request.user %}
                             {% if thread.recipient.profile and thread.recipient.profile.profile_picture %}
                             <img src="{{ thread.recipient.profile.profile_picture.url }}" alt="{{ thread.recipient.username }}" class="conversation-avatar">
                             {% else %}
@@ -763,6 +159,80 @@ body {
         </div>
     </div>
 </div>
+
+<!-- Context Menu for Messages -->
+<div class="context-menu" id="contextMenu">
+    <div class="context-menu-item danger" onclick="showDeleteModal()">
+        <i class="fas fa-trash"></i>
+        <span>{% trans "Delete message" %}</span>
+    </div>
+</div>
+
+<!-- Context Menu for Conversations -->
+<div class="context-menu" id="conversationContextMenu">
+    <div class="context-menu-item" id="pinMenuItem" onclick="pinSelectedConversation()">
+        <i class="fas fa-thumbtack"></i>
+        <span id="pinMenuText">{% trans "Pin conversation" %}</span>
+    </div>
+    <div class="context-menu-item danger" onclick="deleteSelectedConversation()">
+        <i class="fas fa-trash"></i>
+        <span>{% trans "Delete conversation" %}</span>
+    </div>
+</div>
+
+<!-- Delete Message Modal -->
+<div class="modal fade" id="deleteMessageModal" tabindex="-1" aria-labelledby="deleteMessageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteMessageModalLabel">{% trans "Delete Message" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "Are you sure you want to delete this message?" %}</p>
+                <div id="deleteForBothOption" style="display: none;">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="deleteForBoth">
+                        <label class="form-check-label" for="deleteForBoth">
+                            {% trans "Delete for everyone" %}
+                        </label>
+                    </div>
+                    <small class="text-muted">{% trans "If unchecked, the message will only be deleted for you." %}</small>
+                </div>
+                <div id="deleteForMeOnly" style="display: none;">
+                    <small class="text-muted">{% trans "This message will only be deleted for you." %}</small>
+                </div>
+                <div id="deleteForBothExpired" style="display: none;">
+                    <small class="text-warning"><i class="fas fa-clock"></i> {% trans "You can only delete messages for everyone within 24 hours of sending." %}</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDeleteMessage()">{% trans "Delete" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Conversation Modal -->
+<div class="modal fade" id="deleteConversationModal" tabindex="-1" aria-labelledby="deleteConversationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConversationModalLabel">{% trans "Delete Conversation" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "Are you sure you want to delete this conversation?" %}</p>
+                <small class="text-muted">{% trans "This action cannot be undone. All messages in this conversation will be removed from your inbox." %}</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDeleteConversation()">{% trans "Delete" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
@@ -771,6 +241,10 @@ let currentThreadId = null;
 let messagesEnd = null;
 let chatSocket = null;
 let typingTimeout = null;
+
+// Current user avatar info
+const currentUserAvatar = {% if request.user.profile and request.user.profile.profile_picture %}'{{ request.user.profile.profile_picture.url }}'{% else %}null{% endif %};
+const currentUserInitial = '{{ request.user.username|first|upper }}';
 
 // Initialize
 document.addEventListener('DOMContentLoaded', function() {
@@ -810,10 +284,12 @@ function connectWebSocket(threadId) {
             
             // Add message to chat
             addMessageToChat({
-                message_id: message.id,
+                id: message.id,
                 content: message.content,
                 sender: message.sender_username,
-                created_at: message.created_at
+                sender_avatar: message.sender_avatar,
+                created_at: message.created_at,
+                created_at_iso: message.created_at_full || new Date().toISOString()
             }, isSent);
             
             // Scroll to bottom
@@ -833,6 +309,16 @@ function connectWebSocket(threadId) {
             }
         } else if (data.type === 'typing') {
             showTypingIndicator(data.username, data.is_typing);
+        } else if (data.type === 'message_deleted') {
+            // Remove message from DOM when deleted by other user
+            const messageEl = document.querySelector(`.message[data-message-id="${data.message_id}"]`);
+            if (messageEl) {
+                messageEl.remove();
+                // Remove orphaned date dividers
+                removeOrphanedDateDividers();
+                // Update sidebar
+                updateSidebarAfterDelete();
+            }
         }
     };
     
@@ -897,6 +383,166 @@ function setupSearch() {
                 item.style.display = 'none';
             }
         });
+    });
+}
+
+// Conversation context menu variables
+const conversationContextMenu = document.getElementById('conversationContextMenu');
+let selectedConversationId = null;
+let selectedConversationIsPinned = false;
+
+// Show conversation context menu on right-click
+function showConversationContextMenu(e, threadId, isPinned) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    selectedConversationId = threadId;
+    selectedConversationIsPinned = isPinned;
+    
+    // Update menu text based on pin status
+    const pinMenuText = document.getElementById('pinMenuText');
+    const pinMenuItem = document.getElementById('pinMenuItem');
+    if (isPinned) {
+        pinMenuText.textContent = '{% trans "Unpin conversation" %}';
+        pinMenuItem.querySelector('i').style.color = '#f59e0b';
+    } else {
+        pinMenuText.textContent = '{% trans "Pin conversation" %}';
+        pinMenuItem.querySelector('i').style.color = '';
+    }
+    
+    // Position context menu
+    conversationContextMenu.style.left = e.pageX + 'px';
+    conversationContextMenu.style.top = e.pageY + 'px';
+    conversationContextMenu.classList.add('show');
+    
+    // Adjust position if menu goes off screen
+    setTimeout(() => {
+        const menuRect = conversationContextMenu.getBoundingClientRect();
+        if (menuRect.right > window.innerWidth) {
+            conversationContextMenu.style.left = (e.pageX - menuRect.width) + 'px';
+        }
+        if (menuRect.bottom > window.innerHeight) {
+            conversationContextMenu.style.top = (e.pageY - menuRect.height) + 'px';
+        }
+    }, 0);
+}
+
+// Pin selected conversation from context menu
+function pinSelectedConversation() {
+    conversationContextMenu.classList.remove('show');
+    if (selectedConversationId) {
+        togglePin(selectedConversationId);
+    }
+}
+
+// Delete conversation modal
+let deleteConversationModal = null;
+
+// Initialize delete conversation modal when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+    deleteConversationModal = new bootstrap.Modal(document.getElementById('deleteConversationModal'));
+});
+
+// Delete selected conversation from context menu - show modal
+function deleteSelectedConversation() {
+    conversationContextMenu.classList.remove('show');
+    if (selectedConversationId) {
+        deleteConversationModal.show();
+    }
+}
+
+// Confirm and delete conversation
+function confirmDeleteConversation() {
+    if (!selectedConversationId) return;
+    
+    fetch(`/messages/delete/${selectedConversationId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Remove conversation from list
+            const conversationItem = document.querySelector(`[data-thread-id="${selectedConversationId}"]`);
+            if (conversationItem) {
+                conversationItem.remove();
+            }
+            // Clear chat area if this was the active conversation
+            if (currentThreadId == selectedConversationId) {
+                const chatArea = document.getElementById('chatArea');
+                chatArea.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comments empty-icon"></i>
+                        <h3 class="empty-title">{% trans "Select a conversation" %}</h3>
+                        <p class="empty-text">{% trans "Choose a conversation from the list to start messaging" %}</p>
+                    </div>
+                `;
+                currentThreadId = null;
+            }
+            
+            deleteConversationModal.hide();
+            selectedConversationId = null;
+        }
+    })
+    .catch(error => {
+        console.error('Error deleting conversation:', error);
+    });
+}
+
+// Toggle pin status for a conversation
+function togglePin(threadId) {
+    fetch(`/messages/toggle-pin/${threadId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const conversationItem = document.querySelector(`[data-thread-id="${threadId}"]`);
+            if (conversationItem) {
+                const isPinned = data.is_pinned;
+                conversationItem.dataset.isPinned = isPinned ? 'true' : 'false';
+                
+                if (isPinned) {
+                    conversationItem.classList.add('pinned');
+                    // Add pin indicator if not exists
+                    if (!conversationItem.querySelector('.pin-indicator')) {
+                        const pinIndicator = document.createElement('div');
+                        pinIndicator.className = 'pin-indicator';
+                        pinIndicator.title = '{% trans "Pinned" %}';
+                        pinIndicator.textContent = '📌';
+                        conversationItem.insertBefore(pinIndicator, conversationItem.firstChild);
+                    }
+                    // Move to very top of list
+                    const conversationsList = document.getElementById('conversationsList');
+                    conversationsList.insertBefore(conversationItem, conversationsList.firstChild);
+                } else {
+                    conversationItem.classList.remove('pinned');
+                    // Remove pin indicator
+                    const pinIndicator = conversationItem.querySelector('.pin-indicator');
+                    if (pinIndicator) {
+                        pinIndicator.remove();
+                    }
+                    // Move after pinned items (will be sorted by date on next reload)
+                    const conversationsList = document.getElementById('conversationsList');
+                    const lastPinned = conversationsList.querySelector('.conversation-item.pinned:last-of-type');
+                    if (lastPinned && lastPinned.nextSibling) {
+                        conversationsList.insertBefore(conversationItem, lastPinned.nextSibling);
+                    }
+                }
+                
+                // Update the oncontextmenu handler with new pin status
+                conversationItem.setAttribute('oncontextmenu', `showConversationContextMenu(event, ${threadId}, ${isPinned})`);
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error toggling pin:', error);
     });
 }
 
@@ -1099,6 +745,30 @@ function sendMessage(e) {
     }
 }
 
+// Check if we need to add a date divider
+function shouldAddDateDivider(messagesArea, messageDate) {
+    const messages = messagesArea.querySelectorAll('.message');
+    if (messages.length === 0) return true;
+    
+    // Get the last message's date
+    const lastMessage = messages[messages.length - 1];
+    const lastDateAttr = lastMessage.dataset.createdAt;
+    if (!lastDateAttr) return true;
+    
+    const lastDate = new Date(lastDateAttr);
+    const newDate = new Date(messageDate);
+    
+    // Compare dates (ignoring time)
+    return lastDate.toDateString() !== newDate.toDateString();
+}
+
+// Format date for divider
+function formatDateForDivider(dateStr) {
+    const date = new Date(dateStr);
+    const options = { month: 'short', day: 'numeric', year: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
+}
+
 // Add message to chat
 function addMessageToChat(messageData, isSent) {
     const messagesArea = document.querySelector('.messages-area');
@@ -1110,12 +780,46 @@ function addMessageToChat(messageData, isSent) {
         return;
     }
     
+    const messageCreatedAt = messageData.created_at_iso || new Date().toISOString();
+    
+    // Check if we need to add a date divider
+    if (shouldAddDateDivider(messagesArea, messageCreatedAt)) {
+        const dateDivider = document.createElement('div');
+        dateDivider.className = 'date-divider';
+        dateDivider.innerHTML = `<span>${formatDateForDivider(messageCreatedAt)}</span>`;
+        messagesArea.appendChild(dateDivider);
+    }
+    
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
     
-    const avatar = isSent ? 
-        `<div class="message-avatar">{{ request.user.username|first|upper }}</div>` :
-        `<div class="message-avatar">${messageData.sender ? messageData.sender.charAt(0).toUpperCase() : '?'}</div>`;
+    // Add message ID and context menu handler for deletion
+    if (messageData.id) {
+        messageDiv.dataset.messageId = messageData.id;
+        messageDiv.dataset.createdAt = messageCreatedAt;
+        messageDiv.oncontextmenu = function(e) {
+            showContextMenu(e, messageData.id, isSent, messageCreatedAt);
+        };
+    }
+    
+    // Build avatar HTML based on whether user has a profile picture
+    let avatar;
+    if (isSent) {
+        if (currentUserAvatar) {
+            avatar = `<img src="${currentUserAvatar}" alt="${currentUserInitial}" class="message-avatar">`;
+        } else {
+            avatar = `<div class="message-avatar">${currentUserInitial}</div>`;
+        }
+    } else {
+        // Use sender_avatar from WebSocket message, or fall back to window.otherUserAvatar set by thread_content.html
+        const senderAvatar = messageData.sender_avatar || window.otherUserAvatar;
+        const senderInitial = messageData.sender ? messageData.sender.charAt(0).toUpperCase() : (window.otherUserInitial || '?');
+        if (senderAvatar) {
+            avatar = `<img src="${senderAvatar}" alt="${messageData.sender || ''}" class="message-avatar">`;
+        } else {
+            avatar = `<div class="message-avatar">${senderInitial}</div>`;
+        }
+    }
     
     // Get current time for sent messages
     const currentTime = new Date().toLocaleTimeString('en-US', { 
@@ -1156,10 +860,27 @@ function updateConversationInList(threadId, content, preview) {
             timeElement.textContent = 'Just now';
         }
         
-        // Move this conversation to the top of the list
+        // Move this conversation to the appropriate position
         const conversationsList = document.getElementById('conversationsList');
         if (conversationsList && conversationItem.parentNode === conversationsList) {
-            conversationsList.insertBefore(conversationItem, conversationsList.firstChild);
+            const isPinned = conversationItem.classList.contains('pinned');
+            
+            if (isPinned) {
+                // If pinned, move to top of pinned items
+                const firstPinned = conversationsList.querySelector('.conversation-item.pinned');
+                if (firstPinned && firstPinned !== conversationItem) {
+                    conversationsList.insertBefore(conversationItem, firstPinned);
+                }
+            } else {
+                // If not pinned, move to top of unpinned items (after all pinned)
+                const firstUnpinned = conversationsList.querySelector('.conversation-item:not(.pinned)');
+                if (firstUnpinned && firstUnpinned !== conversationItem) {
+                    conversationsList.insertBefore(conversationItem, firstUnpinned);
+                } else if (!firstUnpinned) {
+                    // All items are pinned, append at end
+                    conversationsList.appendChild(conversationItem);
+                }
+            }
         }
     }
 }
@@ -1252,10 +973,27 @@ function updateConversationFromNotification(data) {
             }
         }
         
-        // Move conversation to top
+        // Move conversation to appropriate position (respecting pinned)
         const conversationsList = document.getElementById('conversationsList');
         if (conversationsList && conversationItem.parentNode === conversationsList) {
-            conversationsList.insertBefore(conversationItem, conversationsList.firstChild);
+            const isPinned = conversationItem.classList.contains('pinned');
+            
+            if (isPinned) {
+                // If pinned, move to top of pinned items
+                const firstPinned = conversationsList.querySelector('.conversation-item.pinned');
+                if (firstPinned && firstPinned !== conversationItem) {
+                    conversationsList.insertBefore(conversationItem, firstPinned);
+                }
+            } else {
+                // If not pinned, move to top of unpinned items (after all pinned)
+                const firstUnpinned = conversationsList.querySelector('.conversation-item:not(.pinned)');
+                if (firstUnpinned && firstUnpinned !== conversationItem) {
+                    conversationsList.insertBefore(conversationItem, firstUnpinned);
+                } else if (!firstUnpinned) {
+                    // All items are pinned, append at end
+                    conversationsList.appendChild(conversationItem);
+                }
+            }
         }
         
         // Add highlight effect if not viewing this thread
@@ -1274,5 +1012,245 @@ function updateConversationFromNotification(data) {
 
 // Expose the function globally
 window.updateConversationFromNotification = updateConversationFromNotification;
+
+// Remove orphaned date dividers (dividers with no messages after them)
+function removeOrphanedDateDividers() {
+    const messagesArea = document.querySelector('.messages-area');
+    if (!messagesArea) return;
+    
+    const children = Array.from(messagesArea.children);
+    
+    for (let i = 0; i < children.length; i++) {
+        const child = children[i];
+        if (child.classList.contains('date-divider')) {
+            // Check if there are any messages after this divider before the next divider
+            let hasMessages = false;
+            for (let j = i + 1; j < children.length; j++) {
+                const nextChild = children[j];
+                if (nextChild.classList.contains('date-divider')) {
+                    break; // Found next divider, stop checking
+                }
+                if (nextChild.classList.contains('message')) {
+                    hasMessages = true;
+                    break;
+                }
+            }
+            
+            // If no messages found after this divider, remove it
+            if (!hasMessages) {
+                child.remove();
+            }
+        }
+    }
+}
+
+// Update sidebar after deleting a message
+function updateSidebarAfterDelete() {
+    if (!currentThreadId) return;
+    
+    const conversationItem = document.querySelector(`[data-thread-id="${currentThreadId}"]`);
+    if (!conversationItem) return;
+    
+    const messageElement = conversationItem.querySelector('.conversation-message');
+    if (!messageElement) return;
+    
+    // Get the last visible message in the chat
+    const messagesArea = document.querySelector('.messages-area');
+    if (!messagesArea) return;
+    
+    const messages = messagesArea.querySelectorAll('.message');
+    if (messages.length === 0) {
+        messageElement.textContent = '{% trans "No messages" %}';
+        return;
+    }
+    
+    // Get the last message
+    const lastMessage = messages[messages.length - 1];
+    const lastMessageText = lastMessage.querySelector('.message-text');
+    if (lastMessageText) {
+        const isSent = lastMessage.classList.contains('sent');
+        const prefix = isSent ? 'You: ' : '';
+        const content = lastMessageText.textContent.trim();
+        const preview = prefix + content;
+        messageElement.textContent = preview.substring(0, 50) + (preview.length > 50 ? '...' : '');
+    }
+}
+
+// Context Menu functionality
+const contextMenu = document.getElementById('contextMenu');
+let deleteMessageModal = null;
+let selectedMessageId = null;
+let selectedMessageIsSent = false;
+let selectedMessageCreatedAt = null;
+
+// Initialize modal when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+    deleteMessageModal = new bootstrap.Modal(document.getElementById('deleteMessageModal'));
+});
+
+// Check if message is within 1 day for "delete for everyone"
+function canDeleteForEveryone(createdAt) {
+    if (!createdAt) return false;
+    const messageDate = new Date(createdAt);
+    const now = new Date();
+    const oneDayMs = 24 * 60 * 60 * 1000;
+    return (now - messageDate) < oneDayMs;
+}
+
+// Show context menu on right-click
+function showContextMenu(e, messageId, isSent, createdAt) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    selectedMessageId = messageId;
+    selectedMessageIsSent = isSent;
+    selectedMessageCreatedAt = createdAt || null;
+    
+    // Get the message element for better positioning
+    const messageEl = e.target.closest('.message');
+    let posX = e.clientX;
+    let posY = e.clientY;
+    
+    // If we found the message element, position near the message bubble
+    if (messageEl) {
+        const bubble = messageEl.querySelector('.message-bubble');
+        if (bubble) {
+            const bubbleRect = bubble.getBoundingClientRect();
+            // Position to the left of sent messages, right of received messages
+            if (isSent) {
+                posX = bubbleRect.left - 10;
+            } else {
+                posX = bubbleRect.right + 10;
+            }
+            posY = bubbleRect.top + (bubbleRect.height / 2);
+        }
+    }
+    
+    // Position context menu
+    contextMenu.style.left = posX + 'px';
+    contextMenu.style.top = posY + 'px';
+    contextMenu.classList.add('show');
+    
+    // Adjust position if menu goes off screen
+    setTimeout(() => {
+        const menuRect = contextMenu.getBoundingClientRect();
+        if (menuRect.right > window.innerWidth) {
+            contextMenu.style.left = (posX - menuRect.width) + 'px';
+        }
+        if (menuRect.left < 0) {
+            contextMenu.style.left = '10px';
+        }
+        if (menuRect.bottom > window.innerHeight) {
+            contextMenu.style.top = (posY - menuRect.height) + 'px';
+        }
+        if (menuRect.top < 0) {
+            contextMenu.style.top = '10px';
+        }
+    }, 0);
+}
+
+// Hide context menus on click elsewhere
+document.addEventListener('click', function(e) {
+    if (contextMenu && !contextMenu.contains(e.target)) {
+        contextMenu.classList.remove('show');
+    }
+    if (conversationContextMenu && !conversationContextMenu.contains(e.target)) {
+        conversationContextMenu.classList.remove('show');
+    }
+});
+
+// Hide context menus on scroll
+document.addEventListener('scroll', function() {
+    if (contextMenu) {
+        contextMenu.classList.remove('show');
+    }
+    if (conversationContextMenu) {
+        conversationContextMenu.classList.remove('show');
+    }
+}, true);
+
+// Show delete modal
+function showDeleteModal() {
+    contextMenu.classList.remove('show');
+    
+    // Show appropriate option based on whether user sent the message and time limit
+    const deleteForBothOption = document.getElementById('deleteForBothOption');
+    const deleteForMeOnly = document.getElementById('deleteForMeOnly');
+    const deleteForBothCheckbox = document.getElementById('deleteForBoth');
+    const expiredNotice = document.getElementById('deleteForBothExpired');
+    
+    // Check if message is within 1 day for "delete for everyone"
+    const withinTimeLimit = canDeleteForEveryone(selectedMessageCreatedAt);
+    
+    if (selectedMessageIsSent && withinTimeLimit) {
+        deleteForBothOption.style.display = 'block';
+        deleteForMeOnly.style.display = 'none';
+        if (expiredNotice) expiredNotice.style.display = 'none';
+        deleteForBothCheckbox.checked = false;
+    } else if (selectedMessageIsSent && !withinTimeLimit) {
+        deleteForBothOption.style.display = 'none';
+        deleteForMeOnly.style.display = 'block';
+        if (expiredNotice) expiredNotice.style.display = 'block';
+    } else {
+        deleteForBothOption.style.display = 'none';
+        deleteForMeOnly.style.display = 'block';
+        if (expiredNotice) expiredNotice.style.display = 'none';
+    }
+    
+    deleteMessageModal.show();
+}
+
+// Confirm and delete message
+function confirmDeleteMessage() {
+    if (!selectedMessageId) return;
+    
+    const deleteForBothCheckbox = document.getElementById('deleteForBoth');
+    const withinTimeLimit = canDeleteForEveryone(selectedMessageCreatedAt);
+    const deleteForBoth = selectedMessageIsSent && withinTimeLimit && deleteForBothCheckbox && deleteForBothCheckbox.checked;
+    
+    fetch(`/messages/delete-message/${selectedMessageId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            delete_for_both: deleteForBoth
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Remove message from DOM
+            const messageEl = document.querySelector(`.message[data-message-id="${selectedMessageId}"]`);
+            if (messageEl) {
+                messageEl.remove();
+            }
+            
+            // Remove orphaned date dividers
+            removeOrphanedDateDividers();
+            
+            // Update sidebar with the last visible message
+            updateSidebarAfterDelete();
+            
+            // If deleted for both, broadcast via WebSocket
+            if (data.deleted_for_both && chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+                chatSocket.send(JSON.stringify({
+                    'type': 'message_deleted',
+                    'message_id': selectedMessageId
+                }));
+            }
+            
+            deleteMessageModal.hide();
+            selectedMessageId = null;
+        } else {
+            alert('{% trans "Error deleting message" %}');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('{% trans "Error deleting message" %}');
+    });
+}
 </script>
 {% endblock %}

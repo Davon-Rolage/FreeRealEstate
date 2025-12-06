@@ -4,15 +4,18 @@
 <!-- Chat Header -->
 <div class="chat-header">
     <div class="chat-user-info">
-        {% if other_user.profile and other_user.profile.profile_picture %}
+        {% if thread.is_saved_messages %}
+            <!-- Saved Messages -->
+            <div class="chat-user-avatar" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <i class="fas fa-bookmark"></i>
+            </div>
+            <div class="chat-user-details">
+                <h3>{% trans "Saved Messages" %}</h3>
+            </div>
+        {% elif other_user.profile and other_user.profile.profile_picture %}
         <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none">
             <img src="{{ other_user.profile.profile_picture.url }}" alt="{{ other_user.username }}" class="chat-user-avatar">
         </a>
-        {% else %}
-        <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none">
-            <div class="chat-user-avatar">{{ other_user.username|first|upper }}</div>
-        </a>
-        {% endif %}
         <div class="chat-user-details">
             <h3>
             <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none text-dark">
@@ -24,6 +27,22 @@
             </a>
         </h3>
         </div>
+        {% else %}
+        <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none">
+            <div class="chat-user-avatar">{{ other_user.username|first|upper }}</div>
+        </a>
+        <div class="chat-user-details">
+            <h3>
+            <a href="{% if other_user.is_agent %}{% url 'agents:detail' other_user.username %}{% else %}{% url 'accounts:user_profile' other_user.username %}{% endif %}" class="text-decoration-none text-dark">
+            {% if other_user.is_agent %}
+                {{ other_user.get_full_name|default:other_user.username }} (@{{ other_user.username }})
+            {% else %}
+                {{ other_user.get_full_name|default:other_user.username }}
+            {% endif %}
+            </a>
+        </h3>
+        </div>
+        {% endif %}
     </div>
     <div class="chat-actions">
         <button class="chat-action-btn" title="Search in conversation">
@@ -37,31 +56,41 @@
 
 <!-- Messages Area -->
 <div class="messages-area" id="messagesArea">
-    {% for message in messages %}
-    <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}">
-        {% if message.sender == request.user %}
-        <div class="message-avatar">{{ request.user.username|first|upper }}</div>
-        {% else %}
-        {% if message.sender.profile and message.sender.profile.profile_picture %}
-        <img src="{{ message.sender.profile.profile_picture.url }}" alt="{{ message.sender.username }}" class="message-avatar">
-        {% else %}
-        <div class="message-avatar">{{ message.sender.username|first|upper }}</div>
-        {% endif %}
-        {% endif %}
-        
-        <div class="message-content">
-            <div class="message-bubble">
-                <p class="message-text">{{ message.content|linebreaksbr }}</p>
-            </div>
-            <p class="message-time">{{ message.created_at|date:"H:i" }}</p>
+    {% regroup messages by created_at.date as date_groups %}
+    {% for date_group in date_groups %}
+        <div class="date-divider">
+            <span>{{ date_group.grouper|date:"M d, Y" }}</span>
         </div>
-    </div>
+        {% for message in date_group.list %}
+        <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}" data-message-id="{{ message.id }}" data-created-at="{{ message.created_at|date:'c' }}" oncontextmenu="showContextMenu(event, {{ message.id }}, {% if message.sender == request.user %}true{% else %}false{% endif %}, '{{ message.created_at|date:'c' }}')">
+            {% if message.sender == request.user %}
+                {% if request.user.profile and request.user.profile.profile_picture %}
+                <img src="{{ request.user.profile.profile_picture.url }}" alt="{{ request.user.username }}" class="message-avatar">
+                {% else %}
+                <div class="message-avatar">{{ request.user.username|first|upper }}</div>
+                {% endif %}
+            {% else %}
+                {% if message.sender.profile and message.sender.profile.profile_picture %}
+                <img src="{{ message.sender.profile.profile_picture.url }}" alt="{{ message.sender.username }}" class="message-avatar">
+                {% else %}
+                <div class="message-avatar">{{ message.sender.username|first|upper }}</div>
+                {% endif %}
+            {% endif %}
+            
+            <div class="message-content">
+                <div class="message-bubble">
+                    <p class="message-text">{{ message.content|linebreaksbr }}</p>
+                </div>
+                <p class="message-time">{{ message.created_at|date:"H:i" }}</p>
+            </div>
+        </div>
+        {% endfor %}
     {% empty %}
-    <div class="empty-state">
-        <i class="fas fa-comment-dots empty-icon"></i>
-        <h3 class="empty-title">{% trans "Start the conversation" %}</h3>
-        <p class="empty-text">{% trans "Send your first message to " %}{% if other_user.is_agent %}{{ other_user.get_full_name|default:other_user.username }} (@{{ other_user.username }}){% else %}{{ other_user.get_full_name|default:other_user.username }}{% endif %}</p>
-    </div>
+        <div class="empty-state">
+            <i class="fas fa-comment-dots empty-icon"></i>
+            <h3 class="empty-title">{% trans "Start the conversation" %}</h3>
+            <p class="empty-text">{% trans "Send your first message to " %}{% if other_user.is_agent %}{{ other_user.get_full_name|default:other_user.username }} (@{{ other_user.username }}){% else %}{{ other_user.get_full_name|default:other_user.username }}{% endif %}</p>
+        </div>
     {% endfor %}
     <div id="messagesEnd"></div>
 </div>
@@ -89,3 +118,9 @@
         </button>
     </form>
 </div>
+
+<script>
+// Set other user avatar info for real-time messages
+window.otherUserAvatar = {% if other_user.profile and other_user.profile.profile_picture %}'{{ other_user.profile.profile_picture.url }}'{% else %}null{% endif %};
+window.otherUserInitial = '{{ other_user.username|first|upper }}';
+</script>

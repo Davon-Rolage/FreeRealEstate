@@ -1,0 +1,5 @@
+/* Favorites Page Styles */
+
+.favorite-card:hover .quick-actions {
+    opacity: 1 !important;
+}

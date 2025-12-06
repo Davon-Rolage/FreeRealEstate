@@ -449,6 +449,32 @@
     cursor: pointer;
 }
 
+/* Property Card Hover Effects */
+.property-card .position-absolute.bottom-0 {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.property-card:hover .position-absolute.bottom-0 {
+    opacity: 1;
+}
+
+.property-card .position-absolute.top-0 {
+    z-index: 10;
+}
+
+.property-card .position-absolute.bottom-0 {
+    z-index: 10;
+}
+
+.property-card {
+    transition: transform 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .listings-header {

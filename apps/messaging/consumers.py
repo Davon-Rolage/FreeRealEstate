@@ -95,6 +95,19 @@ class ChatConsumer(AsyncWebsocketConsumer):
             
             elif message_type == 'mark_read':
                 await self.mark_messages_read()
+            
+            elif message_type == 'message_deleted':
+                message_id = data.get('message_id')
+                if message_id:
+                    # Broadcast deletion to other users in the thread
+                    await self.channel_layer.group_send(
+                        self.room_group_name,
+                        {
+                            'type': 'message_deleted',
+                            'message_id': message_id,
+                            'deleted_by': self.user.id
+                        }
+                    )
                 
         except json.JSONDecodeError:
             pass
@@ -116,6 +129,15 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 'type': 'typing',
                 'username': event['username'],
                 'is_typing': event['is_typing']
+            }))
+    
+    async def message_deleted(self, event):
+        """Send message deletion notification to WebSocket"""
+        # Don't send to the user who deleted the message
+        if event['deleted_by'] != self.user.id:
+            await self.send(text_data=json.dumps({
+                'type': 'message_deleted',
+                'message_id': event['message_id']
             }))
     
     @database_sync_to_async

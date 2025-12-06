@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
-from django.db.models import Q, Count, OuterRef, Subquery, Max
+from django.db.models import Q, Count, OuterRef, Subquery, Max, Case, When, BooleanField
 from django.http import JsonResponse, HttpResponseBadRequest
 from django.views.generic import ListView, DetailView, CreateView
 from django.urls import reverse_lazy
@@ -55,7 +55,14 @@ class InboxView(LoginRequiredMixin, ListView):
             last_message_content=Subquery(last_message_subquery),
             last_message_time=Subquery(last_message_time_subquery),
             last_message_sender=Subquery(last_message_sender_subquery),
-        ).order_by('-updated_at')
+            # Annotate is_pinned based on whether user is sender or recipient
+            is_pinned=Case(
+                When(sender=user, then='is_pinned_by_sender'),
+                When(recipient=user, then='is_pinned_by_recipient'),
+                default=False,
+                output_field=BooleanField()
+            ),
+        ).order_by('-is_pinned', '-updated_at')  # Pinned first, then by date
         
         return queryset
     
@@ -99,7 +106,10 @@ class ThreadView(LoginRequiredMixin, DetailView):
         else:
             context['other_user'] = thread.sender
         
-        context['messages'] = thread.messages.all().order_by('created_at')
+        context['messages'] = [
+            msg for msg in thread.messages.all().order_by('created_at')
+            if msg.is_visible_to(self.request.user)
+        ]
         context['page_title'] = f"Conversation with {context['other_user'].username}"
         
         return context
@@ -132,12 +142,22 @@ class ComposeView(LoginRequiredMixin, CreateView):
             try:
                 recipient = User.objects.get(id=recipient_id, is_active=True)
                 
+                # Check if this is a "Saved Messages" conversation (messaging yourself)
+                is_saved_messages = recipient.id == request.user.id
+                
                 # Check if thread already exists between these users
-                existing_thread = Thread.objects.filter(
-                    Q(sender=request.user, recipient=recipient) |
-                    Q(sender=recipient, recipient=request.user),
-                    is_active=True
-                ).first()
+                if is_saved_messages:
+                    existing_thread = Thread.objects.filter(
+                        sender=request.user,
+                        recipient=request.user,
+                        is_active=True
+                    ).first()
+                else:
+                    existing_thread = Thread.objects.filter(
+                        Q(sender=request.user, recipient=recipient) |
+                        Q(sender=recipient, recipient=request.user),
+                        is_active=True
+                    ).first()
                 
                 if existing_thread:
                     # Thread exists, redirect to inbox with thread selected
@@ -151,9 +171,10 @@ class ComposeView(LoginRequiredMixin, CreateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['page_title'] = 'New Message'
+        # Include current user for "Saved Messages" feature
         context['users'] = User.objects.filter(
             is_active=True
-        ).exclude(id=self.request.user.id).order_by('username')
+        ).order_by('username')
         
         # Pre-fill recipient if provided
         recipient_id = self.request.GET.get('recipient')
@@ -181,12 +202,23 @@ class ComposeView(LoginRequiredMixin, CreateView):
             form.add_error(None, 'Invalid recipient')
             return self.form_invalid(form)
         
+        # Check if this is a "Saved Messages" conversation (messaging yourself)
+        is_saved_messages = recipient.id == self.request.user.id
+        
         # Check if thread already exists between these users
-        existing_thread = Thread.objects.filter(
-            Q(sender=self.request.user, recipient=recipient) |
-            Q(sender=recipient, recipient=self.request.user),
-            is_active=True
-        ).first()
+        if is_saved_messages:
+            # For Saved Messages, look for thread where sender == recipient == current user
+            existing_thread = Thread.objects.filter(
+                sender=self.request.user,
+                recipient=self.request.user,
+                is_active=True
+            ).first()
+        else:
+            existing_thread = Thread.objects.filter(
+                Q(sender=self.request.user, recipient=recipient) |
+                Q(sender=recipient, recipient=self.request.user),
+                is_active=True
+            ).first()
         
         if existing_thread:
             # Thread exists, create message and redirect to inbox with thread selected
@@ -199,6 +231,11 @@ class ComposeView(LoginRequiredMixin, CreateView):
         
         # No existing thread, create new one
         form.instance.recipient = recipient
+        
+        # For Saved Messages, set subject
+        if is_saved_messages:
+            form.instance.subject = 'Saved Messages'
+        
         response = super().form_valid(form)
         
         # Create the initial message
@@ -235,27 +272,30 @@ def send_message(request, thread_id):
     
     return JsonResponse({
         'success': True,
+        'id': message.id,
         'message_id': message.id,
         'content': message.content,
         'created_at': message.created_at.strftime('%H:%M'),
+        'created_at_iso': message.created_at.isoformat(),
         'sender': message.sender.username
     })
 
 
 @login_required
 def search_users(request):
-    """Search for users to start a conversation with"""
+    """Search for users to start a conversation with (including self for Saved Messages)"""
     query = request.GET.get('q', '').strip()
     users = []
     
     if query:
+        # Include current user in search results for "Saved Messages" feature
         users = User.objects.filter(
             Q(username__icontains=query) |
             Q(first_name__icontains=query) |
             Q(last_name__icontains=query) |
             Q(email__icontains=query),
             is_active=True
-        ).select_related('profile').exclude(id=request.user.id).order_by('username')[:10]
+        ).select_related('profile').order_by('username')[:10]
     
     user_data = []
     for user in users:
@@ -266,13 +306,17 @@ def search_users(request):
         except:
             pass
         
+        # Check if this is the current user (for Saved Messages)
+        is_self = user.id == request.user.id
+        
         user_data.append({
             'id': user.id,
             'username': user.username,
-            'full_name': user.get_full_name() or user.username,
+            'full_name': 'Saved Messages' if is_self else (user.get_full_name() or user.username),
             'email': user.email,
             'avatar_url': avatar_url,
-            'is_agent': user.is_agent
+            'is_agent': user.is_agent,
+            'is_self': is_self
         })
     
     return JsonResponse({'users': user_data})
@@ -339,3 +383,64 @@ def mark_thread_read(request, thread_id):
     thread.mark_as_read(request.user)
     
     return JsonResponse({'success': True})
+
+
+@login_required
+@require_POST
+def delete_message(request, message_id):
+    """Delete a message for the current user or both users"""
+    import json
+    from django.utils import timezone
+    from datetime import timedelta
+    
+    message = get_object_or_404(Message, id=message_id)
+    thread = message.thread
+    
+    # Check if user is part of this thread
+    if thread.sender != request.user and thread.recipient != request.user:
+        return HttpResponseBadRequest("You are not authorized to delete this message")
+    
+    # Parse JSON body for delete_for_both option
+    try:
+        data = json.loads(request.body)
+        delete_for_both = data.get('delete_for_both', False)
+    except (json.JSONDecodeError, ValueError):
+        delete_for_both = request.POST.get('delete_for_both', 'false').lower() == 'true'
+    
+    # Only the sender can delete for both
+    is_message_sender = message.sender == request.user
+    if delete_for_both and not is_message_sender:
+        delete_for_both = False
+    
+    # Check 1-day time limit for delete for everyone
+    if delete_for_both:
+        one_day_ago = timezone.now() - timedelta(days=1)
+        if message.created_at < one_day_ago:
+            delete_for_both = False
+    
+    message.delete_for_user(request.user, delete_for_both=delete_for_both)
+    
+    return JsonResponse({
+        'success': True,
+        'message_id': message_id,
+        'deleted_for_both': delete_for_both
+    })
+
+
+@login_required
+@require_POST
+def toggle_pin_thread(request, thread_id):
+    """Toggle pin status for a thread"""
+    thread = get_object_or_404(Thread, id=thread_id, is_active=True)
+    
+    # Check if user is part of this thread
+    if thread.sender != request.user and thread.recipient != request.user:
+        return HttpResponseBadRequest("You are not authorized to pin this thread")
+    
+    is_pinned = thread.toggle_pin(request.user)
+    
+    return JsonResponse({
+        'success': True,
+        'thread_id': thread_id,
+        'is_pinned': is_pinned
+    })

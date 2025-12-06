@@ -5,27 +5,12 @@
 
 {% block title %}{% trans "Properties - Real Estate Platform" %}{% endblock %}
 
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/listings.css' %}">
+{% endblock %}
 
 {% block content %}
-<style>
-.property-card .position-absolute.bottom-0 {
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.property-card:hover .position-absolute.bottom-0 {
-    opacity: 1;
-}
-
-.property-card .position-absolute.top-0 {
-    z-index: 10;
-}
-
-.property-card .position-absolute.bottom-0 {
-    z-index: 10;
-}
-</style>
 
 <!-- Header Section -->
 <section class="bg-primary text-white py-4">

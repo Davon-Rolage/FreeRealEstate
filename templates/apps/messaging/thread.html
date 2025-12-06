@@ -5,281 +5,7 @@
 {% block title %}{{ other_user.get_full_name|default:other_user.username }} - {{ block.super }}{% endblock %}
 
 {% block extra_css %}
-<style>
-/* Telegram-inspired chat styles */
-.chat-container {
-    height: calc(100vh - 120px);
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
-    border-radius: 8px;
-    margin: 20px 0;
-    overflow: hidden;
-}
-
-.chat-header {
-    background: white;
-    padding: 16px 20px;
-    border-bottom: 1px solid #e9ecef;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.chat-user-info {
-    display: flex;
-    align-items: center;
-}
-
-.chat-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    margin-right: 12px;
-    object-fit: cover;
-    background: #dee2e6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: white;
-    font-size: 16px;
-}
-
-.chat-username {
-    font-weight: 600;
-    font-size: 16px;
-    color: #212529;
-    margin: 0;
-}
-
-.chat-status {
-    font-size: 13px;
-    color: #28a745;
-    margin: 0;
-}
-
-.chat-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-    background: #f8f9fa;
-}
-
-.message {
-    display: flex;
-    margin-bottom: 16px;
-    max-width: 70%;
-}
-
-.message.sent {
-    margin-left: auto;
-    flex-direction: row-reverse;
-}
-
-.message-bubble {
-    padding: 10px 14px;
-    border-radius: 18px;
-    position: relative;
-    word-wrap: break-word;
-    word-break: break-word;
-    overflow-wrap: break-word;
-    max-width: 100%;
-}
-
-.message.received .message-bubble {
-    background: white;
-    color: #212529;
-    border: 1px solid #e9ecef;
-}
-
-.message.sent .message-bubble {
-    background: #007bff;
-    color: white;
-}
-
-.message-text {
-    margin: 0;
-    line-height: 1.4;
-    white-space: pre-wrap;
-}
-
-.message-time {
-    font-size: 11px;
-    margin-top: 4px;
-    opacity: 0.7;
-}
-
-.message.received .message-time {
-    color: #6c757d;
-    text-align: left;
-}
-
-.message.sent .message-time {
-    color: rgba(255, 255, 255, 0.8);
-    text-align: right;
-}
-
-.message-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    margin: 0 8px;
-    object-fit: cover;
-    background: #dee2e6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: bold;
-    color: white;
-}
-
-.chat-input-container {
-    background: white;
-    padding: 16px 20px;
-    border-top: 1px solid #e9ecef;
-}
-
-.chat-input-form {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.chat-input {
-    flex: 1;
-    min-height: 44px;
-    max-height: 120px;
-    resize: none;
-    border: 1px solid #e9ecef;
-    border-radius: 22px;
-    padding: 10px 16px;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.chat-input:focus {
-    outline: none;
-    border-color: #007bff;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-}
-
-.send-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: #007bff;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.send-btn:hover {
-    background: #0056b3;
-}
-
-.send-btn:disabled {
-    background: #6c757d;
-    cursor: not-allowed;
-}
-
-.message-attachment {
-    margin-top: 8px;
-    padding: 8px 12px;
-    background: rgba(0, 0, 0, 0.05);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.date-divider {
-    text-align: center;
-    margin: 20px 0;
-    position: relative;
-}
-
-.date-divider span {
-    background: #f8f9fa;
-    padding: 0 16px;
-    color: #6c757d;
-    font-size: 12px;
-    font-weight: 500;
-    position: relative;
-    z-index: 1;
-}
-
-.date-divider::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: #e9ecef;
-    z-index: 0;
-}
-
-.typing-indicator-container {
-    height: 30px;
-    padding: 0 20px;
-    background: #f8f9fa;
-}
-
-.typing-indicator {
-    display: none;
-    color: #6c757d;
-    font-size: 13px;
-    font-style: italic;
-    line-height: 30px;
-}
-
-.loading-spinner {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border: 2px solid #f3f3f3;
-    border-top: 2px solid #007bff;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-left: 8px;
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-@media (max-width: 768px) {
-    .chat-container {
-        height: calc(100vh - 80px);
-        margin: 0;
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-    }
-    
-    .message {
-        max-width: 85%;
-    }
-    
-    .chat-header {
-        padding: 12px 16px;
-    }
-    
-    .chat-messages {
-        padding: 16px;
-    }
-    
-    .chat-input-container {
-        padding: 12px 16px;
-    }
-}
-</style>
+<link rel="stylesheet" href="{% static 'css/pages/messaging.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -348,8 +74,16 @@
                     {% endif %}
                     
                     {% for message in date_group.list %}
-                    <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}" data-message-id="{{ message.id }}">
-                        {% if message.sender != request.user %}
+                    <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}" data-message-id="{{ message.id }}" data-created-at="{{ message.created_at|date:'c' }}">
+                        {% if message.sender == request.user %}
+                            {% if request.user.profile and request.user.profile.profile_picture %}
+                            <img src="{{ request.user.profile.profile_picture.url }}" alt="{{ request.user.username }}" class="message-avatar">
+                            {% else %}
+                            <div class="message-avatar">
+                                {{ request.user.username|first|upper }}
+                            </div>
+                            {% endif %}
+                        {% else %}
                             {% if message.sender.profile.profile_picture %}
                             <img src="{{ message.sender.profile.profile_picture.url }}" alt="{{ message.sender.username }}" class="message-avatar">
                             {% else %}
@@ -421,6 +155,48 @@
         </div>
     </div>
 </div>
+
+<!-- Context Menu -->
+<div class="context-menu" id="contextMenu">
+    <div class="context-menu-item danger" onclick="showDeleteModal()">
+        <i class="bi bi-trash"></i>
+        <span>{% trans "Delete message" %}</span>
+    </div>
+</div>
+
+<!-- Delete Message Modal -->
+<div class="modal fade" id="deleteMessageModal" tabindex="-1" aria-labelledby="deleteMessageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteMessageModalLabel">{% trans "Delete Message" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "Are you sure you want to delete this message?" %}</p>
+                <div id="deleteForBothOption" style="display: none;">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="deleteForBoth">
+                        <label class="form-check-label" for="deleteForBoth">
+                            {% trans "Delete for everyone" %}
+                        </label>
+                    </div>
+                    <small class="text-muted">{% trans "If unchecked, the message will only be deleted for you." %}</small>
+                </div>
+                <div id="deleteForMeOnly" style="display: none;">
+                    <small class="text-muted">{% trans "This message will only be deleted for you." %}</small>
+                </div>
+                <div id="deleteForBothExpired" style="display: none;">
+                    <small class="text-warning"><i class="bi bi-clock"></i> {% trans "You can only delete messages for everyone within 24 hours of sending." %}</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDeleteMessage()">{% trans "Delete" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
@@ -433,6 +209,13 @@ const sendBtn = document.getElementById('sendBtn');
 const chatMessages = document.getElementById('chatMessages');
 let chatSocket = null;
 let typingTimeout = null;
+
+// Current user avatar info
+const currentUserAvatar = {% if request.user.profile and request.user.profile.profile_picture %}'{{ request.user.profile.profile_picture.url }}'{% else %}null{% endif %};
+const currentUserInitial = '{{ request.user.username|first|upper }}';
+// Other user avatar info
+const otherUserAvatar = {% if other_user.profile and other_user.profile.profile_picture %}'{{ other_user.profile.profile_picture.url }}'{% else %}null{% endif %};
+const otherUserInitial = '{{ other_user.username|first|upper }}';
 
 // WebSocket connection
 function connectWebSocket() {
@@ -471,6 +254,14 @@ function connectWebSocket() {
             }
         } else if (data.type === 'typing') {
             showTypingIndicator(data.username, data.is_typing);
+        } else if (data.type === 'message_deleted') {
+            // Remove message from DOM when deleted by other user
+            const messageEl = document.querySelector(`.message[data-message-id="${data.message_id}"]`);
+            if (messageEl) {
+                messageEl.remove();
+                // Remove orphaned date dividers
+                removeOrphanedDateDividers();
+            }
         }
     };
     
@@ -616,11 +407,74 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+// Check if we need to add a date divider
+function shouldAddDateDivider(messageDate) {
+    const messages = chatMessages.querySelectorAll('.message');
+    if (messages.length === 0) return true;
+    
+    // Get the last message's date
+    const lastMessage = messages[messages.length - 1];
+    const lastDateAttr = lastMessage.dataset.createdAt;
+    if (!lastDateAttr) return true;
+    
+    const lastDate = new Date(lastDateAttr);
+    const newDate = new Date(messageDate);
+    
+    // Compare dates (ignoring time)
+    return lastDate.toDateString() !== newDate.toDateString();
+}
+
+// Format date for divider
+function formatDateForDivider(dateStr) {
+    const date = new Date(dateStr);
+    const options = { month: 'short', day: 'numeric', year: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
+}
+
 // Add message to chat
 function addMessageToChat(messageData, isSent) {
+    const messageCreatedAt = messageData.created_at_iso || messageData.created_at_full || new Date().toISOString();
+    
+    // Check if we need to add a date divider
+    if (shouldAddDateDivider(messageCreatedAt)) {
+        const dateDivider = document.createElement('div');
+        dateDivider.className = 'date-divider';
+        dateDivider.innerHTML = `<span>${formatDateForDivider(messageCreatedAt)}</span>`;
+        chatMessages.appendChild(dateDivider);
+    }
+    
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
-    messageDiv.dataset.messageId = messageData.message_id;
+    messageDiv.dataset.messageId = messageData.id || messageData.message_id;
+    messageDiv.dataset.createdAt = messageCreatedAt;
+    
+    // Create avatar element
+    let avatarEl;
+    if (isSent) {
+        if (currentUserAvatar) {
+            avatarEl = document.createElement('img');
+            avatarEl.src = currentUserAvatar;
+            avatarEl.alt = currentUserInitial;
+            avatarEl.className = 'message-avatar';
+        } else {
+            avatarEl = document.createElement('div');
+            avatarEl.className = 'message-avatar';
+            avatarEl.textContent = currentUserInitial;
+        }
+    } else {
+        if (otherUserAvatar) {
+            avatarEl = document.createElement('img');
+            avatarEl.src = otherUserAvatar;
+            avatarEl.alt = otherUserInitial;
+            avatarEl.className = 'message-avatar';
+        } else {
+            avatarEl = document.createElement('div');
+            avatarEl.className = 'message-avatar';
+            avatarEl.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';
+            avatarEl.textContent = otherUserInitial;
+        }
+    }
+    messageDiv.appendChild(avatarEl);
     
     // Create elements safely to prevent XSS
     const bubble = document.createElement('div');
@@ -648,6 +502,34 @@ function addMessageToChat(messageData, isSent) {
 // Scroll to bottom
 function scrollToBottom() {
     chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Remove orphaned date dividers (dividers with no messages after them)
+function removeOrphanedDateDividers() {
+    const children = Array.from(chatMessages.children);
+    
+    for (let i = 0; i < children.length; i++) {
+        const child = children[i];
+        if (child.classList.contains('date-divider')) {
+            // Check if there are any messages after this divider before the next divider
+            let hasMessages = false;
+            for (let j = i + 1; j < children.length; j++) {
+                const nextChild = children[j];
+                if (nextChild.classList.contains('date-divider')) {
+                    break; // Found next divider, stop checking
+                }
+                if (nextChild.classList.contains('message')) {
+                    hasMessages = true;
+                    break;
+                }
+            }
+            
+            // If no messages found after this divider, remove it
+            if (!hasMessages) {
+                child.remove();
+            }
+        }
+    }
 }
 
 // Delete thread
@@ -711,6 +593,164 @@ document.addEventListener('DOMContentLoaded', function() {
 function toggleChatList() {
     // This would toggle a mobile sidebar in a full implementation
     window.history.back();
+}
+
+// Context Menu functionality
+const contextMenu = document.getElementById('contextMenu');
+const deleteMessageModal = new bootstrap.Modal(document.getElementById('deleteMessageModal'));
+let selectedMessageId = null;
+let selectedMessageIsSent = false;
+let selectedMessageCreatedAt = null;
+
+// Check if message is within 1 day for "delete for everyone"
+function canDeleteForEveryone(createdAt) {
+    if (!createdAt) return false;
+    const messageDate = new Date(createdAt);
+    const now = new Date();
+    const oneDayMs = 24 * 60 * 60 * 1000;
+    return (now - messageDate) < oneDayMs;
+}
+
+// Right-click handler for messages
+document.addEventListener('contextmenu', function(e) {
+    const messageEl = e.target.closest('.message');
+    if (messageEl) {
+        e.preventDefault();
+        
+        selectedMessageId = messageEl.dataset.messageId;
+        selectedMessageIsSent = messageEl.classList.contains('sent');
+        selectedMessageCreatedAt = messageEl.dataset.createdAt || null;
+        
+        // Get position near the message bubble
+        let posX = e.clientX;
+        let posY = e.clientY;
+        
+        const bubble = messageEl.querySelector('.message-bubble');
+        if (bubble) {
+            const bubbleRect = bubble.getBoundingClientRect();
+            // Position to the left of sent messages, right of received messages
+            if (selectedMessageIsSent) {
+                posX = bubbleRect.left - 10;
+            } else {
+                posX = bubbleRect.right + 10;
+            }
+            posY = bubbleRect.top + (bubbleRect.height / 2);
+        }
+        
+        // Position context menu
+        contextMenu.style.left = posX + 'px';
+        contextMenu.style.top = posY + 'px';
+        contextMenu.classList.add('show');
+        
+        // Adjust position if menu goes off screen
+        setTimeout(() => {
+            const menuRect = contextMenu.getBoundingClientRect();
+            if (menuRect.right > window.innerWidth) {
+                contextMenu.style.left = (posX - menuRect.width) + 'px';
+            }
+            if (menuRect.left < 0) {
+                contextMenu.style.left = '10px';
+            }
+            if (menuRect.bottom > window.innerHeight) {
+                contextMenu.style.top = (posY - menuRect.height) + 'px';
+            }
+            if (menuRect.top < 0) {
+                contextMenu.style.top = '10px';
+            }
+        }, 0);
+    }
+});
+
+// Hide context menu on click elsewhere
+document.addEventListener('click', function(e) {
+    if (!contextMenu.contains(e.target)) {
+        contextMenu.classList.remove('show');
+    }
+});
+
+// Hide context menu on scroll
+chatMessages.addEventListener('scroll', function() {
+    contextMenu.classList.remove('show');
+});
+
+// Show delete modal
+function showDeleteModal() {
+    contextMenu.classList.remove('show');
+    
+    // Show appropriate option based on whether user sent the message and time limit
+    const deleteForBothOption = document.getElementById('deleteForBothOption');
+    const deleteForMeOnly = document.getElementById('deleteForMeOnly');
+    const deleteForBothCheckbox = document.getElementById('deleteForBoth');
+    const expiredNotice = document.getElementById('deleteForBothExpired');
+    
+    const withinTimeLimit = canDeleteForEveryone(selectedMessageCreatedAt);
+    
+    if (selectedMessageIsSent && withinTimeLimit) {
+        deleteForBothOption.style.display = 'block';
+        deleteForMeOnly.style.display = 'none';
+        if (expiredNotice) expiredNotice.style.display = 'none';
+        deleteForBothCheckbox.checked = false;
+    } else if (selectedMessageIsSent && !withinTimeLimit) {
+        deleteForBothOption.style.display = 'none';
+        deleteForMeOnly.style.display = 'block';
+        if (expiredNotice) expiredNotice.style.display = 'block';
+    } else {
+        deleteForBothOption.style.display = 'none';
+        deleteForMeOnly.style.display = 'block';
+        if (expiredNotice) expiredNotice.style.display = 'none';
+    }
+    
+    deleteMessageModal.show();
+}
+
+// Confirm and delete message
+function confirmDeleteMessage() {
+    if (!selectedMessageId) return;
+    
+    const deleteForBothCheckbox = document.getElementById('deleteForBoth');
+    const withinTimeLimit = canDeleteForEveryone(selectedMessageCreatedAt);
+    const deleteForBoth = selectedMessageIsSent && withinTimeLimit && deleteForBothCheckbox && deleteForBothCheckbox.checked;
+    
+    fetch(`/messages/delete-message/${selectedMessageId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            delete_for_both: deleteForBoth
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Remove message from DOM
+            const messageEl = document.querySelector(`.message[data-message-id="${selectedMessageId}"]`);
+            if (messageEl) {
+                messageEl.remove();
+            }
+            
+            // Remove orphaned date dividers
+            removeOrphanedDateDividers();
+            
+            // If deleted for both, broadcast via WebSocket
+            if (data.deleted_for_both && chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+                chatSocket.send(JSON.stringify({
+                    'type': 'message_deleted',
+                    'message_id': selectedMessageId
+                }));
+            }
+            
+            deleteMessageModal.hide();
+            selectedMessageId = null;
+        } else {
+            alert('{% trans "Error deleting message" %}');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('{% trans "Error deleting message" %}');
+    });
 }
 </script>
 {% endblock %}

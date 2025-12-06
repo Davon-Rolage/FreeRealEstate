@@ -5,7 +5,10 @@
 
 {% block title %}My Favorites - Real Estate Platform{% endblock %}
 
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/favorites.css' %}">
+{% endblock %}
 
 {% block content %}
 <!-- Header Section -->
@@ -261,12 +264,6 @@
                                     </button>
                                 </div>
                             </div>
-                            
-                            <style>
-                                .favorite-card:hover .quick-actions {
-                                    opacity: 1 !important;
-                                }
-                            </style>
                             
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-start mb-2">

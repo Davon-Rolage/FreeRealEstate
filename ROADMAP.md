@@ -3,8 +3,6 @@
 ## Future Plans & Ideas
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
-- [ ] Upon hovering on the navbar's profile dropdown menu, it blends in with the background, just don't change the language's text color
-- [ ] Add option to delete messages or conversations (one way or both)
 - [ ] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
 - [ ] Finish internationalization, including fixing Chinese
 - [ ] Embed Redis for caching and Celery for background tasks
@@ -13,6 +11,9 @@
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
 - [ ] On the profile page, add more notifications options
+- [x] Upon hovering on a language in the navbar's profile dropdown menu, it blends in with the background, just don't change the language's text color
+- [x] Add option to delete messages or conversations (one way or both). Right click on the message and select delete. When deleting a message, show a confirmation modal with an option to delete it for both users or just for me
+- [x] Pin conversation to top of the list
 - [x] On navbar, when I select a language, on hover it blends in with bg
 - [x] On the agents list page, on the bottom, there's a not working button "Become an Agent"
 - [x] Add {% trans ' ' %} tag to "/mo" for property rental price

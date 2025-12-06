@@ -12,7 +12,9 @@ urlpatterns = [
     # Actions
     path('send/<int:thread_id>/', views.send_message, name='send_message'),
     path('delete/<int:thread_id>/', views.delete_thread, name='delete_thread'),
+    path('delete-message/<int:message_id>/', views.delete_message, name='delete_message'),
     path('mark-read/<int:thread_id>/', views.mark_thread_read, name='mark_read'),
+    path('toggle-pin/<int:thread_id>/', views.toggle_pin_thread, name='toggle_pin'),
     
     # Search and utilities
     path('search-users/', views.search_users, name='search_users'),

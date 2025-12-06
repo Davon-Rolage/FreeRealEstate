@@ -1,0 +1,82 @@
+/* Profile Page Styles */
+
+.avatar-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+
+.avatar-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #dee2e6;
+}
+
+.avatar-placeholder {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #dee2e6;
+}
+
+.avatar-placeholder i {
+    font-size: 4rem;
+    color: white;
+}
+
+.avatar-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #0d6efd;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid white;
+    transition: background-color 0.2s;
+}
+
+.avatar-overlay:hover {
+    background: #0b5ed7;
+}
+
+.avatar-overlay i {
+    color: white;
+    font-size: 1rem;
+}
+
+.avatar-remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #dc3545;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid white;
+    transition: background-color 0.2s;
+}
+
+.avatar-remove:hover {
+    background: #bb2d3b;
+}
+
+.avatar-remove i {
+    color: white;
+    font-size: 0.8rem;
+}
