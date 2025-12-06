@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-05 23:03+0700\n"
+"POT-Creation-Date: 2025-12-06 20:10+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,42 +16,42 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: .\apps\accounts\admin.py:55
+#: .\apps\accounts\admin.py:48
 msgid "Personal info"
 msgstr "Личная информация"
 
-#: .\apps\accounts\admin.py:56
+#: .\apps\accounts\admin.py:49
 msgid "Permissions"
 msgstr "Разрешения"
 
-#: .\apps\accounts\admin.py:59
+#: .\apps\accounts\admin.py:52
 msgid "Important dates"
 msgstr "Важные даты"
 
-#: .\apps\accounts\forms.py:10 .\templates\apps\accounts\password_reset.html:23
-#: .\templates\apps\accounts\profile.html:204
-#: .\templates\apps\accounts\profile.html:286
+#: .\apps\accounts\forms.py:10
+#: .\templates\apps\accounts\password_reset.html:23
+#: .\templates\apps\accounts\profile.html:132
+#: .\templates\apps\accounts\profile.html:214
 #: .\templates\apps\accounts\register.html:114
 msgid "Email Address"
 msgstr "Адрес электронной почты"
 
-#: .\apps\accounts\forms.py:18 .\templates\apps\accounts\profile.html:194
-#: .\templates\apps\accounts\profile.html:276
+#: .\apps\accounts\forms.py:18 .\templates\apps\accounts\profile.html:122
+#: .\templates\apps\accounts\profile.html:204
 #: .\templates\apps\accounts\register.html:64
 msgid "First Name"
 msgstr "Имя"
 
-#: .\apps\accounts\forms.py:26 .\templates\apps\accounts\profile.html:198
-#: .\templates\apps\accounts\profile.html:280
+#: .\apps\accounts\forms.py:26 .\templates\apps\accounts\profile.html:126
+#: .\templates\apps\accounts\profile.html:208
 #: .\templates\apps\accounts\register.html:76
 msgid "Last Name"
 msgstr "Фамилия"
 
-#: .\apps\accounts\forms.py:34 .\templates\apps\accounts\profile.html:210
-#: .\templates\apps\accounts\profile.html:292
+#: .\apps\accounts\forms.py:34 .\templates\apps\accounts\profile.html:138
+#: .\templates\apps\accounts\profile.html:220
 msgid "Phone Number"
 msgstr "Номер телефона"
 
@@ -72,98 +72,95 @@ msgstr "Подтвердите пароль"
 msgid "A user with this email already exists."
 msgstr "Пользователь с таким email уже существует."
 
-#: .\apps\accounts\models.py:7
+#: .\apps\accounts\models.py:8
 msgid "email address"
 msgstr "адрес электронной почты"
 
-#: .\apps\accounts\models.py:19
+#: .\apps\accounts\models.py:20
 #: .\templates\apps\messaging\partials\thread_content_old.html:358
-#: .\templates\apps\messaging\thread.html:323
+#: .\templates\apps\messaging\thread.html:49
 msgid "User"
 msgstr "Пользователь"
 
-#: .\apps\accounts\models.py:20
+#: .\apps\accounts\models.py:21
 msgid "Users"
 msgstr "Пользователи"
 
-#: .\apps\accounts\models.py:40
+#: .\apps\accounts\models.py:41
 msgid "Required for agents"
 msgstr "Необходимо для агентов"
 
-#: .\apps\accounts\models.py:44
+#: .\apps\accounts\models.py:45
 msgid "Optional for agents"
 msgstr "Необязательно для агентов"
 
-#: .\apps\accounts\models.py:46
+#: .\apps\accounts\models.py:47
 msgid "Years of professional experience"
 msgstr "Профессиональный опыт"
 
-#: .\apps\accounts\models.py:48
+#: .\apps\accounts\models.py:49
 msgid "Comma-separated specialties"
 msgstr "Comma-separated specialties"
 
-#: .\apps\accounts\models.py:50
+#: .\apps\accounts\models.py:51
 msgid "Comma-separated languages"
 msgstr "Языки через запятую"
 
-#: .\apps\accounts\models.py:52
+#: .\apps\accounts\models.py:53
 msgid "List of service areas/regions"
 msgstr "Список обслуживаемых районов/регионов"
 
-#: .\apps\accounts\models.py:55
-msgid "Commission rate percentage"
+#: .\apps\accounts\models.py:57
+msgid "Commission rate percentage (0-100)"
 msgstr "Процент комиссии"
 
-#: .\apps\accounts\models.py:59
+#: .\apps\accounts\models.py:61
 msgid "Whether this agent is verified"
 msgstr "Проверен ли этот агент"
 
-#: .\apps\accounts\models.py:61
+#: .\apps\accounts\models.py:63
 msgid "Uploaded verification documents"
 msgstr "Документы для верификации загружены"
 
-#: .\apps\accounts\models.py:64
+#: .\apps\accounts\models.py:66
 msgid "Average rating from reviews"
 msgstr "Средний рейтинг отзывов"
 
-#: .\apps\accounts\models.py:66
+#: .\apps\accounts\models.py:68
 msgid "Total number of sales completed"
 msgstr "Общее количество завершенных продаж"
 
-#: .\apps\accounts\models.py:70
+#: .\apps\accounts\models.py:72
 msgid "Preferred interface language"
 msgstr "Предпочтительный язык интерфейса"
 
-#: .\apps\accounts\models.py:72
+#: .\apps\accounts\models.py:74
 msgid "Receive email notifications"
 msgstr "Получать email-уведомления"
 
-#: .\apps\accounts\models.py:74
+#: .\apps\accounts\models.py:76
 msgid "Receive push notifications"
 msgstr "Получать push-уведомления"
 
-#: .\apps\accounts\models.py:76
+#: .\apps\accounts\models.py:78
+msgid "Show popup notifications for new messages"
+msgstr "Приостановить все уведомления и сообщения"
+
+#: .\apps\accounts\models.py:80
 msgid "Saved property searches"
 msgstr "Сохранённые истории поиска объектов"
 
-#: .\apps\accounts\models.py:83 .\templates\includes\navbar.html:105
+#: .\apps\accounts\models.py:87 .\templates\includes\navbar.html:105
 msgid "Profile"
 msgstr "Профиль"
 
-#: .\apps\accounts\models.py:84
+#: .\apps\accounts\models.py:88
 msgid "Profiles"
 msgstr "Профили"
 
-#: .\apps\accounts\models.py:131
-msgid "User Profile (Legacy)"
-msgstr "Профиль пользователя (устар.)"
-
-#: .\apps\accounts\models.py:132
-msgid "User Profiles (Legacy)"
-msgstr "Профили пользователей (устар.)"
-
-#: .\apps\agents\models.py:21 .\templates\apps\accounts\profile.html:248
-#: .\templates\apps\accounts\profile.html:330
+#: .\apps\agents\models.py:21 .\templates\apps\accounts\profile.html:176
+#: .\templates\apps\accounts\profile.html:258
+#: .\templates\apps\agents\create.html:42
 msgid "Agency"
 msgstr "Агентство"
 
@@ -193,10 +190,10 @@ msgstr "Добро пожаловать в административную па
 
 #: .\apps\core\models.py:14 .\apps\listings\forms.py:82
 #: .\templates\apps\listings\compare.html:86
-#: .\templates\apps\listings\create.html:262
-#: .\templates\apps\listings\create.html:598
-#: .\templates\apps\listings\index.html:69
-#: .\templates\apps\listings\list.html:73
+#: .\templates\apps\listings\create.html:66
+#: .\templates\apps\listings\create.html:402
+#: .\templates\apps\listings\index.html:37
+#: .\templates\apps\listings\list.html:58
 #: .\templates\apps\search\search.html:178
 msgid "Property Type"
 msgstr "Тип недвижимости"
@@ -207,7 +204,7 @@ msgstr "Типы недвижимости"
 
 #: .\apps\core\models.py:26 .\apps\listings\forms.py:83
 #: .\templates\apps\listings\compare.html:173
-#: .\templates\apps\listings\create.html:271
+#: .\templates\apps\listings\create.html:75
 #: .\templates\apps\search\search.html:73
 msgid "Availability"
 msgstr "Доступность"
@@ -220,24 +217,24 @@ msgstr "Доступности"
 msgid "Listing"
 msgstr "Объявление"
 
-#: .\apps\core\models.py:70 .\templates\apps\accounts\profile.html:145
+#: .\apps\core\models.py:70 .\templates\apps\accounts\profile.html:73
 #: .\templates\apps\agents\list.html:195
 msgid "Listings"
 msgstr "Объявления"
 
-#: .\apps\core\models.py:124
+#: .\apps\core\models.py:134
 msgid "Image"
 msgstr "Изображение"
 
-#: .\apps\core\models.py:125
+#: .\apps\core\models.py:135
 msgid "Images"
 msgstr "Изображения"
 
-#: .\apps\core\models.py:139
+#: .\apps\core\models.py:149
 msgid "Property Feature"
 msgstr "Особенность объекта"
 
-#: .\apps\core\models.py:140
+#: .\apps\core\models.py:150
 msgid "Property Features"
 msgstr "Особенности объекта"
 
@@ -282,18 +279,18 @@ msgstr "Введите почтовый индекс"
 msgid "Enter country"
 msgstr "Введите страну"
 
-#: .\apps\listings\forms.py:79 .\templates\apps\listings\create.html:250
-#: .\templates\apps\listings\create.html:597
+#: .\apps\listings\forms.py:79 .\templates\apps\listings\create.html:54
+#: .\templates\apps\listings\create.html:401
 msgid "Property Title"
 msgstr "Название объекта"
 
-#: .\apps\listings\forms.py:80 .\templates\apps\listings\create.html:256
+#: .\apps\listings\forms.py:80 .\templates\apps\listings\create.html:60
 msgid "URL Slug"
 msgstr "URL Slug"
 
 #: .\apps\listings\forms.py:81 .\templates\apps\listings\compare.html:187
-#: .\templates\apps\listings\create.html:280
-#: .\templates\apps\listings\detail.html:259
+#: .\templates\apps\listings\create.html:84
+#: .\templates\apps\listings\detail.html:171
 msgid "Description"
 msgstr "Описание"
 
@@ -306,66 +303,66 @@ msgid "Monthly Rent (฿)"
 msgstr "Месячная аренда (฿)"
 
 #: .\apps\listings\forms.py:86 .\templates\apps\listings\compare.html:117
-#: .\templates\apps\listings\create.html:310
-#: .\templates\apps\listings\detail.html:279
-#: .\templates\apps\listings\list.html:504
+#: .\templates\apps\listings\create.html:114
+#: .\templates\apps\listings\detail.html:191
+#: .\templates\apps\listings\list.html:489
 #: .\templates\apps\search\search.html:138
 msgid "Bedrooms"
 msgstr "Спальни"
 
 #: .\apps\listings\forms.py:87 .\templates\apps\listings\compare.html:131
-#: .\templates\apps\listings\create.html:314
-#: .\templates\apps\listings\detail.html:287
-#: .\templates\apps\listings\list.html:505
+#: .\templates\apps\listings\create.html:118
+#: .\templates\apps\listings\detail.html:199
+#: .\templates\apps\listings\list.html:490
 #: .\templates\apps\search\search.html:149
 msgid "Bathrooms"
 msgstr "Ванные"
 
-#: .\apps\listings\forms.py:88 .\templates\apps\listings\create.html:318
+#: .\apps\listings\forms.py:88 .\templates\apps\listings\create.html:122
 msgid "Square Meters"
 msgstr "Квадратные метры"
 
 #: .\apps\listings\forms.py:89 .\templates\apps\listings\compare.html:145
-#: .\templates\apps\listings\create.html:322
+#: .\templates\apps\listings\create.html:126
 #: .\templates\apps\search\search.html:167
 msgid "Year Built"
 msgstr "Год постройки"
 
-#: .\apps\listings\forms.py:90 .\templates\apps\listings\create.html:326
-#: .\templates\apps\listings\detail.html:336
+#: .\apps\listings\forms.py:90 .\templates\apps\listings\create.html:130
+#: .\templates\apps\listings\detail.html:248
 msgid "Parking Spaces"
 msgstr "Парковочные места"
 
-#: .\apps\listings\forms.py:91 .\templates\apps\listings\create.html:335
-#: .\templates\apps\listings\detail.html:345
+#: .\apps\listings\forms.py:91 .\templates\apps\listings\create.html:139
+#: .\templates\apps\listings\detail.html:257
 #: .\templates\apps\search\search.html:213
 #: .\templates\apps\search\search.html:560
 msgid "Furnished"
 msgstr "С мебелью"
 
-#: .\apps\listings\forms.py:92 .\templates\apps\listings\create.html:343
-#: .\templates\apps\listings\detail.html:354
-#: .\templates\apps\listings\index.html:191
-#: .\templates\apps\listings\list.html:228
+#: .\apps\listings\forms.py:92 .\templates\apps\listings\create.html:147
+#: .\templates\apps\listings\detail.html:266
+#: .\templates\apps\listings\index.html:159
+#: .\templates\apps\listings\list.html:213
 #: .\templates\apps\listings\my_listings.html:89
 #: .\templates\apps\search\search.html:220
 #: .\templates\apps\search\search.html:563
 msgid "Pet Friendly"
 msgstr "Можно с животными"
 
-#: .\apps\listings\forms.py:93 .\templates\apps\listings\create.html:351
+#: .\apps\listings\forms.py:93 .\templates\apps\listings\create.html:155
 msgid "Featured Listing"
 msgstr "Рекомендуемое объявление"
 
-#: .\apps\listings\forms.py:94 .\templates\apps\listings\create.html:359
+#: .\apps\listings\forms.py:94 .\templates\apps\listings\create.html:163
 msgid "Show on website"
 msgstr "Показывать на сайте"
 
-#: .\apps\listings\forms.py:95 .\templates\apps\listings\create.html:374
+#: .\apps\listings\forms.py:95 .\templates\apps\listings\create.html:178
 msgid "Street Address"
 msgstr "Адрес улицы"
 
-#: .\apps\listings\forms.py:96 .\templates\apps\listings\create.html:379
+#: .\apps\listings\forms.py:96 .\templates\apps\listings\create.html:183
 msgid "City"
 msgstr "Город"
 
@@ -373,19 +370,19 @@ msgstr "Город"
 msgid "State/Province"
 msgstr "Область/Регион"
 
-#: .\apps\listings\forms.py:98 .\templates\apps\listings\create.html:387
+#: .\apps\listings\forms.py:98 .\templates\apps\listings\create.html:191
 msgid "Postal Code"
 msgstr "Почтовый индекс"
 
-#: .\apps\listings\forms.py:99 .\templates\apps\listings\create.html:391
+#: .\apps\listings\forms.py:99 .\templates\apps\listings\create.html:195
 msgid "Country"
 msgstr "Страна"
 
-#: .\apps\listings\forms.py:110 .\templates\apps\listings\create.html:297
+#: .\apps\listings\forms.py:110 .\templates\apps\listings\create.html:101
 msgid "Leave blank if for rent only"
 msgstr "Оставьте пустым, если только для аренды"
 
-#: .\apps\listings\forms.py:111 .\templates\apps\listings\create.html:306
+#: .\apps\listings\forms.py:111 .\templates\apps\listings\create.html:110
 msgid "Monthly rent, leave blank if for sale only"
 msgstr "Месячная аренда, оставьте пустым, если только для продажи"
 
@@ -393,11 +390,11 @@ msgstr "Месячная аренда, оставьте пустым, если �
 msgid "Year the property was built"
 msgstr "Год постройки объекта"
 
-#: .\apps\listings\forms.py:113 .\templates\apps\listings\create.html:361
+#: .\apps\listings\forms.py:113 .\templates\apps\listings\create.html:165
 msgid "Visible to others on the website"
 msgstr "Видно другим на сайте"
 
-#: .\apps\listings\forms.py:114 .\templates\apps\listings\create.html:259
+#: .\apps\listings\forms.py:114 .\templates\apps\listings\create.html:63
 msgid ""
 "URL-friendly version. Will be auto-generated from title if left blank. "
 "Unique suffix will be added if needed."
@@ -434,6 +431,7 @@ msgid "Email Notification"
 msgstr "Email-уведомление"
 
 #: .\apps\notifications\models.py:51
+#: .\templates\apps\accounts\profile.html:314
 msgid "Email Notifications"
 msgstr "Email-уведомления"
 
@@ -462,13 +460,15 @@ msgstr "История поиска"
 msgid "Search Histories"
 msgstr "Истории поиска"
 
-#: .\templates\apps\accounts\dashboard.html:6
+#: .\templates\apps\accounts\dashboard.html:6 .\templates\errors\403.html:16
 #: .\templates\includes\navbar.html:106
 msgid "Dashboard"
 msgstr "Панель управления"
 
 #: .\templates\apps\accounts\dashboard.html:6
 #: .\templates\apps\agents\list.html:6 .\templates\apps\search\search.html:6
+#: .\templates\errors\403.html:4 .\templates\errors\404.html:4
+#: .\templates\errors\500.html:4
 msgid "Real Estate Platform"
 msgstr "Платформа недвижимости"
 
@@ -495,7 +495,7 @@ msgid "Total Listings"
 msgstr "Всего объявлений"
 
 #: .\templates\apps\accounts\dashboard.html:63
-#: .\templates\apps\accounts\profile.html:157
+#: .\templates\apps\accounts\profile.html:85
 msgid "Total Views"
 msgstr "Всего просмотров"
 
@@ -529,8 +529,9 @@ msgid "Add New"
 msgstr "Добавить новое"
 
 #: .\templates\apps\accounts\dashboard.html:140
-#: .\templates\apps\listings\list.html:501
+#: .\templates\apps\listings\list.html:486
 #: .\templates\apps\search\search.html:722
+#: .\templates\reviews\delete_property_review.html:49
 msgid "Property"
 msgstr "Недвижимость"
 
@@ -541,8 +542,8 @@ msgstr "Тип"
 
 #: .\templates\apps\accounts\dashboard.html:142
 #: .\templates\apps\listings\compare.html:66
-#: .\templates\apps\listings\create.html:606
-#: .\templates\apps\listings\list.html:502
+#: .\templates\apps\listings\create.html:410
+#: .\templates\apps\listings\list.html:487
 #: .\templates\apps\search\search.html:725
 msgid "Price"
 msgstr "Цена"
@@ -557,11 +558,35 @@ msgstr "Просмотры"
 
 #: .\templates\apps\accounts\dashboard.html:145
 #: .\templates\apps\listings\compare.html:244
-#: .\templates\apps\listings\detail.html:453
-#: .\templates\apps\listings\list.html:507
+#: .\templates\apps\listings\detail.html:365
+#: .\templates\apps\listings\list.html:492
 #: .\templates\apps\search\search.html:729
 msgid "Actions"
 msgstr "Действия"
+
+#: .\templates\apps\accounts\dashboard.html:171
+#: .\templates\apps\agents\detail.html:255
+#: .\templates\apps\favorites\list.html:135
+#: .\templates\apps\favorites\list.html:178
+#: .\templates\apps\favorites\list.html:183
+#: .\templates\apps\favorites\list.html:283
+#: .\templates\apps\favorites\list.html:362
+#: .\templates\apps\listings\compare.html:74
+#: .\templates\apps\listings\detail.html:148
+#: .\templates\apps\listings\detail.html:153
+#: .\templates\apps\listings\index.html:152
+#: .\templates\apps\listings\list.html:205
+#: .\templates\apps\listings\list.html:347
+#: .\templates\apps\listings\list.html:462
+#: .\templates\apps\listings\list.html:543
+#: .\templates\apps\listings\my_listings.html:61
+#: .\templates\apps\search\search.html:391
+#: .\templates\apps\search\search.html:576
+#: .\templates\apps\search\search.html:693
+#: .\templates\apps\search\search.html:788
+#: .\templates\reviews\create_property_review.html:33
+msgid "mo"
+msgstr "мес"
 
 #: .\templates\apps\accounts\dashboard.html:199
 msgid "No listings yet"
@@ -586,8 +611,10 @@ msgid "month"
 msgstr "месяц"
 
 #: .\templates\apps\accounts\dashboard.html:254
+#: .\templates\apps\favorites\list.html:217
+#: .\templates\apps\favorites\list.html:307
 #: .\templates\apps\listings\compare.html:249
-#: .\templates\apps\listings\list.html:254
+#: .\templates\apps\listings\list.html:239
 #: .\templates\apps\search\search.html:419
 #: .\templates\apps\search\search.html:581
 msgid "View Details"
@@ -603,9 +630,9 @@ msgstr "Начните просмотр и сохраняйте объекты �
 
 #: .\templates\apps\accounts\dashboard.html:268
 #: .\templates\apps\accounts\dashboard.html:320
-#: .\templates\apps\favorites\list.html:409
+#: .\templates\apps\favorites\list.html:424
 #: .\templates\apps\listings\compare.html:272
-#: .\templates\apps\listings\list.html:50
+#: .\templates\apps\listings\list.html:35
 msgid "Browse Properties"
 msgstr "Просмотр недвижимости"
 
@@ -618,10 +645,11 @@ msgid "Manage"
 msgstr "Управлять"
 
 #: .\templates\apps\accounts\dashboard.html:291
-#: .\templates\apps\listings\index.html:198
-#: .\templates\apps\listings\list.html:251
-#: .\templates\apps\messaging\inbox.html:689
-#: .\templates\apps\messaging\inbox.html:723
+#: .\templates\apps\listings\index.html:166
+#: .\templates\apps\listings\list.html:236
+#: .\templates\apps\messaging\inbox.html:55
+#: .\templates\apps\messaging\inbox.html:85
+#: .\templates\apps\messaging\inbox.html:119
 #: .\templates\apps\search\search.html:417
 msgid "ago"
 msgstr "назад"
@@ -656,7 +684,7 @@ msgid "Messages"
 msgstr "Сообщения"
 
 #: .\templates\apps\accounts\dashboard.html:332
-#: .\templates\apps\accounts\profile.html:178
+#: .\templates\apps\accounts\profile.html:106
 msgid "Edit Profile"
 msgstr "Редактировать профиль"
 
@@ -665,7 +693,7 @@ msgid "Recommended for You"
 msgstr "Рекомендуем для вас"
 
 #: .\templates\apps\accounts\dashboard.html:356
-#: .\templates\apps\listings\detail.html:370
+#: .\templates\apps\listings\detail.html:282
 #: .\templates\apps\listings\my_listings.html:99
 #: .\templates\apps\search\search.html:707
 msgid "View"
@@ -836,18 +864,18 @@ msgid "Please enter your new password below."
 msgstr "Введите ваш пароль ниже"
 
 #: .\templates\apps\accounts\password_reset_confirm.html:24
-#: .\templates\apps\accounts\profile.html:437
+#: .\templates\apps\accounts\profile.html:401
 msgid "New Password"
 msgstr "Новый пароль"
 
 #: .\templates\apps\accounts\password_reset_confirm.html:35
-#: .\templates\apps\accounts\profile.html:444
+#: .\templates\apps\accounts\profile.html:408
 #: .\templates\apps\accounts\register.html:144
 msgid "Minimum 8 characters"
 msgstr "Минимум 8 символов"
 
 #: .\templates\apps\accounts\password_reset_confirm.html:47
-#: .\templates\apps\accounts\profile.html:448
+#: .\templates\apps\accounts\profile.html:412
 msgid "Confirm New Password"
 msgstr "Подтвердите новый пароль"
 
@@ -934,189 +962,235 @@ msgstr "Команда"
 msgid "Password Reset for %(site_name)s"
 msgstr "Сброс пароля для %(site_name)s"
 
-#: .\templates\apps\accounts\profile.html:104
+#: .\templates\apps\accounts\profile.html:32
 msgid "Change Photo"
 msgstr "Изменить фото"
 
-#: .\templates\apps\accounts\profile.html:109
+#: .\templates\apps\accounts\profile.html:37
 msgid "Remove Photo"
 msgstr "Удалить фото"
 
-#: .\templates\apps\accounts\profile.html:141
+#: .\templates\apps\accounts\profile.html:69
 msgid "Agent Stats"
 msgstr "Статистика агента"
 
-#: .\templates\apps\accounts\profile.html:149
+#: .\templates\apps\accounts\profile.html:77
+#: .\templates\reviews\create_property_review.html:44
+#: .\templates\reviews\delete_property_review.html:29
 msgid "Rating"
 msgstr "Рейтинг"
 
-#: .\templates\apps\accounts\profile.html:153
+#: .\templates\apps\accounts\profile.html:81
 msgid "Years Exp."
 msgstr "Лет опыта"
 
 # Profile Page Translations
-#: .\templates\apps\accounts\profile.html:169
+#: .\templates\apps\accounts\profile.html:97
 msgid "Profile Information"
 msgstr "Информация профиля"
 
-#: .\templates\apps\accounts\profile.html:173
+#: .\templates\apps\accounts\profile.html:101
 msgid "Message"
 msgstr "Сообщение"
 
-#: .\templates\apps\accounts\profile.html:181
+#: .\templates\apps\accounts\profile.html:109
 msgid "Save Changes"
 msgstr "Сохранить изменения"
 
-#: .\templates\apps\accounts\profile.html:184
-#: .\templates\apps\accounts\profile.html:459
-#: .\templates\apps\accounts\profile.html:499
-#: .\templates\apps\accounts\profile.html:550
+#: .\templates\apps\accounts\profile.html:112
+#: .\templates\apps\accounts\profile.html:423
+#: .\templates\apps\accounts\profile.html:463
+#: .\templates\apps\accounts\profile.html:514
+#: .\templates\apps\agents\create.html:85
+#: .\templates\apps\favorites\list.html:455
+#: .\templates\apps\favorites\list.html:480
 #: .\templates\apps\listings\confirm_delete.html:44
-#: .\templates\apps\listings\detail.html:551
-#: .\templates\apps\listings\edit.html:544
-#: .\templates\apps\listings\edit.html:578
-#: .\templates\apps\messaging\compose.html:468
+#: .\templates\apps\listings\detail.html:460
+#: .\templates\apps\listings\edit.html:345
+#: .\templates\apps\listings\edit.html:379
+#: .\templates\apps\messaging\compose.html:82
+#: .\templates\apps\messaging\inbox.html:210
+#: .\templates\apps\messaging\inbox.html:230
+#: .\templates\apps\messaging\thread.html:194
+#: .\templates\reviews\delete_property_review.html:68
 msgid "Cancel"
 msgstr "Отмена"
 
-#: .\templates\apps\accounts\profile.html:206
-#: .\templates\apps\accounts\profile.html:288
+#: .\templates\apps\accounts\profile.html:134
+#: .\templates\apps\accounts\profile.html:216
 msgid "Contact support to change your email address."
 msgstr "Свяжитесь с поддержкой для изменения адреса электронной почты."
 
-#: .\templates\apps\accounts\profile.html:215
-#: .\templates\apps\accounts\profile.html:297
+#: .\templates\apps\accounts\profile.html:143
+#: .\templates\apps\accounts\profile.html:225
+#: .\templates\apps\agents\create.html:52
 msgid "Bio"
 msgstr "Биография"
 
-#: .\templates\apps\accounts\profile.html:217
-#: .\templates\apps\accounts\profile.html:299
+#: .\templates\apps\accounts\profile.html:145
+#: .\templates\apps\accounts\profile.html:227
 msgid "Tell us about yourself. This will be visible on your public profile."
 msgstr "Расскажите о себе. Это будет видно в вашем публичном профиле."
 
-#: .\templates\apps\accounts\profile.html:221
-#: .\templates\apps\accounts\profile.html:303
-#: .\templates\apps\listings\create.html:230
-#: .\templates\apps\listings\edit.html:429
-#: .\templates\apps\listings\list.html:506
+#: .\templates\apps\accounts\profile.html:149
+#: .\templates\apps\accounts\profile.html:231
+#: .\templates\apps\listings\create.html:34
+#: .\templates\apps\listings\edit.html:230
+#: .\templates\apps\listings\list.html:491
 #: .\templates\apps\search\search.html:724
 msgid "Location"
 msgstr "Местоположение"
 
-#: .\templates\apps\accounts\profile.html:223
-#: .\templates\apps\accounts\profile.html:305
+#: .\templates\apps\accounts\profile.html:151
+#: .\templates\apps\accounts\profile.html:233
 msgid "City, State/Country"
 msgstr "Город, Область/Страна"
 
-#: .\templates\apps\accounts\profile.html:228
-#: .\templates\apps\accounts\profile.html:310
+#: .\templates\apps\accounts\profile.html:156
+#: .\templates\apps\accounts\profile.html:238
 msgid "Agent Information"
 msgstr "Информация об агенте"
 
-#: .\templates\apps\accounts\profile.html:231
-#: .\templates\apps\accounts\profile.html:313
+#: .\templates\apps\accounts\profile.html:159
+#: .\templates\apps\accounts\profile.html:241
+#: .\templates\apps\agents\create.html:29
 msgid "License Number"
 msgstr "Номер лицензии"
 
-#: .\templates\apps\accounts\profile.html:237
-#: .\templates\apps\accounts\profile.html:319
+#: .\templates\apps\accounts\profile.html:165
+#: .\templates\apps\accounts\profile.html:247
+#: .\templates\apps\agents\create.html:35
 msgid "Years of Experience"
 msgstr "Годы опыта"
 
-#: .\templates\apps\accounts\profile.html:241
-#: .\templates\apps\accounts\profile.html:323
+#: .\templates\apps\accounts\profile.html:169
+#: .\templates\apps\accounts\profile.html:251
+#: .\templates\apps\agents\create.html:59
 #: .\templates\apps\agents\detail.html:148
 msgid "Specialties"
 msgstr "Специализации"
 
-#: .\templates\apps\accounts\profile.html:243
-#: .\templates\apps\accounts\profile.html:325
+#: .\templates\apps\accounts\profile.html:171
+#: .\templates\apps\accounts\profile.html:253
+#: .\templates\apps\agents\create.html:61
 msgid "e.g., Residential, Commercial, Luxury"
 msgstr "например, Жилая, Коммерческая, Премиум"
 
-#: .\templates\apps\accounts\profile.html:253
-#: .\templates\apps\accounts\profile.html:340
+#: .\templates\apps\accounts\profile.html:181
+#: .\templates\apps\accounts\profile.html:268
 #: .\templates\apps\agents\detail.html:163
 msgid "Languages"
 msgstr "Языки"
 
-#: .\templates\apps\accounts\profile.html:255
-#: .\templates\apps\accounts\profile.html:342
+#: .\templates\apps\accounts\profile.html:183
+#: .\templates\apps\accounts\profile.html:270
 msgid "e.g., English, Spanish, French"
 msgstr "например, английский, испанский, французский"
 
-#: .\templates\apps\accounts\profile.html:259
-#: .\templates\apps\accounts\profile.html:346
+#: .\templates\apps\accounts\profile.html:187
+#: .\templates\apps\accounts\profile.html:274
 msgid "Website"
 msgstr "Веб-сайт"
 
-#: .\templates\apps\accounts\profile.html:264
-#: .\templates\apps\accounts\profile.html:351
+#: .\templates\apps\accounts\profile.html:192
+#: .\templates\apps\accounts\profile.html:279
 msgid "Social Media"
 msgstr "Социальные сети"
 
-#: .\templates\apps\accounts\profile.html:332
+#: .\templates\apps\accounts\profile.html:260
+#: .\templates\apps\agents\create.html:44
 msgid "Independent Agent"
 msgstr "Независимый агент"
 
-#: .\templates\apps\accounts\profile.html:352
+#: .\templates\apps\accounts\profile.html:280
 msgid "LinkedIn, Facebook, etc."
 msgstr "LinkedIn, Facebook и т.д."
 
-#: .\templates\apps\accounts\profile.html:364
+#: .\templates\apps\accounts\profile.html:295
+msgid "Notification Settings"
+msgstr "Настройки уведомлений"
+
+#: .\templates\apps\accounts\profile.html:303
+msgid "Message Popup Notifications"
+msgstr "Уведомления о сообщениях"
+
+#: .\templates\apps\accounts\profile.html:307
+msgid "Show popup notifications when you receive new messages"
+msgstr "Получать уведомления когда вы получаете новые сообщения"
+
+#: .\templates\apps\accounts\profile.html:315
+#: .\templates\apps\listings\detail.html:67
+#: .\templates\apps\listings\detail.html:125
+#: .\templates\apps\listings\index.html:138
+#: .\templates\apps\listings\list.html:193
+#: .\templates\apps\listings\list.html:315
+#: .\templates\apps\listings\list.html:432
+#: .\templates\apps\listings\list.html:527
+#: .\templates\apps\search\search.html:379
+#: .\templates\apps\search\search.html:502
+#: .\templates\apps\search\search.html:669
+#: .\templates\apps\search\search.html:764
+msgid "Coming Soon"
+msgstr "Скоро"
+
+#: .\templates\apps\accounts\profile.html:319
+msgid "Receive email notifications for important updates"
+msgstr "Получать email-уведомления"
+
+#: .\templates\apps\accounts\profile.html:328
 msgid "Security Settings"
 msgstr "Настройки безопасности"
 
-#: .\templates\apps\accounts\profile.html:369
-#: .\templates\apps\accounts\profile.html:372
-#: .\templates\apps\accounts\profile.html:421
-#: .\templates\apps\accounts\profile.html:460
+#: .\templates\apps\accounts\profile.html:333
+#: .\templates\apps\accounts\profile.html:336
+#: .\templates\apps\accounts\profile.html:385
+#: .\templates\apps\accounts\profile.html:424
 msgid "Change Password"
 msgstr "Изменить пароль"
 
-#: .\templates\apps\accounts\profile.html:370
+#: .\templates\apps\accounts\profile.html:334
 msgid "Last changed:"
 msgstr "Последнее изменение:"
 
-#: .\templates\apps\accounts\profile.html:376
+#: .\templates\apps\accounts\profile.html:340
 msgid "Two-Factor Authentication"
 msgstr "Двухфакторная аутентификация"
 
-#: .\templates\apps\accounts\profile.html:377
+#: .\templates\apps\accounts\profile.html:341
 msgid "Add an extra layer of security to your account"
 msgstr "Добавить дополнительный уровень безопасности вашему аккаунту"
 
-#: .\templates\apps\accounts\profile.html:379
+#: .\templates\apps\accounts\profile.html:343
 msgid "Enable 2FA"
 msgstr "Включить 2FA"
 
-#: .\templates\apps\accounts\profile.html:389
+#: .\templates\apps\accounts\profile.html:353
 msgid "Account Actions"
 msgstr "Действия с аккаунтом"
 
-#: .\templates\apps\accounts\profile.html:395
-#: .\templates\apps\accounts\profile.html:472
-#: .\templates\apps\accounts\profile.html:503
+#: .\templates\apps\accounts\profile.html:359
+#: .\templates\apps\accounts\profile.html:436
+#: .\templates\apps\accounts\profile.html:467
 msgid "Deactivate Account"
 msgstr "Деактивировать аккаунт"
 
-#: .\templates\apps\accounts\profile.html:400
-#: .\templates\apps\accounts\profile.html:516
+#: .\templates\apps\accounts\profile.html:364
+#: .\templates\apps\accounts\profile.html:480
 msgid "Delete Account"
 msgstr "Удалить аккаунт"
 
-#: .\templates\apps\accounts\profile.html:405
-#: .\templates\apps\accounts\profile.html:524
+#: .\templates\apps\accounts\profile.html:369
+#: .\templates\apps\accounts\profile.html:488
 #: .\templates\apps\listings\confirm_delete.html:19
-#: .\templates\apps\listings\edit.html:568
+#: .\templates\apps\listings\edit.html:369
 msgid "Warning:"
 msgstr "Предупреждение:"
 
-#: .\templates\apps\accounts\profile.html:405
+#: .\templates\apps\accounts\profile.html:369
 msgid "Deleting your account is permanent and cannot be undone."
 msgstr "Удаление вашего аккаунта необратимо и не может быть отменено."
 
-#: .\templates\apps\accounts\profile.html:406
+#: .\templates\apps\accounts\profile.html:370
 msgid ""
 "All your data including listings, messages, and reviews will be permanently "
 "removed."
@@ -1124,35 +1198,35 @@ msgstr ""
 "Все ваши данные включая объявления, сообщения и отзывы будут безвозвратно "
 "удалены."
 
-#: .\templates\apps\accounts\profile.html:428
+#: .\templates\apps\accounts\profile.html:392
 msgid "Current Password"
 msgstr "Текущий пароль"
 
-#: .\templates\apps\accounts\profile.html:476
+#: .\templates\apps\accounts\profile.html:440
 msgid "Why deactivate your account?"
 msgstr "Зачем деактивировать аккаунт?"
 
-#: .\templates\apps\accounts\profile.html:478
+#: .\templates\apps\accounts\profile.html:442
 msgid "Hide your profile and listings from public view"
 msgstr "Скрыть ваш профиль и объявления от публичного просмотра"
 
-#: .\templates\apps\accounts\profile.html:479
+#: .\templates\apps\accounts\profile.html:443
 msgid "Take a temporary break from the platform"
 msgstr "Временно отдохнуть от платформы"
 
-#: .\templates\apps\accounts\profile.html:480
+#: .\templates\apps\accounts\profile.html:444
 msgid "Pause all notifications and messages"
 msgstr "Приостановить все уведомления и сообщения"
 
-#: .\templates\apps\accounts\profile.html:481
+#: .\templates\apps\accounts\profile.html:445
 msgid "Going on vacation or busy period"
 msgstr "Уйти в отпуск или занятой период"
 
-#: .\templates\apps\accounts\profile.html:486
+#: .\templates\apps\accounts\profile.html:450
 msgid "Good news!"
 msgstr "Хорошие новости!"
 
-#: .\templates\apps\accounts\profile.html:487
+#: .\templates\apps\accounts\profile.html:451
 msgid ""
 "You can easily reactivate your account anytime by simply logging back in "
 "with your credentials."
@@ -1160,113 +1234,113 @@ msgstr ""
 "Вы можете легко реактивировать свой аккаунт в любое время, просто войдя "
 "снова."
 
-#: .\templates\apps\accounts\profile.html:490
+#: .\templates\apps\accounts\profile.html:454
 msgid "Your data will be preserved:"
 msgstr "Ваши данные будут сохранены:"
 
-#: .\templates\apps\accounts\profile.html:492
+#: .\templates\apps\accounts\profile.html:456
 msgid "All your listings and property data"
 msgstr "Все ваши объявления и данные о недвижимости"
 
-#: .\templates\apps\accounts\profile.html:493
+#: .\templates\apps\accounts\profile.html:457
 msgid "Messages and conversation history"
 msgstr "Сообщения и история переписок"
 
-#: .\templates\apps\accounts\profile.html:494
+#: .\templates\apps\accounts\profile.html:458
 msgid "Favorites and saved searches"
 msgstr "Избранное и сохраненные поиски"
 
-#: .\templates\apps\accounts\profile.html:495
+#: .\templates\apps\accounts\profile.html:459
 msgid "Profile information and settings"
 msgstr "Информация профиля и настройки"
 
-#: .\templates\apps\accounts\profile.html:524
+#: .\templates\apps\accounts\profile.html:488
 msgid "This action cannot be undone!"
 msgstr "Это действие не может быть отменено!"
 
-#: .\templates\apps\accounts\profile.html:527
+#: .\templates\apps\accounts\profile.html:491
 msgid "Are you sure you want to permanently delete your account?"
 msgstr "Вы уверены, что хотите навсегда удалить ваш аккаунт?"
 
-#: .\templates\apps\accounts\profile.html:529
+#: .\templates\apps\accounts\profile.html:493
 msgid "All your data will be permanently removed:"
 msgstr "Все ваши данные будут безвозвратно удалены:"
 
-#: .\templates\apps\accounts\profile.html:531
+#: .\templates\apps\accounts\profile.html:495
 msgid "Property listings"
 msgstr "Объявления недвижимости"
 
-#: .\templates\apps\accounts\profile.html:532
+#: .\templates\apps\accounts\profile.html:496
 msgid "Messages and conversations"
 msgstr "Сообщения и разговоры"
 
-#: .\templates\apps\accounts\profile.html:533
+#: .\templates\apps\accounts\profile.html:497
 msgid "Reviews and ratings"
 msgstr "Отзывы и рейтинги"
 
-#: .\templates\apps\accounts\profile.html:534
+#: .\templates\apps\accounts\profile.html:498
 msgid "Saved searches and favorites"
 msgstr "Сохраненные поиски и избранное"
 
-#: .\templates\apps\accounts\profile.html:535
+#: .\templates\apps\accounts\profile.html:499
 msgid "Profile information"
 msgstr "Информация профиля"
 
-#: .\templates\apps\accounts\profile.html:542
+#: .\templates\apps\accounts\profile.html:506
 msgid "Confirm with your password"
 msgstr "Подтвердите вводом пароля"
 
-#: .\templates\apps\accounts\profile.html:545
+#: .\templates\apps\accounts\profile.html:509
 msgid "Enter your password to confirm"
 msgstr "Введите ваш пароль для подтверждения"
 
-#: .\templates\apps\accounts\profile.html:546
+#: .\templates\apps\accounts\profile.html:510
 msgid "For security, please enter your password to confirm deletion."
 msgstr "Для безопасности введите ваш пароль для подтверждения удаления."
 
-#: .\templates\apps\accounts\profile.html:552
+#: .\templates\apps\accounts\profile.html:516
 msgid "Delete Account Permanently"
 msgstr "Удалить аккаунт навсегда"
 
-#: .\templates\apps\accounts\profile.html:635
+#: .\templates\apps\accounts\profile.html:607
 msgid "Photo size must be less than 5MB"
 msgstr "Размер фото не может быть более 5 Мб."
 
-#: .\templates\apps\accounts\profile.html:642
+#: .\templates\apps\accounts\profile.html:614
 msgid "Only JPG, PNG, and GIF files are allowed"
 msgstr "Файлы JPG, PNG, GIF"
 
-#: .\templates\apps\accounts\profile.html:670
-#: .\templates\apps\accounts\profile.html:676
+#: .\templates\apps\accounts\profile.html:642
+#: .\templates\apps\accounts\profile.html:648
 msgid "Error uploading photo. Please try again."
 msgstr "Ошибка загрузки фото. Попробуйте снова."
 
-#: .\templates\apps\accounts\profile.html:682
+#: .\templates\apps\accounts\profile.html:654
 msgid "Are you sure you want to remove your profile photo?"
 msgstr "Вы уверены, что хотите удалить аватар профиля?"
 
-#: .\templates\apps\accounts\profile.html:707
-#: .\templates\apps\accounts\profile.html:713
+#: .\templates\apps\accounts\profile.html:679
+#: .\templates\apps\accounts\profile.html:685
 msgid "Error removing photo. Please try again."
 msgstr "Ошибка удаления фото. Попробуйте снова."
 
-#: .\templates\apps\accounts\profile.html:747
+#: .\templates\apps\accounts\profile.html:719
 msgid "New passwords do not match!"
 msgstr "Новые пароли не совпадают!"
 
-#: .\templates\apps\accounts\profile.html:753
+#: .\templates\apps\accounts\profile.html:725
 msgid "Password must be at least 8 characters long!"
 msgstr "Пароль должен содержать не менее 8 символов."
 
-#: .\templates\apps\accounts\profile.html:780
+#: .\templates\apps\accounts\profile.html:752
 msgid "Passwords match"
 msgstr "Пароли совпадают"
 
-#: .\templates\apps\accounts\profile.html:782
+#: .\templates\apps\accounts\profile.html:754
 msgid "Passwords do not match"
 msgstr "Пароли не совпадают"
 
-#: .\templates\apps\accounts\profile.html:827
+#: .\templates\apps\accounts\profile.html:799
 msgid "Password strength"
 msgstr "Надёжность пароля"
 
@@ -1293,7 +1367,7 @@ msgstr "Просматривайте и сохраняйте объекты"
 #: .\templates\apps\accounts\register.html:49
 #: .\templates\apps\agents\detail.html:7
 #: .\templates\apps\messaging\partials\thread_content_old.html:352
-#: .\templates\apps\messaging\thread.html:317
+#: .\templates\apps\messaging\thread.html:43
 msgid "Real Estate Agent"
 msgstr "Агент недвижимости"
 
@@ -1325,6 +1399,76 @@ msgstr "Выберите уникальное имя пользователя"
 msgid "We'll send a confirmation email to this address"
 msgstr "Мы отправим подтверждение на этот адрес"
 
+#: .\templates\apps\agents\create.html:5
+#: .\templates\apps\agents\create.html:10
+#: .\templates\apps\agents\list.html:261
+msgid "Become an Agent"
+msgstr "Стать агентом"
+
+#: .\templates\apps\agents\create.html:11
+msgid "Join our platform and start connecting with buyers and sellers today."
+msgstr ""
+"Присоединяйтесь к нашей платформе и свяжитесь с тысячами потенциальных "
+"покупателей и продавцов."
+
+# Profile Page Translations
+#: .\templates\apps\agents\create.html:21
+msgid "Agent Profile Information"
+msgstr "Информация профиля"
+
+#: .\templates\apps\agents\create.html:31
+msgid "Your real estate license number"
+msgstr "Пожалуйста, введите действительный номер лицензии."
+
+#: .\templates\apps\agents\create.html:32
+msgid "Required for verification"
+msgstr "Необходимо для агентов"
+
+#: .\templates\apps\agents\create.html:42
+msgid "Optional"
+msgstr "Необязательно"
+
+#: .\templates\apps\agents\create.html:54
+msgid ""
+"Tell potential clients about yourself, your experience, and what makes you "
+"stand out..."
+msgstr ""
+"Расскажите потенциальным клиентам о себе, своем опыте и о том, что выделяет "
+"вас..."
+
+#: .\templates\apps\agents\create.html:62
+#: .\templates\apps\agents\create.html:68
+msgid "Comma-separated list"
+msgstr "Comma-separated specialties"
+
+#: .\templates\apps\agents\create.html:65
+msgid "Languages Spoken"
+msgstr "Языки"
+
+#: .\templates\apps\agents\create.html:67
+msgid "e.g., English, Thai, Chinese"
+msgstr "например, английский, испанский, французский"
+
+#: .\templates\apps\agents\create.html:73
+msgid "Business Phone"
+msgstr "Рабочий телефон"
+
+#: .\templates\apps\agents\create.html:75
+msgid "Your business contact number"
+msgstr "Ваш рабочий контактный номер"
+
+#: .\templates\apps\agents\create.html:80
+msgid ""
+"Your profile will be reviewed by our team. Once verified, you'll be able to "
+"list properties and appear in agent searches."
+msgstr ""
+"Ваш профиль будет проверен нашей командой. После верификации вы сможете "
+"размещать объекты и появляться в поиске агентов."
+
+#: .\templates\apps\agents\create.html:88
+msgid "Create Agent Profile"
+msgstr "Профиль агента"
+
 #: .\templates\apps\agents\detail.html:31
 msgid "License:"
 msgstr "Лицензия:"
@@ -1338,7 +1482,7 @@ msgid "years experience"
 msgstr "лет опыта"
 
 #: .\templates\apps\agents\detail.html:47
-#: .\templates\apps\listings\detail.html:106
+#: .\templates\apps\listings\detail.html:18
 #: .\templates\includes\footer.html:15 .\templates\includes\navbar.html:24
 msgid "Properties"
 msgstr "Объекты недвижимости"
@@ -1349,12 +1493,14 @@ msgstr "Объекты недвижимости"
 msgid "Active Listings"
 msgstr "Активные объявления"
 
-#: .\templates\apps\agents\detail.html:54 .\templates\apps\agents\list.html:218
-#: .\templates\apps\listings\detail.html:385
+#: .\templates\apps\agents\detail.html:54
+#: .\templates\apps\agents\list.html:218
+#: .\templates\apps\listings\detail.html:297
 msgid "Contact Agent"
 msgstr "Связаться с агентом"
 
-#: .\templates\apps\agents\detail.html:59 .\templates\apps\agents\list.html:222
+#: .\templates\apps\agents\detail.html:59
+#: .\templates\apps\agents\list.html:222
 msgid "Login to Contact"
 msgstr "Войдите для контакта"
 
@@ -1391,15 +1537,15 @@ msgid "License"
 msgstr "Лицензия"
 
 #: .\templates\apps\agents\detail.html:235
-#: .\templates\apps\favorites\list.html:89
-#: .\templates\apps\favorites\list.html:241
-#: .\templates\apps\listings\detail.html:134
-#: .\templates\apps\listings\detail.html:192
-#: .\templates\apps\listings\index.html:145
-#: .\templates\apps\listings\list.html:170
-#: .\templates\apps\listings\list.html:312
-#: .\templates\apps\listings\list.html:426
-#: .\templates\apps\listings\list.html:524
+#: .\templates\apps\favorites\list.html:92
+#: .\templates\apps\favorites\list.html:253
+#: .\templates\apps\listings\detail.html:46
+#: .\templates\apps\listings\detail.html:104
+#: .\templates\apps\listings\index.html:113
+#: .\templates\apps\listings\list.html:155
+#: .\templates\apps\listings\list.html:297
+#: .\templates\apps\listings\list.html:411
+#: .\templates\apps\listings\list.html:509
 #: .\templates\apps\listings\my_listings.html:44
 #: .\templates\apps\search\search.html:344
 #: .\templates\apps\search\search.html:484
@@ -1409,11 +1555,11 @@ msgid "Featured"
 msgstr "Рекомендуемые"
 
 #: .\templates\apps\agents\detail.html:240
-#: .\templates\apps\listings\index.html:150
-#: .\templates\apps\listings\list.html:174
-#: .\templates\apps\listings\list.html:317
-#: .\templates\apps\listings\list.html:432
-#: .\templates\apps\listings\list.html:529
+#: .\templates\apps\listings\index.html:118
+#: .\templates\apps\listings\list.html:159
+#: .\templates\apps\listings\list.html:302
+#: .\templates\apps\listings\list.html:417
+#: .\templates\apps\listings\list.html:514
 #: .\templates\apps\search\search.html:340
 #: .\templates\apps\search\search.html:489
 #: .\templates\apps\search\search.html:654
@@ -1421,25 +1567,12 @@ msgstr "Рекомендуемые"
 msgid "Hidden"
 msgstr "Скрыто"
 
-#: .\templates\apps\agents\detail.html:255
-#: .\templates\apps\favorites\list.html:132
-#: .\templates\apps\favorites\list.html:277
-#: .\templates\apps\favorites\list.html:356
-#: .\templates\apps\listings\list.html:362
-#: .\templates\apps\listings\my_listings.html:61
-#: .\templates\apps\search\search.html:391
-#: .\templates\apps\search\search.html:576
-#: .\templates\apps\search\search.html:693
-#: .\templates\apps\search\search.html:788
-msgid "mo"
-msgstr "мес"
-
 #: .\templates\apps\agents\detail.html:259
-#: .\templates\apps\favorites\list.html:139
-#: .\templates\apps\listings\create.html:613
-#: .\templates\apps\listings\index.html:188
-#: .\templates\apps\listings\list.html:225
-#: .\templates\apps\listings\list.html:484
+#: .\templates\apps\favorites\list.html:142
+#: .\templates\apps\listings\create.html:417
+#: .\templates\apps\listings\index.html:156
+#: .\templates\apps\listings\list.html:210
+#: .\templates\apps\listings\list.html:469
 #: .\templates\apps\listings\my_listings.html:74
 #: .\templates\apps\search\search.html:396
 #: .\templates\apps\search\search.html:519
@@ -1448,11 +1581,11 @@ msgid "beds"
 msgstr "спальни"
 
 #: .\templates\apps\agents\detail.html:260
-#: .\templates\apps\favorites\list.html:140
-#: .\templates\apps\listings\create.html:614
-#: .\templates\apps\listings\index.html:189
-#: .\templates\apps\listings\list.html:226
-#: .\templates\apps\listings\list.html:485
+#: .\templates\apps\favorites\list.html:143
+#: .\templates\apps\listings\create.html:418
+#: .\templates\apps\listings\index.html:157
+#: .\templates\apps\listings\list.html:211
+#: .\templates\apps\listings\list.html:470
 #: .\templates\apps\listings\my_listings.html:79
 #: .\templates\apps\search\search.html:397
 #: .\templates\apps\search\search.html:525
@@ -1565,7 +1698,7 @@ msgid "Clear Filters"
 msgstr "Очистить фильтры"
 
 #: .\templates\apps\agents\list.html:121
-#: .\templates\apps\listings\detail.html:415
+#: .\templates\apps\listings\detail.html:327
 msgid "Verified"
 msgstr "Проверенный"
 
@@ -1582,13 +1715,13 @@ msgid "Years Exp"
 msgstr "Лет опыта"
 
 #: .\templates\apps\agents\list.html:199
-#: .\templates\apps\listings\detail.html:147
-#: .\templates\apps\listings\detail.html:205
-#: .\templates\apps\listings\index.html:162
-#: .\templates\apps\listings\list.html:204
-#: .\templates\apps\listings\list.html:326
-#: .\templates\apps\listings\list.html:443
-#: .\templates\apps\listings\list.html:538
+#: .\templates\apps\listings\detail.html:59
+#: .\templates\apps\listings\detail.html:117
+#: .\templates\apps\listings\index.html:130
+#: .\templates\apps\listings\list.html:189
+#: .\templates\apps\listings\list.html:311
+#: .\templates\apps\listings\list.html:428
+#: .\templates\apps\listings\list.html:523
 #: .\templates\apps\search\search.html:375
 #: .\templates\apps\search\search.html:498
 #: .\templates\apps\search\search.html:665
@@ -1610,7 +1743,8 @@ msgstr "Вы агент по недвижимости?"
 
 #: .\templates\apps\agents\list.html:252
 msgid ""
-"Join our platform and connect with thousands of potential buyers and sellers."
+"Join our platform and connect with thousands of potential buyers and "
+"sellers."
 msgstr ""
 "Присоединяйтесь к нашей платформе и свяжитесь с тысячами потенциальных "
 "покупателей и продавцов."
@@ -1619,13 +1753,97 @@ msgstr ""
 msgid "Agent Dashboard"
 msgstr "Панель агента"
 
-#: .\templates\apps\agents\list.html:261
-msgid "Become an Agent"
-msgstr "Стать агентом"
+#: .\templates\apps\favorites\list.html:19
+msgid "My Favorite Properties"
+msgstr "Мои избранные объекты"
+
+#: .\templates\apps\favorites\list.html:20
+#, python-format
+msgid "%(counter)s property saved"
+msgid_plural "%(counter)s properties saved"
+msgstr[0] "%(counter)s объект сохранён"
+msgstr[1] "%(counter)s объекта сохранено"
+msgstr[2] "%(counter)s объектов сохранено"
+
+#: .\templates\apps\favorites\list.html:25
+msgid "Share List"
+msgstr "Поделиться списком"
+
+#: .\templates\apps\favorites\list.html:28
+msgid "Export"
+msgstr "Экспорт"
+
+#: .\templates\apps\favorites\list.html:299
+#: .\templates\apps\listings\detail.html:397
+#: .\templates\apps\listings\detail.html:443
+msgid "Personal Notes"
+msgstr "Личные заметки"
+
+#: .\templates\apps\favorites\list.html:440
+#: .\templates\apps\listings\detail.html:418
+#: .\templates\apps\listings\detail.html:866
+msgid "Add Notes"
+msgstr "Добавить заметки"
+
+#: .\templates\apps\favorites\list.html:448
+#: .\templates\apps\listings\detail.html:452
+msgid "Your Notes"
+msgstr "Ваши заметки"
+
+#: .\templates\apps\favorites\list.html:449
+#: .\templates\apps\listings\detail.html:453
+msgid "Add your thoughts about this property..."
+msgstr "Добавьте ваши мысли об этой недвижимости..."
+
+#: .\templates\apps\favorites\list.html:451
+#: .\templates\apps\listings\detail.html:406
+#: .\templates\apps\listings\detail.html:455
+msgid "Private notes only visible to you"
+msgstr "Личные заметки видны только вам"
+
+#: .\templates\apps\favorites\list.html:456
+#: .\templates\apps\listings\detail.html:462
+#: .\templates\apps\listings\detail.html:867
+msgid "Save Notes"
+msgstr "Сохранить заметки"
+
+#: .\templates\apps\favorites\list.html:468
+#: .\templates\apps\listings\detail.html:375
+#: .\templates\apps\listings\detail.html:704
+msgid "Remove from Favorites"
+msgstr "Убрать из избранного"
+
+#: .\templates\apps\favorites\list.html:472
+msgid "Would you like to remove this property from your favorites?"
+msgstr "Вы хотите удалить эту недвижимость из избранного?"
+
+#: .\templates\apps\favorites\list.html:474
+msgid "Any personal notes for this property will also be removed."
+msgstr "Все личные заметки для этой недвижимости также будут удалены."
+
+#: .\templates\apps\favorites\list.html:481
+msgid "Yes, Remove"
+msgstr "Удалить"
+
+#: .\templates\apps\favorites\list.html:583
+msgid "Property removed from favorites"
+msgstr "Удалено из избранного"
+
+#: .\templates\apps\favorites\list.html:619
+msgid "Failed to remove from favorites"
+msgstr "Удалено из избранного"
+
+#: .\templates\apps\favorites\list.html:624
+msgid "An error occurred"
+msgstr "Произошла ошибка"
+
+#: .\templates\apps\favorites\list.html:821
+msgid "Notes saved successfully"
+msgstr "Заметки успешно сохранены"
 
 #: .\templates\apps\listings\compare.html:6
 #: .\templates\apps\listings\compare.html:21
-#: .\templates\apps\listings\list.html:654
+#: .\templates\apps\listings\list.html:639
 #: .\templates\apps\search\search.html:896
 msgid "Compare Properties"
 msgstr "Сравнить объекты"
@@ -1648,20 +1866,20 @@ msgstr "Обратно к объявлениями"
 
 #: .\templates\apps\listings\compare.html:43
 #: .\templates\apps\listings\compare.html:199
-#: .\templates\apps\listings\create.html:631
-#: .\templates\apps\listings\edit.html:405
+#: .\templates\apps\listings\create.html:435
+#: .\templates\apps\listings\edit.html:206
 #: .\templates\apps\search\search.html:204
 msgid "Features"
 msgstr "Особенности"
 
 #: .\templates\apps\listings\compare.html:72
-#: .\templates\apps\listings\detail.html:139
-#: .\templates\apps\listings\detail.html:197
-#: .\templates\apps\listings\index.html:154
-#: .\templates\apps\listings\list.html:200
-#: .\templates\apps\listings\list.html:322
-#: .\templates\apps\listings\list.html:439
-#: .\templates\apps\listings\list.html:534
+#: .\templates\apps\listings\detail.html:51
+#: .\templates\apps\listings\detail.html:109
+#: .\templates\apps\listings\index.html:122
+#: .\templates\apps\listings\list.html:185
+#: .\templates\apps\listings\list.html:307
+#: .\templates\apps\listings\list.html:424
+#: .\templates\apps\listings\list.html:519
 #: .\templates\apps\search\search.html:371
 #: .\templates\apps\search\search.html:494
 #: .\templates\apps\search\search.html:661
@@ -1670,13 +1888,13 @@ msgid "For Sale"
 msgstr "Продается"
 
 #: .\templates\apps\listings\compare.html:75
-#: .\templates\apps\listings\detail.html:141
-#: .\templates\apps\listings\detail.html:199
-#: .\templates\apps\listings\index.html:156
-#: .\templates\apps\listings\list.html:201
-#: .\templates\apps\listings\list.html:323
-#: .\templates\apps\listings\list.html:440
-#: .\templates\apps\listings\list.html:535
+#: .\templates\apps\listings\detail.html:53
+#: .\templates\apps\listings\detail.html:111
+#: .\templates\apps\listings\index.html:124
+#: .\templates\apps\listings\list.html:186
+#: .\templates\apps\listings\list.html:308
+#: .\templates\apps\listings\list.html:425
+#: .\templates\apps\listings\list.html:520
 #: .\templates\apps\search\search.html:372
 #: .\templates\apps\search\search.html:495
 #: .\templates\apps\search\search.html:662
@@ -1695,7 +1913,7 @@ msgid "Not specified"
 msgstr "Не указано"
 
 #: .\templates\apps\listings\compare.html:100
-#: .\templates\apps\listings\list.html:503
+#: .\templates\apps\listings\list.html:488
 #: .\templates\apps\search\search.html:726
 msgid "Size"
 msgstr "Размер"
@@ -1704,14 +1922,14 @@ msgstr "Размер"
 #: .\templates\apps\listings\compare.html:137
 #: .\templates\apps\listings\compare.html:151
 #: .\templates\apps\listings\compare.html:165
-#: .\templates\apps\listings\list.html:571
-#: .\templates\apps\listings\list.html:578
+#: .\templates\apps\listings\list.html:556
+#: .\templates\apps\listings\list.html:563
 #: .\templates\apps\search\search.html:777
 msgid "N/A"
 msgstr "Н/Д"
 
 #: .\templates\apps\listings\compare.html:159
-#: .\templates\apps\listings\list.html:244
+#: .\templates\apps\listings\list.html:229
 msgid "Parking"
 msgstr "Парковка"
 
@@ -1741,7 +1959,8 @@ msgstr "Нет объектов для сравнения"
 
 #: .\templates\apps\listings\compare.html:269
 msgid ""
-"Please select properties from the listings page to compare them side by side."
+"Please select properties from the listings page to compare them side by "
+"side."
 msgstr "Выберите объекты на странице объявлений для сравнения."
 
 #: .\templates\apps\listings\compare.html:333
@@ -1754,14 +1973,14 @@ msgstr "Удалить объявление - Платформа недвижи�
 
 #: .\templates\apps\listings\confirm_delete.html:14
 #: .\templates\apps\listings\confirm_delete.html:47
-#: .\templates\apps\listings\edit.html:536
-#: .\templates\apps\listings\edit.html:562
-#: .\templates\apps\listings\edit.html:583
+#: .\templates\apps\listings\edit.html:337
+#: .\templates\apps\listings\edit.html:363
+#: .\templates\apps\listings\edit.html:384
 msgid "Delete Listing"
 msgstr "Удалить объект"
 
 #: .\templates\apps\listings\confirm_delete.html:22
-#: .\templates\apps\listings\edit.html:570
+#: .\templates\apps\listings\edit.html:371
 msgid ""
 "Are you sure you want to delete this listing? This action cannot be undone."
 msgstr ""
@@ -1792,62 +2011,62 @@ msgstr "изображение(я)"
 msgid "Create Property Listing - Real Estate Platform"
 msgstr "Создать объявление недвижимости - Платформа недвижимости"
 
-#: .\templates\apps\listings\create.html:214
+#: .\templates\apps\listings\create.html:18
 msgid "Create Property Listing"
 msgstr "Создать объявление объекта"
 
-#: .\templates\apps\listings\create.html:215
+#: .\templates\apps\listings\create.html:19
 msgid "List your property in just a few simple steps"
 msgstr "Разместите вашу недвижимость за несколько простых шагов"
 
-#: .\templates\apps\listings\create.html:222
+#: .\templates\apps\listings\create.html:26
 msgid "Basic Info"
 msgstr "Основная информация"
 
-#: .\templates\apps\listings\create.html:226
-#: .\templates\apps\listings\create.html:289
-#: .\templates\apps\listings\create.html:616
-#: .\templates\apps\listings\detail.html:273
-#: .\templates\apps\listings\edit.html:350
+#: .\templates\apps\listings\create.html:30
+#: .\templates\apps\listings\create.html:93
+#: .\templates\apps\listings\create.html:420
+#: .\templates\apps\listings\detail.html:185
+#: .\templates\apps\listings\edit.html:151
 #: .\templates\apps\search\search.html:132
 msgid "Property Details"
 msgstr "Детали недвижимости"
 
-#: .\templates\apps\listings\create.html:234
+#: .\templates\apps\listings\create.html:38
 msgid "Photos"
 msgstr "Фотографии"
 
-#: .\templates\apps\listings\create.html:238
+#: .\templates\apps\listings\create.html:42
 msgid "Review & Submit"
 msgstr "Проверить и отправить"
 
 # Profile Page Translations
-#: .\templates\apps\listings\create.html:247
-#: .\templates\apps\listings\edit.html:226
+#: .\templates\apps\listings\create.html:51
+#: .\templates\apps\listings\edit.html:27
 msgid "Basic Information"
 msgstr "Основная информация"
 
-#: .\templates\apps\listings\create.html:252
+#: .\templates\apps\listings\create.html:56
 msgid "e.g., Modern 3-Bedroom House in Downtown"
 msgstr "например, Современный 3-комнатный дом в центре"
 
-#: .\templates\apps\listings\create.html:253
+#: .\templates\apps\listings\create.html:57
 msgid "Make your title descriptive and appealing"
 msgstr "Сделайте заголовок описательным и привлекательным"
 
-#: .\templates\apps\listings\create.html:258
+#: .\templates\apps\listings\create.html:62
 msgid "e.g., modern-3-bedroom-house-downtown"
 msgstr "например, современный-3-комнатный-дом-центр"
 
-#: .\templates\apps\listings\create.html:264
+#: .\templates\apps\listings\create.html:68
 msgid "Select Property Type"
 msgstr "Выберите тип недвижимости"
 
-#: .\templates\apps\listings\create.html:273
+#: .\templates\apps\listings\create.html:77
 msgid "Select Availability"
 msgstr "Выберите доступность"
 
-#: .\templates\apps\listings\create.html:282
+#: .\templates\apps\listings\create.html:86
 msgid ""
 "Describe your property in detail. Include unique features, recent "
 "renovations, neighborhood highlights, etc."
@@ -1855,76 +2074,76 @@ msgstr ""
 "Опишите вашу недвижимость подробно. Включите уникальные особенности, "
 "недавний ремонт, особенности района и т.д."
 
-#: .\templates\apps\listings\create.html:292
+#: .\templates\apps\listings\create.html:96
 msgid "Sale Price"
 msgstr "Цена продажи"
 
-#: .\templates\apps\listings\create.html:292
+#: .\templates\apps\listings\create.html:96
 msgid "or Rental Price required"
 msgstr "или требуется цена аренды"
 
-#: .\templates\apps\listings\create.html:301
+#: .\templates\apps\listings\create.html:105
 msgid "Rental Price"
 msgstr "Цена аренды"
 
-#: .\templates\apps\listings\create.html:301
+#: .\templates\apps\listings\create.html:105
 msgid "or Sale Price required"
 msgstr "или цена продажи обязательна"
 
 # Profile Page Translations
-#: .\templates\apps\listings\create.html:371
+#: .\templates\apps\listings\create.html:175
 msgid "Location Information"
 msgstr "Информация о местоположении"
 
-#: .\templates\apps\listings\create.html:376
+#: .\templates\apps\listings\create.html:180
 msgid "123 Main Street"
 msgstr "123 Главная улица"
 
-#: .\templates\apps\listings\create.html:380
+#: .\templates\apps\listings\create.html:184
 msgid "Phuket Town"
 msgstr "Пхукет Таун"
 
-#: .\templates\apps\listings\create.html:383
+#: .\templates\apps\listings\create.html:187
 msgid "Province"
 msgstr "Область"
 
-#: .\templates\apps\listings\create.html:384
+#: .\templates\apps\listings\create.html:188
 msgid "Phuket"
 msgstr "Пхукет"
 
-#: .\templates\apps\listings\create.html:388
+#: .\templates\apps\listings\create.html:192
 msgid "80000"
 msgstr "80000"
 
-#: .\templates\apps\listings\create.html:392
+#: .\templates\apps\listings\create.html:196
 msgid "Thailand"
 msgstr "Таиланд"
 
-#: .\templates\apps\listings\create.html:398
+#: .\templates\apps\listings\create.html:202
 msgid "Get coordinates automatically"
 msgstr "Получить координаты автоматически"
 
-#: .\templates\apps\listings\create.html:407
+#: .\templates\apps\listings\create.html:211
 msgid "Property Photos"
 msgstr "Фотографии объекта"
 
-#: .\templates\apps\listings\create.html:409
+#: .\templates\apps\listings\create.html:213
 msgid "Upload Images"
 msgstr "Загрузить изображения"
 
-#: .\templates\apps\listings\create.html:412
+#: .\templates\apps\listings\create.html:216
 msgid "Drag & Drop Images Here"
 msgstr "Перетащите изображения сюда"
 
-#: .\templates\apps\listings\create.html:413
+#: .\templates\apps\listings\create.html:217
 msgid "or click to browse"
 msgstr "или нажмите для выбора"
 
-#: .\templates\apps\listings\create.html:414
+#: .\templates\apps\listings\create.html:218
 msgid "Choose Files"
 msgstr "Выбрать файлы"
 
-#: .\templates\apps\listings\create.html:417
+#: .\templates\apps\listings\create.html:221
 msgid ""
 "Upload up to 20 images. First image will be the primary photo. Supported "
 "formats: JPG, PNG, WEBP. Max size: 5MB per image."
@@ -1932,11 +2151,11 @@ msgstr ""
 "Загрузите до 20 изображений. Первое изображение будет основным фото. "
 "Поддерживаемые форматы: JPG, PNG, WEBP. Макс. размер: 5MB на изображение."
 
-#: .\templates\apps\listings\create.html:426
+#: .\templates\apps\listings\create.html:230
 msgid "Review Your Listing"
 msgstr "Проверьте ваше объявление"
 
-#: .\templates\apps\listings\create.html:428
+#: .\templates\apps\listings\create.html:232
 msgid ""
 "Please review all information before submitting. You can edit your listing "
 "after submission."
@@ -1944,73 +2163,73 @@ msgstr ""
 "Пожалуйста, проверьте всю информацию перед отправкой. Вы можете "
 "редактировать объявление после отправки."
 
-#: .\templates\apps\listings\create.html:436
+#: .\templates\apps\listings\create.html:240
 msgid "I agree to the"
 msgstr "Я согласен с"
 
-#: .\templates\apps\listings\create.html:436
-#: .\templates\apps\listings\create.html:468
+#: .\templates\apps\listings\create.html:240
+#: .\templates\apps\listings\create.html:272
 msgid "Terms and Conditions"
 msgstr "Условиями использования"
 
-#: .\templates\apps\listings\create.html:437
+#: .\templates\apps\listings\create.html:241
 msgid "and confirm that all information provided is accurate."
 msgstr "и подтверждаю, что вся предоставленная информация точна."
 
-#: .\templates\apps\listings\create.html:445
-#: .\templates\apps\listings\list.html:618
+#: .\templates\apps\listings\create.html:249
+#: .\templates\apps\listings\list.html:603
 #: .\templates\apps\listings\my_listings.html:126
 #: .\templates\apps\search\search.html:838
 #: .\templates\includes\pagination.html:10
 msgid "Previous"
 msgstr "Предыдущая"
 
-#: .\templates\apps\listings\create.html:449
-#: .\templates\apps\listings\list.html:636
+#: .\templates\apps\listings\create.html:253
+#: .\templates\apps\listings\list.html:621
 #: .\templates\apps\listings\my_listings.html:144
 #: .\templates\apps\search\search.html:856
 #: .\templates\includes\pagination.html:28
 msgid "Next"
 msgstr "Следующая"
 
-#: .\templates\apps\listings\create.html:452
+#: .\templates\apps\listings\create.html:256
 msgid "Submit Listing"
 msgstr "Отправить объявление"
 
-#: .\templates\apps\listings\create.html:491
+#: .\templates\apps\listings\create.html:295
 msgid "Close"
 msgstr "Закрыть"
 
-#: .\templates\apps\listings\create.html:597
-#: .\templates\apps\listings\create.html:606
-#: .\templates\apps\listings\create.html:616
+#: .\templates\apps\listings\create.html:401
+#: .\templates\apps\listings\create.html:410
+#: .\templates\apps\listings\create.html:420
 msgid "Not provided"
 msgstr "Не указано"
 
-#: .\templates\apps\listings\create.html:598
+#: .\templates\apps\listings\create.html:402
 msgid "Not selected"
 msgstr "Не выбрано"
 
-#: .\templates\apps\listings\create.html:619
+#: .\templates\apps\listings\create.html:423
 msgid "Address"
 msgstr "Адрес"
 
-#: .\templates\apps\listings\create.html:724
+#: .\templates\apps\listings\create.html:528
 msgid "Submitting..."
 msgstr "Отправка..."
 
-#: .\templates\apps\listings\detail.html:105
+#: .\templates\apps\listings\detail.html:17
 #: .\templates\includes\footer.html:14 .\templates\includes\navbar.html:21
 msgid "Home"
 msgstr "Главная"
 
-#: .\templates\apps\listings\detail.html:143
-#: .\templates\apps\listings\detail.html:201
-#: .\templates\apps\listings\index.html:158
-#: .\templates\apps\listings\list.html:202
-#: .\templates\apps\listings\list.html:324
-#: .\templates\apps\listings\list.html:441
-#: .\templates\apps\listings\list.html:536
+#: .\templates\apps\listings\detail.html:55
+#: .\templates\apps\listings\detail.html:113
+#: .\templates\apps\listings\index.html:126
+#: .\templates\apps\listings\list.html:187
+#: .\templates\apps\listings\list.html:309
+#: .\templates\apps\listings\list.html:426
+#: .\templates\apps\listings\list.html:521
 #: .\templates\apps\search\search.html:373
 #: .\templates\apps\search\search.html:496
 #: .\templates\apps\search\search.html:663
@@ -2018,13 +2237,13 @@ msgstr "Главная"
 msgid "For Sale/Rent"
 msgstr "Для продажи/аренды"
 
-#: .\templates\apps\listings\detail.html:145
-#: .\templates\apps\listings\detail.html:203
-#: .\templates\apps\listings\index.html:160
-#: .\templates\apps\listings\list.html:203
-#: .\templates\apps\listings\list.html:325
-#: .\templates\apps\listings\list.html:442
-#: .\templates\apps\listings\list.html:537
+#: .\templates\apps\listings\detail.html:57
+#: .\templates\apps\listings\detail.html:115
+#: .\templates\apps\listings\index.html:128
+#: .\templates\apps\listings\list.html:188
+#: .\templates\apps\listings\list.html:310
+#: .\templates\apps\listings\list.html:427
+#: .\templates\apps\listings\list.html:522
 #: .\templates\apps\search\search.html:374
 #: .\templates\apps\search\search.html:497
 #: .\templates\apps\search\search.html:664
@@ -2032,13 +2251,13 @@ msgstr "Для продажи/аренды"
 msgid "Pending"
 msgstr "Ожидание"
 
-#: .\templates\apps\listings\detail.html:149
-#: .\templates\apps\listings\detail.html:207
-#: .\templates\apps\listings\index.html:164
-#: .\templates\apps\listings\list.html:205
-#: .\templates\apps\listings\list.html:327
-#: .\templates\apps\listings\list.html:444
-#: .\templates\apps\listings\list.html:539
+#: .\templates\apps\listings\detail.html:61
+#: .\templates\apps\listings\detail.html:119
+#: .\templates\apps\listings\index.html:132
+#: .\templates\apps\listings\list.html:190
+#: .\templates\apps\listings\list.html:312
+#: .\templates\apps\listings\list.html:429
+#: .\templates\apps\listings\list.html:524
 #: .\templates\apps\search\search.html:376
 #: .\templates\apps\search\search.html:499
 #: .\templates\apps\search\search.html:666
@@ -2046,13 +2265,13 @@ msgstr "Ожидание"
 msgid "Rented"
 msgstr "Сдано в аренду"
 
-#: .\templates\apps\listings\detail.html:151
-#: .\templates\apps\listings\detail.html:209
-#: .\templates\apps\listings\index.html:166
-#: .\templates\apps\listings\list.html:206
-#: .\templates\apps\listings\list.html:328
-#: .\templates\apps\listings\list.html:445
-#: .\templates\apps\listings\list.html:540
+#: .\templates\apps\listings\detail.html:63
+#: .\templates\apps\listings\detail.html:121
+#: .\templates\apps\listings\index.html:134
+#: .\templates\apps\listings\list.html:191
+#: .\templates\apps\listings\list.html:313
+#: .\templates\apps\listings\list.html:430
+#: .\templates\apps\listings\list.html:525
 #: .\templates\apps\search\search.html:377
 #: .\templates\apps\search\search.html:500
 #: .\templates\apps\search\search.html:667
@@ -2060,13 +2279,13 @@ msgstr "Сдано в аренду"
 msgid "Off Market"
 msgstr "Снято с продажи"
 
-#: .\templates\apps\listings\detail.html:153
-#: .\templates\apps\listings\detail.html:211
-#: .\templates\apps\listings\index.html:168
-#: .\templates\apps\listings\list.html:207
-#: .\templates\apps\listings\list.html:329
-#: .\templates\apps\listings\list.html:446
-#: .\templates\apps\listings\list.html:541
+#: .\templates\apps\listings\detail.html:65
+#: .\templates\apps\listings\detail.html:123
+#: .\templates\apps\listings\index.html:136
+#: .\templates\apps\listings\list.html:192
+#: .\templates\apps\listings\list.html:314
+#: .\templates\apps\listings\list.html:431
+#: .\templates\apps\listings\list.html:526
 #: .\templates\apps\search\search.html:378
 #: .\templates\apps\search\search.html:501
 #: .\templates\apps\search\search.html:668
@@ -2074,27 +2293,13 @@ msgstr "Снято с продажи"
 msgid "Under Contract"
 msgstr "В процессе подписания контракта"
 
-#: .\templates\apps\listings\detail.html:155
-#: .\templates\apps\listings\detail.html:213
-#: .\templates\apps\listings\index.html:170
-#: .\templates\apps\listings\list.html:208
-#: .\templates\apps\listings\list.html:330
-#: .\templates\apps\listings\list.html:447
-#: .\templates\apps\listings\list.html:542
-#: .\templates\apps\search\search.html:379
-#: .\templates\apps\search\search.html:502
-#: .\templates\apps\search\search.html:669
-#: .\templates\apps\search\search.html:764
-msgid "Coming Soon"
-msgstr "Скоро"
-
-#: .\templates\apps\listings\detail.html:157
-#: .\templates\apps\listings\detail.html:215
-#: .\templates\apps\listings\index.html:172
-#: .\templates\apps\listings\list.html:209
-#: .\templates\apps\listings\list.html:331
-#: .\templates\apps\listings\list.html:448
-#: .\templates\apps\listings\list.html:543
+#: .\templates\apps\listings\detail.html:69
+#: .\templates\apps\listings\detail.html:127
+#: .\templates\apps\listings\index.html:140
+#: .\templates\apps\listings\list.html:194
+#: .\templates\apps\listings\list.html:316
+#: .\templates\apps\listings\list.html:433
+#: .\templates\apps\listings\list.html:528
 #: .\templates\apps\search\search.html:380
 #: .\templates\apps\search\search.html:503
 #: .\templates\apps\search\search.html:670
@@ -2102,140 +2307,106 @@ msgstr "Скоро"
 msgid "Price Reduced"
 msgstr "Цена снижена"
 
-#: .\templates\apps\listings\detail.html:227
+#: .\templates\apps\listings\detail.html:139
 msgid "Hidden Listing"
 msgstr "Скрытое объявление"
 
-#: .\templates\apps\listings\detail.html:267
+#: .\templates\apps\listings\detail.html:179
 msgid "Features & Amenities"
 msgstr "Особенности и удобства"
 
-#: .\templates\apps\listings\detail.html:303
-#: .\templates\apps\listings\list.html:240
+#: .\templates\apps\listings\detail.html:215
+#: .\templates\apps\listings\list.html:225
 #: .\templates\apps\search\search.html:410
 #: .\templates\apps\search\search.html:548
 msgid "Built"
 msgstr "Год постройки"
 
-#: .\templates\apps\listings\detail.html:319
-#: .\templates\apps\listings\index.html:198
-#: .\templates\apps\listings\list.html:251
+#: .\templates\apps\listings\detail.html:231
+#: .\templates\apps\listings\index.html:166
+#: .\templates\apps\listings\list.html:236
 #: .\templates\apps\search\search.html:417
 msgid "Listed"
 msgstr "Выставлено"
 
-#: .\templates\apps\listings\detail.html:330
+#: .\templates\apps\listings\detail.html:242
 msgid "Additional Features"
 msgstr "Дополнительные особенности"
 
-#: .\templates\apps\listings\detail.html:365
+#: .\templates\apps\listings\detail.html:277
 msgid "Property Stats"
 msgstr "Статистика объекта"
 
-#: .\templates\apps\listings\detail.html:418
+#: .\templates\apps\listings\detail.html:330
 msgid "years exp."
 msgstr "лет опыта"
 
-#: .\templates\apps\listings\detail.html:433
-#: .\templates\apps\messaging\compose.html:471
+#: .\templates\apps\listings\detail.html:345
+#: .\templates\apps\messaging\compose.html:85
 msgid "Send Message"
 msgstr "Отправить сообщение"
 
-#: .\templates\apps\listings\detail.html:437
+#: .\templates\apps\listings\detail.html:349
 msgid "Login to Contact Agent"
 msgstr "Войдите, чтобы связаться с агентом"
 
-#: .\templates\apps\listings\detail.html:444
+#: .\templates\apps\listings\detail.html:356
 msgid "Your contact information is kept private"
 msgstr "Ваша контактная информация остается конфиденциальной"
 
-#: .\templates\apps\listings\detail.html:457
+#: .\templates\apps\listings\detail.html:369
 msgid "Edit Property"
 msgstr "Изменить объект"
 
-#: .\templates\apps\listings\detail.html:463
-#: .\templates\apps\listings\detail.html:795
-msgid "Remove from Favorites"
-msgstr "Убрать из избранного"
-
-#: .\templates\apps\listings\detail.html:463
-#: .\templates\apps\listings\detail.html:515
-#: .\templates\apps\listings\detail.html:797
+#: .\templates\apps\listings\detail.html:375
+#: .\templates\apps\listings\detail.html:706
 msgid "Add to Favorites"
 msgstr "Добавить в избранное"
 
-#: .\templates\apps\listings\detail.html:466
+#: .\templates\apps\listings\detail.html:378
 msgid "Share Property"
 msgstr "Поделиться объектом"
 
-#: .\templates\apps\listings\detail.html:469
+#: .\templates\apps\listings\detail.html:381
 msgid "Print Details"
 msgstr "Распечатать детали"
 
-#: .\templates\apps\listings\detail.html:473
+#: .\templates\apps\listings\detail.html:385
 msgid "Login to Save"
 msgstr "Войдите, чтобы сохранить"
 
-#: .\templates\apps\listings\detail.html:485
-#: .\templates\apps\listings\detail.html:534
-msgid "Personal Notes"
-msgstr "Личные заметки"
-
-#: .\templates\apps\listings\detail.html:494
-#: .\templates\apps\listings\detail.html:546
-msgid "Private notes only visible to you"
-msgstr "Личные заметки видны только вам"
-
-#: .\templates\apps\listings\detail.html:497
-#: .\templates\apps\listings\detail.html:954
+#: .\templates\apps\listings\detail.html:409
+#: .\templates\apps\listings\detail.html:863
 msgid "Edit Notes"
 msgstr "Изменить заметки"
 
-#: .\templates\apps\listings\detail.html:504
+#: .\templates\apps\listings\detail.html:416
 msgid "Keep track of your thoughts about this property"
 msgstr "Отслеживайте ваши идеи об этой недвижимости"
 
-#: .\templates\apps\listings\detail.html:506
-#: .\templates\apps\listings\detail.html:957
-msgid "Add Notes"
-msgstr "Добавить заметки"
-
-#: .\templates\apps\listings\detail.html:513
+#: .\templates\apps\listings\detail.html:425
 msgid "Add this property to favorites to save personal notes"
 msgstr "Добавьте эту недвижимость в избранное для сохранения личных заметок"
 
-#: .\templates\apps\listings\detail.html:543
-msgid "Your Notes"
-msgstr "Ваши заметки"
-
-#: .\templates\apps\listings\detail.html:544
-msgid "Add your thoughts about this property..."
-msgstr "Добавьте ваши мысли об этой недвижимости..."
-
-#: .\templates\apps\listings\detail.html:553
-#: .\templates\apps\listings\detail.html:958
-msgid "Save Notes"
-msgstr "Сохранить заметки"
-
-#: .\templates\apps\listings\detail.html:781
+#: .\templates\apps\listings\detail.html:690
 msgid "Processing..."
 msgstr "Обрабатываем..."
 
-#: .\templates\apps\listings\detail.html:880
-#: .\templates\apps\search\search.html:1053
+#: .\templates\apps\listings\detail.html:789
+#: .\templates\apps\search\search.html:1055
 msgid "Check out this property"
 msgstr "Посмотрите эту недвижимость"
 
-#: .\templates\apps\listings\detail.html:885
-#: .\templates\apps\search\search.html:1058
+#: .\templates\apps\listings\detail.html:794
+#: .\templates\apps\search\search.html:1060
 msgid "Property link copied to clipboard!"
 msgstr "Ссылка на объект скопирована в буфер обмена!"
 
-#: .\templates\apps\listings\detail.html:955
+#: .\templates\apps\listings\detail.html:864
 msgid "Update Notes"
 msgstr "Обновить заметки"
 
-#: .\templates\apps\listings\detail.html:974
+#: .\templates\apps\listings\detail.html:883
 msgid "Saving..."
 msgstr "Сохранение..."
 
@@ -2243,59 +2414,62 @@ msgstr "Сохранение..."
 msgid "Edit Property Listing - Real Estate Platform"
 msgstr "Редактировать объявление недвижимости - Платформа недвижимости"
 
-#: .\templates\apps\listings\edit.html:217
+#: .\templates\apps\listings\edit.html:18
 msgid "Edit Property Listing"
 msgstr "Редактировать объявление"
 
-#: .\templates\apps\listings\edit.html:315
+#: .\templates\apps\listings\edit.html:116
 msgid "Pricing"
 msgstr "Цены"
 
-#: .\templates\apps\listings\edit.html:481
+#: .\templates\apps\listings\edit.html:282
 msgid "Property Images"
 msgstr "Фото объекта"
 
-#: .\templates\apps\listings\edit.html:486
+#: .\templates\apps\listings\edit.html:287
 msgid "Upload New Images"
 msgstr "Загрузить новые изображения"
 
-#: .\templates\apps\listings\edit.html:487
+#: .\templates\apps\listings\edit.html:288
 msgid "Click to browse or drag and drop images here"
 msgstr "Нажмите для выбора или перетащите изображения сюда"
 
-#: .\templates\apps\listings\edit.html:490
+#: .\templates\apps\listings\edit.html:291
 msgid "Supported formats: JPG, PNG, GIF. Max size: 5MB per image."
 msgstr "JPG, PNG или GIF. Максимальный размер 5MB."
 
-#: .\templates\apps\listings\edit.html:497
+#: .\templates\apps\listings\edit.html:298
 msgid "Current Images"
 msgstr "Текущие фото"
 
-#: .\templates\apps\listings\edit.html:514
+#: .\templates\apps\listings\edit.html:315
+#: .\templates\apps\messaging\inbox.html:211
+#: .\templates\apps\messaging\inbox.html:231
+#: .\templates\apps\messaging\thread.html:195
 msgid "Delete"
 msgstr "Удалить"
 
-#: .\templates\apps\listings\edit.html:525
+#: .\templates\apps\listings\edit.html:326
 msgid "No images uploaded yet. Add your first property image above!"
 msgstr "Изображения еще не загружены. Добавьте первое изображение выше!"
 
-#: .\templates\apps\listings\edit.html:541
+#: .\templates\apps\listings\edit.html:342
 msgid "Update Listing"
 msgstr "Обновить объявление"
 
-#: .\templates\apps\listings\edit.html:571
+#: .\templates\apps\listings\edit.html:372
 msgid "Listing:"
 msgstr "Объект:"
 
-#: .\templates\apps\listings\edit.html:573
+#: .\templates\apps\listings\edit.html:374
 msgid "Images to be deleted:"
 msgstr "Изображения для удаления:"
 
-#: .\templates\apps\listings\edit.html:683
+#: .\templates\apps\listings\edit.html:484
 msgid "Are you sure you want to delete this image?"
 msgstr "Вы уверены, что хотите удалить это фото?"
 
-#: .\templates\apps\listings\edit.html:712
+#: .\templates\apps\listings\edit.html:513
 msgid "Updating..."
 msgstr "Обновление..."
 
@@ -2303,11 +2477,11 @@ msgstr "Обновление..."
 msgid "Home - Real Estate Platform"
 msgstr "Главная - Платформа недвижимости"
 
-#: .\templates\apps\listings\index.html:52
+#: .\templates\apps\listings\index.html:20
 msgid "Find Your Dream Home"
 msgstr "Найдите дом своей мечты"
 
-#: .\templates\apps\listings\index.html:53
+#: .\templates\apps\listings\index.html:21
 msgid ""
 "Discover the perfect property from our extensive collection of homes, "
 "apartments, and commercial spaces."
@@ -2315,120 +2489,121 @@ msgstr ""
 "Откройте для себя идеальный объект недвижимости среди нашей обширной "
 "коллекции домов, квартир и коммерческих помещений."
 
-#: .\templates\apps\listings\index.html:65
-#: .\templates\apps\listings\list.html:66
-#: .\templates\apps\listings\list.html:103 .\templates\includes\navbar.html:27
+#: .\templates\apps\listings\index.html:33
+#: .\templates\apps\listings\list.html:51
+#: .\templates\apps\listings\list.html:88 .\templates\includes\navbar.html:27
 msgid "Search"
 msgstr "Поиск"
 
-#: .\templates\apps\listings\index.html:66
+#: .\templates\apps\listings\index.html:34
 msgid "Location, property type, keywords..."
 msgstr "Местоположение, тип недвижимости, ключевые слова..."
 
-#: .\templates\apps\listings\index.html:71
-#: .\templates\apps\listings\list.html:75
+#: .\templates\apps\listings\index.html:39
+#: .\templates\apps\listings\list.html:60
 msgid "All Types"
 msgstr "Все типы"
 
-#: .\templates\apps\listings\index.html:80
-#: .\templates\apps\listings\list.html:86
+#: .\templates\apps\listings\index.html:48
+#: .\templates\apps\listings\list.html:71
 msgid "Min Sale Price"
 msgstr "Мин цена продажи"
 
-#: .\templates\apps\listings\index.html:81
+#: .\templates\apps\listings\index.html:49
 #: .\templates\apps\search\search.html:108
 #: .\templates\apps\search\search.html:120
 #: .\templates\apps\search\search.html:164
 msgid "Min"
 msgstr "Мин"
 
-#: .\templates\apps\listings\index.html:84
-#: .\templates\apps\listings\list.html:93
+#: .\templates\apps\listings\index.html:52
+#: .\templates\apps\listings\list.html:78
 msgid "Max Sale Price"
 msgstr "Макс цена продажи"
 
-#: .\templates\apps\listings\index.html:85
+#: .\templates\apps\listings\index.html:53
 #: .\templates\apps\search\search.html:111
 #: .\templates\apps\search\search.html:123
 msgid "Max"
 msgstr "Макс"
 
-#: .\templates\apps\listings\index.html:91
+#: .\templates\apps\listings\index.html:59
 msgid "Search Properties"
 msgstr "Поиск недвижимости"
 
-#: .\templates\apps\listings\index.html:104
+#: .\templates\apps\listings\index.html:72
 #: .\templates\apps\search\search.html:248
 msgid "Featured Properties"
 msgstr "Рекомендуемая недвижимость"
 
-#: .\templates\apps\listings\index.html:105
+#: .\templates\apps\listings\index.html:73
 msgid "Hand-picked properties that might interest you"
 msgstr "Отобранная недвижимость, которая может вас заинтересовать"
 
-#: .\templates\apps\listings\index.html:206
+#: .\templates\apps\listings\index.html:174
 msgid "No featured properties available"
 msgstr "Нет рекомендуемой недвижимости"
 
-#: .\templates\apps\listings\index.html:207
+#: .\templates\apps\listings\index.html:175
 msgid "Check back later for new listings!"
 msgstr "Загляните позже для новых объявлений!"
 
-#: .\templates\apps\listings\index.html:215
+#: .\templates\apps\listings\index.html:183
 msgid "View All Properties"
 msgstr "Все объекты"
 
-#: .\templates\apps\listings\index.html:229
+#: .\templates\apps\listings\index.html:197
 msgid "Total Properties"
 msgstr "Всего объектов"
 
-#: .\templates\apps\listings\index.html:236
+#: .\templates\apps\listings\index.html:204
 msgid "Verified Agents"
 msgstr "Проверенные агенты"
 
-#: .\templates\apps\listings\index.html:243
+#: .\templates\apps\listings\index.html:211
 msgid "Customer Reviews"
 msgstr "Отзывы клиентов"
 
-#: .\templates\apps\listings\index.html:250
+#: .\templates\apps\listings\index.html:218
 msgid "Cities Covered"
 msgstr "Охваченные города"
 
-#: .\templates\apps\listings\index.html:261
+#: .\templates\apps\listings\index.html:229
 msgid "Why Choose Us"
 msgstr "Почему мы"
 
-#: .\templates\apps\listings\index.html:262
+#: .\templates\apps\listings\index.html:230
 msgid "We provide the best real estate services"
 msgstr "Мы предоставляем лучшие услуги в сфере недвижимости"
 
-#: .\templates\apps\listings\index.html:269
+#: .\templates\apps\listings\index.html:237
 msgid "Verified Listings"
 msgstr "Проверенные объявления"
 
-#: .\templates\apps\listings\index.html:270
+#: .\templates\apps\listings\index.html:238
 msgid ""
 "All properties are verified by our team to ensure authenticity and accuracy."
 msgstr ""
 "Все объекты недвижимости проверяются нашей командой для обеспечения "
 "подлинности и точности."
 
-#: .\templates\apps\listings\index.html:276
+#: .\templates\apps\listings\index.html:244
 msgid "High Quality Photos"
 msgstr "Качественные фото"
 
-#: .\templates\apps\listings\index.html:277
+#: .\templates\apps\listings\index.html:245
 msgid ""
-"Professional photography and virtual tours for better property visualization."
+"Professional photography and virtual tours for better property "
+"visualization."
 msgstr ""
 "Профессиональная фотография и виртуальные туры для лучшей визуализации "
 "недвижимости."
 
-#: .\templates\apps\listings\index.html:283
+#: .\templates\apps\listings\index.html:251
 msgid "24/7 Support"
 msgstr "Поддержка 24/7"
 
-#: .\templates\apps\listings\index.html:284
+#: .\templates\apps\listings\index.html:252
 msgid ""
 "Round-the-clock customer support to help you with your real estate needs."
 msgstr ""
@@ -2439,80 +2614,94 @@ msgstr ""
 msgid "Properties - Real Estate Platform"
 msgstr "Недвижимость - Платформа недвижимости"
 
-#: .\templates\apps\listings\list.html:38
+#: .\templates\apps\listings\list.html:23
 msgid "My Properties"
 msgstr "Моя недвижимость"
 
-#: .\templates\apps\listings\list.html:40
-#, fuzzy, python-format
-#| msgid "Properties by %(name)s"
+#: .\templates\apps\listings\list.html:25
+#, python-format
 msgid "Properties by %(name)s"
 msgstr "В алфавитном порядке"
 
-#: .\templates\apps\listings\list.html:44
-#: .\templates\apps\listings\list.html:121
+#: .\templates\apps\listings\list.html:29
+#: .\templates\apps\listings\list.html:106
 msgid "properties"
 msgstr "объектов"
 
-#: .\templates\apps\listings\list.html:46
+#: .\templates\apps\listings\list.html:31
 msgid "Clear filter"
 msgstr "Очистить фильтр"
 
-#: .\templates\apps\listings\list.html:51
+#: .\templates\apps\listings\list.html:36
 #: .\templates\apps\search\search.html:273
 msgid "properties found"
 msgstr "объектов недвижимости найдено"
 
-#: .\templates\apps\listings\list.html:68
+#: .\templates\apps\listings\list.html:53
 msgid "Search by location, property type..."
 msgstr "Поиск по местоположению, типу объекта..."
 
-#: .\templates\apps\listings\list.html:121
+#: .\templates\apps\listings\list.html:106
 msgid "Showing"
 msgstr "Показано"
 
-#: .\templates\apps\listings\list.html:121
+#: .\templates\apps\listings\list.html:106
 msgid "of"
 msgstr "из"
 
-#: .\templates\apps\listings\list.html:343
+#: .\templates\apps\listings\list.html:328
 msgid "bedrooms"
 msgstr "спален"
 
-#: .\templates\apps\listings\list.html:346
+#: .\templates\apps\listings\list.html:331
 msgid "bathrooms"
 msgstr "ванных"
 
-#: .\templates\apps\listings\list.html:615
+#: .\templates\apps\listings\list.html:600
 #: .\templates\apps\listings\my_listings.html:123
 #: .\templates\apps\search\search.html:835
 #: .\templates\includes\pagination.html:7
 msgid "First"
 msgstr "Первая"
 
-#: .\templates\apps\listings\list.html:639
+#: .\templates\apps\listings\list.html:624
 #: .\templates\apps\listings\my_listings.html:147
 #: .\templates\apps\search\search.html:859
 #: .\templates\includes\pagination.html:31
 msgid "Last"
 msgstr "Последняя"
 
-#: .\templates\apps\listings\list.html:655
+#: .\templates\apps\listings\list.html:640
 #: .\templates\apps\search\search.html:897
-#: .\templates\apps\search\search.html:1088
+#: .\templates\apps\search\search.html:1090
 msgid "properties selected"
 msgstr "объектов выбрано"
 
-#: .\templates\apps\listings\list.html:657
+#: .\templates\apps\listings\list.html:642
 #: .\templates\apps\search\search.html:587
 #: .\templates\apps\search\search.html:899
 msgid "Compare"
 msgstr "Сравнить"
 
-#: .\templates\apps\listings\list.html:658
+#: .\templates\apps\listings\list.html:643
 #: .\templates\apps\search\search.html:900
 msgid "Clear"
 msgstr "Очистить"
+
+#: .\templates\apps\listings\list.html:682
+#: .\templates\apps\search\search.html:1029
+msgid "Added to favorites"
+msgstr "Добавлено в избранное"
+
+#: .\templates\apps\listings\list.html:685
+#: .\templates\apps\search\search.html:1032
+msgid "Removed from favorites"
+msgstr "Удалено из избранного"
+
+#: .\templates\apps\listings\list.html:694
+#: .\templates\apps\search\search.html:1043
+msgid "Error updating favorites"
+msgstr "Ошибка обновления избранного"
 
 #: .\templates\apps\listings\my_listings.html:6
 #: .\templates\apps\listings\my_listings.html:18
@@ -2560,32 +2749,32 @@ msgid "Create Your First Listing"
 msgstr "Создайте ваше первое объявление"
 
 #: .\templates\apps\messaging\compose.html:5
-#: .\templates\apps\messaging\compose.html:403
-#: .\templates\apps\messaging\inbox.html:659
+#: .\templates\apps\messaging\compose.html:17
+#: .\templates\apps\messaging\inbox.html:26
 msgid "New Message"
 msgstr "Новое сообщение"
 
-#: .\templates\apps\messaging\compose.html:404
+#: .\templates\apps\messaging\compose.html:18
 msgid "Start a conversation with anyone in the community"
 msgstr "Начните разговор с кем угодно в сообществе"
 
-#: .\templates\apps\messaging\compose.html:414
+#: .\templates\apps\messaging\compose.html:28
 msgid "To:"
 msgstr "Кому:"
 
-#: .\templates\apps\messaging\compose.html:420
+#: .\templates\apps\messaging\compose.html:34
 msgid "Search by username, name or email..."
 msgstr "Поиск по имени пользователя, имени или email..."
 
-#: .\templates\apps\messaging\compose.html:452
+#: .\templates\apps\messaging\compose.html:66
 msgid "Message:"
 msgstr "Сообщение:"
 
-#: .\templates\apps\messaging\compose.html:457
+#: .\templates\apps\messaging\compose.html:71
 msgid "Type your message here..."
 msgstr "Введите ваше сообщение здесь..."
 
-#: .\templates\apps\messaging\compose.html:484
+#: .\templates\apps\messaging\compose.html:98
 msgid ""
 "You can edit your message before sending. After sending, you will be "
 "redirected to our internal messaging app to continue the conversation."
@@ -2593,76 +2782,174 @@ msgstr ""
 "Вы можете редактировать сообщение перед отправкой. После отправки вы будете "
 "перенаправлены в наше приложение для продолжения разговора."
 
-#: .\templates\apps\messaging\compose.html:543
+#: .\templates\apps\messaging\compose.html:157
 msgid "No users found"
 msgstr "Пользователей не найдено"
 
-#: .\templates\apps\messaging\compose.html:628
+#: .\templates\apps\messaging\compose.html:177
+#: .\templates\apps\messaging\compose.html:210
+msgid "Save messages to yourself"
+msgstr "Пока нет сообщений"
+
+#: .\templates\apps\messaging\compose.html:209
+#: .\templates\apps\messaging\inbox.html:52
+#: .\templates\apps\messaging\partials\thread_content.html:13
+msgid "Saved Messages"
+msgstr "Отправить сообщение"
+
+#: .\templates\apps\messaging\compose.html:255
 msgid "Please select a recipient"
 msgstr "Пожалуйста, выберите получателя"
 
-#: .\templates\apps\messaging\inbox.html:654
+#: .\templates\apps\messaging\inbox.html:21
 #: .\templates\apps\messaging\inbox_old.html:511
 msgid "Search conversations..."
 msgstr "Поиск сообщений..."
 
-#: .\templates\apps\messaging\inbox.html:696
-#: .\templates\apps\messaging\inbox_old.html:552
-#: .\templates\apps\messaging\inbox_old.html:583
-msgid "You:"
-msgstr "Вы:"
+#: .\templates\apps\messaging\inbox.html:41
+#: .\templates\apps\messaging\inbox.html:517
+msgid "Pinned"
+msgstr "Закреплено"
 
-#: .\templates\apps\messaging\inbox.html:701
-#: .\templates\apps\messaging\inbox.html:731
+#: .\templates\apps\messaging\inbox.html:63
+#: .\templates\apps\messaging\inbox.html:97
+#: .\templates\apps\messaging\inbox.html:127
 #: .\templates\apps\messaging\inbox_old.html:557
 #: .\templates\apps\messaging\inbox_old.html:588
 msgid "No messages yet"
 msgstr "Пока нет сообщений"
 
-#: .\templates\apps\messaging\inbox.html:745
+#: .\templates\apps\messaging\inbox.html:92
+#: .\templates\apps\messaging\inbox_old.html:552
+#: .\templates\apps\messaging\inbox_old.html:583
+msgid "You:"
+msgstr "Вы:"
+
+#: .\templates\apps\messaging\inbox.html:141
 #: .\templates\apps\messaging\inbox_old.html:603
 msgid "No conversations yet"
 msgstr "Пока нет переписок"
 
-#: .\templates\apps\messaging\inbox.html:746
+#: .\templates\apps\messaging\inbox.html:142
 msgid "Start a new conversation to see it here"
 msgstr "Начните новую переписку"
 
-#: .\templates\apps\messaging\inbox.html:748
+#: .\templates\apps\messaging\inbox.html:144
 msgid "Send your first message"
 msgstr "Отправьте первое сообщение"
 
-#: .\templates\apps\messaging\inbox.html:759
+#: .\templates\apps\messaging\inbox.html:155
+#: .\templates\apps\messaging\inbox.html:478
 #: .\templates\apps\messaging\inbox_old.html:621
 msgid "Select a conversation"
 msgstr "Выберите переписку"
 
-#: .\templates\apps\messaging\inbox.html:760
+#: .\templates\apps\messaging\inbox.html:156
+#: .\templates\apps\messaging\inbox.html:479
 #: .\templates\apps\messaging\inbox_old.html:622
 msgid "Choose a conversation from the list to start messaging"
 msgstr "Выберите переписку из списка"
 
-#: .\templates\apps\messaging\inbox.html:921
+#: .\templates\apps\messaging\inbox.html:167
+#: .\templates\apps\messaging\thread.html:163
+msgid "Delete message"
+msgstr "Последние сообщения"
+
+#: .\templates\apps\messaging\inbox.html:175
+#: .\templates\apps\messaging\inbox.html:409
+msgid "Pin conversation"
+msgstr "переписок"
+
+#: .\templates\apps\messaging\inbox.html:179
+msgid "Delete conversation"
+msgstr "Выберите переписку"
+
+#: .\templates\apps\messaging\inbox.html:188
+#: .\templates\apps\messaging\thread.html:172
+msgid "Delete Message"
+msgstr "Последние сообщения"
+
+#: .\templates\apps\messaging\inbox.html:192
+#: .\templates\apps\messaging\thread.html:176
+msgid "Are you sure you want to delete this message?"
+msgstr "Вы уверены, что хотите удалить это фото?"
+
+#: .\templates\apps\messaging\inbox.html:197
+#: .\templates\apps\messaging\thread.html:181
+msgid "Delete for everyone"
+msgstr "выбрано для сравнения"
+
+#: .\templates\apps\messaging\inbox.html:200
+#: .\templates\apps\messaging\thread.html:184
+msgid "If unchecked, the message will only be deleted for you."
+msgstr "Если не отмечено, сообщение будет удалено только для вас."
+
+#: .\templates\apps\messaging\inbox.html:203
+#: .\templates\apps\messaging\thread.html:187
+msgid "This message will only be deleted for you."
+msgstr "Это сообщение будет удалено только для вас."
+
+#: .\templates\apps\messaging\inbox.html:206
+#: .\templates\apps\messaging\thread.html:190
+msgid "You can only delete messages for everyone within 24 hours of sending."
+msgstr ""
+"Вы можете удалить сообщения для всех только в течение 24 часов после "
+"отправки."
+
+#: .\templates\apps\messaging\inbox.html:222
+msgid "Delete Conversation"
+msgstr "Выберите переписку"
+
+#: .\templates\apps\messaging\inbox.html:226
+#: .\templates\apps\messaging\partials\thread_content_old.html:557
+#: .\templates\apps\messaging\thread.html:537
+msgid "Are you sure you want to delete this conversation?"
+msgstr "Вы уверены, что хотите удалить эту переписку?"
+
+#: .\templates\apps\messaging\inbox.html:227
+msgid ""
+"This action cannot be undone. All messages in this conversation will be "
+"removed from your inbox."
+msgstr ""
+"Это действие нельзя отменить. Все сообщения в этом разговоре будут удалены "
+"из вашего почтового ящика."
+
+#: .\templates\apps\messaging\inbox.html:406
+msgid "Unpin conversation"
+msgstr "переписок"
+
+#: .\templates\apps\messaging\inbox.html:567
 #: .\templates\apps\messaging\inbox_old.html:709
 msgid "Loading conversation..."
 msgstr "Загрузка переписки..."
 
-#: .\templates\apps\messaging\inbox.html:964
+#: .\templates\apps\messaging\inbox.html:610
 #: .\templates\apps\messaging\inbox_old.html:748
 msgid "Error loading conversation"
 msgstr "Ошибка загрузки переписки"
 
-#: .\templates\apps\messaging\inbox.html:965
+#: .\templates\apps\messaging\inbox.html:611
 msgid "Please try again later"
 msgstr "Попробуйте позже"
 
-#: .\templates\apps\messaging\inbox.html:1094
+#: .\templates\apps\messaging\inbox.html:740
 msgid "Failed to send message. Please try again."
 msgstr "Не удалось отправить сообщение. Попробуйте снова."
 
-#: .\templates\apps\messaging\inbox.html:1238
+#: .\templates\apps\messaging\inbox.html:959
 msgid "Just now"
 msgstr "Только что"
+
+#: .\templates\apps\messaging\inbox.html:1063
+msgid "No messages"
+msgstr "Пока нет сообщений"
+
+#: .\templates\apps\messaging\inbox.html:1247
+#: .\templates\apps\messaging\inbox.html:1252
+#: .\templates\apps\messaging\thread.html:747
+#: .\templates\apps\messaging\thread.html:752
+msgid "Error deleting message"
+msgstr "Ошибка обновления избранного"
 
 #: .\templates\apps\messaging\inbox_old.html:488
 msgid "Connect with others and start meaningful conversations"
@@ -2692,45 +2979,40 @@ msgstr "Начать разговор"
 msgid "Please try again"
 msgstr "Попробуйте снова"
 
-#: .\templates\apps\messaging\partials\thread_content.html:62
+#: .\templates\apps\messaging\partials\thread_content.html:91
 msgid "Start the conversation"
 msgstr "Начните переписку"
 
-#: .\templates\apps\messaging\partials\thread_content.html:63
+#: .\templates\apps\messaging\partials\thread_content.html:92
 msgid "Send your first message to "
 msgstr "Отправьте первое сообщение "
 
-#: .\templates\apps\messaging\partials\thread_content.html:72
+#: .\templates\apps\messaging\partials\thread_content.html:101
 msgid "is typing..."
 msgstr "печатает..."
 
-#: .\templates\apps\messaging\partials\thread_content.html:84
+#: .\templates\apps\messaging\partials\thread_content.html:113
 #: .\templates\apps\messaging\partials\thread_content_old.html:421
-#: .\templates\apps\messaging\thread.html:412
+#: .\templates\apps\messaging\thread.html:146
 msgid "Type a message..."
 msgstr "Введите сообщение..."
 
 #: .\templates\apps\messaging\partials\thread_content_old.html:354
-#: .\templates\apps\messaging\thread.html:319
+#: .\templates\apps\messaging\thread.html:45
 msgid "Staff"
 msgstr "Сотрудник"
 
 #: .\templates\apps\messaging\partials\thread_content_old.html:356
-#: .\templates\apps\messaging\thread.html:321
+#: .\templates\apps\messaging\thread.html:47
 msgid "Administrator"
 msgstr "Администратор"
 
 #: .\templates\apps\messaging\partials\thread_content_old.html:410
-#: .\templates\apps\messaging\thread.html:393
+#: .\templates\apps\messaging\thread.html:127
 msgid "No messages yet. Start the conversation!"
 msgstr "Пока нет сообщений. Начните переписку!"
 
-#: .\templates\apps\messaging\partials\thread_content_old.html:557
-#: .\templates\apps\messaging\thread.html:639
-msgid "Are you sure you want to delete this conversation?"
-msgstr "Вы уверены, что хотите удалить эту переписку?"
-
-#: .\templates\apps\messaging\thread.html:402
+#: .\templates\apps\messaging\thread.html:136
 msgid "is typing"
 msgstr "печатает"
 
@@ -2889,7 +3171,8 @@ msgstr "Объектов недвижимости не найдено"
 #: .\templates\apps\search\search.html:873
 msgid "Try adjusting your search criteria or browse all properties."
 msgstr ""
-"Попробуйте изменить критерии поиска или просмотреть все объекты недвижимости."
+"Попробуйте изменить критерии поиска или просмотреть все объекты "
+"недвижимости."
 
 #: .\templates\apps\search\search.html:875
 msgid "Start by entering a location or using the filters to find properties."
@@ -2905,37 +3188,54 @@ msgstr "Очистить поиск"
 msgid "Browse All Properties"
 msgstr "Просмотреть всю недвижимость"
 
-#: .\templates\apps\search\search.html:1031
-msgid "Added to favorites"
-msgstr "Добавлено в избранное"
-
-#: .\templates\apps\search\search.html:1035
-msgid "Removed from favorites"
-msgstr "Удалено из избранного"
-
-#: .\templates\apps\search\search.html:1041
-msgid "Error updating favorites"
-msgstr "Ошибка обновления избранного"
-
-#: .\templates\apps\search\search.html:1069
+#: .\templates\apps\search\search.html:1071
 msgid "Removed from comparison"
 msgstr "Удалено из сравнения"
 
-#: .\templates\apps\search\search.html:1072
+#: .\templates\apps\search\search.html:1074
 msgid "You can compare up to 3 properties at a time"
 msgstr "Вы можете сравнить до 3 объектов одновременно"
 
-#: .\templates\apps\search\search.html:1076
+#: .\templates\apps\search\search.html:1078
 msgid "Added to comparison"
 msgstr "Добавлено в сравнение"
 
-#: .\templates\apps\search\search.html:1099
+#: .\templates\apps\search\search.html:1101
 msgid "Comparison cleared"
 msgstr "Сравнение очищено"
 
-#: .\templates\base.html:245
+#: .\templates\base.html:119
 msgid "New Message Received"
 msgstr "Получено новое сообщение"
+
+#: .\templates\errors\403.html:4 .\templates\errors\403.html:12
+msgid "Access Denied"
+msgstr "Доступ запрещен"
+
+#: .\templates\errors\403.html:13
+msgid "You don't have permission to access this page."
+msgstr "У вас нет разрешения на доступ к этой странице."
+
+#: .\templates\errors\403.html:20 .\templates\errors\404.html:15
+#: .\templates\errors\500.html:15
+msgid "Go Home"
+msgstr "Главная"
+
+#: .\templates\errors\404.html:4 .\templates\errors\404.html:12
+msgid "Page Not Found"
+msgstr "Агентов не найдено"
+
+#: .\templates\errors\404.html:13
+msgid "The page you're looking for doesn't exist."
+msgstr "Страница, которую вы ищете, не существует."
+
+#: .\templates\errors\500.html:4 .\templates\errors\500.html:12
+msgid "Server Error"
+msgstr "Ошибка сервера"
+
+#: .\templates\errors\500.html:13
+msgid "Something went wrong on our end. Please try again later."
+msgstr "Что-то пошло не так с нашей стороны. Пожалуйста, попробуйте позже."
 
 #: .\templates\includes\footer.html:9
 msgid "Your trusted platform for finding the perfect property."
@@ -2968,6 +3268,94 @@ msgstr "Выйти"
 #: .\templates\includes\navbar.html:130
 msgid "Login"
 msgstr "Войти"
+
+#: .\templates\reviews\create_property_review.html:6
+#: .\templates\reviews\create_property_review.html:15
+msgid "Write a Review"
+msgstr "Написать отзыв"
+
+#: .\templates\reviews\create_property_review.html:53
+msgid "Click to rate this property"
+msgstr "Посмотрите эту недвижимость"
+
+#: .\templates\reviews\create_property_review.html:58
+msgid "Review Title"
+msgstr "Написанных отзывов"
+
+#: .\templates\reviews\create_property_review.html:60
+msgid "Summarize your experience in a few words"
+msgstr "Кратко опишите свой опыт"
+
+#: .\templates\reviews\create_property_review.html:65
+msgid "Your Review"
+msgstr "Отзыв о недвижимости"
+
+#: .\templates\reviews\create_property_review.html:68
+msgid ""
+"Share your experience with this property. What did you like or dislike? Was "
+"the property as described? Would you recommend it to others?"
+msgstr ""
+"Поделитесь своим опытом с этой недвижимостью. Что вам понравилось или не "
+"понравилось? Соответствовала ли недвижимость описанию? Порекомендовали бы вы"
+" её другим?"
+
+#: .\templates\reviews\create_property_review.html:73
+msgid "Review Guidelines"
+msgstr "Написанных отзывов"
+
+#: .\templates\reviews\create_property_review.html:75
+msgid "Be honest and fair in your assessment"
+msgstr "Будьте честны и справедливы в своей оценке"
+
+#: .\templates\reviews\create_property_review.html:76
+msgid "Focus on the property and its features"
+msgstr "Сосредоточьтесь на недвижимости и её особенностях"
+
+#: .\templates\reviews\create_property_review.html:77
+msgid "Avoid personal information about the agent or owner"
+msgstr "Избегайте личной информации об агенте или владельце"
+
+#: .\templates\reviews\create_property_review.html:78
+msgid "Keep your review respectful and constructive"
+msgstr "Сохраняйте уважительный и конструктивный тон отзыва"
+
+#: .\templates\reviews\create_property_review.html:79
+msgid "Only review properties you have personally visited or experienced"
+msgstr "Оставляйте отзывы только о недвижимости, которую вы лично посетили"
+
+#: .\templates\reviews\create_property_review.html:85
+msgid "Submit Review"
+msgstr "Отзывы клиентов"
+
+#: .\templates\reviews\create_property_review.html:88
+msgid "Back to Property"
+msgstr "Изменить объект"
+
+#: .\templates\reviews\delete_property_review.html:5
+#: .\templates\reviews\delete_property_review.html:14
+#: .\templates\reviews\delete_property_review.html:65
+msgid "Delete Review"
+msgstr "Отзывы клиентов"
+
+#: .\templates\reviews\delete_property_review.html:20
+msgid "Are you sure you want to delete this review?"
+msgstr "Вы уверены, что хотите удалить это фото?"
+
+#: .\templates\reviews\delete_property_review.html:21
+msgid "This action cannot be undone."
+msgstr "Это действие не может быть отменено!"
+
+#: .\templates\reviews\delete_property_review.html:26
+msgid "Review Details"
+msgstr "Подробнее"
+
+#: .\templates\reviews\delete_property_review.html:39
+msgid "Title"
+msgstr "Заголовок"
+
+#: .\templates\reviews\delete_property_review.html:42
+msgid "Comment"
+msgstr "Комментарий"
 
 #: .\utils\validators.py:12 .\utils\validators.py:189
 msgid "Please enter a valid phone number."
@@ -3113,6 +3501,12 @@ msgstr "Каждая специализация должна содержать 
 msgid "Cannot list more than 10 languages."
 msgstr "Нельзя указать более 10 языков."
 
+#~ msgid "User Profile (Legacy)"
+#~ msgstr "Профиль пользователя (устар.)"
+
+#~ msgid "User Profiles (Legacy)"
+#~ msgstr "Профили пользователей (устар.)"
+
 #, fuzzy
 #~ msgid "Built From"
 #~ msgstr "Год постройки"
@@ -3126,14 +3520,8 @@ msgstr "Нельзя указать более 10 языков."
 #~ msgid "Message Attachments"
 #~ msgstr "Вложения сообщений"
 
-#~ msgid "Property Review"
-#~ msgstr "Отзыв о недвижимости"
-
 #~ msgid "Property Reviews"
 #~ msgstr "Отзывы о недвижимости"
-
-#~ msgid "Recent Messages"
-#~ msgstr "Последние сообщения"
 
 #~ msgid "Reply"
 #~ msgstr "Ответить"
@@ -3147,20 +3535,11 @@ msgstr "Нельзя указать более 10 языков."
 #~ msgid "Performance"
 #~ msgstr "Производительность"
 
-#~ msgid "Notification Settings"
-#~ msgstr "Настройки уведомлений"
-
 #~ msgid "Receive email updates about your account activity"
 #~ msgstr "Получать обновления по email о активности вашего аккаунта"
 
 #~ msgid "Receive browser notifications when available"
 #~ msgstr "Получать уведомления браузера когда доступны"
-
-#~ msgid "Message Notifications"
-#~ msgstr "Уведомления о сообщениях"
-
-#~ msgid "Get notified when you receive new messages"
-#~ msgstr "Получать уведомления когда вы получаете новые сообщения"
 
 #~ msgid "Property Alerts"
 #~ msgstr "Оповещения об объектах"
@@ -3202,9 +3581,6 @@ msgstr "Нельзя указать более 10 языков."
 #~ msgid "Crop & Save"
 #~ msgstr "Обрезать и сохранить"
 
-#~ msgid "Client Reviews"
-#~ msgstr "Отзывы клиентов"
-
 #~ msgid "Specialties:"
 #~ msgstr "Специализации:"
 
@@ -3240,10 +3616,6 @@ msgstr "Нельзя указать более 10 языков."
 #, fuzzy
 #~ msgid "Reviews & Ratings"
 #~ msgstr "Отзывы и рейтинги"
-
-#, fuzzy
-#~ msgid "Write a Review"
-#~ msgstr "Написать отзыв"
 
 #, fuzzy
 #~ msgid "Login to Review"

@@ -4,29 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(favorites): add notes functionality and improve UX across platform&#10;&#10;- Add/edit notes feature to all favorites view layouts (grid, list, table)&#10;- Add confirmation modal when removing favorites with notes warning&#10;- Fix favorite toggle icon not updating after successful action&#10;- Add &quot;Become an Agent&quot; page with profile creation form&#10;- Add notification settings to profile (message popup toggle)&#10;- Expanded internationalization coverage&#10;- Improve grid view to show 5 listings per row on XL screens&#10;- Remember user's preferred layout using localStorage">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/consumers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/consumers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/components/navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/navbar.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/pages/listings.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/pages/listings.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FreeRealEstate/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/en/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/en/LC_MESSAGES/django.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/zh_Hans/LC_MESSAGES/django.po" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/zh_Hans/LC_MESSAGES/django_translations.po" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/create.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/create.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/detail.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/edit.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/edit.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/compose.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/compose.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/partials/thread_content.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/partials/thread_content.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/thread.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/thread.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/notifications/notifications.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/notifications/notifications.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/errors/403.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/errors/403.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/errors/404.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/errors/404.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/errors/500.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/errors/500.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/includes/navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/navbar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/reviews/create_property_review.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/reviews/create_property_review.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/reviews/delete_property_review.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/reviews/delete_property_review.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -157,7 +149,7 @@
       <workItem from="1764933064950" duration="17557000" />
       <workItem from="1764951959309" duration="10232000" />
       <workItem from="1764998448640" duration="762000" />
-      <workItem from="1765012616374" duration="10280000" />
+      <workItem from="1765012616374" duration="15293000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -287,7 +279,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764962307054</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets">
+      <option name="closed" value="true" />
+      <created>1765023316199</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1765023316199</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -320,6 +320,7 @@
     <MESSAGE value="feat(messaging): add real-time WebSocket notifications and toast alerts&#10;&#10;- Add WebSocket consumer for user-level notifications across all threads&#10;- Implement toast notification system for new messages with click-to-navigate&#10;- Add real-time unread badge updates in navbar dropdown&#10;- Update conversation list dynamically when new messages arrive&#10;- Add typing indicator with fixed-height container to prevent layout shift&#10;- Fix message bubble word-wrap for long messages&#10;- Configure Django Channels with Redis for WebSocket support&#10;- Remove property reviews functionality" />
     <MESSAGE value="feat(i18n): add translation tags to availability badges and complete Russian translations&#10;&#10;- Add {% trans %} tags to availability status badges in list.html and search.html&#10;- Wrap all 10 availability statuses (For Sale, For Rent, Pending, Sold, etc.) with translation tags&#10;- Add translation tags to JavaScript toast messages and UI strings&#10;- Update and compile Russian translation file with complete translations&#10;- Remove hardcoded top positioning from sticky filter elements for better layout" />
     <MESSAGE value="feat(favorites): add notes functionality and improve UX across platform&#10;&#10;- Add/edit notes feature to all favorites view layouts (grid, list, table)&#10;- Add confirmation modal when removing favorites with notes warning&#10;- Fix favorite toggle icon not updating after successful action&#10;- Add &quot;Become an Agent&quot; page with profile creation form&#10;- Add notification settings to profile (message popup toggle)&#10;- Expanded internationalization coverage&#10;- Improve grid view to show 5 listings per row on XL screens&#10;- Remember user's preferred layout using localStorage" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(favorites): add notes functionality and improve UX across platform&#10;&#10;- Add/edit notes feature to all favorites view layouts (grid, list, table)&#10;- Add confirmation modal when removing favorites with notes warning&#10;- Fix favorite toggle icon not updating after successful action&#10;- Add &quot;Become an Agent&quot; page with profile creation form&#10;- Add notification settings to profile (message popup toggle)&#10;- Expanded internationalization coverage&#10;- Improve grid view to show 5 listings per row on XL screens&#10;- Remember user's preferred layout using localStorage" />
+    <MESSAGE value="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets" />
   </component>
 </project>

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Server Error - Real Estate Platform{% endblock %}
+{% block title %}{% trans "Server Error" %} - {% trans "Real Estate Platform" %}{% endblock %}
 
 {% block content %}
 <div class="container text-center py-5">
@@ -8,10 +9,10 @@
         <div class="col-md-6">
             <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
             <h1 class="display-4">500</h1>
-            <h2>Server Error</h2>
-            <p class="lead">Something went wrong on our end. Please try again later.</p>
+            <h2>{% trans "Server Error" %}</h2>
+            <p class="lead">{% trans "Something went wrong on our end. Please try again later." %}</p>
             <a href="{% url 'listings:index' %}" class="btn btn-primary">
-                <i class="bi bi-house-door"></i> Go Home
+                <i class="bi bi-house-door"></i> {% trans "Go Home" %}
             </a>
         </div>
     </div>

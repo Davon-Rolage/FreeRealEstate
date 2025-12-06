@@ -16,16 +16,16 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6">
-                <h1 class="mb-0">My Favorite Properties</h1>
-                <p class="mb-0 opacity-75">{{ favorites.count }} propert{{ favorites.count|pluralize:"y,ies" }} saved</p>
+                <h1 class="mb-0">{% trans "My Favorite Properties" %}</h1>
+                <p class="mb-0 opacity-75">{% blocktrans count counter=favorites.count %}{{ counter }} property saved{% plural %}{{ counter }} properties saved{% endblocktrans %}</p>
             </div>
             <div class="col-md-6 text-md-end">
                 <div class="d-flex gap-2 align-items-center justify-content-md-end">
                     <button type="button" class="btn btn-outline-light btn-sm" onclick="shareFavorites()">
-                        <i class="bi bi-share"></i> Share List
+                        <i class="bi bi-share"></i> {% trans "Share List" %}
                     </button>
                     <button type="button" class="btn btn-outline-light btn-sm" onclick="exportFavorites()">
-                        <i class="bi bi-download"></i> Export
+                        <i class="bi bi-download"></i> {% trans "Export" %}
                     </button>
                 </div>
             </div>
@@ -214,7 +214,7 @@
                             </div>
                             <div class="col-md-2 text-end">
                                 <div class="d-grid gap-2">
-                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-outline-primary btn-sm">{% trans "View Details" %}</a>
                                     {% if favorite.notes %}
                                     <button type="button" class="btn btn-outline-secondary btn-sm" onclick="editNotes({{ favorite.id }}, '{{ favorite.notes|escapejs }}')" title="Edit notes">
                                         <i class="bi bi-pencil"></i> Edit Notes
@@ -296,7 +296,7 @@
                                 
                                 {% if favorite.notes %}
                                 <div class="mb-2">
-                                    <small class="text-muted"><strong>Personal Notes:</strong></small>
+                                    <small class="text-muted"><strong>{% trans "Personal Notes" %}</strong></small>
                                     <p class="text-muted small mb-0" data-notes="{{ favorite.notes }}">{{ favorite.notes|truncatechars:100 }}</p>
                                 </div>
                                 {% endif %}
@@ -304,7 +304,7 @@
                             
                             <div class="card-footer bg-transparent">
                                 <div class="d-flex gap-2">
-                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-primary btn-sm flex-fill">View Details</a>
+                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-primary btn-sm flex-fill">{% trans "View Details" %}</a>
                                     {% if favorite.notes %}
                                     <button type="button" class="btn btn-outline-secondary btn-sm" onclick="editNotes({{ favorite.id }}, '{{ favorite.notes|escapejs }}')" title="Edit notes">
                                         <i class="bi bi-pencil"></i>
@@ -437,7 +437,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Add Notes</h5>
+                <h5 class="modal-title">{% trans "Add Notes" %}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <form method="POST" id="notesForm">
@@ -445,14 +445,15 @@
                 <div class="modal-body">
                     <input type="hidden" name="favorite_id" id="favoriteId">
                     <div class="mb-3">
-                        <label class="form-label">Your Notes</label>
-                        <textarea class="form-control" name="notes" rows="4" placeholder="Add your thoughts about this property..."></textarea>
-                        <div class="form-text">Private notes only visible to you</div>
+                        <label class="form-label">{% trans "Your Notes" %}</label>
+                        {% trans "Add your thoughts about this property..." as notes_placeholder %}
+                        <textarea class="form-control" name="notes" rows="4" placeholder="{{ notes_placeholder }}"></textarea>
+                        <div class="form-text">{% trans "Private notes only visible to you" %}</div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Notes</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary">{% trans "Save Notes" %}</button>
                 </div>
             </form>
         </div>

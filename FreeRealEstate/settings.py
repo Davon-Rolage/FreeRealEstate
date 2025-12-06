@@ -142,7 +142,7 @@ LANGUAGES = [
     ('en', 'English'),
     ('th', 'ไทย'),
     ('ru', 'Русский'),
-    ('zh-hans', '中文'),
+    ('zh', '中文'),
 ]
 
 LOCALE_PATHS = [

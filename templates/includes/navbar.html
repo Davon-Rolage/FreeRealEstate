@@ -39,7 +39,7 @@
                         {% if LANGUAGE_CODE == 'en' %}English
                         {% elif LANGUAGE_CODE == 'th' %}Thai
                         {% elif LANGUAGE_CODE == 'ru' %}Russian
-                        {% elif LANGUAGE_CODE == 'zh_Hans' %}Chinese
+                        {% elif LANGUAGE_CODE == 'zh' %}Chinese
                         {% else %}English{% endif %}
                     </a>
                     <ul class="dropdown-menu">
@@ -75,14 +75,9 @@
                             </form>
                         </li>
                         <li>
-                            <form action="{% url 'set_language' %}" method="post" style="display: inline;">
-                                {% csrf_token %}
-                                <input name="next" type="hidden" value="{{ request.path }}" />
-                                <input name="language" type="hidden" value="zh_Hans" />
-                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'zh_Hans' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: left; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'zh_Hans' %}background-color: #e9ecef; color: #000;{% endif %}">
-                                    中文
-                                </button>
-                            </form>
+                            <span class="dropdown-item text-muted" style="padding: 0.25rem 1rem; cursor: default;">
+                                中文 (Coming soon)
+                            </span>
                         </li>
                     </ul>
                 </li>

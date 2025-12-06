@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
+{% load i18n %}
 
-{% block title %}Write a Review - {{ listing.title }}{% endblock %}
+{% block title %}{% trans "Write a Review" %} - {{ listing.title }}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -11,7 +12,7 @@
             <div class="card">
                 <div class="card-header bg-primary text-white">
                     <h4 class="mb-0">
-                        <i class="bi bi-star"></i> Write a Review
+                        <i class="bi bi-star"></i> {% trans "Write a Review" %}
                     </h4>
                 </div>
                 <div class="card-body">
@@ -40,7 +41,7 @@
                         
                         <!-- Rating -->
                         <div class="mb-4">
-                            <label class="form-label">Rating <span class="text-danger">*</span></label>
+                            <label class="form-label">{% trans "Rating" %} <span class="text-danger">*</span></label>
                             <div class="rating-input">
                                 {% for i in "54321" %}
                                 <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" class="d-none" required>
@@ -49,43 +50,42 @@
                                 </label>
                                 {% endfor %}
                             </div>
-                            <small class="form-text text-muted">Click to rate this property</small>
+                            <small class="form-text text-muted">{% trans "Click to rate this property" %}</small>
                         </div>
 
                         <!-- Title -->
                         <div class="mb-3">
-                            <label for="id_title" class="form-label">Review Title <span class="text-danger">*</span></label>
+                            <label for="id_title" class="form-label">{% trans "Review Title" %} <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" name="title" id="id_title" maxlength="100" required>
-                            <small class="form-text text-muted">Summarize your experience in a few words</small>
+                            <small class="form-text text-muted">{% trans "Summarize your experience in a few words" %}</small>
                         </div>
 
                         <!-- Comment -->
                         <div class="mb-4">
-                            <label for="id_comment" class="form-label">Your Review <span class="text-danger">*</span></label>
+                            <label for="id_comment" class="form-label">{% trans "Your Review" %} <span class="text-danger">*</span></label>
                             <textarea class="form-control" name="comment" id="id_comment" rows="6" required></textarea>
                             <small class="form-text text-muted">
-                                Share your experience with this property. What did you like or dislike? 
-                                Was the property as described? Would you recommend it to others?
+                                {% trans "Share your experience with this property. What did you like or dislike? Was the property as described? Would you recommend it to others?" %}
                             </small>
                         </div>
 
                         <div class="alert alert-light">
-                            <h6 class="alert-heading">Review Guidelines</h6>
+                            <h6 class="alert-heading">{% trans "Review Guidelines" %}</h6>
                             <ul class="mb-0 small">
-                                <li>Be honest and fair in your assessment</li>
-                                <li>Focus on the property and its features</li>
-                                <li>Avoid personal information about the agent or owner</li>
-                                <li>Keep your review respectful and constructive</li>
-                                <li>Only review properties you have personally visited or experienced</li>
+                                <li>{% trans "Be honest and fair in your assessment" %}</li>
+                                <li>{% trans "Focus on the property and its features" %}</li>
+                                <li>{% trans "Avoid personal information about the agent or owner" %}</li>
+                                <li>{% trans "Keep your review respectful and constructive" %}</li>
+                                <li>{% trans "Only review properties you have personally visited or experienced" %}</li>
                             </ul>
                         </div>
 
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-send"></i> Submit Review
+                                <i class="bi bi-send"></i> {% trans "Submit Review" %}
                             </button>
                             <a href="{% url 'listings:detail' listing.id %}" class="btn btn-outline-secondary">
-                                <i class="bi bi-arrow-left"></i> Back to Property
+                                <i class="bi bi-arrow-left"></i> {% trans "Back to Property" %}
                             </a>
                         </div>
                     </form>

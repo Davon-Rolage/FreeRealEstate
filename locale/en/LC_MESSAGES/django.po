@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-29 21:11+0700\n"
+"POT-Creation-Date: 2025-12-06 20:10+0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,52 +18,160 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\apps\accounts\admin.py:31
+#: .\apps\accounts\admin.py:48
 msgid "Personal info"
 msgstr ""
 
-#: .\apps\accounts\admin.py:32
+#: .\apps\accounts\admin.py:49
 msgid "Permissions"
 msgstr ""
 
-#: .\apps\accounts\admin.py:35
+#: .\apps\accounts\admin.py:52
 msgid "Important dates"
 msgstr ""
 
-#: .\apps\accounts\models.py:7
+#: .\apps\accounts\forms.py:10 .\templates\apps\accounts\password_reset.html:23
+#: .\templates\apps\accounts\profile.html:132
+#: .\templates\apps\accounts\profile.html:214
+#: .\templates\apps\accounts\register.html:114
+msgid "Email Address"
+msgstr ""
+
+#: .\apps\accounts\forms.py:18 .\templates\apps\accounts\profile.html:122
+#: .\templates\apps\accounts\profile.html:204
+#: .\templates\apps\accounts\register.html:64
+msgid "First Name"
+msgstr ""
+
+#: .\apps\accounts\forms.py:26 .\templates\apps\accounts\profile.html:126
+#: .\templates\apps\accounts\profile.html:208
+#: .\templates\apps\accounts\register.html:76
+msgid "Last Name"
+msgstr ""
+
+#: .\apps\accounts\forms.py:34 .\templates\apps\accounts\profile.html:138
+#: .\templates\apps\accounts\profile.html:220
+msgid "Phone Number"
+msgstr ""
+
+#: .\apps\accounts\forms.py:43
+msgid "Date of Birth"
+msgstr ""
+
+#: .\apps\accounts\forms.py:51 .\templates\apps\accounts\login.html:51
+#: .\templates\apps\accounts\register.html:134
+msgid "Password"
+msgstr ""
+
+#: .\apps\accounts\forms.py:58 .\templates\apps\accounts\register.html:155
+msgid "Confirm Password"
+msgstr ""
+
+#: .\apps\accounts\forms.py:72
+msgid "A user with this email already exists."
+msgstr ""
+
+#: .\apps\accounts\models.py:8
 msgid "email address"
 msgstr ""
 
-#: .\apps\accounts\models.py:23
+#: .\apps\accounts\models.py:20
+#: .\templates\apps\messaging\partials\thread_content_old.html:358
+#: .\templates\apps\messaging\thread.html:49
 msgid "User"
 msgstr ""
 
-#: .\apps\accounts\models.py:24
+#: .\apps\accounts\models.py:21
 msgid "Users"
 msgstr ""
 
-#: .\apps\accounts\models.py:38
-msgid "User Profile"
+#: .\apps\accounts\models.py:41
+msgid "Required for agents"
 msgstr ""
 
-#: .\apps\accounts\models.py:39
-msgid "User Profiles"
+#: .\apps\accounts\models.py:45
+msgid "Optional for agents"
 msgstr ""
 
-#: .\apps\agents\models.py:20 .\templates\apps\accounts\profile.html:242
-#: .\templates\apps\accounts\profile.html:324
+#: .\apps\accounts\models.py:47
+msgid "Years of professional experience"
+msgstr ""
+
+#: .\apps\accounts\models.py:49
+msgid "Comma-separated specialties"
+msgstr ""
+
+#: .\apps\accounts\models.py:51
+msgid "Comma-separated languages"
+msgstr ""
+
+#: .\apps\accounts\models.py:53
+msgid "List of service areas/regions"
+msgstr ""
+
+#: .\apps\accounts\models.py:57
+msgid "Commission rate percentage (0-100)"
+msgstr ""
+
+#: .\apps\accounts\models.py:61
+msgid "Whether this agent is verified"
+msgstr ""
+
+#: .\apps\accounts\models.py:63
+msgid "Uploaded verification documents"
+msgstr ""
+
+#: .\apps\accounts\models.py:66
+msgid "Average rating from reviews"
+msgstr ""
+
+#: .\apps\accounts\models.py:68
+msgid "Total number of sales completed"
+msgstr ""
+
+#: .\apps\accounts\models.py:72
+msgid "Preferred interface language"
+msgstr ""
+
+#: .\apps\accounts\models.py:74
+msgid "Receive email notifications"
+msgstr ""
+
+#: .\apps\accounts\models.py:76
+msgid "Receive push notifications"
+msgstr ""
+
+#: .\apps\accounts\models.py:78
+msgid "Show popup notifications for new messages"
+msgstr ""
+
+#: .\apps\accounts\models.py:80
+msgid "Saved property searches"
+msgstr ""
+
+#: .\apps\accounts\models.py:87 .\templates\includes\navbar.html:105
+msgid "Profile"
+msgstr ""
+
+#: .\apps\accounts\models.py:88
+msgid "Profiles"
+msgstr ""
+
+#: .\apps\agents\models.py:21 .\templates\apps\accounts\profile.html:176
+#: .\templates\apps\accounts\profile.html:258
+#: .\templates\apps\agents\create.html:42
 msgid "Agency"
 msgstr ""
 
-#: .\apps\agents\models.py:21
+#: .\apps\agents\models.py:22
 msgid "Agencies"
 msgstr ""
 
-#: .\apps\agents\models.py:47
+#: .\apps\agents\models.py:48
 msgid "Agent Profile"
 msgstr ""
 
-#: .\apps\agents\models.py:48
+#: .\apps\agents\models.py:49
 msgid "Agent Profiles"
 msgstr ""
 
@@ -79,85 +187,232 @@ msgstr ""
 msgid "Welcome to Free Real Estate Admin Portal"
 msgstr ""
 
-#: .\apps\core\models.py:13 .\templates\apps\listings\create.html:217
-#: .\templates\apps\listings\create.html:528
-#: .\templates\apps\listings\edit.html:217
-#: .\templates\apps\listings\edit.html:528
-#: .\templates\apps\listings\edit_simple.html:107
-#: .\templates\apps\listings\index.html:68
+#: .\apps\core\models.py:14 .\apps\listings\forms.py:82
+#: .\templates\apps\listings\compare.html:86
+#: .\templates\apps\listings\create.html:66
+#: .\templates\apps\listings\create.html:402
+#: .\templates\apps\listings\index.html:37
+#: .\templates\apps\listings\list.html:58
+#: .\templates\apps\search\search.html:178
 msgid "Property Type"
 msgstr ""
 
-#: .\apps\core\models.py:14
+#: .\apps\core\models.py:15
 msgid "Property Types"
 msgstr ""
 
-#: .\apps\core\models.py:25 .\templates\apps\listings\create.html:226
-#: .\templates\apps\listings\edit.html:226
-#: .\templates\apps\listings\edit_simple.html:116
+#: .\apps\core\models.py:26 .\apps\listings\forms.py:83
+#: .\templates\apps\listings\compare.html:173
+#: .\templates\apps\listings\create.html:75
+#: .\templates\apps\search\search.html:73
 msgid "Availability"
 msgstr ""
 
-#: .\apps\core\models.py:26
+#: .\apps\core\models.py:27
 msgid "Availabilities"
 msgstr ""
 
-#: .\apps\core\models.py:70
+#: .\apps\core\models.py:69
 msgid "Listing"
 msgstr ""
 
-#: .\apps\core\models.py:71 .\templates\apps\accounts\profile.html:146
+#: .\apps\core\models.py:70 .\templates\apps\accounts\profile.html:73
+#: .\templates\apps\agents\list.html:195
 msgid "Listings"
 msgstr ""
 
-#: .\apps\core\models.py:94
+#: .\apps\core\models.py:134
 msgid "Image"
 msgstr ""
 
-#: .\apps\core\models.py:95 .\templates\apps\listings\edit_simple.html:294
+#: .\apps\core\models.py:135
 msgid "Images"
 msgstr ""
 
-#: .\apps\core\models.py:109
+#: .\apps\core\models.py:149
 msgid "Property Feature"
 msgstr ""
 
-#: .\apps\core\models.py:110
+#: .\apps\core\models.py:150
 msgid "Property Features"
 msgstr ""
 
-#: .\apps\favorites\models.py:17
+#: .\apps\favorites\models.py:17 .\templates\apps\listings\compare.html:253
+#: .\templates\apps\listings\compare.html:335
 msgid "Favorite"
 msgstr ""
 
-#: .\apps\favorites\models.py:18 .\templates\includes\navbar.html:96
+#: .\apps\favorites\models.py:18 .\templates\includes\navbar.html:107
 msgid "Favorites"
 msgstr ""
 
-#: .\apps\messaging\models.py:17
-msgid "Thread"
+#: .\apps\listings\forms.py:19
+msgid "Enter property title"
 msgstr ""
 
-#: .\apps\messaging\models.py:18
-msgid "Threads"
+#: .\apps\listings\forms.py:22
+msgid "URL-friendly version of title"
 msgstr ""
 
-#: .\apps\messaging\models.py:33
-#: .\templates\apps\messaging\contact_agent.html:67
-msgid "Message"
+#: .\apps\listings\forms.py:27
+msgid "Describe your property..."
 msgstr ""
 
-#: .\apps\messaging\models.py:34 .\templates\apps\accounts\dashboard.html:386
-#: .\templates\includes\navbar.html:97
-msgid "Messages"
+#: .\apps\listings\forms.py:59
+msgid "Enter street address"
 msgstr ""
 
-#: .\apps\messaging\models.py:48
-msgid "Message Attachment"
+#: .\apps\listings\forms.py:62
+msgid "Enter city"
 msgstr ""
 
-#: .\apps\messaging\models.py:49
-msgid "Message Attachments"
+#: .\apps\listings\forms.py:65
+msgid "Enter state/province"
+msgstr ""
+
+#: .\apps\listings\forms.py:68
+msgid "Enter postal code"
+msgstr ""
+
+#: .\apps\listings\forms.py:71
+msgid "Enter country"
+msgstr ""
+
+#: .\apps\listings\forms.py:79 .\templates\apps\listings\create.html:54
+#: .\templates\apps\listings\create.html:401
+msgid "Property Title"
+msgstr ""
+
+#: .\apps\listings\forms.py:80 .\templates\apps\listings\create.html:60
+msgid "URL Slug"
+msgstr ""
+
+#: .\apps\listings\forms.py:81 .\templates\apps\listings\compare.html:187
+#: .\templates\apps\listings\create.html:84
+#: .\templates\apps\listings\detail.html:171
+msgid "Description"
+msgstr ""
+
+#: .\apps\listings\forms.py:84
+msgid "Sale Price (฿)"
+msgstr ""
+
+#: .\apps\listings\forms.py:85
+msgid "Monthly Rent (฿)"
+msgstr ""
+
+#: .\apps\listings\forms.py:86 .\templates\apps\listings\compare.html:117
+#: .\templates\apps\listings\create.html:114
+#: .\templates\apps\listings\detail.html:191
+#: .\templates\apps\listings\list.html:489
+#: .\templates\apps\search\search.html:138
+msgid "Bedrooms"
+msgstr ""
+
+#: .\apps\listings\forms.py:87 .\templates\apps\listings\compare.html:131
+#: .\templates\apps\listings\create.html:118
+#: .\templates\apps\listings\detail.html:199
+#: .\templates\apps\listings\list.html:490
+#: .\templates\apps\search\search.html:149
+msgid "Bathrooms"
+msgstr ""
+
+#: .\apps\listings\forms.py:88 .\templates\apps\listings\create.html:122
+msgid "Square Meters"
+msgstr ""
+
+#: .\apps\listings\forms.py:89 .\templates\apps\listings\compare.html:145
+#: .\templates\apps\listings\create.html:126
+#: .\templates\apps\search\search.html:167
+msgid "Year Built"
+msgstr ""
+
+#: .\apps\listings\forms.py:90 .\templates\apps\listings\create.html:130
+#: .\templates\apps\listings\detail.html:248
+msgid "Parking Spaces"
+msgstr ""
+
+#: .\apps\listings\forms.py:91 .\templates\apps\listings\create.html:139
+#: .\templates\apps\listings\detail.html:257
+#: .\templates\apps\search\search.html:213
+#: .\templates\apps\search\search.html:560
+msgid "Furnished"
+msgstr ""
+
+#: .\apps\listings\forms.py:92 .\templates\apps\listings\create.html:147
+#: .\templates\apps\listings\detail.html:266
+#: .\templates\apps\listings\index.html:159
+#: .\templates\apps\listings\list.html:213
+#: .\templates\apps\listings\my_listings.html:89
+#: .\templates\apps\search\search.html:220
+#: .\templates\apps\search\search.html:563
+msgid "Pet Friendly"
+msgstr ""
+
+#: .\apps\listings\forms.py:93 .\templates\apps\listings\create.html:155
+msgid "Featured Listing"
+msgstr ""
+
+#: .\apps\listings\forms.py:94 .\templates\apps\listings\create.html:163
+msgid "Show on website"
+msgstr ""
+
+#: .\apps\listings\forms.py:95 .\templates\apps\listings\create.html:178
+msgid "Street Address"
+msgstr ""
+
+#: .\apps\listings\forms.py:96 .\templates\apps\listings\create.html:183
+msgid "City"
+msgstr ""
+
+#: .\apps\listings\forms.py:97
+msgid "State/Province"
+msgstr ""
+
+#: .\apps\listings\forms.py:98 .\templates\apps\listings\create.html:191
+msgid "Postal Code"
+msgstr ""
+
+#: .\apps\listings\forms.py:99 .\templates\apps\listings\create.html:195
+msgid "Country"
+msgstr ""
+
+#: .\apps\listings\forms.py:110 .\templates\apps\listings\create.html:101
+msgid "Leave blank if for rent only"
+msgstr ""
+
+#: .\apps\listings\forms.py:111 .\templates\apps\listings\create.html:110
+msgid "Monthly rent, leave blank if for sale only"
+msgstr ""
+
+#: .\apps\listings\forms.py:112
+msgid "Year the property was built"
+msgstr ""
+
+#: .\apps\listings\forms.py:113 .\templates\apps\listings\create.html:165
+msgid "Visible to others on the website"
+msgstr ""
+
+#: .\apps\listings\forms.py:114 .\templates\apps\listings\create.html:63
+msgid ""
+"URL-friendly version. Will be auto-generated from title if left blank. "
+"Unique suffix will be added if needed."
+msgstr ""
+
+#: .\apps\listings\forms.py:128
+msgid "Please set either a sale price or rental price."
+msgstr ""
+
+#: .\apps\listings\forms.py:136
+msgid "Sale price must be greater than 0."
+msgstr ""
+
+#: .\apps\listings\forms.py:142
+msgid "Rental price must be greater than 0."
+msgstr ""
+
+#: .\apps\listings\forms.py:152
+msgid "Slug cannot be empty or contain only special characters."
 msgstr ""
 
 #: .\apps\notifications\models.py:34
@@ -172,23 +427,15 @@ msgstr ""
 msgid "Email Notification"
 msgstr ""
 
-#: .\apps\notifications\models.py:51 .\templates\apps\accounts\profile.html:367
+#: .\apps\notifications\models.py:51 .\templates\apps\accounts\profile.html:314
 msgid "Email Notifications"
 msgstr ""
 
-#: .\apps\reviews\models.py:20
-msgid "Property Review"
-msgstr ""
-
-#: .\apps\reviews\models.py:21
-msgid "Property Reviews"
-msgstr ""
-
-#: .\apps\reviews\models.py:44
+#: .\apps\reviews\models.py:24
 msgid "Agent Review"
 msgstr ""
 
-#: .\apps\reviews\models.py:45
+#: .\apps\reviews\models.py:25
 msgid "Agent Reviews"
 msgstr ""
 
@@ -196,8 +443,8 @@ msgstr ""
 msgid "Saved Search"
 msgstr ""
 
-#: .\apps\search\models.py:15 .\templates\apps\accounts\dashboard.html:100
-#: .\templates\apps\accounts\dashboard.html:389
+#: .\apps\search\models.py:15 .\templates\apps\accounts\dashboard.html:92
+#: .\templates\apps\accounts\dashboard.html:329
 msgid "Saved Searches"
 msgstr ""
 
@@ -209,213 +456,278 @@ msgstr ""
 msgid "Search Histories"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:17
+#: .\templates\apps\accounts\dashboard.html:6 .\templates\errors\403.html:16
+#: .\templates\includes\navbar.html:106
+msgid "Dashboard"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:6
+#: .\templates\apps\agents\list.html:6 .\templates\apps\search\search.html:6
+#: .\templates\errors\403.html:4 .\templates\errors\404.html:4
+#: .\templates\errors\500.html:4
+msgid "Real Estate Platform"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:23
 msgid "Welcome back,"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:20
+#: .\templates\apps\accounts\dashboard.html:26
 msgid "Agent Dashboard - Manage your properties and client inquiries"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:22
+#: .\templates\apps\accounts\dashboard.html:28
 msgid "User Dashboard - Track your saved properties and searches"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:30
-#: .\templates\apps\accounts\dashboard.html:197
-#: .\templates\includes\navbar.html:101
-msgid "Add Property"
+#: .\templates\apps\accounts\dashboard.html:35
+#: .\templates\apps\agents\list.html:215
+msgid "View Profile"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:34
-#: .\templates\apps\accounts\dashboard.html:261
-#: .\templates\apps\accounts\dashboard.html:392
-#: .\templates\apps\accounts\profile.html:173
-msgid "Edit Profile"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:53
+#: .\templates\apps\accounts\dashboard.html:54
 msgid "Total Listings"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:62
-#: .\templates\apps\accounts\profile.html:158
+#: .\templates\apps\accounts\dashboard.html:63
+#: .\templates\apps\accounts\profile.html:85
 msgid "Total Views"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:71
+#: .\templates\apps\accounts\dashboard.html:72
 msgid "Unread Messages"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:80
-msgid "Average Rating"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:91
+#: .\templates\apps\accounts\dashboard.html:83
 msgid "Saved Properties"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:109
+#: .\templates\apps\accounts\dashboard.html:101
 msgid "Messages Sent"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:118
+#: .\templates\apps\accounts\dashboard.html:110
 msgid "Reviews Written"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:132
+#: .\templates\apps\accounts\dashboard.html:124
 msgid "My Recent Listings"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:134
-msgid "Add New"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:143
-msgid "Property"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:144
-msgid "Type"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:145
-#: .\templates\apps\listings\create.html:536
-#: .\templates\apps\listings\edit.html:536
-msgid "Price"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:146
-msgid "Status"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:147
-#: .\templates\apps\listings\detail.html:252
-msgid "Views"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:148
-#: .\templates\apps\listings\detail.html:419
-msgid "Actions"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:194
-msgid "No listings yet"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:195
-msgid "Start by adding your first property listing."
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:207
-msgid "Recent Messages"
-msgstr ""
-
-#: .\templates\apps\accounts\dashboard.html:209
-#: .\templates\apps\accounts\dashboard.html:285
+#: .\templates\apps\accounts\dashboard.html:127
+#: .\templates\apps\accounts\dashboard.html:217
 msgid "View All"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:223
-#: .\templates\apps\accounts\dashboard.html:351
-#: .\templates\apps\listings\index.html:140
-msgid "ago"
+#: .\templates\apps\accounts\dashboard.html:130
+msgid "Add New"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:226
-msgid "Reply"
+#: .\templates\apps\accounts\dashboard.html:140
+#: .\templates\apps\listings\list.html:486
+#: .\templates\apps\search\search.html:722
+#: .\templates\reviews\delete_property_review.html:49
+msgid "Property"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:235
-msgid "No messages yet"
+#: .\templates\apps\accounts\dashboard.html:141
+#: .\templates\apps\search\search.html:723
+msgid "Type"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:236
-msgid "Messages from interested clients will appear here."
+#: .\templates\apps\accounts\dashboard.html:142
+#: .\templates\apps\listings\compare.html:66
+#: .\templates\apps\listings\create.html:410
+#: .\templates\apps\listings\list.html:487
+#: .\templates\apps\search\search.html:725
+msgid "Price"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:247
-#: .\templates\apps\accounts\dashboard.html:375
-msgid "Quick Actions"
+#: .\templates\apps\accounts\dashboard.html:143
+msgid "Status"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:252
-#: .\templates\apps\listings\my_listings.html:22
-msgid "Add New Property"
+#: .\templates\apps\accounts\dashboard.html:144
+msgid "Views"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:255
-msgid "View Messages"
+#: .\templates\apps\accounts\dashboard.html:145
+#: .\templates\apps\listings\compare.html:244
+#: .\templates\apps\listings\detail.html:365
+#: .\templates\apps\listings\list.html:492
+#: .\templates\apps\search\search.html:729
+msgid "Actions"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:258
-msgid "My Reviews"
+#: .\templates\apps\accounts\dashboard.html:171
+#: .\templates\apps\agents\detail.html:255
+#: .\templates\apps\favorites\list.html:135
+#: .\templates\apps\favorites\list.html:178
+#: .\templates\apps\favorites\list.html:183
+#: .\templates\apps\favorites\list.html:283
+#: .\templates\apps\favorites\list.html:362
+#: .\templates\apps\listings\compare.html:74
+#: .\templates\apps\listings\detail.html:148
+#: .\templates\apps\listings\detail.html:153
+#: .\templates\apps\listings\index.html:152
+#: .\templates\apps\listings\list.html:205
+#: .\templates\apps\listings\list.html:347
+#: .\templates\apps\listings\list.html:462
+#: .\templates\apps\listings\list.html:543
+#: .\templates\apps\listings\my_listings.html:61
+#: .\templates\apps\search\search.html:391
+#: .\templates\apps\search\search.html:576
+#: .\templates\apps\search\search.html:693
+#: .\templates\apps\search\search.html:788
+#: .\templates\reviews\create_property_review.html:33
+msgid "mo"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:270
-msgid "Performance"
+#: .\templates\apps\accounts\dashboard.html:199
+msgid "No listings yet"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:283
+#: .\templates\apps\accounts\dashboard.html:200
+msgid "Start by adding your first property listing."
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:202
+#: .\templates\includes\navbar.html:115
+msgid "Add Property"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:215
 msgid "Favorite Properties"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:314
-#: .\templates\apps\favorites\list.html:143
-#: .\templates\apps\listings\list.html:222
+#: .\templates\apps\accounts\dashboard.html:250
+#: .\templates\apps\listings\confirm_delete.html:29
+msgid "month"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:254
+#: .\templates\apps\favorites\list.html:217
+#: .\templates\apps\favorites\list.html:307
+#: .\templates\apps\listings\compare.html:249
+#: .\templates\apps\listings\list.html:239
+#: .\templates\apps\search\search.html:419
+#: .\templates\apps\search\search.html:581
 msgid "View Details"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:325
+#: .\templates\apps\accounts\dashboard.html:265
 msgid "No favorite properties yet"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:326
+#: .\templates\apps\accounts\dashboard.html:266
 msgid "Start browsing and save properties you're interested in."
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:328
-#: .\templates\apps\accounts\dashboard.html:380
-#: .\templates\apps\favorites\list.html:259
-#: .\templates\apps\listings\list.html:14
+#: .\templates\apps\accounts\dashboard.html:268
+#: .\templates\apps\accounts\dashboard.html:320
+#: .\templates\apps\favorites\list.html:424
+#: .\templates\apps\listings\compare.html:272
+#: .\templates\apps\listings\list.html:35
 msgid "Browse Properties"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:338
+#: .\templates\apps\accounts\dashboard.html:278
 msgid "Recent Searches"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:340
+#: .\templates\apps\accounts\dashboard.html:280
 msgid "Manage"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:354
+#: .\templates\apps\accounts\dashboard.html:291
+#: .\templates\apps\listings\index.html:166
+#: .\templates\apps\listings\list.html:236
+#: .\templates\apps\messaging\inbox.html:55
+#: .\templates\apps\messaging\inbox.html:85
+#: .\templates\apps\messaging\inbox.html:119
+#: .\templates\apps\search\search.html:417
+msgid "ago"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:294
 msgid "Run Again"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:363
+#: .\templates\apps\accounts\dashboard.html:303
 msgid "No recent searches"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:364
+#: .\templates\apps\accounts\dashboard.html:304
 msgid "Your recent property searches will appear here."
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:383
+#: .\templates\apps\accounts\dashboard.html:315
+msgid "Quick Actions"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:323
 msgid "My Favorites"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:401
+#: .\templates\apps\accounts\dashboard.html:326
+#: .\templates\apps\messaging\inbox.html:5
+#: .\templates\apps\messaging\inbox_old.html:5
+#: .\templates\apps\messaging\inbox_old.html:487
+#: .\templates\apps\messaging\inbox_old.html:502
+#: .\templates\includes\navbar.html:109
+msgid "Messages"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:332
+#: .\templates\apps\accounts\profile.html:106
+msgid "Edit Profile"
+msgstr ""
+
+#: .\templates\apps\accounts\dashboard.html:341
 msgid "Recommended for You"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:414
-#: .\templates\apps\listings\my_listings.html:95
+#: .\templates\apps\accounts\dashboard.html:356
+#: .\templates\apps\listings\detail.html:282
+#: .\templates\apps\listings\my_listings.html:99
+#: .\templates\apps\search\search.html:707
 msgid "View"
 msgstr ""
 
-#: .\templates\apps\accounts\dashboard.html:420
+#: .\templates\apps\accounts\dashboard.html:362
 msgid "Browse more properties to get recommendations"
+msgstr ""
+
+#: .\templates\apps\accounts\email_verification.html:3
+#: .\templates\apps\accounts\password_reset_email.html:3
+msgid "Hello"
+msgstr ""
+
+#: .\templates\apps\accounts\email_verification.html:5
+msgid "Thank you for registering at Real Estate Platform!"
+msgstr ""
+
+#: .\templates\apps\accounts\email_verification.html:7
+msgid ""
+"Please click the link below to verify your email address and activate your "
+"account:"
+msgstr ""
+
+#: .\templates\apps\accounts\email_verification.html:11
+#: .\templates\apps\accounts\password_reset_email.html:13
+msgid "This link will expire in 24 hours."
+msgstr ""
+
+#: .\templates\apps\accounts\email_verification.html:13
+msgid "If you did not create an account, please ignore this email."
+msgstr ""
+
+#: .\templates\apps\accounts\email_verification.html:15
+msgid "Best regards,"
+msgstr ""
+
+#: .\templates\apps\accounts\email_verification.html:16
+msgid "The Real Estate Platform Team"
 msgstr ""
 
 #: .\templates\apps\accounts\login.html:15
@@ -426,407 +738,592 @@ msgstr ""
 msgid "Sign in to your account"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:27
-#: .\templates\apps\accounts\profile.html:198
-#: .\templates\apps\accounts\profile.html:280
-#: .\templates\apps\accounts\register.html:99
-msgid "Email Address"
+#: .\templates\apps\accounts\login.html:32
+msgid "Email or Username"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:34
-#: .\templates\apps\accounts\register.html:106
-msgid "your@email.com"
+#: .\templates\apps\accounts\login.html:39
+msgid "your@email.com or username"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:46
-#: .\templates\apps\accounts\register.html:118
-msgid "Password"
-msgstr ""
-
-#: .\templates\apps\accounts\login.html:52
+#: .\templates\apps\accounts\login.html:57
 msgid "Enter your password"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:70
+#: .\templates\apps\accounts\login.html:75
 msgid "Remember me"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:74
+#: .\templates\apps\accounts\login.html:79
 msgid "Forgot password?"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:80
+#: .\templates\apps\accounts\login.html:85
 msgid "Sign In"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:85
+#: .\templates\apps\accounts\login.html:90
 msgid "Don't have an account?"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:87
+#: .\templates\apps\accounts\login.html:92
 msgid "Create an account"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:93
+#: .\templates\apps\accounts\login.html:98
 msgid "OR"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:100
+#: .\templates\apps\accounts\login.html:105
 msgid "Continue with Google"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:103
+#: .\templates\apps\accounts\login.html:108
 msgid "Continue with Facebook"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:116
+#: .\templates\apps\accounts\login.html:121
+#: .\templates\apps\agents\list.html:265
 msgid "Register as Agent"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:119
+#: .\templates\apps\accounts\login.html:124
 msgid "Help"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:133
+#: .\templates\apps\accounts\login.html:138
 msgid "Security Notice:"
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:133
+#: .\templates\apps\accounts\login.html:138
 msgid "Your login is encrypted and secure."
 msgstr ""
 
-#: .\templates\apps\accounts\login.html:134
+#: .\templates\apps\accounts\login.html:139
 msgid "We never store your password in plain text."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:122
+#: .\templates\apps\accounts\password_reset.html:5
+#: .\templates\apps\accounts\password_reset.html:15
+#: .\templates\apps\accounts\password_reset_confirm.html:70
+msgid "Reset Password"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset.html:16
+msgid ""
+"Enter your email address and we'll send you a link to reset your password."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset.html:29
+#: .\templates\apps\accounts\register.html:121
+msgid "your@email.com"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset.html:42
+msgid "Send Reset Link"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset.html:48
+#: .\templates\apps\accounts\password_reset_confirm.html:90
+#: .\templates\apps\accounts\password_reset_done.html:37
+msgid "Back to Login"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_complete.html:5
+#: .\templates\apps\accounts\password_reset_complete.html:14
+msgid "Password Reset Complete"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_complete.html:16
+msgid "Your password has been successfully reset."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_complete.html:19
+msgid "You can now log in with your new password."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_complete.html:24
+msgid "Log In"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:5
+#: .\templates\apps\accounts\password_reset_confirm.html:16
+msgid "Set New Password"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:17
+msgid "Please enter your new password below."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:24
+#: .\templates\apps\accounts\profile.html:401
+msgid "New Password"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:35
+#: .\templates\apps\accounts\profile.html:408
+#: .\templates\apps\accounts\register.html:144
+msgid "Minimum 8 characters"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:47
+#: .\templates\apps\accounts\profile.html:412
+msgid "Confirm New Password"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:77
+msgid "Invalid Link"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:79
+msgid "This password reset link is invalid or has expired."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:82
+msgid "Please request a new password reset link."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_confirm.html:87
+msgid "Request New Link"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:5
+msgid "Password Reset Sent"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:14
+msgid "Check Your Email"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:18
+msgid "DEBUG MODE"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:19
+msgid "Click the link below to reset your password:"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:21
+msgid "Reset Password Now"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:26
+msgid "We've sent you an email with instructions to reset your password."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:29
+msgid ""
+"If you don't receive an email within a few minutes, check your spam folder "
+"or try again."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_done.html:40
+msgid "Didn't receive the email? Try again"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_email.html:5
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"account at"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_email.html:7
+msgid "Please click the link below to reset your password:"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_email.html:11
+msgid ""
+"If you didn't request this password reset, you can safely ignore this email."
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_email.html:15
+msgid "Thanks,"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_email.html:16
+msgid "Team"
+msgstr ""
+
+#: .\templates\apps\accounts\password_reset_subject.txt:1
+#, python-format
+msgid "Password Reset for %(site_name)s"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:32
 msgid "Change Photo"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:142
+#: .\templates\apps\accounts\profile.html:37
+msgid "Remove Photo"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:69
 msgid "Agent Stats"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:150
+#: .\templates\apps\accounts\profile.html:77
+#: .\templates\reviews\create_property_review.html:44
+#: .\templates\reviews\delete_property_review.html:29
 msgid "Rating"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:154
+#: .\templates\apps\accounts\profile.html:81
 msgid "Years Exp."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:170
+#: .\templates\apps\accounts\profile.html:97
 msgid "Profile Information"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:176
+#: .\templates\apps\accounts\profile.html:101
+msgid "Message"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:109
 msgid "Save Changes"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:179
-#: .\templates\apps\accounts\profile.html:477
-#: .\templates\apps\accounts\profile.html:510
-#: .\templates\apps\accounts\profile.html:531
-#: .\templates\apps\accounts\profile.html:565
-#: .\templates\apps\accounts\profile.html:612
-#: .\templates\apps\listings\edit_simple.html:325
+#: .\templates\apps\accounts\profile.html:112
+#: .\templates\apps\accounts\profile.html:423
+#: .\templates\apps\accounts\profile.html:463
+#: .\templates\apps\accounts\profile.html:514
+#: .\templates\apps\agents\create.html:85
+#: .\templates\apps\favorites\list.html:455
+#: .\templates\apps\favorites\list.html:480
+#: .\templates\apps\listings\confirm_delete.html:44
+#: .\templates\apps\listings\detail.html:460
+#: .\templates\apps\listings\edit.html:345
+#: .\templates\apps\listings\edit.html:379
+#: .\templates\apps\messaging\compose.html:82
+#: .\templates\apps\messaging\inbox.html:210
+#: .\templates\apps\messaging\inbox.html:230
+#: .\templates\apps\messaging\thread.html:194
+#: .\templates\reviews\delete_property_review.html:68
 msgid "Cancel"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:188
-#: .\templates\apps\accounts\profile.html:270
-#: .\templates\apps\accounts\register.html:68
-msgid "First Name"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:192
-#: .\templates\apps\accounts\profile.html:274
-#: .\templates\apps\accounts\register.html:80
-msgid "Last Name"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:200
-#: .\templates\apps\accounts\profile.html:282
+#: .\templates\apps\accounts\profile.html:134
+#: .\templates\apps\accounts\profile.html:216
 msgid "Contact support to change your email address."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:204
-#: .\templates\apps\accounts\profile.html:286
-msgid "Phone Number"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:209
-#: .\templates\apps\accounts\profile.html:291
+#: .\templates\apps\accounts\profile.html:143
+#: .\templates\apps\accounts\profile.html:225
+#: .\templates\apps\agents\create.html:52
 msgid "Bio"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:211
-#: .\templates\apps\accounts\profile.html:293
+#: .\templates\apps\accounts\profile.html:145
+#: .\templates\apps\accounts\profile.html:227
 msgid "Tell us about yourself. This will be visible on your public profile."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:215
-#: .\templates\apps\accounts\profile.html:297
-#: .\templates\apps\listings\create.html:191
-#: .\templates\apps\listings\detail.html:260
-#: .\templates\apps\listings\edit.html:191
-#: .\templates\apps\listings\edit_simple.html:242
-#: .\templates\apps\listings\index.html:64
+#: .\templates\apps\accounts\profile.html:149
+#: .\templates\apps\accounts\profile.html:231
+#: .\templates\apps\listings\create.html:34
+#: .\templates\apps\listings\edit.html:230
+#: .\templates\apps\listings\list.html:491
+#: .\templates\apps\search\search.html:724
 msgid "Location"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:217
-#: .\templates\apps\accounts\profile.html:299
+#: .\templates\apps\accounts\profile.html:151
+#: .\templates\apps\accounts\profile.html:233
 msgid "City, State/Country"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:222
-#: .\templates\apps\accounts\profile.html:304
+#: .\templates\apps\accounts\profile.html:156
+#: .\templates\apps\accounts\profile.html:238
 msgid "Agent Information"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:225
-#: .\templates\apps\accounts\profile.html:307
+#: .\templates\apps\accounts\profile.html:159
+#: .\templates\apps\accounts\profile.html:241
+#: .\templates\apps\agents\create.html:29
 msgid "License Number"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:231
-#: .\templates\apps\accounts\profile.html:313
+#: .\templates\apps\accounts\profile.html:165
+#: .\templates\apps\accounts\profile.html:247
+#: .\templates\apps\agents\create.html:35
 msgid "Years of Experience"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:235
-#: .\templates\apps\accounts\profile.html:317
+#: .\templates\apps\accounts\profile.html:169
+#: .\templates\apps\accounts\profile.html:251
+#: .\templates\apps\agents\create.html:59
+#: .\templates\apps\agents\detail.html:148
 msgid "Specialties"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:237
-#: .\templates\apps\accounts\profile.html:319
+#: .\templates\apps\accounts\profile.html:171
+#: .\templates\apps\accounts\profile.html:253
+#: .\templates\apps\agents\create.html:61
 msgid "e.g., Residential, Commercial, Luxury"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:247
-#: .\templates\apps\accounts\profile.html:334
+#: .\templates\apps\accounts\profile.html:181
+#: .\templates\apps\accounts\profile.html:268
+#: .\templates\apps\agents\detail.html:163
 msgid "Languages"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:249
-#: .\templates\apps\accounts\profile.html:336
+#: .\templates\apps\accounts\profile.html:183
+#: .\templates\apps\accounts\profile.html:270
 msgid "e.g., English, Spanish, French"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:253
-#: .\templates\apps\accounts\profile.html:340
+#: .\templates\apps\accounts\profile.html:187
+#: .\templates\apps\accounts\profile.html:274
 msgid "Website"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:258
-#: .\templates\apps\accounts\profile.html:345
+#: .\templates\apps\accounts\profile.html:192
+#: .\templates\apps\accounts\profile.html:279
 msgid "Social Media"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:326
+#: .\templates\apps\accounts\profile.html:260
+#: .\templates\apps\agents\create.html:44
 msgid "Independent Agent"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:346
+#: .\templates\apps\accounts\profile.html:280
 msgid "LinkedIn, Facebook, etc."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:357
+#: .\templates\apps\accounts\profile.html:295
 msgid "Notification Settings"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:369
-msgid "Receive email updates about your account activity"
+#: .\templates\apps\accounts\profile.html:303
+msgid "Message Popup Notifications"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:375
-msgid "Push Notifications"
+#: .\templates\apps\accounts\profile.html:307
+msgid "Show popup notifications when you receive new messages"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:377
-msgid "Receive browser notifications when available"
+#: .\templates\apps\accounts\profile.html:315
+#: .\templates\apps\listings\detail.html:67
+#: .\templates\apps\listings\detail.html:125
+#: .\templates\apps\listings\index.html:138
+#: .\templates\apps\listings\list.html:193
+#: .\templates\apps\listings\list.html:315
+#: .\templates\apps\listings\list.html:432
+#: .\templates\apps\listings\list.html:527
+#: .\templates\apps\search\search.html:379
+#: .\templates\apps\search\search.html:502
+#: .\templates\apps\search\search.html:669
+#: .\templates\apps\search\search.html:764
+msgid "Coming Soon"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:384
-msgid "Message Notifications"
+#: .\templates\apps\accounts\profile.html:319
+msgid "Receive email notifications for important updates"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:386
-msgid "Get notified when you receive new messages"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:392
-msgid "Property Alerts"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:394
-msgid "Notifications for new matching properties"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:400
-msgid "Update Notification Settings"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:409
+#: .\templates\apps\accounts\profile.html:328
 msgid "Security Settings"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:414
-#: .\templates\apps\accounts\profile.html:417
-#: .\templates\apps\accounts\profile.html:490
-#: .\templates\apps\accounts\profile.html:511
+#: .\templates\apps\accounts\profile.html:333
+#: .\templates\apps\accounts\profile.html:336
+#: .\templates\apps\accounts\profile.html:385
+#: .\templates\apps\accounts\profile.html:424
 msgid "Change Password"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:415
+#: .\templates\apps\accounts\profile.html:334
 msgid "Last changed:"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:421
+#: .\templates\apps\accounts\profile.html:340
 msgid "Two-Factor Authentication"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:422
+#: .\templates\apps\accounts\profile.html:341
 msgid "Add an extra layer of security to your account"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:424
+#: .\templates\apps\accounts\profile.html:343
 msgid "Enable 2FA"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:434
+#: .\templates\apps\accounts\profile.html:353
 msgid "Account Actions"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:440
-#: .\templates\apps\accounts\profile.html:523
-#: .\templates\apps\accounts\profile.html:534
+#: .\templates\apps\accounts\profile.html:359
+#: .\templates\apps\accounts\profile.html:436
+#: .\templates\apps\accounts\profile.html:467
 msgid "Deactivate Account"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:445
-#: .\templates\apps\accounts\profile.html:546
+#: .\templates\apps\accounts\profile.html:364
+#: .\templates\apps\accounts\profile.html:480
 msgid "Delete Account"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:450
-#: .\templates\apps\accounts\profile.html:551
+#: .\templates\apps\accounts\profile.html:369
+#: .\templates\apps\accounts\profile.html:488
+#: .\templates\apps\listings\confirm_delete.html:19
+#: .\templates\apps\listings\edit.html:369
 msgid "Warning:"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:450
+#: .\templates\apps\accounts\profile.html:369
 msgid "Deleting your account is permanent and cannot be undone."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:451
+#: .\templates\apps\accounts\profile.html:370
 msgid ""
 "All your data including listings, messages, and reviews will be permanently "
 "removed."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:464
-#: .\templates\apps\accounts\profile.html:580
-msgid "Change Profile Photo"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:471
-msgid "Select Photo"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:473
-msgid "JPG, PNG or GIF. Max size 5MB."
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:478
-msgid "Upload Photo"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:497
+#: .\templates\apps\accounts\profile.html:392
 msgid "Current Password"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:501
-msgid "New Password"
+#: .\templates\apps\accounts\profile.html:440
+msgid "Why deactivate your account?"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:505
-msgid "Confirm New Password"
+#: .\templates\apps\accounts\profile.html:442
+msgid "Hide your profile and listings from public view"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:527
-msgid "Are you sure you want to deactivate your account?"
+#: .\templates\apps\accounts\profile.html:443
+msgid "Take a temporary break from the platform"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:528
+#: .\templates\apps\accounts\profile.html:444
+msgid "Pause all notifications and messages"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:445
+msgid "Going on vacation or busy period"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:450
+msgid "Good news!"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:451
 msgid ""
-"Your account will be temporarily disabled. You can reactivate it later by "
-"logging back in."
+"You can easily reactivate your account anytime by simply logging back in "
+"with your credentials."
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:551
+#: .\templates\apps\accounts\profile.html:454
+msgid "Your data will be preserved:"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:456
+msgid "All your listings and property data"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:457
+msgid "Messages and conversation history"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:458
+msgid "Favorites and saved searches"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:459
+msgid "Profile information and settings"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:488
 msgid "This action cannot be undone!"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:553
+#: .\templates\apps\accounts\profile.html:491
 msgid "Are you sure you want to permanently delete your account?"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:554
-msgid "All your data including:"
+#: .\templates\apps\accounts\profile.html:493
+msgid "All your data will be permanently removed:"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:556
+#: .\templates\apps\accounts\profile.html:495
 msgid "Property listings"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:557
+#: .\templates\apps\accounts\profile.html:496
 msgid "Messages and conversations"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:558
+#: .\templates\apps\accounts\profile.html:497
 msgid "Reviews and ratings"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:559
+#: .\templates\apps\accounts\profile.html:498
 msgid "Saved searches and favorites"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:560
+#: .\templates\apps\accounts\profile.html:499
 msgid "Profile information"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:562
-msgid "will be permanently removed and cannot be recovered."
+#: .\templates\apps\accounts\profile.html:506
+msgid "Confirm with your password"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:568
+#: .\templates\apps\accounts\profile.html:509
+msgid "Enter your password to confirm"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:510
+msgid "For security, please enter your password to confirm deletion."
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:516
 msgid "Delete Account Permanently"
 msgstr ""
 
-#: .\templates\apps\accounts\profile.html:591
-msgid "Preview"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:597
-msgid "Choose Photo"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:603
-msgid "JPG, PNG, GIF files"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:604
-msgid "Maximum size: 5MB"
-msgstr ""
-
-#: .\templates\apps\accounts\profile.html:605
-msgid "Recommended: Square image"
+#: .\templates\apps\accounts\profile.html:607
+msgid "Photo size must be less than 5MB"
 msgstr ""
 
 #: .\templates\apps\accounts\profile.html:614
-msgid "Crop & Save"
+msgid "Only JPG, PNG, and GIF files are allowed"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:642
+#: .\templates\apps\accounts\profile.html:648
+msgid "Error uploading photo. Please try again."
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:654
+msgid "Are you sure you want to remove your profile photo?"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:679
+#: .\templates\apps\accounts\profile.html:685
+msgid "Error removing photo. Please try again."
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:719
+msgid "New passwords do not match!"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:725
+msgid "Password must be at least 8 characters long!"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:752
+msgid "Passwords match"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:754
+msgid "Passwords do not match"
+msgstr ""
+
+#: .\templates\apps\accounts\profile.html:799
+msgid "Password strength"
 msgstr ""
 
 #: .\templates\apps\accounts\register.html:15
@@ -837,790 +1334,1226 @@ msgstr ""
 msgid "Join our real estate community"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:28
+#: .\templates\apps\accounts\register.html:24
 msgid "Account Type"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:38
+#: .\templates\apps\accounts\register.html:34
 msgid "Property Seeker"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:39
+#: .\templates\apps\accounts\register.html:35
 msgid "Browse and save properties"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:53
-#: .\templates\apps\agents\detail.html:6
+#: .\templates\apps\accounts\register.html:49
+#: .\templates\apps\agents\detail.html:7
+#: .\templates\apps\messaging\partials\thread_content_old.html:352
+#: .\templates\apps\messaging\thread.html:43
 msgid "Real Estate Agent"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:54
+#: .\templates\apps\accounts\register.html:50
 msgid "List and manage properties"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:65
+#: .\templates\apps\accounts\register.html:61
 msgid "Personal Information"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:96
+#: .\templates\apps\accounts\register.html:92
 msgid "Account Details"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:108
+#: .\templates\apps\accounts\register.html:95
+msgid "Username"
+msgstr ""
+
+#: .\templates\apps\accounts\register.html:102
+msgid "johndoe"
+msgstr ""
+
+#: .\templates\apps\accounts\register.html:104
+msgid "Choose a unique username"
+msgstr ""
+
+#: .\templates\apps\accounts\register.html:123
 msgid "We'll send a confirmation email to this address"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:128
-msgid "Minimum 8 characters"
+#: .\templates\apps\agents\create.html:5 .\templates\apps\agents\create.html:10
+#: .\templates\apps\agents\list.html:261
+msgid "Become an Agent"
 msgstr ""
 
-#: .\templates\apps\accounts\register.html:138
-msgid "Confirm Password"
+#: .\templates\apps\agents\create.html:11
+msgid "Join our platform and start connecting with buyers and sellers today."
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:108
+#: .\templates\apps\agents\create.html:21
+msgid "Agent Profile Information"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:31
+msgid "Your real estate license number"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:32
+msgid "Required for verification"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:42
+msgid "Optional"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:54
+msgid ""
+"Tell potential clients about yourself, your experience, and what makes you "
+"stand out..."
+msgstr ""
+
+#: .\templates\apps\agents\create.html:62
+#: .\templates\apps\agents\create.html:68
+msgid "Comma-separated list"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:65
+msgid "Languages Spoken"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:67
+msgid "e.g., English, Thai, Chinese"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:73
+msgid "Business Phone"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:75
+msgid "Your business contact number"
+msgstr ""
+
+#: .\templates\apps\agents\create.html:80
+msgid ""
+"Your profile will be reviewed by our team. Once verified, you'll be able to "
+"list properties and appear in agent searches."
+msgstr ""
+
+#: .\templates\apps\agents\create.html:88
+msgid "Create Agent Profile"
+msgstr ""
+
+#: .\templates\apps\agents\detail.html:31
 msgid "License:"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:112
+#: .\templates\apps\agents\detail.html:35
 msgid "Verified Agent"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:115
+#: .\templates\apps\agents\detail.html:38
 msgid "years experience"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:134
-msgid "review"
+#: .\templates\apps\agents\detail.html:47
+#: .\templates\apps\listings\detail.html:18 .\templates\includes\footer.html:15
+#: .\templates\includes\navbar.html:24
+msgid "Properties"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:138
-#: .\templates\apps\listings\detail.html:361
-#: .\templates\apps\messaging\contact_agent.html:15
-msgid "Contact Agent"
-msgstr ""
-
-#: .\templates\apps\agents\detail.html:142
-msgid "Login to Contact"
-msgstr ""
-
-#: .\templates\apps\agents\detail.html:157
-#: .\templates\apps\agents\detail.html:219
+#: .\templates\apps\agents\detail.html:48
+#: .\templates\apps\agents\detail.html:75
+#: .\templates\apps\agents\detail.html:192
 msgid "Active Listings"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:163
+#: .\templates\apps\agents\detail.html:54 .\templates\apps\agents\list.html:218
+#: .\templates\apps\listings\detail.html:297
+msgid "Contact Agent"
+msgstr ""
+
+#: .\templates\apps\agents\detail.html:59 .\templates\apps\agents\list.html:222
+msgid "Login to Contact"
+msgstr ""
+
+#: .\templates\apps\agents\detail.html:81
 msgid "Properties Sold"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:169
+#: .\templates\apps\agents\detail.html:87
 msgid "Years Experience"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:175
-#: .\templates\apps\agents\detail.html:277
-msgid "Client Reviews"
-msgstr ""
-
-#: .\templates\apps\agents\detail.html:188
+#: .\templates\apps\agents\detail.html:100
 msgid "Contact Information"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:190
-msgid "Phone:"
+#: .\templates\apps\agents\detail.html:109
+msgid "Phone"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:192
-msgid "Email:"
+#: .\templates\apps\agents\detail.html:121
+msgid "Email"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:194
-msgid "Service Areas:"
+#: .\templates\apps\agents\detail.html:133
+msgid "Service Areas"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:200
+#: .\templates\apps\agents\detail.html:144
 msgid "Professional Info"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:202
-msgid "Specialties:"
+#: .\templates\apps\agents\detail.html:176
+msgid "License"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:208
-msgid "Languages:"
-msgstr ""
-
-#: .\templates\apps\agents\detail.html:232
-#: .\templates\apps\listings\detail.html:136
-#: .\templates\apps\listings\index.html:114
-#: .\templates\apps\listings\list.html:145
+#: .\templates\apps\agents\detail.html:235
+#: .\templates\apps\favorites\list.html:92
+#: .\templates\apps\favorites\list.html:253
+#: .\templates\apps\listings\detail.html:46
+#: .\templates\apps\listings\detail.html:104
+#: .\templates\apps\listings\index.html:113
+#: .\templates\apps\listings\list.html:155
+#: .\templates\apps\listings\list.html:297
+#: .\templates\apps\listings\list.html:411
+#: .\templates\apps\listings\list.html:509
 #: .\templates\apps\listings\my_listings.html:44
+#: .\templates\apps\search\search.html:344
+#: .\templates\apps\search\search.html:484
+#: .\templates\apps\search\search.html:648
+#: .\templates\apps\search\search.html:746
 msgid "Featured"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:246
-#: .\templates\apps\listings\create.html:543
-#: .\templates\apps\listings\edit.html:543
-#: .\templates\apps\listings\index.html:131
-#: .\templates\apps\listings\list.html:194
+#: .\templates\apps\agents\detail.html:240
+#: .\templates\apps\listings\index.html:118
+#: .\templates\apps\listings\list.html:159
+#: .\templates\apps\listings\list.html:302
+#: .\templates\apps\listings\list.html:417
+#: .\templates\apps\listings\list.html:514
+#: .\templates\apps\search\search.html:340
+#: .\templates\apps\search\search.html:489
+#: .\templates\apps\search\search.html:654
+#: .\templates\apps\search\search.html:751
+msgid "Hidden"
+msgstr ""
+
+#: .\templates\apps\agents\detail.html:259
+#: .\templates\apps\favorites\list.html:142
+#: .\templates\apps\listings\create.html:417
+#: .\templates\apps\listings\index.html:156
+#: .\templates\apps\listings\list.html:210
+#: .\templates\apps\listings\list.html:469
 #: .\templates\apps\listings\my_listings.html:74
+#: .\templates\apps\search\search.html:396
+#: .\templates\apps\search\search.html:519
+#: .\templates\apps\search\search.html:700
 msgid "beds"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:247
-#: .\templates\apps\listings\create.html:544
-#: .\templates\apps\listings\edit.html:544
-#: .\templates\apps\listings\index.html:132
-#: .\templates\apps\listings\list.html:195
+#: .\templates\apps\agents\detail.html:260
+#: .\templates\apps\favorites\list.html:143
+#: .\templates\apps\listings\create.html:418
+#: .\templates\apps\listings\index.html:157
+#: .\templates\apps\listings\list.html:211
+#: .\templates\apps\listings\list.html:470
 #: .\templates\apps\listings\my_listings.html:79
+#: .\templates\apps\search\search.html:397
+#: .\templates\apps\search\search.html:525
+#: .\templates\apps\search\search.html:701
 msgid "baths"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:261
-msgid "View All Listings"
+#: .\templates\apps\agents\detail.html:274
+msgid "See All Listings of This Agent"
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:268
+#: .\templates\apps\agents\detail.html:280
 msgid "No active listings at the moment."
 msgstr ""
 
-#: .\templates\apps\agents\detail.html:311
-msgid "No reviews yet. Be the first to review this agent!"
+#: .\templates\apps\agents\list.html:6
+msgid "Real Estate Agents"
 msgstr ""
 
-#: .\templates\apps\favorites\list.html:152
-msgid "views"
+#: .\templates\apps\agents\list.html:14
+msgid "Find Real Estate Agents"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:15
+msgid "verified agents available"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:19
+msgid "Sort by:"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:21
+msgid "Highest Rated"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:22
+msgid "Name: A to Z"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:23
+msgid "Most Experienced"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:24
+msgid "Most Listings"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:49
+msgid "Search by name, agency, or location..."
+msgstr ""
+
+#: .\templates\apps\agents\list.html:54
+msgid "All Specialties"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:55
+msgid "Residential"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:56
+msgid "Commercial"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:57
+msgid "Luxury Properties"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:58
+msgid "Investment"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:59
+msgid "Foreclosure"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:64
+msgid "Any Experience"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:65
+msgid "1+ Years"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:66
+msgid "5+ Years"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:67
+msgid "10+ Years"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:68
+msgid "15+ Years"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:72
+msgid "Service Area"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:90
+msgid "Verified Agents Only"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:94
+msgid "Top Rated Only"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:98 .\templates\apps\agents\list.html:240
+msgid "Clear Filters"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:121
+#: .\templates\apps\listings\detail.html:327
+msgid "Verified"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:144
+msgid "reviews"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:147
+msgid "No Reviews Yet"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:191
+msgid "Years Exp"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:199
+#: .\templates\apps\listings\detail.html:59
+#: .\templates\apps\listings\detail.html:117
+#: .\templates\apps\listings\index.html:130
+#: .\templates\apps\listings\list.html:189
+#: .\templates\apps\listings\list.html:311
+#: .\templates\apps\listings\list.html:428
+#: .\templates\apps\listings\list.html:523
+#: .\templates\apps\search\search.html:375
+#: .\templates\apps\search\search.html:498
+#: .\templates\apps\search\search.html:665
+#: .\templates\apps\search\search.html:760
+msgid "Sold"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:238
+msgid "No agents found"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:239
+msgid "Try adjusting your search criteria or browse all agents."
+msgstr ""
+
+#: .\templates\apps\agents\list.html:251
+msgid "Are you a real estate agent?"
+msgstr ""
+
+#: .\templates\apps\agents\list.html:252
+msgid ""
+"Join our platform and connect with thousands of potential buyers and sellers."
+msgstr ""
+
+#: .\templates\apps\agents\list.html:257 .\templates\includes\navbar.html:114
+msgid "Agent Dashboard"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:19
+msgid "My Favorite Properties"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:20
+#, python-format
+msgid "%(counter)s property saved"
+msgid_plural "%(counter)s properties saved"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\templates\apps\favorites\list.html:25
+msgid "Share List"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:28
+msgid "Export"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:299
+#: .\templates\apps\listings\detail.html:397
+#: .\templates\apps\listings\detail.html:443
+msgid "Personal Notes"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:440
+#: .\templates\apps\listings\detail.html:418
+#: .\templates\apps\listings\detail.html:866
+msgid "Add Notes"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:448
+#: .\templates\apps\listings\detail.html:452
+msgid "Your Notes"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:449
+#: .\templates\apps\listings\detail.html:453
+msgid "Add your thoughts about this property..."
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:451
+#: .\templates\apps\listings\detail.html:406
+#: .\templates\apps\listings\detail.html:455
+msgid "Private notes only visible to you"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:456
+#: .\templates\apps\listings\detail.html:462
+#: .\templates\apps\listings\detail.html:867
+msgid "Save Notes"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:468
+#: .\templates\apps\listings\detail.html:375
+#: .\templates\apps\listings\detail.html:704
+msgid "Remove from Favorites"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:472
+msgid "Would you like to remove this property from your favorites?"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:474
+msgid "Any personal notes for this property will also be removed."
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:481
+msgid "Yes, Remove"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:583
+msgid "Property removed from favorites"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:619
+msgid "Failed to remove from favorites"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:624
+msgid "An error occurred"
+msgstr ""
+
+#: .\templates\apps\favorites\list.html:821
+msgid "Notes saved successfully"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:6
+#: .\templates\apps\listings\compare.html:21
+#: .\templates\apps\listings\list.html:639
+#: .\templates\apps\search\search.html:896
+msgid "Compare Properties"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:24
+msgid "propert"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:24
+msgid "selected for comparison"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:26
+msgid "No properties selected for comparison"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:31
+msgid "Back to Listings"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:43
+#: .\templates\apps\listings\compare.html:199
+#: .\templates\apps\listings\create.html:435
+#: .\templates\apps\listings\edit.html:206
+#: .\templates\apps\search\search.html:204
+msgid "Features"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:72
+#: .\templates\apps\listings\detail.html:51
+#: .\templates\apps\listings\detail.html:109
+#: .\templates\apps\listings\index.html:122
+#: .\templates\apps\listings\list.html:185
+#: .\templates\apps\listings\list.html:307
+#: .\templates\apps\listings\list.html:424
+#: .\templates\apps\listings\list.html:519
+#: .\templates\apps\search\search.html:371
+#: .\templates\apps\search\search.html:494
+#: .\templates\apps\search\search.html:661
+#: .\templates\apps\search\search.html:756
+msgid "For Sale"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:75
+#: .\templates\apps\listings\detail.html:53
+#: .\templates\apps\listings\detail.html:111
+#: .\templates\apps\listings\index.html:124
+#: .\templates\apps\listings\list.html:186
+#: .\templates\apps\listings\list.html:308
+#: .\templates\apps\listings\list.html:425
+#: .\templates\apps\listings\list.html:520
+#: .\templates\apps\search\search.html:372
+#: .\templates\apps\search\search.html:495
+#: .\templates\apps\search\search.html:662
+#: .\templates\apps\search\search.html:757
+msgid "For Rent"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:77
+msgid "Price not available"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:92
+#: .\templates\apps\listings\compare.html:109
+#: .\templates\apps\listings\compare.html:179
+msgid "Not specified"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:100
+#: .\templates\apps\listings\list.html:488
+#: .\templates\apps\search\search.html:726
+msgid "Size"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:123
+#: .\templates\apps\listings\compare.html:137
+#: .\templates\apps\listings\compare.html:151
+#: .\templates\apps\listings\compare.html:165
+#: .\templates\apps\listings\list.html:556
+#: .\templates\apps\listings\list.html:563
+#: .\templates\apps\search\search.html:777
+msgid "N/A"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:159
+#: .\templates\apps\listings\list.html:229
+msgid "Parking"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:163
+msgid "space"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:209
+msgid "No features listed"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:217
+msgid "Listed By"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:226
+msgid "Agent"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:234
+msgid "Listed On"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:267
+msgid "No Properties to Compare"
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:269
+msgid ""
+"Please select properties from the listings page to compare them side by side."
+msgstr ""
+
+#: .\templates\apps\listings\compare.html:333
+msgid "Remove"
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:5
+msgid "Delete Listing - Real Estate Platform"
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:14
+#: .\templates\apps\listings\confirm_delete.html:47
+#: .\templates\apps\listings\edit.html:337
+#: .\templates\apps\listings\edit.html:363
+#: .\templates\apps\listings\edit.html:384
+msgid "Delete Listing"
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:22
+#: .\templates\apps\listings\edit.html:371
+msgid ""
+"Are you sure you want to delete this listing? This action cannot be undone."
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:26
+msgid "Property Type:"
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:27
+msgid "Price:"
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:31
+msgid "Location:"
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:36
+msgid "This will also delete"
+msgstr ""
+
+#: .\templates\apps\listings\confirm_delete.html:36
+msgid "image(s)"
 msgstr ""
 
 #: .\templates\apps\listings\create.html:5
 msgid "Create Property Listing - Real Estate Platform"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:175
+#: .\templates\apps\listings\create.html:18
 msgid "Create Property Listing"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:176
+#: .\templates\apps\listings\create.html:19
 msgid "List your property in just a few simple steps"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:183
-#: .\templates\apps\listings\edit.html:183
+#: .\templates\apps\listings\create.html:26
 msgid "Basic Info"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:187
-#: .\templates\apps\listings\create.html:245
-#: .\templates\apps\listings\create.html:546
-#: .\templates\apps\listings\edit.html:187
-#: .\templates\apps\listings\edit.html:245
-#: .\templates\apps\listings\edit.html:546
-#: .\templates\apps\listings\edit_simple.html:159
+#: .\templates\apps\listings\create.html:30
+#: .\templates\apps\listings\create.html:93
+#: .\templates\apps\listings\create.html:420
+#: .\templates\apps\listings\detail.html:185
+#: .\templates\apps\listings\edit.html:151
+#: .\templates\apps\search\search.html:132
 msgid "Property Details"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:195
-#: .\templates\apps\listings\edit.html:195
+#: .\templates\apps\listings\create.html:38
 msgid "Photos"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:199
-#: .\templates\apps\listings\edit.html:199
+#: .\templates\apps\listings\create.html:42
 msgid "Review & Submit"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:208
-#: .\templates\apps\listings\edit.html:208
-#: .\templates\apps\listings\edit_simple.html:85
+#: .\templates\apps\listings\create.html:51
+#: .\templates\apps\listings\edit.html:27
 msgid "Basic Information"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:211
-#: .\templates\apps\listings\create.html:527
-#: .\templates\apps\listings\edit.html:211
-#: .\templates\apps\listings\edit.html:527
-msgid "Property Title"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:213
-#: .\templates\apps\listings\edit.html:213
+#: .\templates\apps\listings\create.html:56
 msgid "e.g., Modern 3-Bedroom House in Downtown"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:214
-#: .\templates\apps\listings\edit.html:214
+#: .\templates\apps\listings\create.html:57
 msgid "Make your title descriptive and appealing"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:219
-#: .\templates\apps\listings\edit.html:219
+#: .\templates\apps\listings\create.html:62
+msgid "e.g., modern-3-bedroom-house-downtown"
+msgstr ""
+
+#: .\templates\apps\listings\create.html:68
 msgid "Select Property Type"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:228
-#: .\templates\apps\listings\edit.html:228
+#: .\templates\apps\listings\create.html:77
 msgid "Select Availability"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:235
-#: .\templates\apps\listings\detail.html:207
-#: .\templates\apps\listings\edit.html:235
-#: .\templates\apps\listings\edit_simple.html:98
-msgid "Description"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:237
-#: .\templates\apps\listings\edit.html:237
+#: .\templates\apps\listings\create.html:86
 msgid ""
 "Describe your property in detail. Include unique features, recent "
 "renovations, neighborhood highlights, etc."
 msgstr ""
 
-#: .\templates\apps\listings\create.html:238
-#: .\templates\apps\listings\edit.html:238
-msgid "Minimum 50 characters"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:248
-#: .\templates\apps\listings\edit.html:248
-#: .\templates\apps\listings\edit_simple.html:132
+#: .\templates\apps\listings\create.html:96
 msgid "Sale Price"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:253
-#: .\templates\apps\listings\edit.html:253
-#: .\templates\apps\listings\edit_simple.html:136
-msgid "Leave blank if for rent only"
+#: .\templates\apps\listings\create.html:96
+msgid "or Rental Price required"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:256
-#: .\templates\apps\listings\edit.html:256
-#: .\templates\apps\listings\edit_simple.html:144
+#: .\templates\apps\listings\create.html:105
 msgid "Rental Price"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:261
-#: .\templates\apps\listings\edit.html:261
-#: .\templates\apps\listings\edit_simple.html:148
-msgid "Monthly rent, leave blank if for sale only"
+#: .\templates\apps\listings\create.html:105
+msgid "or Sale Price required"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:264
-#: .\templates\apps\listings\edit.html:264
-#: .\templates\apps\listings\edit_simple.html:163
-msgid "Bedrooms"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:268
-#: .\templates\apps\listings\edit.html:268
-#: .\templates\apps\listings\edit_simple.html:172
-msgid "Bathrooms"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:272
-#: .\templates\apps\listings\edit.html:272
-#: .\templates\apps\listings\edit_simple.html:181
-#: .\templates\apps\listings\list.html:103
-msgid "Square Meters"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:276
-#: .\templates\apps\listings\edit.html:276
-#: .\templates\apps\listings\edit_simple.html:190
-msgid "Year Built"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:280
-#: .\templates\apps\listings\detail.html:221
-#: .\templates\apps\listings\edit.html:280
-#: .\templates\apps\listings\edit_simple.html:199
-msgid "Parking Spaces"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:289
-#: .\templates\apps\listings\detail.html:228
-#: .\templates\apps\listings\edit.html:289
-#: .\templates\apps\listings\edit_simple.html:217
-#: .\templates\apps\listings\list.html:119
-msgid "Furnished"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:297
-#: .\templates\apps\listings\detail.html:235
-#: .\templates\apps\listings\edit.html:297
-#: .\templates\apps\listings\edit_simple.html:225
-#: .\templates\apps\listings\list.html:123
-msgid "Pet Friendly"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:305
-#: .\templates\apps\listings\edit.html:305
-#: .\templates\apps\listings\edit_simple.html:233
-msgid "Featured Listing"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:316
-#: .\templates\apps\listings\edit.html:316
+#: .\templates\apps\listings\create.html:175
 msgid "Location Information"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:319
-#: .\templates\apps\listings\edit.html:319
-#: .\templates\apps\listings\edit_simple.html:246
-msgid "Street Address"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:321
-#: .\templates\apps\listings\edit.html:321
+#: .\templates\apps\listings\create.html:180
 msgid "123 Main Street"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:324
-#: .\templates\apps\listings\edit.html:324
-#: .\templates\apps\listings\edit_simple.html:255
-#: .\templates\apps\listings\list.html:107
-#: .\templates\apps\listings\list.html:108
-msgid "City"
+#: .\templates\apps\listings\create.html:184
+msgid "Phuket Town"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:325
-#: .\templates\apps\listings\edit.html:325
-msgid "New York"
+#: .\templates\apps\listings\create.html:187
+msgid "Province"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:328
-#: .\templates\apps\listings\edit.html:328
-#: .\templates\apps\listings\edit_simple.html:264
-msgid "State"
+#: .\templates\apps\listings\create.html:188
+msgid "Phuket"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:329
-#: .\templates\apps\listings\edit.html:329
-msgid "NY"
+#: .\templates\apps\listings\create.html:192
+msgid "80000"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:332
-#: .\templates\apps\listings\edit.html:332
-#: .\templates\apps\listings\edit_simple.html:273
-msgid "Postal Code"
+#: .\templates\apps\listings\create.html:196
+msgid "Thailand"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:333
-#: .\templates\apps\listings\edit.html:333
-msgid "10001"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:336
-#: .\templates\apps\listings\edit.html:336
-#: .\templates\apps\listings\edit_simple.html:282
-msgid "Country"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:343
-#: .\templates\apps\listings\edit.html:343
+#: .\templates\apps\listings\create.html:202
 msgid "Get coordinates automatically"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:352
-#: .\templates\apps\listings\edit.html:352
+#: .\templates\apps\listings\create.html:211
 msgid "Property Photos"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:354
-#: .\templates\apps\listings\edit.html:354
-#: .\templates\apps\listings\edit_simple.html:296
+#: .\templates\apps\listings\create.html:213
 msgid "Upload Images"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:357
-#: .\templates\apps\listings\edit.html:357
+#: .\templates\apps\listings\create.html:216
 msgid "Drag & Drop Images Here"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:358
-#: .\templates\apps\listings\edit.html:358
+#: .\templates\apps\listings\create.html:217
 msgid "or click to browse"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:359
-#: .\templates\apps\listings\edit.html:359
+#: .\templates\apps\listings\create.html:218
 msgid "Choose Files"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:362
-#: .\templates\apps\listings\edit.html:362
+#: .\templates\apps\listings\create.html:221
 msgid ""
 "Upload up to 20 images. First image will be the primary photo. Supported "
 "formats: JPG, PNG, WEBP. Max size: 5MB per image."
 msgstr ""
 
-#: .\templates\apps\listings\create.html:371
-#: .\templates\apps\listings\edit.html:371
+#: .\templates\apps\listings\create.html:230
 msgid "Review Your Listing"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:373
-#: .\templates\apps\listings\edit.html:373
+#: .\templates\apps\listings\create.html:232
 msgid ""
 "Please review all information before submitting. You can edit your listing "
 "after submission."
 msgstr ""
 
-#: .\templates\apps\listings\create.html:381
-#: .\templates\apps\listings\edit.html:381
+#: .\templates\apps\listings\create.html:240
 msgid "I agree to the"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:381
-#: .\templates\apps\listings\create.html:413
-#: .\templates\apps\listings\edit.html:381
-#: .\templates\apps\listings\edit.html:413
+#: .\templates\apps\listings\create.html:240
+#: .\templates\apps\listings\create.html:272
 msgid "Terms and Conditions"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:382
-#: .\templates\apps\listings\edit.html:382
+#: .\templates\apps\listings\create.html:241
 msgid "and confirm that all information provided is accurate."
 msgstr ""
 
-#: .\templates\apps\listings\create.html:390
-#: .\templates\apps\listings\edit.html:390
-#: .\templates\apps\listings\my_listings.html:122
+#: .\templates\apps\listings\create.html:249
+#: .\templates\apps\listings\list.html:603
+#: .\templates\apps\listings\my_listings.html:126
+#: .\templates\apps\search\search.html:838
 #: .\templates\includes\pagination.html:10
 msgid "Previous"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:394
-#: .\templates\apps\listings\edit.html:394
-#: .\templates\apps\listings\my_listings.html:140
+#: .\templates\apps\listings\create.html:253
+#: .\templates\apps\listings\list.html:621
+#: .\templates\apps\listings\my_listings.html:144
+#: .\templates\apps\search\search.html:856
 #: .\templates\includes\pagination.html:28
 msgid "Next"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:397
+#: .\templates\apps\listings\create.html:256
 msgid "Submit Listing"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:436
-#: .\templates\apps\listings\edit.html:436
+#: .\templates\apps\listings\create.html:295
 msgid "Close"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:511
-#: .\templates\apps\listings\edit.html:511
-msgid "Description must be at least 50 characters long."
-msgstr ""
-
-#: .\templates\apps\listings\create.html:516
-#: .\templates\apps\listings\edit.html:516
-msgid "Please fill in all required fields."
-msgstr ""
-
-#: .\templates\apps\listings\create.html:527
-#: .\templates\apps\listings\create.html:536
-#: .\templates\apps\listings\create.html:546
-#: .\templates\apps\listings\edit.html:527
-#: .\templates\apps\listings\edit.html:536
-#: .\templates\apps\listings\edit.html:546
+#: .\templates\apps\listings\create.html:401
+#: .\templates\apps\listings\create.html:410
+#: .\templates\apps\listings\create.html:420
 msgid "Not provided"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:528
-#: .\templates\apps\listings\edit.html:528
+#: .\templates\apps\listings\create.html:402
 msgid "Not selected"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:549
-#: .\templates\apps\listings\edit.html:549
+#: .\templates\apps\listings\create.html:423
 msgid "Address"
 msgstr ""
 
-#: .\templates\apps\listings\create.html:561
-#: .\templates\apps\listings\edit.html:561
-#: .\templates\apps\listings\edit_simple.html:211
-msgid "Features"
-msgstr ""
-
-#: .\templates\apps\listings\create.html:630
+#: .\templates\apps\listings\create.html:528
 msgid "Submitting..."
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:140
-#: .\templates\apps\listings\index.html:117
-#: .\templates\apps\listings\list.html:69
-#: .\templates\apps\listings\list.html:149
-msgid "For Sale"
+#: .\templates\apps\listings\detail.html:17 .\templates\includes\footer.html:14
+#: .\templates\includes\navbar.html:21
+msgid "Home"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:143
-#: .\templates\apps\listings\index.html:119
-#: .\templates\apps\listings\list.html:70
-#: .\templates\apps\listings\list.html:152
-msgid "For Rent"
+#: .\templates\apps\listings\detail.html:55
+#: .\templates\apps\listings\detail.html:113
+#: .\templates\apps\listings\index.html:126
+#: .\templates\apps\listings\list.html:187
+#: .\templates\apps\listings\list.html:309
+#: .\templates\apps\listings\list.html:426
+#: .\templates\apps\listings\list.html:521
+#: .\templates\apps\search\search.html:373
+#: .\templates\apps\search\search.html:496
+#: .\templates\apps\search\search.html:663
+#: .\templates\apps\search\search.html:758
+msgid "For Sale/Rent"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:199
-#: .\templates\apps\listings\list.html:208
-msgid "Built"
+#: .\templates\apps\listings\detail.html:57
+#: .\templates\apps\listings\detail.html:115
+#: .\templates\apps\listings\index.html:128
+#: .\templates\apps\listings\list.html:188
+#: .\templates\apps\listings\list.html:310
+#: .\templates\apps\listings\list.html:427
+#: .\templates\apps\listings\list.html:522
+#: .\templates\apps\search\search.html:374
+#: .\templates\apps\search\search.html:497
+#: .\templates\apps\search\search.html:664
+#: .\templates\apps\search\search.html:759
+msgid "Pending"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:215
+#: .\templates\apps\listings\detail.html:61
+#: .\templates\apps\listings\detail.html:119
+#: .\templates\apps\listings\index.html:132
+#: .\templates\apps\listings\list.html:190
+#: .\templates\apps\listings\list.html:312
+#: .\templates\apps\listings\list.html:429
+#: .\templates\apps\listings\list.html:524
+#: .\templates\apps\search\search.html:376
+#: .\templates\apps\search\search.html:499
+#: .\templates\apps\search\search.html:666
+#: .\templates\apps\search\search.html:761
+msgid "Rented"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:63
+#: .\templates\apps\listings\detail.html:121
+#: .\templates\apps\listings\index.html:134
+#: .\templates\apps\listings\list.html:191
+#: .\templates\apps\listings\list.html:313
+#: .\templates\apps\listings\list.html:430
+#: .\templates\apps\listings\list.html:525
+#: .\templates\apps\search\search.html:377
+#: .\templates\apps\search\search.html:500
+#: .\templates\apps\search\search.html:667
+#: .\templates\apps\search\search.html:762
+msgid "Off Market"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:65
+#: .\templates\apps\listings\detail.html:123
+#: .\templates\apps\listings\index.html:136
+#: .\templates\apps\listings\list.html:192
+#: .\templates\apps\listings\list.html:314
+#: .\templates\apps\listings\list.html:431
+#: .\templates\apps\listings\list.html:526
+#: .\templates\apps\search\search.html:378
+#: .\templates\apps\search\search.html:501
+#: .\templates\apps\search\search.html:668
+#: .\templates\apps\search\search.html:763
+msgid "Under Contract"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:69
+#: .\templates\apps\listings\detail.html:127
+#: .\templates\apps\listings\index.html:140
+#: .\templates\apps\listings\list.html:194
+#: .\templates\apps\listings\list.html:316
+#: .\templates\apps\listings\list.html:433
+#: .\templates\apps\listings\list.html:528
+#: .\templates\apps\search\search.html:380
+#: .\templates\apps\search\search.html:503
+#: .\templates\apps\search\search.html:670
+#: .\templates\apps\search\search.html:765
+msgid "Price Reduced"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:139
+msgid "Hidden Listing"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:179
 msgid "Features & Amenities"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:247
-#: .\templates\apps\listings\index.html:140
+#: .\templates\apps\listings\detail.html:215
+#: .\templates\apps\listings\list.html:225
+#: .\templates\apps\search\search.html:410
+#: .\templates\apps\search\search.html:548
+msgid "Built"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:231
+#: .\templates\apps\listings\index.html:166
+#: .\templates\apps\listings\list.html:236
+#: .\templates\apps\search\search.html:417
 msgid "Listed"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:270
-msgid "Interactive Map"
+#: .\templates\apps\listings\detail.html:242
+msgid "Additional Features"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:271
-msgid "Map integration will be available here"
+#: .\templates\apps\listings\detail.html:277
+msgid "Property Stats"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:278
-msgid "Reviews & Ratings"
+#: .\templates\apps\listings\detail.html:330
+msgid "years exp."
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:299
-#: .\templates\apps\listings\detail.html:343
-msgid "Write a Review"
-msgstr ""
-
-#: .\templates\apps\listings\detail.html:303
-#: .\templates\apps\listings\detail.html:347
-msgid "Login to Review"
-msgstr ""
-
-#: .\templates\apps\listings\detail.html:339
-msgid "No Reviews Yet"
-msgstr ""
-
-#: .\templates\apps\listings\detail.html:340
-msgid "Be the first to review this property!"
-msgstr ""
-
-#: .\templates\apps\listings\detail.html:399
-#: .\templates\apps\listings\detail.html:619
-#: .\templates\apps\messaging\contact_agent.html:84
+#: .\templates\apps\listings\detail.html:345
+#: .\templates\apps\messaging\compose.html:85
 msgid "Send Message"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:403
+#: .\templates\apps\listings\detail.html:349
 msgid "Login to Contact Agent"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:410
+#: .\templates\apps\listings\detail.html:356
 msgid "Your contact information is kept private"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:423
+#: .\templates\apps\listings\detail.html:369
 msgid "Edit Property"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:429
-#: .\templates\apps\listings\detail.html:662
-msgid "Remove from Favorites"
-msgstr ""
-
-#: .\templates\apps\listings\detail.html:429
-#: .\templates\apps\listings\detail.html:664
+#: .\templates\apps\listings\detail.html:375
+#: .\templates\apps\listings\detail.html:706
 msgid "Add to Favorites"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:432
+#: .\templates\apps\listings\detail.html:378
 msgid "Share Property"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:435
+#: .\templates\apps\listings\detail.html:381
 msgid "Print Details"
 msgstr ""
 
-#: .\templates\apps\listings\detail.html:439
+#: .\templates\apps\listings\detail.html:385
 msgid "Login to Save"
 msgstr ""
 
+#: .\templates\apps\listings\detail.html:409
+#: .\templates\apps\listings\detail.html:863
+msgid "Edit Notes"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:416
+msgid "Keep track of your thoughts about this property"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:425
+msgid "Add this property to favorites to save personal notes"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:690
+msgid "Processing..."
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:789
+#: .\templates\apps\search\search.html:1055
+msgid "Check out this property"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:794
+#: .\templates\apps\search\search.html:1060
+msgid "Property link copied to clipboard!"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:864
+msgid "Update Notes"
+msgstr ""
+
+#: .\templates\apps\listings\detail.html:883
+msgid "Saving..."
+msgstr ""
+
 #: .\templates\apps\listings\edit.html:5
-#: .\templates\apps\listings\edit_simple.html:6
 msgid "Edit Property Listing - Real Estate Platform"
 msgstr ""
 
-#: .\templates\apps\listings\edit.html:175
-#: .\templates\apps\listings\edit_simple.html:76
+#: .\templates\apps\listings\edit.html:18
 msgid "Edit Property Listing"
 msgstr ""
 
-#: .\templates\apps\listings\edit.html:176
-msgid "Update your property information"
-msgstr ""
-
-#: .\templates\apps\listings\edit.html:397
-#: .\templates\apps\listings\edit_simple.html:322
-msgid "Update Listing"
-msgstr ""
-
-#: .\templates\apps\listings\edit.html:630
-#: .\templates\apps\listings\edit_simple.html:402
-msgid "Updating..."
-msgstr ""
-
-#: .\templates\apps\listings\edit_simple.html:89
-msgid "Title"
-msgstr ""
-
-#: .\templates\apps\listings\edit_simple.html:128
+#: .\templates\apps\listings\edit.html:116
 msgid "Pricing"
 msgstr ""
 
-#: .\templates\apps\listings\edit_simple.html:298
-msgid "You can upload multiple images at once"
+#: .\templates\apps\listings\edit.html:282
+msgid "Property Images"
 msgstr ""
 
-#: .\templates\apps\listings\edit_simple.html:309
+#: .\templates\apps\listings\edit.html:287
+msgid "Upload New Images"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:288
+msgid "Click to browse or drag and drop images here"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:291
+msgid "Supported formats: JPG, PNG, GIF. Max size: 5MB per image."
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:298
+msgid "Current Images"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:315
+#: .\templates\apps\messaging\inbox.html:211
+#: .\templates\apps\messaging\inbox.html:231
+#: .\templates\apps\messaging\thread.html:195
 msgid "Delete"
 msgstr ""
 
-#: .\templates\apps\listings\edit_simple.html:373
+#: .\templates\apps\listings\edit.html:326
+msgid "No images uploaded yet. Add your first property image above!"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:342
+msgid "Update Listing"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:372
+msgid "Listing:"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:374
+msgid "Images to be deleted:"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:484
 msgid "Are you sure you want to delete this image?"
+msgstr ""
+
+#: .\templates\apps\listings\edit.html:513
+msgid "Updating..."
 msgstr ""
 
 #: .\templates\apps\listings\index.html:6
 msgid "Home - Real Estate Platform"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:51
+#: .\templates\apps\listings\index.html:20
 msgid "Find Your Dream Home"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:52
+#: .\templates\apps\listings\index.html:21
 msgid ""
 "Discover the perfect property from our extensive collection of homes, "
 "apartments, and commercial spaces."
 msgstr ""
 
-#: .\templates\apps\listings\index.html:65
-msgid "City, State, or ZIP"
+#: .\templates\apps\listings\index.html:33
+#: .\templates\apps\listings\list.html:51
+#: .\templates\apps\listings\list.html:88 .\templates\includes\navbar.html:27
+msgid "Search"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:70
-#: .\templates\apps\listings\list.html:42
+#: .\templates\apps\listings\index.html:34
+msgid "Location, property type, keywords..."
+msgstr ""
+
+#: .\templates\apps\listings\index.html:39
+#: .\templates\apps\listings\list.html:60
 msgid "All Types"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:71
-#: .\templates\apps\listings\list.html:43
-msgid "House"
+#: .\templates\apps\listings\index.html:48
+#: .\templates\apps\listings\list.html:71
+msgid "Min Sale Price"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:72
-#: .\templates\apps\listings\list.html:44
-msgid "Apartment"
-msgstr ""
-
-#: .\templates\apps\listings\index.html:73
-#: .\templates\apps\listings\list.html:45
-msgid "Condo"
-msgstr ""
-
-#: .\templates\apps\listings\index.html:74
-#: .\templates\apps\listings\list.html:46
-msgid "Townhouse"
-msgstr ""
-
-#: .\templates\apps\listings\index.html:78
-#: .\templates\apps\listings\list.html:95
-msgid "Min Price"
-msgstr ""
-
-#: .\templates\apps\listings\index.html:79
-#: .\templates\apps\listings\list.html:96
+#: .\templates\apps\listings\index.html:49
+#: .\templates\apps\search\search.html:108
+#: .\templates\apps\search\search.html:120
+#: .\templates\apps\search\search.html:164
 msgid "Min"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:82
-#: .\templates\apps\listings\list.html:99
-msgid "Max Price"
+#: .\templates\apps\listings\index.html:52
+#: .\templates\apps\listings\list.html:78
+msgid "Max Sale Price"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:83
-#: .\templates\apps\listings\list.html:100
+#: .\templates\apps\listings\index.html:53
+#: .\templates\apps\search\search.html:111
+#: .\templates\apps\search\search.html:123
 msgid "Max"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:89
+#: .\templates\apps\listings\index.html:59
 msgid "Search Properties"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:102
+#: .\templates\apps\listings\index.html:72
+#: .\templates\apps\search\search.html:248
 msgid "Featured Properties"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:103
+#: .\templates\apps\listings\index.html:73
 msgid "Hand-picked properties that might interest you"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:148
+#: .\templates\apps\listings\index.html:174
 msgid "No featured properties available"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:149
+#: .\templates\apps\listings\index.html:175
 msgid "Check back later for new listings!"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:157
+#: .\templates\apps\listings\index.html:183
 msgid "View All Properties"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:171
+#: .\templates\apps\listings\index.html:197
 msgid "Total Properties"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:178
+#: .\templates\apps\listings\index.html:204
 msgid "Verified Agents"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:185
+#: .\templates\apps\listings\index.html:211
 msgid "Customer Reviews"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:192
+#: .\templates\apps\listings\index.html:218
 msgid "Cities Covered"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:203
+#: .\templates\apps\listings\index.html:229
 msgid "Why Choose Us"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:204
+#: .\templates\apps\listings\index.html:230
 msgid "We provide the best real estate services"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:211
+#: .\templates\apps\listings\index.html:237
 msgid "Verified Listings"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:212
+#: .\templates\apps\listings\index.html:238
 msgid ""
 "All properties are verified by our team to ensure authenticity and accuracy."
 msgstr ""
 
-#: .\templates\apps\listings\index.html:218
+#: .\templates\apps\listings\index.html:244
 msgid "High Quality Photos"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:219
+#: .\templates\apps\listings\index.html:245
 msgid ""
 "Professional photography and virtual tours for better property visualization."
 msgstr ""
 
-#: .\templates\apps\listings\index.html:225
+#: .\templates\apps\listings\index.html:251
 msgid "24/7 Support"
 msgstr ""
 
-#: .\templates\apps\listings\index.html:226
+#: .\templates\apps\listings\index.html:252
 msgid ""
 "Round-the-clock customer support to help you with your real estate needs."
 msgstr ""
@@ -1629,118 +2562,93 @@ msgstr ""
 msgid "Properties - Real Estate Platform"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:15
+#: .\templates\apps\listings\list.html:23
+msgid "My Properties"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:25
+#, python-format
+msgid "Properties by %(name)s"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:29
+#: .\templates\apps\listings\list.html:106
+msgid "properties"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:31
+msgid "Clear filter"
+msgstr ""
+
+#: .\templates\apps\listings\list.html:36
+#: .\templates\apps\search\search.html:273
 msgid "properties found"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:19
-msgid "Sort by:"
+#: .\templates\apps\listings\list.html:53
+msgid "Search by location, property type..."
 msgstr ""
 
-#: .\templates\apps\listings\list.html:21
-msgid "Newest First"
+#: .\templates\apps\listings\list.html:106
+msgid "Showing"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:22
-msgid "Price: Low to High"
+#: .\templates\apps\listings\list.html:106
+msgid "of"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:23
-msgid "Price: High to Low"
+#: .\templates\apps\listings\list.html:328
+msgid "bedrooms"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:24
-msgid "Title: A to Z"
+#: .\templates\apps\listings\list.html:331
+msgid "bathrooms"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:38
-msgid "Search by keyword..."
+#: .\templates\apps\listings\list.html:600
+#: .\templates\apps\listings\my_listings.html:123
+#: .\templates\apps\search\search.html:835
+#: .\templates\includes\pagination.html:7
+msgid "First"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:51
-msgid "Any Beds"
+#: .\templates\apps\listings\list.html:624
+#: .\templates\apps\listings\my_listings.html:147
+#: .\templates\apps\search\search.html:859
+#: .\templates\includes\pagination.html:31
+msgid "Last"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:60
-msgid "Any Baths"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:68
-msgid "All Status"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:83
-msgid "Advanced Filters"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:87
-#: .\templates\apps\listings\list.html:239
-msgid "Clear Filters"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:104
-msgid "Min m²"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:115
-msgid "Featured Only"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:212
-msgid "Parking"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:219
-#, python-format
-msgid "Listed %(listing.listed_date|timesince)s ago"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:237
-msgid "No properties found"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:238
-msgid "Try adjusting your search criteria or browse all properties."
-msgstr ""
-
-#: .\templates\apps\listings\list.html:249
-msgid "Compare Properties"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:250
+#: .\templates\apps\listings\list.html:640
+#: .\templates\apps\search\search.html:897
+#: .\templates\apps\search\search.html:1090
 msgid "properties selected"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:252
+#: .\templates\apps\listings\list.html:642
+#: .\templates\apps\search\search.html:587
+#: .\templates\apps\search\search.html:899
 msgid "Compare"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:253
+#: .\templates\apps\listings\list.html:643
+#: .\templates\apps\search\search.html:900
 msgid "Clear"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:375
-msgid "Check out this property"
+#: .\templates\apps\listings\list.html:682
+#: .\templates\apps\search\search.html:1029
+msgid "Added to favorites"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:380
-msgid "Property link copied to clipboard!"
+#: .\templates\apps\listings\list.html:685
+#: .\templates\apps\search\search.html:1032
+msgid "Removed from favorites"
 msgstr ""
 
-#: .\templates\apps\listings\list.html:395
-msgid "You can compare up to 3 properties at a time."
-msgstr ""
-
-#: .\templates\apps\listings\list.html:408
-msgid "propert"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:408
-msgid "selected"
-msgstr ""
-
-#: .\templates\apps\listings\list.html:423
-msgid "Please select at least 2 properties to compare."
+#: .\templates\apps\listings\list.html:694
+#: .\templates\apps\search\search.html:1043
+msgid "Error updating favorites"
 msgstr ""
 
 #: .\templates\apps\listings\my_listings.html:6
@@ -1752,75 +2660,519 @@ msgstr ""
 msgid "All Listings"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:47
-msgid "Inactive"
+#: .\templates\apps\listings\my_listings.html:22
+msgid "Add New Property"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:61
-msgid "mo"
+#: .\templates\apps\listings\my_listings.html:47
+msgid "Inactive"
 msgstr ""
 
 #: .\templates\apps\listings\my_listings.html:63
 msgid "Price not set"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:98
+#: .\templates\apps\listings\my_listings.html:102
 msgid "Edit"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:119
-#: .\templates\includes\pagination.html:7
-msgid "First"
-msgstr ""
-
-#: .\templates\apps\listings\my_listings.html:143
-#: .\templates\includes\pagination.html:31
-msgid "Last"
-msgstr ""
-
-#: .\templates\apps\listings\my_listings.html:154
+#: .\templates\apps\listings\my_listings.html:158
 msgid "No properties found in the system"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:156
+#: .\templates\apps\listings\my_listings.html:160
 msgid "You haven't listed any properties yet"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:161
+#: .\templates\apps\listings\my_listings.html:165
 msgid "Start by creating your first property listing"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:163
+#: .\templates\apps\listings\my_listings.html:167
 msgid "Create your first property listing to get started"
 msgstr ""
 
-#: .\templates\apps\listings\my_listings.html:167
+#: .\templates\apps\listings\my_listings.html:171
 msgid "Create Your First Listing"
 msgstr ""
 
-#: .\templates\apps\messaging\contact_agent.html:61
-msgid "Subject"
+#: .\templates\apps\messaging\compose.html:5
+#: .\templates\apps\messaging\compose.html:17
+#: .\templates\apps\messaging\inbox.html:26
+msgid "New Message"
 msgstr ""
 
-#: .\templates\apps\messaging\contact_agent.html:63
-msgid "Example: Question about"
+#: .\templates\apps\messaging\compose.html:18
+msgid "Start a conversation with anyone in the community"
 msgstr ""
 
-#: .\templates\apps\messaging\contact_agent.html:70
-msgid "Please include any specific questions you have about this property."
+#: .\templates\apps\messaging\compose.html:28
+msgid "To:"
 msgstr ""
 
-#: .\templates\apps\messaging\contact_agent.html:77
-msgid "Your message will be sent to"
+#: .\templates\apps\messaging\compose.html:34
+msgid "Search by username, name or email..."
 msgstr ""
 
-#: .\templates\apps\messaging\contact_agent.html:78
+#: .\templates\apps\messaging\compose.html:66
+msgid "Message:"
+msgstr ""
+
+#: .\templates\apps\messaging\compose.html:71
+msgid "Type your message here..."
+msgstr ""
+
+#: .\templates\apps\messaging\compose.html:98
 msgid ""
-"They will be able to reply directly to you through the messaging system."
+"You can edit your message before sending. After sending, you will be "
+"redirected to our internal messaging app to continue the conversation."
 msgstr ""
 
-#: .\templates\apps\messaging\contact_agent.html:87
-msgid "Back to Property"
+#: .\templates\apps\messaging\compose.html:157
+msgid "No users found"
+msgstr ""
+
+#: .\templates\apps\messaging\compose.html:177
+#: .\templates\apps\messaging\compose.html:210
+msgid "Save messages to yourself"
+msgstr ""
+
+#: .\templates\apps\messaging\compose.html:209
+#: .\templates\apps\messaging\inbox.html:52
+#: .\templates\apps\messaging\partials\thread_content.html:13
+msgid "Saved Messages"
+msgstr ""
+
+#: .\templates\apps\messaging\compose.html:255
+msgid "Please select a recipient"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:21
+#: .\templates\apps\messaging\inbox_old.html:511
+msgid "Search conversations..."
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:41
+#: .\templates\apps\messaging\inbox.html:517
+msgid "Pinned"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:63
+#: .\templates\apps\messaging\inbox.html:97
+#: .\templates\apps\messaging\inbox.html:127
+#: .\templates\apps\messaging\inbox_old.html:557
+#: .\templates\apps\messaging\inbox_old.html:588
+msgid "No messages yet"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:92
+#: .\templates\apps\messaging\inbox_old.html:552
+#: .\templates\apps\messaging\inbox_old.html:583
+msgid "You:"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:141
+#: .\templates\apps\messaging\inbox_old.html:603
+msgid "No conversations yet"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:142
+msgid "Start a new conversation to see it here"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:144
+msgid "Send your first message"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:155
+#: .\templates\apps\messaging\inbox.html:478
+#: .\templates\apps\messaging\inbox_old.html:621
+msgid "Select a conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:156
+#: .\templates\apps\messaging\inbox.html:479
+#: .\templates\apps\messaging\inbox_old.html:622
+msgid "Choose a conversation from the list to start messaging"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:167
+#: .\templates\apps\messaging\thread.html:163
+msgid "Delete message"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:175
+#: .\templates\apps\messaging\inbox.html:409
+msgid "Pin conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:179
+msgid "Delete conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:188
+#: .\templates\apps\messaging\thread.html:172
+msgid "Delete Message"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:192
+#: .\templates\apps\messaging\thread.html:176
+msgid "Are you sure you want to delete this message?"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:197
+#: .\templates\apps\messaging\thread.html:181
+msgid "Delete for everyone"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:200
+#: .\templates\apps\messaging\thread.html:184
+msgid "If unchecked, the message will only be deleted for you."
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:203
+#: .\templates\apps\messaging\thread.html:187
+msgid "This message will only be deleted for you."
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:206
+#: .\templates\apps\messaging\thread.html:190
+msgid "You can only delete messages for everyone within 24 hours of sending."
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:222
+msgid "Delete Conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:226
+#: .\templates\apps\messaging\partials\thread_content_old.html:557
+#: .\templates\apps\messaging\thread.html:537
+msgid "Are you sure you want to delete this conversation?"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:227
+msgid ""
+"This action cannot be undone. All messages in this conversation will be "
+"removed from your inbox."
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:406
+msgid "Unpin conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:567
+#: .\templates\apps\messaging\inbox_old.html:709
+msgid "Loading conversation..."
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:610
+#: .\templates\apps\messaging\inbox_old.html:748
+msgid "Error loading conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:611
+msgid "Please try again later"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:740
+msgid "Failed to send message. Please try again."
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:959
+msgid "Just now"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:1063
+msgid "No messages"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox.html:1247
+#: .\templates\apps\messaging\inbox.html:1252
+#: .\templates\apps\messaging\thread.html:747
+#: .\templates\apps\messaging\thread.html:752
+msgid "Error deleting message"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox_old.html:488
+msgid "Connect with others and start meaningful conversations"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox_old.html:504
+msgid "New"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox_old.html:516
+msgid "unread"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox_old.html:518
+msgid "conversations"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox_old.html:604
+msgid "Start a new conversation to see messages here"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox_old.html:606
+msgid "Start Conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\inbox_old.html:749
+msgid "Please try again"
+msgstr ""
+
+#: .\templates\apps\messaging\partials\thread_content.html:91
+msgid "Start the conversation"
+msgstr ""
+
+#: .\templates\apps\messaging\partials\thread_content.html:92
+msgid "Send your first message to "
+msgstr ""
+
+#: .\templates\apps\messaging\partials\thread_content.html:101
+msgid "is typing..."
+msgstr ""
+
+#: .\templates\apps\messaging\partials\thread_content.html:113
+#: .\templates\apps\messaging\partials\thread_content_old.html:421
+#: .\templates\apps\messaging\thread.html:146
+msgid "Type a message..."
+msgstr ""
+
+#: .\templates\apps\messaging\partials\thread_content_old.html:354
+#: .\templates\apps\messaging\thread.html:45
+msgid "Staff"
+msgstr ""
+
+#: .\templates\apps\messaging\partials\thread_content_old.html:356
+#: .\templates\apps\messaging\thread.html:47
+msgid "Administrator"
+msgstr ""
+
+#: .\templates\apps\messaging\partials\thread_content_old.html:410
+#: .\templates\apps\messaging\thread.html:127
+msgid "No messages yet. Start the conversation!"
+msgstr ""
+
+#: .\templates\apps\messaging\thread.html:136
+msgid "is typing"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:4
+msgid "Newest First"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:5
+msgid "Oldest First"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:6
+msgid "Sale Price: Low to High"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:7
+msgid "Sale Price: High to Low"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:8
+msgid "Rent Price: Low to High"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:9
+msgid "Rent Price: High to Low"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:11
+msgid "Title: A to Z"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:12
+msgid "Title: Z to A"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:15
+msgid "Most Bedrooms"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:16
+msgid "Most Bathrooms"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:17
+msgid "Largest Size"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:18
+msgid "Newest Built"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:21
+msgid "Size: Large to Small"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:22
+msgid "Size: Small to Large"
+msgstr ""
+
+#: .\templates\apps\partials\sort_options.html:25
+msgid "Date Added"
+msgstr ""
+
+#: .\templates\apps\search\search.html:6
+msgid "Advanced Search"
+msgstr ""
+
+#: .\templates\apps\search\search.html:20
+msgid "Find Your Perfect Property"
+msgstr ""
+
+#: .\templates\apps\search\search.html:21
+msgid "Search through our extensive collection of properties"
+msgstr ""
+
+#: .\templates\apps\search\search.html:44
+msgid "Apply Filters"
+msgstr ""
+
+#: .\templates\apps\search\search.html:51
+msgid "Clear All Filters"
+msgstr ""
+
+#: .\templates\apps\search\search.html:58
+msgid "Quick Search"
+msgstr ""
+
+#: .\templates\apps\search\search.html:65
+msgid "Location, keywords..."
+msgstr ""
+
+#: .\templates\apps\search\search.html:99
+msgid "Price Ranges"
+msgstr ""
+
+#: .\templates\apps\search\search.html:105
+msgid "Sale Price Range"
+msgstr ""
+
+#: .\templates\apps\search\search.html:117
+msgid "Rent Price Range"
+msgstr ""
+
+#: .\templates\apps\search\search.html:140
+#: .\templates\apps\search\search.html:151
+msgid "Any"
+msgstr ""
+
+#: .\templates\apps\search\search.html:162
+msgid "Min Size (m²)"
+msgstr ""
+
+#: .\templates\apps\search\search.html:169
+msgid "Year"
+msgstr ""
+
+#: .\templates\apps\search\search.html:227
+#: .\templates\apps\search\search.html:551
+msgid "Garage"
+msgstr ""
+
+#: .\templates\apps\search\search.html:234
+#: .\templates\apps\search\search.html:554
+msgid "Pool"
+msgstr ""
+
+#: .\templates\apps\search\search.html:241
+#: .\templates\apps\search\search.html:557
+msgid "Garden"
+msgstr ""
+
+#: .\templates\apps\search\search.html:276
+msgid "Showing results for"
+msgstr ""
+
+#: .\templates\apps\search\search.html:537
+msgid "parking"
+msgstr ""
+
+#: .\templates\apps\search\search.html:584
+msgid "Save"
+msgstr ""
+
+#: .\templates\apps\search\search.html:727
+msgid "Beds"
+msgstr ""
+
+#: .\templates\apps\search\search.html:728
+msgid "Baths"
+msgstr ""
+
+#: .\templates\apps\search\search.html:870
+msgid "No properties found"
+msgstr ""
+
+#: .\templates\apps\search\search.html:873
+msgid "Try adjusting your search criteria or browse all properties."
+msgstr ""
+
+#: .\templates\apps\search\search.html:875
+msgid "Start by entering a location or using the filters to find properties."
+msgstr ""
+
+#: .\templates\apps\search\search.html:880
+msgid "Clear Search"
+msgstr ""
+
+#: .\templates\apps\search\search.html:883
+msgid "Browse All Properties"
+msgstr ""
+
+#: .\templates\apps\search\search.html:1071
+msgid "Removed from comparison"
+msgstr ""
+
+#: .\templates\apps\search\search.html:1074
+msgid "You can compare up to 3 properties at a time"
+msgstr ""
+
+#: .\templates\apps\search\search.html:1078
+msgid "Added to comparison"
+msgstr ""
+
+#: .\templates\apps\search\search.html:1101
+msgid "Comparison cleared"
+msgstr ""
+
+#: .\templates\base.html:119
+msgid "New Message Received"
+msgstr ""
+
+#: .\templates\errors\403.html:4 .\templates\errors\403.html:12
+msgid "Access Denied"
+msgstr ""
+
+#: .\templates\errors\403.html:13
+msgid "You don't have permission to access this page."
+msgstr ""
+
+#: .\templates\errors\403.html:20 .\templates\errors\404.html:15
+#: .\templates\errors\500.html:15
+msgid "Go Home"
+msgstr ""
+
+#: .\templates\errors\404.html:4 .\templates\errors\404.html:12
+msgid "Page Not Found"
+msgstr ""
+
+#: .\templates\errors\404.html:13
+msgid "The page you're looking for doesn't exist."
+msgstr ""
+
+#: .\templates\errors\500.html:4 .\templates\errors\500.html:12
+msgid "Server Error"
+msgstr ""
+
+#: .\templates\errors\500.html:13
+msgid "Something went wrong on our end. Please try again later."
 msgstr ""
 
 #: .\templates\includes\footer.html:9
@@ -1831,19 +3183,11 @@ msgstr ""
 msgid "Quick Links"
 msgstr ""
 
-#: .\templates\includes\footer.html:14 .\templates\includes\navbar.html:17
-msgid "Home"
-msgstr ""
-
-#: .\templates\includes\footer.html:15 .\templates\includes\navbar.html:20
-msgid "Properties"
-msgstr ""
-
-#: .\templates\includes\footer.html:16 .\templates\includes\navbar.html:26
+#: .\templates\includes\footer.html:16 .\templates\includes\navbar.html:30
 msgid "Agents"
 msgstr ""
 
-#: .\templates\includes\footer.html:17 .\templates\includes\navbar.html:119
+#: .\templates\includes\footer.html:17 .\templates\includes\navbar.html:133
 msgid "Register"
 msgstr ""
 
@@ -1855,35 +3199,104 @@ msgstr ""
 msgid "RealEstate Platform. All rights reserved."
 msgstr ""
 
-#: .\templates\includes\navbar.html:23
-msgid "Search"
-msgstr ""
-
-#: .\templates\includes\navbar.html:94
-msgid "Profile"
-msgstr ""
-
-#: .\templates\includes\navbar.html:95
-msgid "Dashboard"
-msgstr ""
-
-#: .\templates\includes\navbar.html:100
-msgid "Agent Dashboard"
-msgstr ""
-
-#: .\templates\includes\navbar.html:108
+#: .\templates\includes\navbar.html:122
 msgid "Logout"
 msgstr ""
 
-#: .\templates\includes\navbar.html:116
+#: .\templates\includes\navbar.html:130
 msgid "Login"
 msgstr ""
 
-#: .\utils\validators.py:12 .\utils\validators.py:188
+#: .\templates\reviews\create_property_review.html:6
+#: .\templates\reviews\create_property_review.html:15
+msgid "Write a Review"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:53
+msgid "Click to rate this property"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:58
+msgid "Review Title"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:60
+msgid "Summarize your experience in a few words"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:65
+msgid "Your Review"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:68
+msgid ""
+"Share your experience with this property. What did you like or dislike? Was "
+"the property as described? Would you recommend it to others?"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:73
+msgid "Review Guidelines"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:75
+msgid "Be honest and fair in your assessment"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:76
+msgid "Focus on the property and its features"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:77
+msgid "Avoid personal information about the agent or owner"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:78
+msgid "Keep your review respectful and constructive"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:79
+msgid "Only review properties you have personally visited or experienced"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:85
+msgid "Submit Review"
+msgstr ""
+
+#: .\templates\reviews\create_property_review.html:88
+msgid "Back to Property"
+msgstr ""
+
+#: .\templates\reviews\delete_property_review.html:5
+#: .\templates\reviews\delete_property_review.html:14
+#: .\templates\reviews\delete_property_review.html:65
+msgid "Delete Review"
+msgstr ""
+
+#: .\templates\reviews\delete_property_review.html:20
+msgid "Are you sure you want to delete this review?"
+msgstr ""
+
+#: .\templates\reviews\delete_property_review.html:21
+msgid "This action cannot be undone."
+msgstr ""
+
+#: .\templates\reviews\delete_property_review.html:26
+msgid "Review Details"
+msgstr ""
+
+#: .\templates\reviews\delete_property_review.html:39
+msgid "Title"
+msgstr ""
+
+#: .\templates\reviews\delete_property_review.html:42
+msgid "Comment"
+msgstr ""
+
+#: .\utils\validators.py:12 .\utils\validators.py:189
 msgid "Please enter a valid phone number."
 msgstr ""
 
-#: .\utils\validators.py:20 .\utils\validators.py:193
+#: .\utils\validators.py:20 .\utils\validators.py:194
 msgid "Please enter a valid postal code."
 msgstr ""
 
@@ -1911,7 +3324,7 @@ msgstr ""
 msgid "Price seems too high."
 msgstr ""
 
-#: .\utils\validators.py:60 .\utils\validators.py:198
+#: .\utils\validators.py:60 .\utils\validators.py:199
 msgid "Please enter a valid license number."
 msgstr ""
 
@@ -1939,85 +3352,85 @@ msgstr ""
 msgid "Search parameters must be a valid JSON object."
 msgstr ""
 
-#: .\utils\validators.py:108
+#: .\utils\validators.py:109
 #, python-brace-format
 msgid "Invalid search parameter: {key}"
 msgstr ""
 
-#: .\utils\validators.py:116
+#: .\utils\validators.py:117
 msgid "Service areas must be a list."
 msgstr ""
 
-#: .\utils\validators.py:119
+#: .\utils\validators.py:120
 msgid "Cannot have more than 50 service areas."
 msgstr ""
 
-#: .\utils\validators.py:123
+#: .\utils\validators.py:124
 msgid "Each service area must be a string with at least 2 characters."
 msgstr ""
 
-#: .\utils\validators.py:131
+#: .\utils\validators.py:132
 msgid "Social links must be a dictionary."
 msgstr ""
 
-#: .\utils\validators.py:137
+#: .\utils\validators.py:138
 #, python-brace-format
 msgid "Unsupported platform: {platform}"
 msgstr ""
 
-#: .\utils\validators.py:140
+#: .\utils\validators.py:141
 #, python-brace-format
 msgid "Invalid URL for {platform}. URL must start with http:// or https://"
 msgstr ""
 
-#: .\utils\validators.py:148
+#: .\utils\validators.py:149
 msgid "Coordinates must be a dictionary with latitude and longitude."
 msgstr ""
 
-#: .\utils\validators.py:151
+#: .\utils\validators.py:152
 msgid "Coordinates must include both latitude and longitude."
 msgstr ""
 
-#: .\utils\validators.py:157
+#: .\utils\validators.py:158
 msgid "Latitude must be between -90 and 90."
 msgstr ""
 
-#: .\utils\validators.py:160
+#: .\utils\validators.py:161
 msgid "Longitude must be between -180 and 180."
 msgstr ""
 
-#: .\utils\validators.py:170
+#: .\utils\validators.py:171
 msgid "Image size cannot be larger than 5MB."
 msgstr ""
 
-#: .\utils\validators.py:180
+#: .\utils\validators.py:181
 msgid "Image must be in JPEG, PNG, or WEBP format."
 msgstr ""
 
-#: .\utils\validators.py:204
+#: .\utils\validators.py:205
 msgid "Listing title must be at least 10 characters long."
 msgstr ""
 
-#: .\utils\validators.py:206
+#: .\utils\validators.py:207
 msgid "Listing title cannot be longer than 255 characters."
 msgstr ""
 
-#: .\utils\validators.py:213
+#: .\utils\validators.py:214
 msgid "Listing description must be at least 50 characters long."
 msgstr ""
 
-#: .\utils\validators.py:215
+#: .\utils\validators.py:216
 msgid "Listing description cannot be longer than 10,000 characters."
 msgstr ""
 
-#: .\utils\validators.py:227
+#: .\utils\validators.py:228
 msgid "Cannot have more than 10 specialties."
 msgstr ""
 
-#: .\utils\validators.py:231
+#: .\utils\validators.py:232
 msgid "Each specialty must be at least 2 characters long."
 msgstr ""
 
-#: .\utils\validators.py:244
+#: .\utils\validators.py:245
 msgid "Cannot list more than 10 languages."
 msgstr ""
