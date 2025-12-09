@@ -1,0 +1,85 @@
+services:
+  # Redis Service
+  redis:
+    image: redis:7-alpine
+    container_name: freerealestate_redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    env_file:
+      - .env
+
+  # Django Web Application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: freerealestate_web
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - ./media:/app/media
+    env_file:
+      - .env
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput --clear &&
+             python manage.py runserver 0.0.0.0:8000 --insecure"
+    depends_on:
+      - redis
+
+  # Celery Worker
+  celery-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: freerealestate_celery_worker
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    restart: unless-stopped
+    command: celery -A FreeRealEstate worker --loglevel=info
+    depends_on:
+      - redis
+
+  celery-beat:
+      build:
+        context: .
+        dockerfile: Dockerfile
+      container_name: freerealestate_celery_beat
+      volumes:
+        - .:/app
+      env_file:
+        - .env
+      restart: unless-stopped
+      command: celery -A FreeRealEstate beat --loglevel=info
+      depends_on:
+        - redis
+
+  flower:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: freerealestate_flower
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    restart: unless-stopped
+    command: celery -A FreeRealEstate flower --address=0.0.0.0 --port=${FLOWER_PORT:-5555} --basic_auth=${FLOWER_BASIC_AUTH:-}
+    depends_on:
+      - redis
+      - celery-worker
+    ports:
+      - "${FLOWER_PORT:-5555}:5555"
+
+volumes:
+  static_volume:
+  redis_data:

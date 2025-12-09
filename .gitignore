@@ -152,6 +152,9 @@ Thumbs.db
 .env.local
 .env.production
 .env.staging
+.env.*.local
+.env.*.prod
+.env.*.staging
 
 # Local development
 local_settings.py

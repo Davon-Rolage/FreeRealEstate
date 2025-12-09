@@ -4,21 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FreeRealEstate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/FreeRealEstate/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/en/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/en/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/zh_Hans/LC_MESSAGES/django.po" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/locale/zh_Hans/LC_MESSAGES/django_translations.po" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/errors/403.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/errors/403.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/errors/404.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/errors/404.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/errors/500.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/errors/500.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/includes/navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/navbar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/reviews/create_property_review.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/reviews/create_property_review.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/reviews/delete_property_review.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/reviews/delete_property_review.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,6 +19,13 @@
   </component>
   <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
     <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -59,10 +58,12 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.test_trans.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
     &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
@@ -72,7 +73,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.codeium.AppSettingsConfigurable&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
   &quot;keyToStringList&quot;: {
@@ -86,7 +87,30 @@
       <recent name="C:\Users\nebula\PycharmProjects\FreeRealEstate" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Python.test_trans">
+    <configuration name="test_trans" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="FreeRealEstate" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/test_trans.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
     <configuration name="FreeRealEstate" type="Python.DjangoServer" factoryName="Django server">
       <module name="FreeRealEstate" />
       <option name="ENV_FILES" value="" />
@@ -111,6 +135,11 @@
       <option name="customRunCommand" value="" />
       <method v="2" />
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.test_trans" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -149,7 +178,13 @@
       <workItem from="1764933064950" duration="17557000" />
       <workItem from="1764951959309" duration="10232000" />
       <workItem from="1764998448640" duration="762000" />
-      <workItem from="1765012616374" duration="15293000" />
+      <workItem from="1765012616374" duration="16559000" />
+      <workItem from="1765032296563" duration="2011000" />
+      <workItem from="1765034466582" duration="438000" />
+      <workItem from="1765035389009" duration="61000" />
+      <workItem from="1765131828948" duration="4395000" />
+      <workItem from="1765236395871" duration="4674000" />
+      <workItem from="1765242618234" duration="2314000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -287,7 +322,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765023316199</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="feat(i18n): complete internationalization and disable Chinese language for the time being&#10;&#10;- Add {% trans %} tags to all templates including favorites list, error pages, and review templates&#10;- Replace pluralize filter with {% blocktrans %} for proper pluralization support&#10;- Add translation for textarea placeholder attributes using {% trans ... as var %} syntax&#10;- Complete translations for Russian and Thai languages&#10;- Disable Chinese language option in navbar with &quot;Coming soon&quot; status">
+      <option name="closed" value="true" />
+      <created>1765028807077</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1765028807077</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -321,6 +364,10 @@
     <MESSAGE value="feat(i18n): add translation tags to availability badges and complete Russian translations&#10;&#10;- Add {% trans %} tags to availability status badges in list.html and search.html&#10;- Wrap all 10 availability statuses (For Sale, For Rent, Pending, Sold, etc.) with translation tags&#10;- Add translation tags to JavaScript toast messages and UI strings&#10;- Update and compile Russian translation file with complete translations&#10;- Remove hardcoded top positioning from sticky filter elements for better layout" />
     <MESSAGE value="feat(favorites): add notes functionality and improve UX across platform&#10;&#10;- Add/edit notes feature to all favorites view layouts (grid, list, table)&#10;- Add confirmation modal when removing favorites with notes warning&#10;- Fix favorite toggle icon not updating after successful action&#10;- Add &quot;Become an Agent&quot; page with profile creation form&#10;- Add notification settings to profile (message popup toggle)&#10;- Expanded internationalization coverage&#10;- Improve grid view to show 5 listings per row on XL screens&#10;- Remember user's preferred layout using localStorage" />
     <MESSAGE value="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets" />
+    <MESSAGE value="feat(i18n): complete internationalization and disable Chinese language for the time being&#10;&#10;- Add {% trans %} tags to all templates including favorites list, error pages, and review templates&#10;- Replace pluralize filter with {% blocktrans %} for proper pluralization support&#10;- Add translation for textarea placeholder attributes using {% trans ... as var %} syntax&#10;- Complete translations for Russian and Thai languages&#10;- Disable Chinese language option in navbar with &quot;Coming soon&quot; status" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(i18n): complete internationalization and disable Chinese language for the time being&#10;&#10;- Add {% trans %} tags to all templates including favorites list, error pages, and review templates&#10;- Replace pluralize filter with {% blocktrans %} for proper pluralization support&#10;- Add translation for textarea placeholder attributes using {% trans ... as var %} syntax&#10;- Complete translations for Russian and Thai languages&#10;- Disable Chinese language option in navbar with &quot;Coming soon&quot; status" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/FreeRealEstate$test_trans.coverage" NAME="test_trans Coverage Results" MODIFIED="1765238321081" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

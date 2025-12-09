@@ -2,15 +2,30 @@
 
 ## Future Plans & Ideas
 
+### Redis & Celery
+- [ ] Email & Notifications: welcome emails, email verification, password reset emails
+- [ ] Property inquiry notifications.
+- [ ] Image optimization, property indexing, view count tracking
+- [ ] Featured property rotation, data cleanup (remove old sessions, expired tokens, unused images)
+- [ ] Backup generation, sitemap generation
+- [ ] Cashing with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
+- [ ] Real time features: live notifications, online status, view counters, message queues
+- [ ] Form submission limits
+- [ ] Search throttling
+- [ ] Login attempt tracking
+- [ ] cAPI rate limiting
+
 ### Quick Wins & Bug Fixes (Fastest to implement)
 - [ ] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
-- [ ] Embed Redis for caching and Celery for background tasks
+- [ ] Add Docker for production
 - [ ] ? Add Sentry for Error Tracking (explore the package first)
 - [ ] ? On the favorites page, add "Share list" functionality
 - [ ] ? On the profile page, finish Enable F2A functionality
 - [ ] ? On the favorites page, refactor "Export to CSV" functionality
 - [ ] ? Fix Chinese translation
 - [ ] On the profile page, add more notifications options
+- [x] Embed Redis for caching and Celery for background tasks
+- [x] Add Docker for development
 - [x] Finish internationalization
 - [x] Upon hovering on a language in the navbar's profile dropdown menu, it blends in with the background, just don't change the language's text color
 - [x] Add option to delete messages or conversations (one way or both). Right click on the message and select delete. When deleting a message, show a confirmation modal with an option to delete it for both users or just for me
