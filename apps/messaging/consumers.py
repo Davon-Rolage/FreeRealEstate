@@ -162,13 +162,21 @@ class ChatConsumer(AsyncWebsocketConsumer):
             content=content
         )
         
-        # Get avatar URL
+        # Get avatar URL using unified logic
         avatar_url = None
         try:
             if hasattr(self.user, 'profile') and self.user.profile.profile_picture:
                 avatar_url = self.user.profile.profile_picture.url
+            else:
+                # Fallback to consistent default avatar
+                from django.templatetags.static import static
+                if self.user.username:
+                    username_num = sum(ord(c) for c in self.user.username) % 16 + 1
+                    avatar_url = static(f'images/agents/agent{username_num}.png')
+                else:
+                    avatar_url = static('images/agents/agent1.png')
         except:
-            pass
+            avatar_url = None
         
         # Determine recipient
         recipient = thread.recipient if thread.sender == self.user else thread.sender

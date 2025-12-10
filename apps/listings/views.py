@@ -13,7 +13,7 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.csrf import csrf_exempt
 import json
 
-from apps.core.models import Listing, PropertyType, Availability, Image, PropertyFeature
+from apps.core.models import Listing, PropertyType, Availability, ListingImage, PropertyFeature
 from apps.listings.forms import ListingForm
 from utils.mixins import AgentRequiredMixin, OwnerRequiredMixin, AjaxFormMixin
 from utils.helpers import get_client_ip, create_thumbnail
@@ -296,14 +296,14 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
             images = self.request.FILES.getlist('images')
             
             if images:
-                from apps.core.models import Image
+                from apps.core.models import ListingImage
                 for i, image in enumerate(images):
                     try:
                         # Create image instance
-                        img_instance = Image.objects.create(
+                        img_instance = ListingImage.objects.create(
                             listing=self.object,
                             image_file=image,
-                            caption=f"Image {i+1} for {self.object.title}",
+                            caption=f"Listing image {i+1} for {self.object.title}",
                             is_primary=(i == 0)  # First image is primary
                         )
                     except Exception as img_error:

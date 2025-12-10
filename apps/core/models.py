@@ -61,6 +61,7 @@ class Listing(models.Model):
     listed_date = models.DateTimeField(default=timezone.now)
     view_count = models.PositiveIntegerField(default=0)
     contact_count = models.PositiveIntegerField(default=0)
+    search_text = models.TextField(null=True, blank=True, help_text="Full-text search index field")
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='listings')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -119,10 +120,13 @@ class Listing(models.Model):
             
             self.slug = unique_slug
         
+        # Update search_text field for full-text search
+        self.search_text = f"{self.title} {self.description or ''} {self.address or ''} {self.city or ''}"
+        
         super().save(*args, **kwargs)
 
 
-class Image(models.Model):
+class ListingImage(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='images')
     image_file = models.ImageField(upload_to='listing_images/')
     caption = models.CharField(max_length=255, blank=True)
@@ -131,12 +135,12 @@ class Image(models.Model):
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name = _('Image')
-        verbose_name_plural = _('Images')
+        verbose_name = _('Listing Image')
+        verbose_name_plural = _('Listing Images')
         ordering = ['order']
 
     def __str__(self):
-        return f"{self.listing.title} - Image {self.order}"
+        return f"{self.listing.title} - Listing Image {self.order}"
 
 
 class PropertyFeature(models.Model):

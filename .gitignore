@@ -150,7 +150,7 @@ Thumbs.db
 # Environment variables
 .env
 .env.local
-.env.production
+.env.prod
 .env.staging
 .env.*.local
 .env.*.prod

@@ -21,9 +21,6 @@
             </div>
             <div class="col-md-6 text-md-end">
                 <div class="d-flex gap-2 align-items-center justify-content-md-end">
-                    <button type="button" class="btn btn-outline-light btn-sm" onclick="shareFavorites()">
-                        <i class="bi bi-share"></i> {% trans "Share List" %}
-                    </button>
                     <button type="button" class="btn btn-outline-light btn-sm" onclick="exportFavorites()">
                         <i class="bi bi-download"></i> {% trans "Export" %}
                     </button>
@@ -733,21 +730,6 @@ document.querySelector('select[name="alert_type"]').addEventListener('change', f
     const priceThreshold = document.getElementById('priceThreshold');
     priceThreshold.style.display = this.value === 'price_below' ? 'block' : 'none';
 });
-
-// Share favorites
-function shareFavorites() {
-    const url = window.location.href;
-    if (navigator.share) {
-        navigator.share({
-            title: 'My Favorite Properties',
-            text: 'Check out these properties I saved',
-            url: url
-        });
-    } else {
-        navigator.clipboard.writeText(url);
-        alert('Favorites link copied to clipboard!');
-    }
-}
 
 // Share individual property
 function shareProperty(listingId) {

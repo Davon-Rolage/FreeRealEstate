@@ -1,0 +1,14 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Inquiry Sent{% endblock %}
+{% block content %}
+  <p>Hi {{ user.get_full_name|default:user.email }},</p>
+  <p>Your message to <strong>{{ agent.get_full_name|default:agent.email }}</strong> has been sent successfully.</p>
+  {% if listing %}
+    <p>Listing: <strong>{{ listing.title }}</strong></p>
+  {% endif %}
+  <blockquote>{{ message|linebreaks }}</blockquote>
+  {% if thread_id %}
+    <p>You can continue the conversation here: {{ site_url }}/messages/</p>
+  {% endif %}
+  <p>We’ll let you know as soon as the agent responds.</p>
+{% endblock %}

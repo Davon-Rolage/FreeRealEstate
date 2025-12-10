@@ -16,7 +16,7 @@ urlpatterns = [
     path('agency/<int:pk>/', views.AgencyDetailView.as_view(), name='agency_detail'),
     
     # AJAX endpoints
-    path('contact/<int:agent_id>/', views.contact_agent, name='contact'),
+    path('contact/<int:agent_id>/', views.contact_agent, name='contact_agent_from_list'),
     path('rate/<int:agent_id>/', views.rate_agent, name='rate'),
     
     # Legacy

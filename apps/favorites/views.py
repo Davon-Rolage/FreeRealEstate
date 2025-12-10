@@ -7,6 +7,7 @@ from django.db.models import Q
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
+from django.conf import settings
 import json
 
 from .models import Favorite
@@ -295,15 +296,19 @@ def export_favorites(request):
         
         writer = csv.writer(response)
         writer.writerow([
-            'Property Title', 'Price', 'Bedrooms', 'Bathrooms', 'Square Meters',
-            'Address', 'City', 'State', 'Property Type', 'Date Added', 'Notes'
+            'Property Title', 'Sale Price', 'Rent Price', 'Bedrooms', 'Bathrooms', 'Square Meters',
+            'Address', 'City', 'State', 'Property Type', 'Agent Username', 'Website Page', 'Date Added', 'Notes',
         ])
         
         for favorite in favorites:
             listing = favorite.listing
+            # Generate website page URL
+            website_page = f"{getattr(settings, 'SITE_URL', 'http://localhost:8000')}{listing.get_absolute_url()}"
+            
             writer.writerow([
                 listing.title,
-                listing.sale_price or listing.rental_price,
+                listing.sale_price or '',
+                listing.rental_price or '',
                 listing.bedrooms or '',
                 listing.bathrooms or '',
                 listing.square_meters or '',
@@ -311,6 +316,8 @@ def export_favorites(request):
                 listing.city,
                 listing.state,
                 listing.property_type.name if listing.property_type else '',
+                listing.user.username if listing.user else '',
+                website_page,
                 favorite.created_at.strftime('%Y-%m-%d'),
                 favorite.notes or ''
             ])

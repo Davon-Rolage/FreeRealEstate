@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}FreeRealEstate{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f6f6f6; margin: 0; padding: 0; }
+    .email-container { max-width: 640px; margin: 0 auto; background: #ffffff; padding: 32px; border-radius: 8px; }
+    h1, h2, h3 { color: #222222; }
+    p { color: #555555; line-height: 1.5; }
+    .footer { margin-top: 32px; font-size: 12px; color: #999999; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    {% block content %}{% endblock %}
+    <div class="footer">
+      <p>&copy; {% now "Y" %} FreeRealEstate. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

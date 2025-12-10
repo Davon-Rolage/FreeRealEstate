@@ -22,9 +22,7 @@
                     {% if other_user.profile.profile_picture %}
                     <img src="{{ other_user.profile.profile_picture.url }}" alt="{{ other_user.username }}" class="chat-avatar" style="cursor: pointer;">
                     {% else %}
-                    <div class="chat-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); cursor: pointer;">
-                        {{ other_user.username|first|upper }}
-                    </div>
+                    <img src="{{ other_user|user_avatar }}" alt="{{ other_user.username }}" class="chat-avatar" style="cursor: pointer;">
                     {% endif %}
                 </a>
 
@@ -79,17 +77,13 @@
                             {% if request.user.profile and request.user.profile.profile_picture %}
                             <img src="{{ request.user.profile.profile_picture.url }}" alt="{{ request.user.username }}" class="message-avatar">
                             {% else %}
-                            <div class="message-avatar">
-                                {{ request.user.username|first|upper }}
-                            </div>
+                            <img src="{{ request.user|user_avatar }}" alt="{{ request.user.username }}" class="message-avatar">
                             {% endif %}
                         {% else %}
                             {% if message.sender.profile.profile_picture %}
                             <img src="{{ message.sender.profile.profile_picture.url }}" alt="{{ message.sender.username }}" class="message-avatar">
                             {% else %}
-                            <div class="message-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                                {{ message.sender.username|first|upper }}
-                            </div>
+                            <img src="{{ message.sender|user_avatar }}" alt="{{ message.sender.username }}" class="message-avatar">
                             {% endif %}
                         {% endif %}
                         
@@ -211,10 +205,10 @@ let chatSocket = null;
 let typingTimeout = null;
 
 // Current user avatar info
-const currentUserAvatar = {% if request.user.profile and request.user.profile.profile_picture %}'{{ request.user.profile.profile_picture.url }}'{% else %}null{% endif %};
+const currentUserAvatar = {% if request.user.profile and request.user.profile.profile_picture %}'{{ request.user.profile.profile_picture.url }}'{% else %}'{{ request.user|user_avatar }}'{% endif %};
 const currentUserInitial = '{{ request.user.username|first|upper }}';
 // Other user avatar info
-const otherUserAvatar = {% if other_user.profile and other_user.profile.profile_picture %}'{{ other_user.profile.profile_picture.url }}'{% else %}null{% endif %};
+const otherUserAvatar = {% if other_user.profile and other_user.profile.profile_picture %}'{{ other_user.profile.profile_picture.url }}'{% else %}'{{ other_user|user_avatar }}'{% endif %};
 const otherUserInitial = '{{ other_user.username|first|upper }}';
 
 // WebSocket connection

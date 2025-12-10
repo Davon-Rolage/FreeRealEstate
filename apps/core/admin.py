@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 from django.db.models import Count
-from .models import PropertyType, Availability, Listing, Image, PropertyFeature
+from .models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
 
 
 @admin.register(PropertyType)
@@ -24,7 +24,7 @@ class AvailabilityAdmin(admin.ModelAdmin):
 
 
 class ImageInline(admin.TabularInline):
-    model = Image
+    model = ListingImage
     extra = 3
     fields = ['image_file', 'caption', 'is_primary', 'order']
     readonly_fields = ['image_preview']
@@ -32,7 +32,7 @@ class ImageInline(admin.TabularInline):
     def image_preview(self, obj):
         if obj.image_file:
             return format_html('<img src="{}" width="100" height="75" style="object-fit: cover;" />', obj.image_file.url)
-        return "No image"
+        return "No listing image"
     image_preview.short_description = 'Preview'
 
 
@@ -87,8 +87,8 @@ class ListingAdmin(admin.ModelAdmin):
         return super().get_queryset(request).select_related('property_type', 'availability', 'user')
 
 
-@admin.register(Image)
-class ImageAdmin(admin.ModelAdmin):
+@admin.register(ListingImage)
+class ListingImageAdmin(admin.ModelAdmin):
     list_display = ['listing', 'caption', 'is_primary', 'order', 'image_preview']
     list_filter = ['is_primary', 'listing__property_type']
     search_fields = ['listing__title', 'caption']

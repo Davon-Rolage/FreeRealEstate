@@ -31,7 +31,7 @@ class AgentProfile(models.Model):
     license_number = models.CharField(max_length=50, blank=True)
     bio = models.TextField(blank=True)
     phone = models.CharField(max_length=20, blank=True)
-    profile_picture = models.ImageField(upload_to='agent_profiles/', blank=True)
+    # profile_picture removed - using unified Profile.model instead
     is_verified = models.BooleanField(default=False)
     verification_documents = models.JSONField(default=list, blank=True)
     years_of_experience = models.PositiveIntegerField(default=0)

@@ -4,13 +4,50 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="">
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(docker,redis,celery): add dev Docker files, configure Redis-backed Celery app with test tasks&#10;&#10;- Add Celery configuration to settings using Redis for broker and result backend&#10;- Define periodic beat schedule for log_heartbeat task running every 10 seconds">
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FreeRealEstate/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FreeRealEstate/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/FreeRealEstate/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/agents/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/agents/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/agents/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/favorites/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/favorites/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/listings/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/listings/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/messaging/consumers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/consumers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/messaging/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/messaging/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.prod.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.prod.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/components/navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/navbar.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent10.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent11.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent12.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent13.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent14.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent15.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent16.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent3.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent4.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent6.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent7.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent8.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/agents/agent9.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/agents/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/detail.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/agents/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/detail.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/compose.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/compose.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/thread.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/thread.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,7 +110,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.codeium.AppSettingsConfigurable&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
   &quot;keyToStringList&quot;: {
@@ -184,7 +221,13 @@
       <workItem from="1765035389009" duration="61000" />
       <workItem from="1765131828948" duration="4395000" />
       <workItem from="1765236395871" duration="4674000" />
-      <workItem from="1765242618234" duration="2314000" />
+      <workItem from="1765242618234" duration="5050000" />
+      <workItem from="1765298407652" duration="7074000" />
+      <workItem from="1765305573124" duration="232000" />
+      <workItem from="1765305924115" duration="7046000" />
+      <workItem from="1765342760163" duration="2828000" />
+      <workItem from="1765346642318" duration="13000" />
+      <workItem from="1765394250212" duration="499000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -330,7 +373,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765028807077</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="feat(docker,redis,celery): add dev Docker files, configure Redis-backed Celery app with test tasks&#10;&#10;- Add Celery configuration to settings using Redis for broker and result backend&#10;- Define periodic beat schedule for log_heartbeat task running every 10 seconds">
+      <option name="closed" value="true" />
+      <created>1765245217315</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1765245217315</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -365,7 +416,8 @@
     <MESSAGE value="feat(favorites): add notes functionality and improve UX across platform&#10;&#10;- Add/edit notes feature to all favorites view layouts (grid, list, table)&#10;- Add confirmation modal when removing favorites with notes warning&#10;- Fix favorite toggle icon not updating after successful action&#10;- Add &quot;Become an Agent&quot; page with profile creation form&#10;- Add notification settings to profile (message popup toggle)&#10;- Expanded internationalization coverage&#10;- Improve grid view to show 5 listings per row on XL screens&#10;- Remember user's preferred layout using localStorage" />
     <MESSAGE value="feat(messaging): add Saved Messages and improve avatar display in chats&#10;&#10;- Support messaging yourself via &quot;Saved Messages&quot; conversation&#10;- Fix avatar images not showing in real-time messages&#10;- Add delete conversation confirmation modal&#10;- Refactor inline CSS to external stylesheets" />
     <MESSAGE value="feat(i18n): complete internationalization and disable Chinese language for the time being&#10;&#10;- Add {% trans %} tags to all templates including favorites list, error pages, and review templates&#10;- Replace pluralize filter with {% blocktrans %} for proper pluralization support&#10;- Add translation for textarea placeholder attributes using {% trans ... as var %} syntax&#10;- Complete translations for Russian and Thai languages&#10;- Disable Chinese language option in navbar with &quot;Coming soon&quot; status" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(i18n): complete internationalization and disable Chinese language for the time being&#10;&#10;- Add {% trans %} tags to all templates including favorites list, error pages, and review templates&#10;- Replace pluralize filter with {% blocktrans %} for proper pluralization support&#10;- Add translation for textarea placeholder attributes using {% trans ... as var %} syntax&#10;- Complete translations for Russian and Thai languages&#10;- Disable Chinese language option in navbar with &quot;Coming soon&quot; status" />
+    <MESSAGE value="feat(docker,redis,celery): add dev Docker files, configure Redis-backed Celery app with test tasks&#10;&#10;- Add Celery configuration to settings using Redis for broker and result backend&#10;- Define periodic beat schedule for log_heartbeat task running every 10 seconds" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(docker,redis,celery): add dev Docker files, configure Redis-backed Celery app with test tasks&#10;&#10;- Add Celery configuration to settings using Redis for broker and result backend&#10;- Define periodic beat schedule for log_heartbeat task running every 10 seconds" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/FreeRealEstate$test_trans.coverage" NAME="test_trans Coverage Results" MODIFIED="1765238321081" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />

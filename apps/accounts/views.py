@@ -172,6 +172,15 @@ class ProfileView(LoginRequiredMixin, DetailView):
             user = request.user
             
             # Update basic user information
+            # Update username if provided
+            if 'username' in request.POST:
+                new_username = request.POST.get('username', '').strip()
+                if new_username and new_username != user.username:
+                    # Check if username is already taken
+                    if User.objects.filter(username=new_username).exclude(id=user.id).exists():
+                        messages.error(request, 'Username is already taken!')
+                        return HttpResponseRedirect(reverse('accounts:profile'))
+                    user.username = new_username
             if 'first_name' in request.POST:
                 user.first_name = request.POST.get('first_name', '').strip()
             if 'last_name' in request.POST:
@@ -199,6 +208,8 @@ class ProfileView(LoginRequiredMixin, DetailView):
             # Update notification settings
             if 'message_popup_notifications' in request.POST:
                 profile.message_popup_notifications = request.POST.get('message_popup_notifications') == 'true'
+            if 'email_notifications' in request.POST:
+                profile.email_notifications = request.POST.get('email_notifications') == 'true'
             if 'preferred_language' in request.POST:
                 profile.preferred_language = request.POST.get('preferred_language', 'en')
             

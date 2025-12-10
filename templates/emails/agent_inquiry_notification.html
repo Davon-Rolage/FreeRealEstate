@@ -1,0 +1,14 @@
+{% extends "emails/base_email.html" %}
+{% block title %}New Property Inquiry{% endblock %}
+{% block content %}
+  <p>Hi {{ agent.get_full_name|default:agent.email }},</p>
+  <p>You have received a new inquiry from <strong>{{ sender.get_full_name|default:sender.email }}</strong>.</p>
+  {% if listing %}
+    <p>Listing: <strong>{{ listing.title }}</strong></p>
+  {% endif %}
+  <blockquote>{{ message|linebreaks }}</blockquote>
+  {% if thread_id %}
+    <p>View conversation: {{ site_url }}/messages/</p>
+  {% endif %}
+  <p>Please respond to the user as soon as possible.</p>
+{% endblock %}

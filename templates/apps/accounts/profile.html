@@ -24,9 +24,7 @@
                             {% if profile.profile_picture %}
                             <img src="{{ profile.profile_picture.url }}" class="avatar-image" id="avatarImage" alt="Profile Picture">
                             {% else %}
-                            <div class="avatar-placeholder" id="avatarPlaceholder">
-                                <i class="bi bi-person"></i>
-                            </div>
+                            <img src="{{ profile_user|agent_avatar }}" class="avatar-image" id="avatarImage" alt="Profile Picture">
                             {% endif %}
                             {% if is_own_profile %}
                             <label for="avatarInput" class="avatar-overlay d-none" id="avatarEditBtn" title="{% trans 'Change Photo' %}">
@@ -118,11 +116,15 @@
                     <div id="profileDisplay" class="profile-display">
                         <!-- Read-only display mode -->
                         <div class="row">
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">{% trans "Username" %}</label>
+                                <input type="text" class="form-control" value="{{ profile_user.username }}" readonly>
+                            </div>
+                            <div class="col-md-4 mb-3">
                                 <label class="form-label">{% trans "First Name" %}</label>
                                 <input type="text" class="form-control" value="{{ profile_user.first_name }}" readonly>
                             </div>
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-3">
                                 <label class="form-label">{% trans "Last Name" %}</label>
                                 <input type="text" class="form-control" value="{{ profile_user.last_name }}" readonly>
                             </div>
@@ -200,11 +202,15 @@
                         <div class="edit-mode">
                             <!-- Edit mode form -->
                             <div class="row">
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
+                                    <label for="id_username" class="form-label">{% trans "Username" %}</label>
+                                    <input type="text" class="form-control" name="username" id="id_username" value="{{ user.username }}">
+                                </div>
+                                <div class="col-md-4 mb-3">
                                     <label for="id_first_name" class="form-label">{% trans "First Name" %}</label>
                                     <input type="text" class="form-control" name="first_name" id="id_first_name" value="{{ user.first_name }}">
                                 </div>
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <label for="id_last_name" class="form-label">{% trans "Last Name" %}</label>
                                     <input type="text" class="form-control" name="last_name" id="id_last_name" value="{{ user.last_name }}">
                                 </div>
@@ -281,8 +287,9 @@
                             </div>
                             {% endif %}
                             
-                            <!-- Hidden field for notification setting -->
+                            <!-- Hidden field for notification settings -->
                             <input type="hidden" name="message_popup_notifications" id="messagePopupNotificationsHidden" value="{% if profile.message_popup_notifications %}true{% else %}false{% endif %}">
+                            <input type="hidden" name="email_notifications" id="emailNotificationsHidden" value="{% if profile.email_notifications %}true{% else %}false{% endif %}">
                         </div>
                     </form>
                 </div>
@@ -307,10 +314,39 @@
                                 {% trans "Show popup notifications when you receive new messages" %}
                             </small>
                         </div>
+                        
+                        {% if user.is_agent %}
                         <div class="mb-3">
                             <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" id="emailNotifications" disabled>
-                                <label class="form-check-label text-muted" for="emailNotifications">
+                                <input class="form-check-input" type="checkbox" id="propertyInquiryEmails" 
+                                       {% if profile.email_notifications %}checked{% endif %} disabled>
+                                <label class="form-check-label" for="propertyInquiryEmails">
+                                    <strong>{% trans "Property Inquiry Emails" %}</strong>
+                                </label>
+                            </div>
+                            <small class="text-muted d-block mt-1">
+                                {% trans "Receive email notifications when users inquire about your properties" %}
+                            </small>
+                        </div>
+                        {% else %}
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="propertyInquiryEmails" 
+                                       {% if profile.email_notifications %}checked{% endif %} disabled>
+                                <label class="form-check-label" for="propertyInquiryEmails">
+                                    <strong>{% trans "Property Inquiry Emails" %}</strong>
+                                </label>
+                            </div>
+                            <small class="text-muted d-block mt-1">
+                                {% trans "Receive email confirmations when you send property inquiries" %}
+                            </small>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="generalEmailNotifications" disabled>
+                                <label class="form-check-label text-muted" for="generalEmailNotifications">
                                     <strong>{% trans "Email Notifications" %}</strong>
                                     <span class="badge bg-secondary ms-2">{% trans "Coming Soon" %}</span>
                                 </label>
@@ -329,18 +365,11 @@
                     </div>
                     <div class="card-body">
                         <div class="row">
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-12 mb-3">
                                 <h6>{% trans "Change Password" %}</h6>
                                 <p class="text-muted">{% trans "Last changed:" %} {{ user.password_updated_at|default:"Never" }}</p>
-                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                                <button type="button" class="btn btn-outline-primary security-action-btn" data-bs-toggle="modal" data-bs-target="#changePasswordModal" disabled>
                                     <i class="bi bi-lock"></i> {% trans "Change Password" %}
-                                </button>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <h6>{% trans "Two-Factor Authentication" %}</h6>
-                                <p class="text-muted">{% trans "Add an extra layer of security to your account" %}</p>
-                                <button type="button" class="btn btn-outline-success">
-                                    <i class="bi bi-shield-check"></i> {% trans "Enable 2FA" %}
                                 </button>
                             </div>
                         </div>
@@ -355,12 +384,12 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <button type="button" class="btn btn-outline-warning w-100" data-bs-toggle="modal" data-bs-target="#deactivateModal">
+                                <button type="button" class="btn btn-outline-warning w-100 account-action-btn" data-bs-toggle="modal" data-bs-target="#deactivateModal" disabled>
                                     <i class="bi bi-pause-circle"></i> {% trans "Deactivate Account" %}
                                 </button>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <button type="button" class="btn btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                <button type="button" class="btn btn-outline-danger w-100 account-action-btn" data-bs-toggle="modal" data-bs-target="#deleteModal" disabled>
                                     <i class="bi bi-trash"></i> {% trans "Delete Account" %}
                                 </button>
                             </div>
@@ -560,8 +589,15 @@ function toggleEditMode() {
     }
     
     // Enable notification toggles
-    const notificationToggles = document.querySelectorAll('.notification-toggle');
+    const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
     notificationToggles.forEach(toggle => toggle.disabled = false);
+    
+    // Enable security and account action buttons
+    const securityActionBtns = document.querySelectorAll('.security-action-btn');
+    securityActionBtns.forEach(btn => btn.disabled = false);
+    
+    const accountActionBtns = document.querySelectorAll('.account-action-btn');
+    accountActionBtns.forEach(btn => btn.disabled = false);
 }
 
 function cancelEdit() {
@@ -591,8 +627,15 @@ function cancelEdit() {
     }
     
     // Disable notification toggles
-    const notificationToggles = document.querySelectorAll('.notification-toggle');
+    const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
     notificationToggles.forEach(toggle => toggle.disabled = true);
+    
+    // Disable security and account action buttons
+    const securityActionBtns = document.querySelectorAll('.security-action-btn');
+    securityActionBtns.forEach(btn => btn.disabled = true);
+    
+    const accountActionBtns = document.querySelectorAll('.account-action-btn');
+    accountActionBtns.forEach(btn => btn.disabled = true);
 }
 
 function saveProfile() {
@@ -803,14 +846,23 @@ function updatePasswordStrength(strength) {
     }
 }
 
-// Sync notification toggle with hidden form field
+// Sync notification toggles with hidden form fields
 document.addEventListener('DOMContentLoaded', function() {
     const messagePopupToggle = document.getElementById('messagePopupNotifications');
-    const hiddenField = document.getElementById('messagePopupNotificationsHidden');
+    const messagePopupHidden = document.getElementById('messagePopupNotificationsHidden');
     
-    if (messagePopupToggle && hiddenField) {
+    if (messagePopupToggle && messagePopupHidden) {
         messagePopupToggle.addEventListener('change', function() {
-            hiddenField.value = this.checked ? 'true' : 'false';
+            messagePopupHidden.value = this.checked ? 'true' : 'false';
+        });
+    }
+    
+    const propertyInquiryToggle = document.getElementById('propertyInquiryEmails');
+    const emailNotificationsHidden = document.getElementById('emailNotificationsHidden');
+    
+    if (propertyInquiryToggle && emailNotificationsHidden) {
+        propertyInquiryToggle.addEventListener('change', function() {
+            emailNotificationsHidden.value = this.checked ? 'true' : 'false';
         });
     }
 });

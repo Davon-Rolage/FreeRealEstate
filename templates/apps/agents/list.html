@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% load static %}
-{% load agent_helpers %}
 {% load i18n %}
 
 {% block title %}{% trans "Real Estate Agents" %} - {% trans "Real Estate Platform" %}{% endblock %}
@@ -114,8 +113,14 @@
                     <div class="card-body text-center">
                         <!-- Agent Avatar -->
                         <div class="position-relative d-inline-block mb-3">
-                            <img src="{{ agent|agent_avatar }}" 
+                            {% if agent.user.profile.profile_picture %}
+                            <img src="{{ agent.user.profile.profile_picture.url }}" 
                                  class="agent-avatar" alt="{{ agent.user.username }}">
+                            {% else %}
+                            <div class="agent-avatar d-inline-flex align-items-center justify-content-center bg-light text-muted rounded-circle">
+                                <i class="bi bi-person-circle fs-2"></i>
+                            </div>
+                            {% endif %}
                             {% if agent.is_verified %}
                             <span class="badge bg-success position-absolute bottom-0 end-0">
                                 <i class="bi bi-patch-check-fill"></i> {% trans "Verified" %}
@@ -283,7 +288,7 @@ document.getElementById('sortSelect').addEventListener('change', function() {
 // Contact agent
 function contactAgent(agentId) {
     // Redirect to messaging compose page with the agent as recipient
-    window.location.href = `/messages/compose/?recipient=${agentId}`;
+    window.location.href = `{% url 'messaging:compose' %}?recipient=${agentId}`;
 }
 
 // Filter form enhancements

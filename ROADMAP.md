@@ -1,34 +1,22 @@
 # Free Real Estate - Project Roadmap
 
-## Future Plans & Ideas
-
-### Redis & Celery
-- [ ] Email & Notifications: welcome emails, email verification, password reset emails
-- [ ] Property inquiry notifications.
-- [ ] Image optimization, property indexing, view count tracking
-- [ ] Featured property rotation, data cleanup (remove old sessions, expired tokens, unused images)
-- [ ] Backup generation, sitemap generation
-- [ ] Cashing with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
-- [ ] Real time features: live notifications, online status, view counters, message queues
-- [ ] Form submission limits
-- [ ] Search throttling
-- [ ] Login attempt tracking
-- [ ] cAPI rate limiting
-
 ### Quick Wins & Bug Fixes (Fastest to implement)
 - [ ] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
-- [ ] Add Docker for production
-- [ ] ? Add Sentry for Error Tracking (explore the package first)
-- [ ] ? On the favorites page, add "Share list" functionality
-- [ ] ? On the profile page, finish Enable F2A functionality
-- [ ] ? On the favorites page, refactor "Export to CSV" functionality
-- [ ] ? Fix Chinese translation
-- [ ] On the profile page, add more notifications options
+- [ ] Finish cleanup_expired_tokens celery beat task
+- [ ] Finish internationalization
+- [x] Fix avatars not displaying properly
+- [x] On the favorites page, refactor "Export to CSV" functionality
+- [x] On property details page, the admin avatar is wrong
+- [x] On the profile page, add more notifications options
+- [x] Backup generation, sitemap generation
+- [x] Email & Notifications: welcome emails, email verification, password reset emails
+- [x] Property inquiry notifications.
+- [x] Image optimization, property indexing, view count tracking
+- [x] Add Docker for production
 - [x] Embed Redis for caching and Celery for background tasks
 - [x] Add Docker for development
-- [x] Finish internationalization
 - [x] Upon hovering on a language in the navbar's profile dropdown menu, it blends in with the background, just don't change the language's text color
-- [x] Add option to delete messages or conversations (one way or both). Right click on the message and select delete. When deleting a message, show a confirmation modal with an option to delete it for both users or just for me
+- [x] Add option to delete messages or conversations (one way or both). Right-click on the message and select delete. When deleting a message, show a confirmation modal with an option to delete it for both users or just for me
 - [x] Pin conversation to top of the list
 - [x] On navbar, when I select a language, on hover it blends in with bg
 - [x] On the agents list page, on the bottom, there's a not working button "Become an Agent"
@@ -70,17 +58,26 @@
 - [x] On image hovering, show favorites and share buttons
 - [x] When "Writing to Agent", check if already have conversation with this agent, and redirect to it if so, otherwise just create a new conversation
 
+### Redis & Celery
+- [ ] Featured property rotation, data cleanup (remove old sessions, expired tokens, unused images)
+- [ ] Cashing with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
+- [ ] Real time features: live notifications, online status, view counters, message queues
+- [ ] Form submission limits
+- [ ] Search throttling
+- [ ] Login attempt tracking
+- [ ] cAPI rate limiting
+
 ### Phase 1 - Core Enhancements (Next 1-2 months)
 - [ ] Add commission rate validation (0-100%)
-- [ ] Implement property comparison feature
+- [x] Implement property comparison feature
 - [ ] Add mortgage calculator
 - [ ] Enhance image gallery with lightbox
-- [ ] Implement advanced search filters
+- [x] Implement advanced search filters
 
 ### Phase 2 - User Experience (Next 2-4 months)
 - [ ] Virtual tour integration (360° images)
 - [ ] Mobile app development (React Native)
-- [ ] Real-time notifications system
+- [x] Real-time notifications system
 - [ ] Appointment scheduling system
 - [ ] Enhanced messaging with file attachments
 
@@ -114,6 +111,8 @@
 
 ## Notes & Ideas
 *Add your brainstorming and random ideas here*
+
+- [ ] Add Sentry for Error Tracking (explore the package first)
 
 ---
 *Last updated: December 2025*

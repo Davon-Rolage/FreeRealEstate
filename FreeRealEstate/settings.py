@@ -247,8 +247,28 @@ CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
 
 CELERY_BEAT_SCHEDULE = {
-    'log-heartbeat': {
-        'task': 'apps.core.tasks.log_heartbeat',
-        'schedule': 10.0,
+    'create-backup': {
+        'task': 'apps.notifications.tasks.create_backup',
+        'schedule': 86400.0,  # Daily at midnight
+    },
+    'cleanup-sessions': {
+        'task': 'apps.notifications.tasks.cleanup_old_sessions',
+        'schedule': 86400.0,  # Daily at 2 AM
+    },
+    'rotate-featured': {
+        'task': 'apps.notifications.tasks.rotate_featured_properties',
+        'schedule': 3600.0,  # Hourly
+    },
+    'generate-sitemap': {
+        'task': 'apps.notifications.tasks.generate_sitemap',
+        'schedule': 86400.0,  # Daily
     },
 }
+
+if config('CELERY_TEST_TASKS', default=False, cast=bool):
+    CELERY_BEAT_SCHEDULE.update({
+        'log-heartbeat': {
+            'task': 'apps.core.tasks.log_heartbeat',
+            'schedule': 10.0,
+        },
+    })

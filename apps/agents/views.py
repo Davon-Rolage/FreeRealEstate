@@ -12,6 +12,11 @@ import json
 
 from .models import Agency, AgentProfile
 from apps.core.models import Listing
+from apps.messaging.models import Thread, Message
+from apps.notifications.tasks import (
+    notify_agent_of_inquiry_task,
+    notify_user_inquiry_receipt_task,
+)
 from apps.reviews.models import AgentReview
 from utils.mixins import AgentRequiredMixin
 # from utils.mixins import VerifiedAgentRequiredMixin
@@ -289,11 +294,28 @@ def contact_agent(request, agent_id):
         )
         
         # Link to listing if provided
+        listing = None
         if listing_id:
-            from apps.listings.models import Listing
+            from apps.core.models import Listing
             listing = get_object_or_404(Listing, id=listing_id)
             thread.listing = listing
             thread.save()
+
+        notify_agent_of_inquiry_task.delay(
+            agent_user_id=agent.user_id,
+            sender_user_id=request.user.id,
+            message=message,
+            thread_id=thread.id,
+            listing_id=listing.id if listing else None,
+        )
+
+        notify_user_inquiry_receipt_task.delay(
+            user_id=request.user.id,
+            agent_user_id=agent.user_id,
+            message=message,
+            thread_id=thread.id,
+            listing_id=listing.id if listing else None,
+        )
         
         return JsonResponse({
             'success': True,

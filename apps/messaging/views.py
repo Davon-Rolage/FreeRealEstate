@@ -14,6 +14,10 @@ from .models import Thread, Message
 from .forms import ComposeForm
 from apps.accounts.models import User
 from apps.core.models import Listing
+from apps.notifications.tasks import (
+    notify_agent_of_inquiry_task,
+    notify_user_inquiry_receipt_task,
+)
 
 
 class InboxView(LoginRequiredMixin, ListView):
@@ -138,7 +142,8 @@ class ComposeView(LoginRequiredMixin, CreateView):
     def dispatch(self, request, *args, **kwargs):
         """Check for existing conversation and redirect if found"""
         recipient_id = request.GET.get('recipient')
-        if recipient_id and request.user.is_authenticated:
+        is_property_inquiry = self._is_truthy(request.GET.get('property_inquiry'))
+        if recipient_id and request.user.is_authenticated and not is_property_inquiry:
             try:
                 recipient = User.objects.get(id=recipient_id, is_active=True)
                 
@@ -159,9 +164,10 @@ class ComposeView(LoginRequiredMixin, CreateView):
                         is_active=True
                     ).first()
                 
-                if existing_thread:
-                    # Thread exists, redirect to inbox with thread selected
-                    return redirect(f"{reverse_lazy('messaging:inbox')}?thread={existing_thread.pk}")
+                # if existing_thread:
+                #     # Thread exists, redirect to inbox with thread selected
+                #     return redirect(f"{reverse_lazy('messaging:inbox')}?thread={existing_thread.pk}")
+
                     
             except User.DoesNotExist:
                 pass  # Continue to normal compose view if recipient not found
@@ -184,6 +190,11 @@ class ComposeView(LoginRequiredMixin, CreateView):
             except User.DoesNotExist:
                 pass
         
+        context['property_inquiry'] = self._is_truthy(self.request.GET.get('property_inquiry'))
+        listing_id = self.request.GET.get('listing_id')
+        if listing_id:
+            context['property_listing_id'] = listing_id
+
         return context
     
     def form_valid(self, form):
@@ -205,6 +216,15 @@ class ComposeView(LoginRequiredMixin, CreateView):
         # Check if this is a "Saved Messages" conversation (messaging yourself)
         is_saved_messages = recipient.id == self.request.user.id
         
+        message_content = form.cleaned_data['content']
+        is_property_inquiry = self._is_truthy(self.request.POST.get('property_inquiry'))
+        listing = None
+        listing_id = self.request.POST.get('listing_id')
+        if listing_id:
+            listing = Listing.objects.filter(id=listing_id).first()
+            if listing and listing.user_id != recipient.id:
+                listing = None
+        
         # Check if thread already exists between these users
         if is_saved_messages:
             # For Saved Messages, look for thread where sender == recipient == current user
@@ -225,7 +245,14 @@ class ComposeView(LoginRequiredMixin, CreateView):
             Message.objects.create(
                 thread=existing_thread,
                 sender=self.request.user,
-                content=form.cleaned_data['content']
+                content=message_content
+            )
+            self._maybe_trigger_property_inquiry_notifications(
+                is_property_inquiry=is_property_inquiry,
+                listing=listing,
+                recipient=recipient,
+                message_content=message_content,
+                thread=existing_thread,
             )
             return redirect(f"{reverse_lazy('messaging:inbox')}?thread={existing_thread.pk}")
         
@@ -242,11 +269,45 @@ class ComposeView(LoginRequiredMixin, CreateView):
         Message.objects.create(
             thread=self.object,
             sender=self.request.user,
-            content=form.cleaned_data['content']
+            content=message_content
         )
         
+        self._maybe_trigger_property_inquiry_notifications(
+            is_property_inquiry=is_property_inquiry,
+            listing=listing,
+            recipient=recipient,
+            message_content=message_content,
+            thread=self.object,
+        )
+
         # Redirect to inbox with the new thread selected
         return redirect(f"{reverse_lazy('messaging:inbox')}?thread={self.object.pk}")
+
+    @staticmethod
+    def _is_truthy(value):
+        if value is None:
+            return False
+        return str(value).lower() in {'1', 'true', 'yes', 'on'}
+
+    def _maybe_trigger_property_inquiry_notifications(self, *, is_property_inquiry, listing, recipient, message_content, thread):
+        if not is_property_inquiry or not recipient or not thread:
+            return
+
+        notify_agent_of_inquiry_task.delay(
+            agent_user_id=recipient.id,
+            sender_user_id=self.request.user.id,
+            message=message_content,
+            thread_id=thread.id,
+            listing_id=listing.id if listing else None,
+        )
+
+        notify_user_inquiry_receipt_task.delay(
+            user_id=self.request.user.id,
+            agent_user_id=recipient.id,
+            message=message_content,
+            thread_id=thread.id,
+            listing_id=listing.id if listing else None,
+        )
 
 
 @login_required
@@ -299,12 +360,21 @@ def search_users(request):
     
     user_data = []
     for user in users:
+        # Use unified avatar helper logic
         avatar_url = None
         try:
             if hasattr(user, 'profile') and user.profile.profile_picture:
                 avatar_url = user.profile.profile_picture.url
+            else:
+                # Fallback to consistent default avatar
+                from django.templatetags.static import static
+                if user.username:
+                    username_num = sum(ord(c) for c in user.username) % 16 + 1
+                    avatar_url = static(f'images/agents/agent{username_num}.png')
+                else:
+                    avatar_url = static('images/agents/agent1.png')
         except:
-            pass
+            avatar_url = None
         
         # Check if this is the current user (for Saved Messages)
         is_self = user.id == request.user.id

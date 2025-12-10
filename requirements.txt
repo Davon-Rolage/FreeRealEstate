@@ -52,6 +52,7 @@ celery==5.3.0
 kombu==5.3.1
 billiard==4.2.4
 flower==2.0.1
+gunicorn==23.0.0
 requests==2.32.5
 service-identity==24.2.0
 six==1.17.0

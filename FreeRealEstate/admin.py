@@ -2,7 +2,7 @@ from django.contrib import admin
 from apps.core.admin_site import admin_site
 
 # Import all admin classes
-from apps.core.admin import PropertyTypeAdmin, AvailabilityAdmin, ListingAdmin, ImageAdmin, PropertyFeatureAdmin
+from apps.core.admin import PropertyTypeAdmin, AvailabilityAdmin, ListingAdmin, ListingImageAdmin, PropertyFeatureAdmin
 from apps.accounts.admin import UserAdmin, ProfileAdmin
 from apps.agents.admin import AgencyAdmin, AgentProfileAdmin
 from apps.search.admin import SavedSearchAdmin, SearchHistoryAdmin
@@ -25,7 +25,7 @@ from apps.reviews.models import AgentReview
 admin_site.register(PropertyType, PropertyTypeAdmin)
 admin_site.register(Availability, AvailabilityAdmin)
 admin_site.register(Listing, ListingAdmin)
-admin_site.register(Image, ImageAdmin)
+admin_site.register(Image, ListingImageAdmin)
 admin_site.register(PropertyFeature, PropertyFeatureAdmin)
 
 admin_site.register(User, UserAdmin)

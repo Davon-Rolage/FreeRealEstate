@@ -1,0 +1,9 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Welcome to FreeRealEstate{% endblock %}
+{% block content %}
+  <p>Hi {{ user.get_full_name|default:user.email }},</p>
+  <p>Welcome to <strong>FreeRealEstate</strong>! Your account has been created successfully.</p>
+  <p>You can now browse listings, save favorites, and message agents directly from your dashboard.</p>
+  <p>If you have any questions, just reply to this email, we're happy to help.</p>
+  <p>Cheers,<br/>The FreeRealEstate Team</p>
+{% endblock %}

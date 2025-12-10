@@ -61,6 +61,14 @@
                 </div>
                 
                                 
+                <!-- Hidden fields for property inquiry -->
+{% if property_inquiry %}
+<input type="hidden" name="property_inquiry" value="1">
+{% if property_listing_id %}
+<input type="hidden" name="listing_id" value="{{ property_listing_id }}">
+{% endif %}
+{% endif %}
+
                 <!-- Message -->
                 <div class="form-group">
                     <label for="content">{% trans "Message:" %}</label>

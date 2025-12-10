@@ -2,7 +2,6 @@
 {% load static %}
 {% load humanize %}
 {% load i18n %}
-{% load agent_helpers %}
 
 {% block title %}{{ agent.user.get_full_name|default:agent.user.username }} (@{{ agent.user.username }}) - {% trans "Real Estate Agent" %}{% endblock %}
 
@@ -19,8 +18,14 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-3 text-center">
-                <img src="{{ agent|agent_avatar }}" 
+                {% if agent.user.profile.profile_picture %}
+                <img src="{{ agent.user.profile.profile_picture.url }}"
                      class="agent-avatar" alt="{{ agent.user.username }}">
+                {% else %}
+                <div class="agent-avatar d-inline-flex align-items-center justify-content-center bg-light text-muted rounded-circle">
+                    <i class="bi bi-person-circle fs-1"></i>
+                </div>
+                {% endif %}
             </div>
             <div class="col-md-6">
                 <h1 class="mb-3">{{ agent.user.get_full_name|default:agent.user.username }} (@{{ agent.user.username }})</h1>

@@ -18,5 +18,5 @@ urlpatterns = [
     
     # Search and utilities
     path('search-users/', views.search_users, name='search_users'),
-    path('contact-agent/<int:listing_id>/', views.contact_agent, name='contact_agent'),
+    path('contact-agent/<int:listing_id>/', views.contact_agent, name='contact_agent_from_listing'),
 ]
