@@ -18,7 +18,4 @@ urlpatterns = [
     path('unread-count/', views.get_unread_count, name='unread_count'),
     path('recent/', views.get_recent_notifications, name='recent'),
     path('create/', views.create_notification, name='create'),
-    
-    # Legacy
-    path('index/', views.index, name='index'),
 ]

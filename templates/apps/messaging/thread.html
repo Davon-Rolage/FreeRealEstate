@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
+{% load account_filters %}
 
 {% block title %}{{ other_user.get_full_name|default:other_user.username }} - {{ block.super }}{% endblock %}
 

@@ -21,7 +21,7 @@ class FreeRealEstateAdminSite(AdminSite):
         desired_order = [
             'Core', 'Accounts', 'Agents', 'Listings', 
             'Search', 'Favorites', 'Messaging', 
-            'Notifications', 'Reviews'
+            'Notifications',
         ]
         
         # Reorder the apps according to desired_order

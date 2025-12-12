@@ -18,7 +18,7 @@ class PropertyTypeAdmin(admin.ModelAdmin):
 
 @admin.register(Availability)
 class AvailabilityAdmin(admin.ModelAdmin):
-    list_display = ['name', 'color']
+    list_display = ['id', 'name', 'code', 'color']
     search_fields = ['name']
     ordering = ['name']
 

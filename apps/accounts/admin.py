@@ -20,7 +20,7 @@ class ProfileInline(admin.StackedInline):
             'classes': ('collapse',)
         }),
         ('Verification & Performance', {
-            'fields': ('is_verified_agent', 'verification_documents', 'average_rating', 'total_sales'),
+            'fields': ('is_verified_agent', 'verification_documents', 'total_sales'),
             'classes': ('collapse',)
         }),
         ('Preferences', {
@@ -64,7 +64,7 @@ class UserAdmin(BaseUserAdmin):
 class ProfileAdmin(admin.ModelAdmin):
     list_display = [
         'user', 'display_name', 'is_agent_profile', 'is_verified_agent', 
-        'phone', 'location', 'average_rating', 'created_at'
+        'phone', 'location', 'created_at'
     ]
     list_filter = [
         'user__is_agent', 'is_verified_agent', 'preferred_language', 
@@ -90,7 +90,7 @@ class ProfileAdmin(admin.ModelAdmin):
             'description': 'Only applicable for users with is_agent=True'
         }),
         ('Verification & Performance', {
-            'fields': ('is_verified_agent', 'verification_documents', 'average_rating', 'total_sales'),
+            'fields': ('is_verified_agent', 'verification_documents', 'total_sales'),
             'classes': ('collapse',)
         }),
         ('Preferences', {

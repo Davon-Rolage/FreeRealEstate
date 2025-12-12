@@ -20,6 +20,7 @@ class PropertyType(models.Model):
 
 class Availability(models.Model):
     name = models.CharField(max_length=50, unique=True)
+    code = models.CharField(max_length=50, unique=True)
     color = models.CharField(max_length=7, default='#007bff')  # Hex color
 
     class Meta:
@@ -51,13 +52,15 @@ class Listing(models.Model):
     is_public = models.BooleanField(default=False)
     is_featured = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
+
     year_built = models.PositiveIntegerField(null=True, blank=True)
-    parking_spaces = models.PositiveIntegerField(default=0)
+    parking_spaces = models.PositiveIntegerField(null=True, blank=True, default=0)
     garage = models.BooleanField(default=False)
     pool = models.BooleanField(default=False)
     garden = models.BooleanField(default=False)
     furnished = models.BooleanField(default=False)
     pet_friendly = models.BooleanField(default=False)
+
     listed_date = models.DateTimeField(default=timezone.now)
     view_count = models.PositiveIntegerField(default=0)
     contact_count = models.PositiveIntegerField(default=0)

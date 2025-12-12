@@ -61,25 +61,58 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Price -->
+                    {% if has_availability %}
+                    <!-- Availability -->
                     <tr>
-                        <td class="fw-bold">{% trans "Price" %}</td>
+                        <td class="fw-bold">{% trans "Availability" %}</td>
                         {% for listing in listings %}
                         <td class="text-center">
-                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
-                                {% if listing.sale_price %}
-                                    <span class="price-sale">${{ listing.sale_price|intcomma }}</span>
-                                    <br><small class="text-muted">{% trans "For Sale" %}</small>
-                                {% elif listing.rental_price %}
-                                    <span class="price-rent">${{ listing.rental_price|intcomma }}/{% trans "mo" %}</span>
-                                    <br><small class="text-muted">{% trans "For Rent" %}</small>
-                                {% else %}
-                                    <span class="text-muted">{% trans "Price not available" %}</span>
-                                {% endif %}
-                            </div>
+                            {% if listing.availability %}
+                                <span class="badge availability-pill">{{ listing.availability.name }}</span>
+                            {% else %}
+                                <span class="text-muted">{% trans "Not specified" %}</span>
+                            {% endif %}
                         </td>
                         {% endfor %}
                     </tr>
+                    {% endif %}
+
+                    {% if has_sale_price %}
+                    <!-- Sale Price -->
+                    <tr>
+                        <td class="fw-bold">{% trans "Sale Price" %}</td>
+                        {% for listing in listings %}
+                        <td class="text-center">
+                            {% if listing.sale_price %}
+                                <span class="price-value price-sale">
+                                    ฿{{ listing.sale_price|intcomma }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">{% trans "N/A" %}</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endif %}
+
+                    {% if has_rent_price %}
+                    <!-- Rent Price -->
+                    <tr>
+                        <td class="fw-bold">{% trans "Rent Price" %}</td>
+                        {% for listing in listings %}
+                        <td class="text-center">
+                            {% if listing.rental_price %}
+                                <span class="price-value price-rent">
+                                    ฿{{ listing.rental_price|intcomma }}
+                                    <small>/{% trans "mo" %}</small>
+                                </span>
+                            {% else %}
+                                <span class="text-muted">{% trans "N/A" %}</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endif %}
 
                     <!-- Property Type -->
                     <tr>
@@ -100,8 +133,8 @@
                         <td class="fw-bold">{% trans "Size" %}</td>
                         {% for listing in listings %}
                         <td class="text-center">
-                            {% if listing.area %}
-                                {{ listing.area }} m²
+                            {% if listing.square_meters %}
+                                {{ listing.square_meters }} m²
                                 {% if listing.area_unit %}
                                     ({{ listing.area_unit }})
                                 {% endif %}
@@ -168,15 +201,67 @@
                         {% endfor %}
                     </tr>
 
-                    <!-- Availability -->
+                    <!-- Amenities -->
                     <tr>
-                        <td class="fw-bold">{% trans "Availability" %}</td>
+                        <td class="fw-bold">{% trans "Pool" %}</td>
                         {% for listing in listings %}
                         <td class="text-center">
-                            {% if listing.availability %}
-                                {{ listing.availability.name }}
+                            {% if listing.pool %}
+                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
                             {% else %}
-                                <span class="text-muted">{% trans "Not specified" %}</span>
+                                <span class="text-muted">{% trans "No" %}</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+
+                    <tr>
+                        <td class="fw-bold">{% trans "Garden" %}</td>
+                        {% for listing in listings %}
+                        <td class="text-center">
+                            {% if listing.garden %}
+                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
+                            {% else %}
+                                <span class="text-muted">{% trans "No" %}</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+
+                    <tr>
+                        <td class="fw-bold">{% trans "Furnished" %}</td>
+                        {% for listing in listings %}
+                        <td class="text-center">
+                            {% if listing.furnished %}
+                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
+                            {% else %}
+                                <span class="text-muted">{% trans "No" %}</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+
+                    <tr>
+                        <td class="fw-bold">{% trans "Pet Friendly" %}</td>
+                        {% for listing in listings %}
+                        <td class="text-center">
+                            {% if listing.pet_friendly %}
+                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
+                            {% else %}
+                                <span class="text-muted">{% trans "No" %}</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+
+                    <tr>
+                        <td class="fw-bold">{% trans "Garage" %}</td>
+                        {% for listing in listings %}
+                        <td class="text-center">
+                            {% if listing.garage %}
+                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
+                            {% else %}
+                                <span class="text-muted">{% trans "No" %}</span>
                             {% endif %}
                         </td>
                         {% endfor %}
@@ -190,24 +275,6 @@
                             <div class="max-height-150px overflow-y-auto">
                                 {{ listing.description|truncatechars:200|default:"<span class='text-muted'>No description</span>" }}
                             </div>
-                        </td>
-                        {% endfor %}
-                    </tr>
-
-                    <!-- Features -->
-                    <tr>
-                        <td class="fw-bold">{% trans "Features" %}</td>
-                        {% for listing in listings %}
-                        <td>
-                            {% if listing.propertyfeature_set.exists %}
-                                <div class="d-flex flex-wrap gap-1">
-                                    {% for feature in listing.propertyfeature_set.all %}
-                                    <span class="badge bg-light text-dark">{{ feature.name }}</span>
-                                    {% endfor %}
-                                </div>
-                            {% else %}
-                                <span class="text-muted">{% trans "No features listed" %}</span>
-                            {% endif %}
                         </td>
                         {% endfor %}
                     </tr>
@@ -245,7 +312,7 @@
                         {% for listing in listings %}
                         <td class="text-center">
                             <div class="d-grid gap-2">
-                                <a href="{% url 'listings:detail' listing.id %}" class="btn btn-outline-primary btn-sm">
+                                <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-outline-primary btn-sm">
                                     <i class="bi bi-eye"></i> {% trans "View Details" %}
                                 </a>
                                 {% if user.is_authenticated %}
@@ -296,6 +363,19 @@
 .comparison-table .fw-bold {
     background-color: #f8f9fa;
     font-weight: 600;
+}
+
+.price-value {
+    display: block;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.price-value small {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: inherit;
 }
 
 @media (max-width: 768px) {

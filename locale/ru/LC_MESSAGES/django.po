@@ -622,7 +622,7 @@ msgstr "Подробнее"
 
 #: .\templates\apps\accounts\dashboard.html:265
 msgid "No favorite properties yet"
-msgstr "Пока нет избранной недвижимости"
+msgstr "Избранных объектов не найдено"
 
 #: .\templates\apps\accounts\dashboard.html:266
 msgid "Start browsing and save properties you're interested in."

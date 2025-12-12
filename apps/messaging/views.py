@@ -360,20 +360,9 @@ def search_users(request):
     
     user_data = []
     for user in users:
-        # Use unified avatar helper logic
-        avatar_url = None
         try:
-            if hasattr(user, 'profile') and user.profile.profile_picture:
-                avatar_url = user.profile.profile_picture.url
-            else:
-                # Fallback to consistent default avatar
-                from django.templatetags.static import static
-                if user.username:
-                    username_num = sum(ord(c) for c in user.username) % 16 + 1
-                    avatar_url = static(f'images/agents/agent{username_num}.png')
-                else:
-                    avatar_url = static('images/agents/agent1.png')
-        except:
+            avatar_url = user.profile.profile_picture.url
+        except Exception:
             avatar_url = None
         
         # Check if this is the current user (for Saved Messages)

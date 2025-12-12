@@ -113,14 +113,15 @@
                     <div class="card-body text-center">
                         <!-- Agent Avatar -->
                         <div class="position-relative d-inline-block mb-3">
+
                             {% if agent.user.profile.profile_picture %}
-                            <img src="{{ agent.user.profile.profile_picture.url }}" 
-                                 class="agent-avatar" alt="{{ agent.user.username }}">
+                                <img src="{{ agent.user.profile.profile_picture.url }}" alt="{{ agent.user.username }}" class="rounded-circle me-2" style="width: 150px; height: 150px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
                             {% else %}
-                            <div class="agent-avatar d-inline-flex align-items-center justify-content-center bg-light text-muted rounded-circle">
-                                <i class="bi bi-person-circle fs-2"></i>
-                            </div>
+                                <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 66px; border: 2px solid rgba(255,255,255,0.4);">
+                                    {{ agent.user.username.0|upper }}
+                                </div>
                             {% endif %}
+
                             {% if agent.is_verified %}
                             <span class="badge bg-success position-absolute bottom-0 end-0">
                                 <i class="bi bi-patch-check-fill"></i> {% trans "Verified" %}
@@ -192,15 +193,15 @@
                         <!-- Stats -->
                         <div class="agent-stats">
                             <div class="stat">
-                                <div class="stat-value">{{ agent.experience_years|default:0 }}</div>
+                                <div class="stat-value">{{ agent.years_of_experience|default:0 }}</div>
                                 <div class="stat-label">{% trans "Years Exp" %}</div>
                             </div>
                             <div class="stat">
-                                <div class="stat-value">{{ agent.listings_count|default:0 }}</div>
+                                <div class="stat-value">{{ agent.get_visible_listings_count|default:0 }}</div>
                                 <div class="stat-label">{% trans "Listings" %}</div>
                             </div>
                             <div class="stat">
-                                <div class="stat-value">{{ agent.sold_properties|default:0 }}</div>
+                                <div class="stat-value">{{ agent.get_sold_listings_count|default:0 }}</div>
                                 <div class="stat-label">{% trans "Sold" %}</div>
                             </div>
                         </div>

@@ -1,9 +1,12 @@
 # Free Real Estate - Project Roadmap
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
-- [ ] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
 - [ ] Finish cleanup_expired_tokens celery beat task
 - [ ] Finish internationalization
+- [ ] Implement db extension in PyCharm
+- [ ] API endpoints for agents
+- [ ] Mobile app development (React Native)
+- [x] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
 - [x] Fix avatars not displaying properly
 - [x] On the favorites page, refactor "Export to CSV" functionality
 - [x] On property details page, the admin avatar is wrong

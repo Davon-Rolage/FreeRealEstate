@@ -157,8 +157,7 @@ class ListingForm(forms.ModelForm):
                 queryset = queryset.exclude(pk=self.instance.pk)
             
             if queryset.exists():
-                # This will be handled by the save method, but let the user know
-                pass  # The save method will append a suffix
+                raise forms.ValidationError(_('Listing with this Slug already exists.'))
             
             self.cleaned_data['slug'] = slug
         

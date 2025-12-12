@@ -154,3 +154,8 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #0b5ed7;
 }
+
+/* Hide buggy image full size preview upon new image upload */
+.w-full {
+    display: none;
+}

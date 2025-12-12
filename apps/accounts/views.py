@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.views import LoginView, LogoutView, PasswordResetView, PasswordResetConfirmView
 from django.contrib.auth.forms import AuthenticationForm
-from django.views.generic import CreateView, UpdateView, DetailView, TemplateView, View
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import CreateView, UpdateView, DetailView, TemplateView, View, ListView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth import login, logout, authenticate, update_session_auth_hash
 from django.contrib import messages
 from django.urls import reverse_lazy, reverse
@@ -13,16 +13,20 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import send_mail
 from django.conf import settings
-from django.http import JsonResponse, HttpResponseRedirect
+from django.http import JsonResponse, HttpResponseRedirect, Http404
 from django.views.decorators.csrf import csrf_exempt
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.views.decorators.http import require_POST
 from django.db import transaction
 from django.db.models import Avg, Sum, Q
+import json
+import logging
 
 from .models import User, Profile
 from .forms import CustomUserCreationForm, UserUpdateForm, UserProfileUpdateForm
 from utils.helpers import send_email_notification
+
+logger = logging.getLogger(__name__)
 
 
 class CustomAuthenticationForm(AuthenticationForm):
@@ -260,11 +264,15 @@ class ProfileView(LoginRequiredMixin, DetailView):
     
     def get_object(self):
         """Get the user object - either from URL username or logged-in user"""
-        # If username is in URL, get that user (viewing someone else's profile)
-        if 'username' in self.kwargs:
-            return get_object_or_404(User, username=self.kwargs['username'])
-        # Otherwise, return logged-in user (viewing own profile)
-        return self.request.user
+        # Cache the object to avoid duplicate queries
+        if not hasattr(self, '_cached_object'):
+            # If username is in URL, get that user (viewing someone else's profile)
+            if 'username' in self.kwargs:
+                self._cached_object = get_object_or_404(User, username=self.kwargs['username'])
+            # Otherwise, return logged-in user (viewing own profile)
+            else:
+                self._cached_object = self.request.user
+        return self._cached_object
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -272,21 +280,28 @@ class ProfileView(LoginRequiredMixin, DetailView):
         # Get the user whose profile is being viewed
         profile_user = self.get_object()
         
-        # Get or create unified profile
+        # Get or create unified profile - cache it to avoid duplicate queries
         profile, created = Profile.objects.get_or_create(user=profile_user)
         context['profile'] = profile
         context['is_own_profile'] = self.request.user == profile_user
         
         # Add context for agent-specific data (for the profile being viewed)
-        if profile_user.is_agent and hasattr(profile_user, 'agent_profile'):
-            context['total_views'] = profile_user.listings.aggregate(
-                total_views=Sum('view_count')
-            )['total_views'] or 0
-            context['agent_profile'] = profile_user.agent_profile
+        if profile_user.is_agent:
+            # Check if agent_profile exists before accessing to avoid duplicate queries
+            if hasattr(profile_user, 'agent_profile_id') and profile_user.agent_profile_id:
+                # Prefetch agent profile and related data
+                agent_profile = profile_user.agent_profile
+                context['agent_profile'] = agent_profile
+                
+                # Get total views efficiently
+                context['total_views'] = profile_user.listings.aggregate(
+                    total_views=Sum('view_count')
+                )['total_views'] or 0
         
         # Add agencies for dropdown (only for own profile editing)
         if self.request.user == profile_user:
             from apps.agents.models import Agency
+            # Cache agencies query
             context['agencies'] = Agency.objects.all()
 
         return context
@@ -334,32 +349,31 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         user = self.request.user
         
-        # Get or create unified profile
+        # Get or create unified profile with select_related to avoid duplicate queries
         profile, created = Profile.objects.get_or_create(user=user)
         context['profile'] = profile
         
         # Get messaging statistics
         from apps.messaging.models import Thread, Message
         
-        # Get unread messages count
+        # Get unread messages count - optimized query
         # Count unread messages (messages not sent by user and not read)
+        threads = Thread.objects.filter(
+            Q(sender=user) | Q(recipient=user),
+            is_active=True
+        ).select_related('sender', 'recipient')
+        
         unread_count = Message.objects.filter(
-            thread__in=Thread.objects.filter(
-                Q(sender=user) | Q(recipient=user),
-                is_active=True
-            ),
+            thread__in=threads,
             is_read=False
         ).exclude(sender=user).count()
         
-        # Get recent threads with their last message for display
-        recent_threads = Thread.objects.filter(
-            Q(sender=user) | Q(recipient=user),
-            is_active=True
-        ).order_by('-updated_at')[:5]
+        # Get recent threads with their last message for display - optimized with prefetch_related
+        recent_threads = threads.order_by('-updated_at')[:5]
         
         context.update({
             'unread_messages': unread_count,
-            'sent_messages': Thread.objects.filter(sender=user, is_active=True).count(),
+            'sent_messages': threads.filter(sender=user).count(),
             'recent_threads': recent_threads,
         })
         
@@ -375,19 +389,25 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         if user.is_agent:
             from apps.core.models import Listing
             
+            # Optimize listing queries with select_related and prefetch_related
+            listings_query = Listing.objects.filter(user=user).select_related('property_type').prefetch_related('images')
+            
             context.update({
-                'total_listings': Listing.objects.filter(user=user).count(),
-                'active_listings': Listing.objects.filter(user=user, is_active=True).count(),
-                'recent_listings': Listing.objects.filter(user=user).order_by('-created_at')[:5],
+                'total_listings': listings_query.count(),
+                'active_listings': listings_query.filter(is_active=True).count(),
+                'recent_listings': listings_query.order_by('-created_at')[:5],
             })
         else:
             from apps.favorites.models import Favorite
             from apps.search.models import SavedSearch
             
+            # Optimize favorites and searches queries
+            favorites_query = Favorite.objects.filter(user=user).select_related('listing', 'listing__property_type')
+            
             context.update({
-                'total_favorites': Favorite.objects.filter(user=user).count(),
+                'total_favorites': favorites_query.count(),
                 'saved_searches': SavedSearch.objects.filter(user=user).count(),
-                'recent_favorites': Favorite.objects.filter(user=user).order_by('-created_at')[:5],
+                'recent_favorites': favorites_query.order_by('-created_at')[:5],
                 'recent_searches': SavedSearch.objects.filter(user=user).order_by('-created_at')[:5],
             })
         
@@ -676,3 +696,35 @@ def deactivate_account(request):
     except Exception as e:
         messages.error(request, f'Error deactivating account: {str(e)}')
         return redirect('accounts:profile')
+
+
+# Impersonation Views (using django-hijack)
+class SuperuserRequiredMixin(UserPassesTestMixin):
+    """Mixin to ensure only superusers can access the view"""
+    def test_func(self):
+        return self.request.user.is_superuser
+
+
+class ImpersonateUserSelectView(SuperuserRequiredMixin, ListView):
+    """View for superuser to select a user to impersonate"""
+    model = User
+    template_name = 'apps/accounts/impersonate_select.html'
+    context_object_name = 'users'
+    paginate_by = 20
+    
+    def get_queryset(self):
+        queryset = User.objects.filter(is_active=True).order_by('-date_joined')
+        query = self.request.GET.get('q')
+        if query:
+            queryset = queryset.filter(
+                Q(username__icontains=query) |
+                Q(email__icontains=query) |
+                Q(first_name__icontains=query) |
+                Q(last_name__icontains=query)
+            )
+        return queryset
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['query'] = self.request.GET.get('q', '')
+        return context

@@ -18,11 +18,7 @@ DEBUG = config('DEBUG', default=True, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost', cast=lambda v: [s.strip() for s in v.split(',')])
 
-
-# Application definition
-
 INSTALLED_APPS = [
-    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -38,6 +34,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'crispy_forms',
     'crispy_bootstrap5',
+    'hijack',
+    'hijack.contrib.admin',
     'django_extensions',
     'debug_toolbar',
     
@@ -48,13 +46,18 @@ INSTALLED_APPS = [
     'apps.agents',
     'apps.search',
     'apps.favorites',
-    'apps.reviews',
     'apps.messaging',
     'apps.notifications',
 ]
 
+TESTING = config('TESTING', default=False, cast=bool)
+
+if TESTING:
+    INSTALLED_APPS = [app for app in INSTALLED_APPS if app != 'debug_toolbar']
+else:
+    INSTALLED_APPS = ['daphne', *INSTALLED_APPS]
+
 MIDDLEWARE = [
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -63,8 +66,13 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'hijack.middleware.HijackUserMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# Add debug toolbar middleware only if not testing
+if not TESTING:
+    MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 
 ROOT_URLCONF = 'FreeRealEstate.urls'
 
@@ -191,13 +199,17 @@ REST_FRAMEWORK = {
 # Email Configuration
 # Use console backend for development (prints emails to terminal)
 # Switch to smtp backend for production with valid credentials
-EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
+if TESTING:
+    EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+else:
+    EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
 EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
 EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@realestate.local')
+CONTACT_EMAIL = config('CONTACT_EMAIL', default='contact@realestate.local')
 
 # Security Settings
 SECURE_BROWSER_XSS_FILTER = True
@@ -272,3 +284,10 @@ if config('CELERY_TEST_TASKS', default=False, cast=bool):
             'schedule': 10.0,
         },
     })
+
+# Django Hijack Configuration
+HIJACK_PERMISSION_CHECK = 'apps.accounts.hijack_permissions.hijack_permission_check'
+HIJACK_LOGOUT_ON_ACCESS_DENIED = True
+HIJACK_ALLOW_GET_REQUESTS = False
+HIJACK_NOTIFY_ADMIN = False
+HIJACK_DISPLAY_WARNING = False

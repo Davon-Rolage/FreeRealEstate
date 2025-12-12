@@ -1,0 +1,25 @@
+{% load static %}
+{% load i18n %}
+
+{% if request.user.is_hijacked %}
+    <div class="alert alert-dismissible mb-0 reincarnation-banner" role="alert" style="border-radius: 0; position: sticky; top: 0; z-index: 1000; background-color: #ffc107; color: #000; border-color: #ffc107;">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>{% trans "Reincarnation Active:" %}</strong>
+                    {% trans "You are currently acting as" %}
+                    <strong>{{ request.user.get_full_name|default:request.user.username }} (@{{ request.user.username }})</strong>
+                    {% trans "(reincarnated by superuser)" %}
+                </div>
+                <form method="post" action="{% url 'hijack:release' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm" style="background-color: #000; color: #ffc107; border-color: #000;">
+                        <i class="bi bi-box-arrow-in-up-left me-1"></i>
+                        {% trans "Return to Admin" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endif %}

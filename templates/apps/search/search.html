@@ -298,7 +298,7 @@
                         <div class="position-relative">
                             {% if listing.images.count > 1 %}
                             <!-- Carousel for multiple images -->
-                            <div id="carousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel">
+                            <div id="carousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
                                 <div class="carousel-inner">
                                     {% for image in listing.images.all %}
                                     <div class="carousel-item {% if forloop.first %}active{% endif %}">
@@ -321,7 +321,7 @@
                             <!-- Image previews -->
                             <div class="carousel-previews">
                                 {% for image in listing.images.all %}
-                                <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
+                                <div class="carousel-preview {% if forloop.first %}active{% endif %}"
                                      onclick="goToSlide('carousel-{{ listing.id }}', {{ forloop.counter0 }})">
                                     <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
                                 </div>
@@ -435,7 +435,7 @@
                                     <div class="col-md-3">
                                         {% if listing.images.count > 1 %}
                                         <!-- Carousel for multiple images -->
-                                        <div id="listCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel">
+                                        <div id="listCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
                                             <div class="carousel-inner">
                                                 {% for image in listing.images.all %}
                                                 <div class="carousel-item {% if forloop.first %}active{% endif %}">
@@ -458,7 +458,7 @@
                                         <!-- Image previews -->
                                         <div class="carousel-previews">
                                             {% for image in listing.images.all %}
-                                            <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
+                                            <div class="carousel-preview {% if forloop.first %}active{% endif %}"
                                                  onclick="goToSlide('listCarousel-{{ listing.id }}', {{ forloop.counter0 }})">
                                                 <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
                                             </div>
@@ -1213,6 +1213,43 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('toggleIcon').className = 'bi bi-chevron-right';
         floatingToggleBtn.style.display = 'block';
     }
+});
+
+// Helper function to go to specific slide
+function goToSlide(carouselId, slideIndex) {
+    const carousel = document.getElementById(carouselId);
+    if (carousel) {
+        const bsCarousel = bootstrap.Carousel.getInstance(carousel);
+        if (bsCarousel) {
+            bsCarousel.to(slideIndex);
+        }
+        
+        // Update preview active states
+        const previews = carousel.parentElement.querySelectorAll('.carousel-preview');
+        previews.forEach((preview, index) => {
+            preview.classList.toggle('active', index === slideIndex);
+        });
+    }
+}
+
+// Initialize carousels and handle slide changes
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize all carousels
+    const carousels = document.querySelectorAll('.carousel');
+    carousels.forEach(carousel => {
+        const bsCarousel = new bootstrap.Carousel(carousel, {
+            interval: 3000,
+            wrap: true
+        });
+        
+        // Listen for slide changes to update preview highlights
+        carousel.addEventListener('slide.bs.carousel', function (e) {
+            const previews = carousel.parentElement.querySelectorAll('.carousel-preview');
+            previews.forEach((preview, index) => {
+                preview.classList.toggle('active', index === e.to);
+            });
+        });
+    });
 });
 </script>
 

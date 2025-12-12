@@ -27,11 +27,10 @@ class Agency(models.Model):
 
 class AgentProfile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='agent_profile')
-    agency = models.ForeignKey(Agency, on_delete=models.SET_NULL, null=True, blank=True)
+    agency = models.ForeignKey(Agency, on_delete=models.SET_NULL, null=True, blank=True, related_name='agent_profiles')
     license_number = models.CharField(max_length=50, blank=True)
     bio = models.TextField(blank=True)
     phone = models.CharField(max_length=20, blank=True)
-    # profile_picture removed - using unified Profile.model instead
     is_verified = models.BooleanField(default=False)
     verification_documents = models.JSONField(default=list, blank=True)
     years_of_experience = models.PositiveIntegerField(default=0)
@@ -53,3 +52,9 @@ class AgentProfile(models.Model):
 
     def get_absolute_url(self):
         return reverse('agents:detail', kwargs={'username': self.user.username})
+
+    def get_visible_listings_count(self):
+        return self.user.listings.filter(is_public=True).count()
+
+    def get_sold_listings_count(self):
+        return self.user.listings.filter(availability__code='sold').count()

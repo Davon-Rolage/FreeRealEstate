@@ -528,11 +528,6 @@ document.getElementById('listingForm').addEventListener('submit', function(e) {
     submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>{% trans "Submitting..." %}';
     submitBtn.disabled = true;
     
-    // Show loading alert after a short delay
-    setTimeout(() => {
-        alert('⏳ Processing your listing data...');
-    }, 500);
-    
     // Show success alert (this will be handled by Django messages on the next page)
     setTimeout(() => {
         alert('✅ Form submitted successfully! Redirecting to your listing...');

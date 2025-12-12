@@ -17,7 +17,6 @@ from apps.notifications.tasks import (
     notify_agent_of_inquiry_task,
     notify_user_inquiry_receipt_task,
 )
-from apps.reviews.models import AgentReview
 from utils.mixins import AgentRequiredMixin
 # from utils.mixins import VerifiedAgentRequiredMixin
 
@@ -34,14 +33,12 @@ class AgentListView(ListView):
             user__is_active=True,
             user__is_superuser=False,
             is_verified=True
-        ).select_related('user', 'agency')
+        ).select_related('user', 'agency', 'user__profile')
         
         # Annotate stats for all agents
         queryset = queryset.annotate(
             listings_count=Count('user__listings', filter=Q(user__listings__is_active=True)),
             sold_properties=Count('user__listings', filter=Q(user__listings__is_active=True) & Q(user__listings__availability__name='Sold')),
-            calculated_average_rating=Avg('user__agentreview__rating'),
-            reviews_count=Count('user__agentreview')
         )
         
         # Search functionality
@@ -114,9 +111,7 @@ class AgentDetailView(DetailView):
     def get_queryset(self):
         return AgentProfile.objects.filter(
             user__is_active=True
-        ).select_related('user', 'agency').prefetch_related(
-            'user__listings', 'reviews'
-        )
+        ).select_related('user', 'agency')
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -140,16 +135,11 @@ class AgentDetailView(DetailView):
             ).select_related('property_type').prefetch_related('images')[:6]
             total_listings = Listing.objects.filter(user=agent.user, is_active=True, is_public=True).count()
         
-        # Get reviews
-        reviews = AgentReview.objects.filter(agent=agent)
-        context['reviews'] = reviews.order_by('-created_at')
-        
         # Calculate statistics
         context.update({
             'total_listings': total_listings,
             'sold_properties': agent.total_sales,
             'average_rating': agent.average_rating,
-            'reviews_count': reviews.count(),
         })
         
         return context
@@ -183,27 +173,6 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class AgentUpdateView(LoginRequiredMixin, UpdateView):
-    """Update agent profile"""
-    model = AgentProfile
-    template_name = 'apps/agents/edit.html'
-    fields = [
-        'agency', 'license_number', 'experience_years', 'bio',
-        'location', 'phone_number', 'website', 'specialties',
-        'service_areas', 'languages_spoken', 'social_links'
-    ]
-    slug_url_kwarg = 'username'  # Tell DetailView to use 'username' from URL
-    slug_field = 'user__username'  # Use user's username field for lookup
-    
-    def get_queryset(self):
-        return AgentProfile.objects.filter(user=self.request.user)
-    
-    def form_valid(self, form):
-        messages.success(self.request, 'Agent profile updated successfully!')
-        return super().form_valid(form)
-    
-    def get_success_url(self):
-        return reverse('agents:detail', kwargs={'username': self.object.user.username})
 
 
 class AgentDashboardView(LoginRequiredMixin, AgentRequiredMixin, TemplateView):
@@ -346,35 +315,10 @@ def rate_agent(request, agent_id):
                 'message': 'Rating must be between 1 and 5'
             }, status=400)
         
-        # Check if user has already reviewed this agent
-        existing_review = AgentReview.objects.filter(
-            agent=agent,
-            user=request.user
-        ).first()
-        
-        if existing_review:
-            existing_review.rating = rating
-            existing_review.comment = comment
-            existing_review.transaction_type = transaction_type
-            existing_review.save()
-            message = 'Review updated successfully!'
-        else:
-            AgentReview.objects.create(
-                agent=agent,
-                user=request.user,
-                rating=rating,
-                comment=comment,
-                transaction_type=transaction_type
-            )
-            message = 'Review submitted successfully!'
-        
-        # Update agent's average rating
-        agent.update_average_rating()
-        
+        # Reviews functionality has been removed
         return JsonResponse({
-            'success': True,
-            'message': message,
-            'average_rating': agent.average_rating
+            'success': False,
+            'message': 'Reviews functionality has been disabled'
         })
     
     except Exception as e:

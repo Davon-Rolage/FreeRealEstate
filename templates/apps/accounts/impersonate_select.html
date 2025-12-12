@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Reincarnation - Select User" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="bi bi-person-badge me-2"></i>
+                        {% trans "Reincarnation Portal" %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>{% trans "Warning:" %}</strong> {% trans "You are about to impersonate another user. All actions performed will be attributed to the impersonated user. Messages, notifications, and other activities will appear to come from them." %}
+                    </div>
+                    
+                    <form method="GET" class="mb-4">
+                        <div class="input-group">
+                            <input type="text" name="q" class="form-control" 
+                                   placeholder="{% trans 'Search by username, email, or name...' %}"
+                                   value="{{ query }}">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-search"></i> {% trans "Search" %}
+                            </button>
+                            {% if query %}
+                                <a href="{% url 'accounts:impersonate_select' %}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle"></i> {% trans "Clear" %}
+                                </a>
+                            {% endif %}
+                        </div>
+                    </form>
+                    
+                    {% if users %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>{% trans "User" %}</th>
+                                        <th>{% trans "Type" %}</th>
+                                        <th>{% trans "Joined" %}</th>
+                                        <th>{% trans "Status" %}</th>
+                                        <th>{% trans "Action" %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in users %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    {% with profile_pic=user.profile.profile_picture %}
+                                                        {% if profile_pic %}
+                                                            <img src="{{ profile_pic.url }}" alt="{{ user.username }}" 
+                                                                 class="rounded-circle me-3" 
+                                                                 style="width: 40px; height: 40px; object-fit: cover;">
+                                                        {% else %}
+                                                            <div class="rounded-circle bg-secondary me-3 d-flex align-items-center justify-content-center" 
+                                                                 style="width: 40px; height: 40px;">
+                                                                <i class="bi bi-person text-white"></i>
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endwith %}
+                                                    <div>
+                                                        <div class="fw-bold">{{ user.get_full_name|default:user.username }}</div>
+                                                        <small class="text-muted">{{ user.email }}</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                {% if user.is_agent %}
+                                                    <span class="badge bg-info">{% trans "Agent" %}</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">{% trans "User" %}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <small>{{ user.date_joined|date:"M d, Y" }}</small>
+                                            </td>
+                                            <td>
+                                                {% if user.is_active %}
+                                                    <span class="badge bg-success">{% trans "Active" %}</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">{% trans "Inactive" %}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-center">
+                                                {% if user.is_superuser %}Cannot Impersonate{% else %}
+                                                    <button type="button"
+                                                            class="btn btn-sm btn-warning"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#confirmImpersonateModal"
+                                                            data-username="{{ user.get_full_name|default:user.username }}"
+                                                            data-user-pk="{{ user.pk }}">
+                                                        <i class="bi bi-person-badge"></i> {% trans "Reincarnate" %}
+                                                    </button>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        {% if is_paginated %}
+                            <nav aria-label="User pagination">
+                                <ul class="pagination justify-content-center">
+                                    {% if page_obj.has_previous %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query }}">{% trans "Previous" %}</a>
+                                        </li>
+                                    {% endif %}
+                                    
+                                    {% for num in page_obj.paginator.page_range %}
+                                        {% if page_obj.number == num %}
+                                            <li class="page-item active">
+                                                <span class="page-link">{{ num }}</span>
+                                            </li>
+                                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page={{ num }}&q={{ query }}">{{ num }}</a>
+                                            </li>
+                                        {% endif %}
+                                    {% endfor %}
+                                    
+                                    {% if page_obj.has_next %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query }}">{% trans "Next" %}</a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-search" style="font-size: 3rem; color: #6c757d;"></i>
+                            <h5 class="mt-3 text-muted">
+                                {% if query %}
+                                    {% trans "No users found matching your search." %}
+                                {% else %}
+                                    {% trans "No users available to impersonate." %}
+                                {% endif %}
+                            </h5>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmImpersonateModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    {% trans "Confirm Reincarnation" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "You are about to reincarnate as:" %}</p>
+                <p class="fw-bold" id="impersonateUsername"></p>
+                
+                <div class="alert alert-danger">
+                    <h6>{% trans "Please understand the consequences:" %}</h6>
+                    <ul class="mb-0">
+                        <li>{% trans "All actions will be attributed to this user" %}</li>
+                        <li>{% trans "Messages sent will appear to come from them" %}</li>
+                        <li>{% trans "Notifications will be sent to their email" %}</li>
+                        <li>{% trans "This action will be logged for security purposes" %}</li>
+                    </ul>
+                </div>
+                
+                <p class="mb-0">{% trans "Are you sure you want to proceed?" %}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    {% trans "Cancel" %}
+                </button>
+                <form id="hijackForm" method="post" action="{% url 'hijack:acquire' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="user_pk" id="userPkInput">
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-person-badge me-2"></i>
+                        {% trans "Reincarnate" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const confirmModal = document.getElementById('confirmImpersonateModal');
+    confirmModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const username = button.getAttribute('data-username');
+        const userPk = button.getAttribute('data-user-pk');
+        
+        document.getElementById('impersonateUsername').textContent = username;
+        document.getElementById('userPkInput').value = userPk;
+    });
+});
+</script>
+{% endblock %}

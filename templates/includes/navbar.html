@@ -87,13 +87,13 @@
                 {% if user.is_authenticated %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
-                            {% with profile_pic=user.profile.profile_picture %}
-                            {% if profile_pic %}
-                            <img src="{{ profile_pic.url }}" alt="{{ user.username }}" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
+                            {% if user.profile.profile_picture %}
+                            <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
                             {% else %}
-                            <i class="bi bi-person-circle me-1" style="font-size: 1.5rem;"></i>
+                            <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 14px; border: 2px solid rgba(255,255,255,0.4);">
+                                {{ user.username.0|upper }}
+                            </div>
                             {% endif %}
-                            {% endwith %}
                             {{ user.username }}
                         </a>
                         <ul class="dropdown-menu">
@@ -106,8 +106,13 @@
 </a></li>
                             {% if user.is_agent %}
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="{% url 'agents:dashboard' %}">{% trans "Agent Dashboard" %}</a></li>
                                 <li><a class="dropdown-item" href="{% url 'listings:create' %}">{% trans "Add Property" %}</a></li>
+                            {% endif %}
+                            {% if user.is_superuser %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-warning" href="{% url 'accounts:impersonate_select' %}">
+                                    <i class="bi bi-person-badge"></i> {% trans "Reincarnate" %}
+                                </a></li>
                             {% endif %}
                             <li><hr class="dropdown-divider"></li>
                             <li>

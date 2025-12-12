@@ -30,9 +30,9 @@ urlpatterns = [
     path('agents/', include('apps.agents.urls')),
     path('search/', include('apps.search.urls')),
     path('favorites/', include('apps.favorites.urls')),
-    path('reviews/', include('apps.reviews.urls')),
     path('messages/', include('apps.messaging.urls')),
     path('notifications/', include('apps.notifications.urls')),
+    path('hijack/', include('hijack.urls', namespace='hijack')),
     path('i18n/', include('django.conf.urls.i18n')),
 ]
 
@@ -41,9 +41,10 @@ if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
     
-    # Django Debug Toolbar
-    import debug_toolbar
-    urlpatterns = [path('__debug__/', include(debug_toolbar.urls))] + urlpatterns
+    # Django Debug Toolbar (only if not testing)
+    if not getattr(settings, 'TESTING', False):
+        import debug_toolbar
+        urlpatterns = [path('__debug__/', include(debug_toolbar.urls))] + urlpatterns
 
 # Custom error handlers
 handler404 = 'apps.listings.views.custom_404'

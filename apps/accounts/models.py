@@ -1,4 +1,4 @@
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, UserManager
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -15,6 +15,7 @@ class User(AbstractUser):
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username']
+    objects = UserManager()
 
     class Meta:
         verbose_name = _('User')
@@ -61,9 +62,6 @@ class Profile(models.Model):
                                           help_text=_("Whether this agent is verified"))
     verification_documents = models.JSONField(default=list, blank=True,
                                              help_text=_("Uploaded verification documents"))
-    average_rating = models.DecimalField(max_digits=3, decimal_places=2, 
-                                       default=0,
-                                       help_text=_("Average rating from reviews"))
     total_sales = models.PositiveIntegerField(default=0,
                                             help_text=_("Total number of sales completed"))
     

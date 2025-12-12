@@ -19,68 +19,80 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
+
+{% if request.user.is_superuser %}
+    <a style="position: fixed; top: 10px; right: 10px;z-index: 99999" href="{% url 'admin:index' %}" target="_blank">
+        <button class="btn btn-outline-warning">Admin</button>
+    </a>
+{% endif %}
+
     {% include 'includes/navbar.html' %}
+    
+    <!-- Django Hijack Notification -->
+    {% if request.user.is_authenticated %}
+        {% include 'hijack/notification.html' %}
+    {% endif %}
     
     <main class="main-content">
         {% if messages %}
             {% include 'includes/messages.html' %}
         {% endif %}
-        
+
         {% block content %}{% endblock %}
     </main>
     
     {% include 'includes/footer.html' %}
-    
+
     <!-- Bootstrap 5.3.8 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Custom JS -->
     <script src="{% static 'js/main.js' %}"></script>
-    
+
     {% if user.is_authenticated %}
     <!-- Message Notification System -->
     <link rel="stylesheet" href="{% static 'css/components/message-toast.css' %}">
-    
+
     <div class="message-toast-container" id="messageToastContainer" data-popup-enabled="{% if user.profile.message_popup_notifications %}true{% else %}false{% endif %}"></div>
-    
+
     <script>
     (function() {
         let notificationSocket = null;
         let reconnectAttempts = 0;
         const maxReconnectAttempts = 5;
-        
+
         function connectNotificationSocket() {
             const wsScheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
             const wsUrl = `${wsScheme}://${window.location.host}/ws/notifications/`;
-            
+
             notificationSocket = new WebSocket(wsUrl);
-            
+
             notificationSocket.onopen = function(e) {
                 console.log('Notification WebSocket connected');
                 reconnectAttempts = 0;
             };
-            
+
             notificationSocket.onmessage = function(e) {
                 const data = JSON.parse(e.data);
-                
+
                 if (data.type === 'new_message') {
                     // Check if user is currently viewing this thread
                     const currentThreadId = window.currentThreadId || null;
                     const isViewingThread = currentThreadId && currentThreadId == data.thread_id;
-                    
+
                     // Only show toast if not viewing the thread
                     if (!isViewingThread) {
                         showMessageToast(data);
                         updateNavbarBadge(1);
                     }
-                    
+
                     // Update conversation list if on inbox page
                     if (typeof updateConversationFromNotification === 'function') {
                         updateConversationFromNotification(data);
                     }
                 }
             };
-            
+
             notificationSocket.onclose = function(e) {
                 console.log('Notification WebSocket closed');
                 if (reconnectAttempts < maxReconnectAttempts) {
@@ -88,30 +100,30 @@
                     setTimeout(connectNotificationSocket, 3000 * reconnectAttempts);
                 }
             };
-            
+
             notificationSocket.onerror = function(e) {
                 console.error('Notification WebSocket error:', e);
             };
         }
-        
+
         function showMessageToast(data) {
             const container = document.getElementById('messageToastContainer');
             if (!container) return;
-            
+
             // Check if popup notifications are enabled
             if (container.dataset.popupEnabled === 'false') return;
-            
+
             const toast = document.createElement('div');
             toast.className = 'message-toast';
-            
-            const avatarContent = data.sender.avatar 
+
+            const avatarContent = data.sender.avatar
                 ? `<img src="${data.sender.avatar}" alt="${data.sender.username}">`
                 : data.sender.username.charAt(0).toUpperCase();
-            
-            const truncatedMessage = data.message.content.length > 50 
-                ? data.message.content.substring(0, 50) + '...' 
+
+            const truncatedMessage = data.message.content.length > 50
+                ? data.message.content.substring(0, 50) + '...'
                 : data.message.content;
-            
+
             toast.innerHTML = `
                 <div class="message-toast-header">
                     <div class="message-toast-header-title">
@@ -128,13 +140,13 @@
                     </div>
                 </div>
             `;
-            
+
             toast.onclick = function() {
                 window.location.href = `/messages/?thread=${data.thread_id}`;
             };
-            
+
             container.appendChild(toast);
-            
+
             // Auto-remove after 5 seconds
             setTimeout(function() {
                 if (toast.parentElement) {
@@ -143,11 +155,11 @@
                 }
             }, 5000);
         }
-        
+
         function updateNavbarBadge(increment) {
             // Find the messages badge in navbar using the ID
             let badge = document.getElementById('navbarMessagesBadge');
-            
+
             if (badge) {
                 // Update existing badge
                 const currentCount = parseInt(badge.textContent) || 0;
@@ -156,7 +168,7 @@
                 badge.style.display = newCount > 0 ? 'inline-block' : 'none';
             } else {
                 // Fallback: try to find the messages link
-                const messagesLink = document.getElementById('navbarMessagesLink') || 
+                const messagesLink = document.getElementById('navbarMessagesLink') ||
                                      document.querySelector('a[href*="/messages/"]');
                 if (messagesLink) {
                     badge = document.createElement('span');
@@ -167,21 +179,21 @@
                 }
             }
         }
-        
+
         // Connect when page loads
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', connectNotificationSocket);
         } else {
             connectNotificationSocket();
         }
-        
+
         // Expose functions globally for inbox page
         window.showMessageToast = showMessageToast;
         window.updateNavbarBadge = updateNavbarBadge;
     })();
     </script>
     {% endif %}
-    
+
     {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -2,6 +2,7 @@
 {% load static %}
 {% load i18n %}
 {% load crispy_forms_tags %}
+{% load agent_helpers %}
 
 {% block title %}Profile - Real Estate Platform{% endblock %}
 
@@ -21,16 +22,41 @@
                 <div class="card-body text-center">
                     <div class="mb-3">
                         <div class="avatar-container">
-                            {% if profile.profile_picture %}
-                            <img src="{{ profile.profile_picture.url }}" class="avatar-image" id="avatarImage" alt="Profile Picture">
+
+                            {% if is_own_profile %}
+                                {% if user.profile.profile_picture %}
+                                    <img src="{{ user.profile.profile_picture.url }}" 
+                                         alt="{{ user.username }}" 
+                                         class="avatar-image" 
+                                         id="avatarImage"
+                                         style="width: 150px; height: 150px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
+                                {% else %}
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                                         style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 66px; border: 2px solid rgba(255,255,255,0.4);">
+                                        {{ user.username.0|upper }}
+                                    </div>
+                                {% endif %}
                             {% else %}
-                            <img src="{{ profile_user|agent_avatar }}" class="avatar-image" id="avatarImage" alt="Profile Picture">
+                                {% if profile_user.profile.profile_picture %}
+                                    <img src="{{ profile_user.profile.profile_picture.url }}" 
+                                         alt="{{ profile_user.username }}" 
+                                         class="avatar-image" 
+                                         id="avatarImage"
+                                         style="width: 150px; height: 150px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
+                                {% else %}
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                                         style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 66px; border: 2px solid rgba(255,255,255,0.4);">
+                                        {{ profile_user.username.0|upper }}
+                                    </div>
+                                {% endif %}
                             {% endif %}
+
                             {% if is_own_profile %}
                             <label for="avatarInput" class="avatar-overlay d-none" id="avatarEditBtn" title="{% trans 'Change Photo' %}">
                                 <i class="bi bi-camera"></i>
                             </label>
                             <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/gif" class="d-none">
+
                             {% if profile.profile_picture %}
                             <button type="button" class="avatar-remove d-none" id="avatarRemoveBtn" title="{% trans 'Remove Photo' %}">
                                 <i class="bi bi-x-lg"></i>
@@ -550,6 +576,43 @@
     </div>
 </div>
 
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmRemoveAvatarModal" tabindex="-1" aria-labelledby="confirmRemoveAvatarModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmRemoveAvatarModalLabel">{% trans "Remove Profile Photo" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "Are you sure you want to remove your profile photo?" %}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-danger" id="confirmRemoveAvatarBtn">{% trans "Remove Photo" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="errorModalLabel">{% trans "Error" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Close" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 {% endif %}
 {% endblock %}
 
@@ -694,39 +757,53 @@ function uploadAvatar(file) {
 
 // Avatar Remove Function
 function removeAvatar() {
-    if (!confirm('{% trans "Are you sure you want to remove your profile photo?" %}')) {
-        return;
-    }
+    // Show the confirmation modal instead of browser confirm
+    const modal = new bootstrap.Modal(document.getElementById('confirmRemoveAvatarModal'));
+    modal.show();
     
-    const formData = new FormData();
-    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
-    
-    // Show loading state
-    const avatarContainer = document.querySelector('.avatar-container');
-    const originalContent = avatarContainer.innerHTML;
-    avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
-    
-    fetch('{% url "accounts:remove_photo" %}', {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json().then(data => ({ok: response.ok, data})))
-    .then(({ok, data}) => {
-        if (ok && data.success) {
-            window.location.reload();
-        } else {
+    // Handle the confirm button click
+    document.getElementById('confirmRemoveAvatarBtn').onclick = function() {
+        modal.hide();
+        
+        const formData = new FormData();
+        formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+        
+        // Show loading state
+        const avatarContainer = document.querySelector('.avatar-container');
+        const originalContent = avatarContainer.innerHTML;
+        avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
+        
+        fetch('{% url "accounts:remove_photo" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json().then(data => ({ok: response.ok, data})))
+        .then(({ok, data}) => {
+            if (ok && data.success) {
+                window.location.reload();
+            } else {
+                avatarContainer.innerHTML = originalContent;
+                // Show error in modal instead of alert
+                showErrorModal(data.error || '{% trans "Error removing photo. Please try again." %}');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
             avatarContainer.innerHTML = originalContent;
-            alert(data.error || '{% trans "Error removing photo. Please try again." %}');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        avatarContainer.innerHTML = originalContent;
-        alert('{% trans "Error removing photo. Please try again." %}');
-    });
+            // Show error in modal instead of alert
+            showErrorModal('{% trans "Error removing photo. Please try again." %}');
+        });
+    };
+}
+
+// Show error modal function
+function showErrorModal(message) {
+    document.getElementById('errorMessage').textContent = message;
+    const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+    errorModal.show();
 }
 
 document.addEventListener('DOMContentLoaded', function() {

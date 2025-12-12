@@ -223,3 +223,55 @@
     padding: 0.25rem 0.5rem;
     font-size: 0.75rem;
 }
+
+/* Carousel image fixes */
+.carousel-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* List view specific image fixes */
+#listView .carousel-item img {
+    width: 100%;
+    height: 200px !important;
+    object-fit: cover;
+}
+
+#listView .col-md-3 {
+    position: relative;
+    overflow: hidden;
+}
+
+#listView .carousel {
+    height: 200px;
+}
+
+.carousel-previews {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+}
+
+.carousel-preview {
+    flex: 0 0 auto;
+    width: 80px;
+    height: 60px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.carousel-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-preview:hover,
+.carousel-preview.active {
+    border-color: #0d6efd;
+}

@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from django.views.generic import TemplateView
 from . import views
 
@@ -43,4 +43,7 @@ urlpatterns = [
     
     # Help
     path('help/', TemplateView.as_view(template_name='apps/accounts/help.html'), name='help'),
+    
+    # Impersonation (superuser only) - using django-hijack
+    path('reincarnate/', views.ImpersonateUserSelectView.as_view(), name='impersonate_select'),
 ]

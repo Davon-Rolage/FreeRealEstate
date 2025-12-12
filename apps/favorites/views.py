@@ -85,7 +85,9 @@ class FavoriteListView(LoginRequiredMixin, ListView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['unread_count'] = self.get_queryset().filter(price_changed=True).count()
+        # Use self.object_list which ListView already populated from get_queryset()
+        # This avoids re-executing get_queryset() and duplicate queries
+        context['unread_count'] = self.object_list.filter(price_changed=True).count()
         return context
 
 
@@ -97,57 +99,6 @@ class FavoriteDetailView(LoginRequiredMixin, DetailView):
     
     def get_queryset(self):
         return Favorite.objects.filter(user=self.request.user).select_related('listing', 'listing__user')
-
-
-class FavoriteCreateView(LoginRequiredMixin, CreateView):
-    """Add a property to favorites"""
-    model = Favorite
-    template_name = 'apps/favorites/create.html'
-    fields = ['notes']
-    success_url = reverse_lazy('favorites:list')
-    
-    def form_valid(self, form):
-        form.instance.user = self.request.user
-        listing_id = self.request.POST.get('listing_id')
-        
-        if listing_id:
-            listing = get_object_or_404(Listing, id=listing_id, is_active=True)
-            form.instance.listing = listing
-            messages.success(self.request, 'Property added to favorites!')
-        else:
-            form.add_error(None, 'Property ID is required')
-            return self.form_invalid(form)
-        
-        return super().form_valid(form)
-
-
-class FavoriteUpdateView(LoginRequiredMixin, UpdateView):
-    """Update favorite notes"""
-    model = Favorite
-    template_name = 'apps/favorites/edit.html'
-    fields = ['notes']
-    success_url = reverse_lazy('favorites:list')
-    
-    def get_queryset(self):
-        return Favorite.objects.filter(user=self.request.user)
-    
-    def form_valid(self, form):
-        messages.success(self.request, 'Favorite updated successfully!')
-        return super().form_valid(form)
-
-
-class FavoriteDeleteView(LoginRequiredMixin, DeleteView):
-    """Remove a property from favorites"""
-    model = Favorite
-    template_name = 'apps/favorites/delete.html'
-    success_url = reverse_lazy('favorites:list')
-    
-    def get_queryset(self):
-        return Favorite.objects.filter(user=self.request.user)
-    
-    def delete(self, request, *args, **kwargs):
-        messages.success(request, 'Property removed from favorites!')
-        return super().delete(request, *args, **kwargs)
 
 
 # AJAX Views

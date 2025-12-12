@@ -346,22 +346,39 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
         return context
     
     def form_valid(self, form):
+        # Save the form first
+        self.object = form.save()
+        
+        # Handle images marked for deletion
+        images_to_delete = self.request.POST.getlist('images_to_delete')
+        if images_to_delete:
+            from apps.core.models import ListingImage
+            for image_id in images_to_delete:
+                try:
+                    image = ListingImage.objects.get(id=image_id, listing=self.object)
+                    image.delete()
+                except ListingImage.DoesNotExist:
+                    # Image might have been already deleted or doesn't belong to this listing
+                    pass
+        
+        # Handle image ordering
+        image_order = self.request.POST.get('image_order', '')
+        if image_order:
+            from apps.core.models import ListingImage
+            image_ids = image_order.split(',')
+            for index, image_id in enumerate(image_ids):
+                try:
+                    image = ListingImage.objects.get(id=image_id, listing=self.object)
+                    image.order = index
+                    image.save(update_fields=['order'])
+                except (ListingImage.DoesNotExist, ValueError):
+                    continue
+        
         messages.success(self.request, 'Property listing updated successfully!')
         return super().form_valid(form)
     
     def get_success_url(self):
         return reverse('listings:detail', kwargs={'slug': self.object.slug})
-
-
-class ListingDeleteView(OwnerRequiredMixin, DeleteView):
-    """Delete a property listing"""
-    model = Listing
-    template_name = 'apps/listings/delete.html'
-    success_url = reverse_lazy('listings:list')
-    
-    def delete(self, request, *args, **kwargs):
-        messages.success(request, 'Property listing deleted successfully!')
-        return super().delete(request, *args, **kwargs)
 
 
 class MyListingsView(LoginRequiredMixin, ListView):
@@ -409,6 +426,14 @@ class CompareListingsView(ListView):
             ).select_related('user', 'property_type', 'availability').prefetch_related('images', 'propertyfeature_set')
         except (ValueError, TypeError):
             return Listing.objects.none()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        listings = context.get('listings', [])
+        context['has_sale_price'] = any(listing.sale_price for listing in listings)
+        context['has_rent_price'] = any(listing.rental_price for listing in listings)
+        context['has_availability'] = any(listing.availability for listing in listings)
+        return context
 
 
 # AJAX Views
@@ -463,15 +488,20 @@ def upload_images(request):
             uploaded_files = request.FILES.getlist('images')
             
             images = []
+            # Get the current max order value
+            from django.db.models import Max
+            max_order = listing.images.aggregate(Max('order'))['order__max'] or 0
+            
             for i, image_file in enumerate(uploaded_files):
                 # Create thumbnail
                 thumbnail_path = create_thumbnail(image_file)
                 
-                image = Image.objects.create(
+                image = ListingImage.objects.create(
                     listing=listing,
                     image_file=image_file,
                     caption=f'Image {i + 1}',
-                    is_primary=(i == 0 and listing.images.count() == 0)
+                    is_primary=(i == 0 and listing.images.count() == 0),
+                    order=max_order + i + 1
                 )
                 images.append({
                     'id': image.id,
@@ -500,9 +530,9 @@ def delete_image(request, image_id):
     try:
         # Allow superusers or listing owners to delete images
         if request.user.is_superuser:
-            image = get_object_or_404(Image, id=image_id)
+            image = get_object_or_404(ListingImage, id=image_id)
         else:
-            image = get_object_or_404(Image, id=image_id, listing__user=request.user)
+            image = get_object_or_404(ListingImage, id=image_id, listing__user=request.user)
         image.delete()
         return JsonResponse({
             'success': True,

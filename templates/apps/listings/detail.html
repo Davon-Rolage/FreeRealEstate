@@ -271,18 +271,20 @@
                         {% endif %}
                         
                         <!-- Property Stats -->
-                        {% if listing.view_count %}
-                        <div class="row mt-4">
-                            <div class="col-12">
-                                <h6 class="text-muted mb-3">{% trans "Property Stats" %}</h6>
-                            </div>
-                            <div class="col-md-6 col-lg-4 mb-3">
-                                <div class="d-flex align-items-center">
-                                    <i class="bi bi-eye text-info me-2"></i>
-                                    <span>{{ listing.view_count }} {% trans "View" %}{{ listing.view_count|pluralize }}</span>
+                        {% if request.user == listing.user or request.user.is_superuser %}
+                            {% if listing.view_count %}
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <h6 class="text-muted mb-3">{% trans "Property Stats" %}</h6>
+                                </div>
+                                <div class="col-md-6 col-lg-4 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-eye text-info me-2"></i>
+                                        <span>{{ listing.view_count }} {% trans "View" %}{{ listing.view_count|pluralize }}</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                            {% endif %}
                         {% endif %}
                     </div>
                     
@@ -300,18 +302,15 @@
                         <div class="agent-info mb-4 p-3 bg-light rounded">
                             <div class="d-flex align-items-center">
                                 <a href="{% url 'agents:detail' listing.user.username %}" class="text-decoration-none">
-                                    {% if listing.user.profile_picture %}
-                                        <img src="{{ listing.user.profile_picture.url }}" 
-                                             class="rounded-circle me-3" width="60" height="60" alt="Agent">
-                                    {% elif listing.user.agent_profile.profile_picture %}
-                                        <img src="{{ listing.user.agent_profile.profile_picture.url }}" 
-                                             class="rounded-circle me-3" width="60" height="60" alt="Agent">
+
+                                    {% if listing.user.profile.profile_picture %}
+                                        <img src="{{ listing.user.profile.profile_picture.url }}" alt="{{ listing.user.username }}" class="rounded-circle me-2" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
                                     {% else %}
-                                        <div class="rounded-circle me-3 d-flex align-items-center justify-content-center bg-primary text-white" 
-                                             style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
-                                            {{ listing.user.username|slice:":1"|upper }}
+                                        <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 27px; border: 2px solid rgba(255,255,255,0.4);">
+                                            {{ listing.user.username.0|upper }}
                                         </div>
                                     {% endif %}
+
                                 </a>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-0">

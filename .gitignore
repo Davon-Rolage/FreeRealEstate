@@ -43,6 +43,7 @@ htmlcov/
 .nox/
 .coverage
 .coverage.*
+.coveragerc
 .cache
 nosetests.xml
 coverage.xml
@@ -58,7 +59,7 @@ coverage.xml
 # Django stuff:
 *.log
 local_settings.py
-db.sqlite3
+# db.sqlite3
 db.sqlite3-journal
 
 # Flask stuff:
@@ -172,13 +173,9 @@ debug.log
 # Node modules (if using npm for frontend)
 node_modules/
 
-# Coverage reports
-.coverage
-htmlcov/
-
 # Django migrations (uncomment if you don't want to track migrations)
-# apps/*/migrations/0*.py
-# !apps/*/migrations/__init__.py
+ apps/*/migrations/0*.py
+ !apps/*/migrations/__init__.py
 
 # Locale compiled files (keep source .po files)
 locale/*/LC_MESSAGES/*.mo

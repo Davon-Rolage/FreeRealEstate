@@ -22,7 +22,4 @@ urlpatterns = [
     path('ajax/run/<int:search_id>/', views.run_saved_search, name='run_saved_search'),
     path('ajax/alerts/<int:search_id>/', views.toggle_email_alerts, name='toggle_alerts'),
     path('suggestions/', views.search_suggestions, name='suggestions'),
-    
-    # Legacy
-    path('search/', views.search, name='legacy_search'),
 ]

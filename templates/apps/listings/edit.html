@@ -6,6 +6,41 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/edit.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.css">
+<style>
+.sortable-ghost {
+    opacity: 0.4;
+    background: #f0f0f0;
+}
+.sortable-drag {
+    opacity: 0.9;
+}
+.drag-handle {
+    cursor: grab;
+    color: #6c757d;
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+.drag-handle:hover {
+    color: #0d6efd;
+}
+.drag-handle:active {
+    cursor: grabbing;
+}
+.image-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+}
+.delete-image-btn {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+}
+.image-item.dragging {
+    background: #f8f9fa;
+    border: 2px dashed #0d6efd;
+}
+</style>
 {% endblock %}
 
 {% block content %}
@@ -301,17 +336,15 @@
                                 
                                 {% if listing.images.all %}
                                     <div class="row" id="imagePreview">
-                                        {% for image in listing.images.all %}
-                                        <div class="col-md-6 mb-3">
+                                        {% for image in listing.images.all|dictsort:"order" %}
+                                        <div data-image-id="{{ image.id }}">
                                             <div class="image-item">
                                                 <div class="d-flex align-items-start">
+                                                    <i class="bi bi-grip-vertical drag-handle"></i>
                                                     <img src="{{ image.image_file.url }}" class="image-preview me-3" alt="{{ image.caption|default:'Property image' }}">
                                                     <div class="flex-grow-1">
                                                         <h6 class="mb-1">{{ image.caption|default:'Image ' }}{{ forloop.counter }}</h6>
-                                                        <small class="text-muted d-block mb-2">
-                                                            <i class="bi bi-calendar"></i> {{ image.created_at|date:"M d, Y" }}
-                                                        </small>
-                                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteImage({{ image.id }})">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger delete-image-btn" onclick="toggleImageDeletion({{ image.id }}, this)" data-marked="false">
                                                             <i class="bi bi-trash"></i> {% trans "Delete" %}
                                                         </button>
                                                     </div>
@@ -389,10 +422,75 @@
     </div>
 </div>
 
+<!-- Alert Modal -->
+<div class="modal fade" id="alertModal" tabindex="-1" aria-labelledby="alertModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="modalTitle">
+                    <i class="bi bi-exclamation-triangle"></i> Error
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                    <i class="bi bi-check-circle"></i> {% trans "OK" %}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
 
 {% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 <script>
+// Initialize SortableJS for drag and drop
+document.addEventListener('DOMContentLoaded', function() {
+    const imagePreview = document.getElementById('imagePreview');
+    if (imagePreview) {
+        new Sortable(imagePreview, {
+            animation: 150,
+            ghostClass: 'sortable-ghost',
+            dragClass: 'sortable-drag',
+            handle: '.drag-handle',
+            onEnd: function(evt) {
+                // Update the image order when dragging ends
+                updateImageOrder();
+            }
+        });
+    }
+});
+
+// Function to update image order hidden input
+function updateImageOrder() {
+    const imageItems = document.querySelectorAll('#imagePreview > div');
+    const imageIds = Array.from(imageItems).map(item => item.getAttribute('data-image-id'));
+    
+    // Remove existing image_order input if it exists
+    const existingInput = document.querySelector('input[name="image_order"]');
+    if (existingInput) {
+        existingInput.remove();
+    }
+    
+    // Add new image_order input
+    const form = document.getElementById('editForm');
+    const hiddenInput = document.createElement('input');
+    hiddenInput.type = 'hidden';
+    hiddenInput.name = 'image_order';
+    hiddenInput.value = imageIds.join(',');
+    form.appendChild(hiddenInput);
+}
+
+// Call updateImageOrder on page load to set initial order
+document.addEventListener('DOMContentLoaded', function() {
+    updateImageOrder();
+});
+
 // Add form-control class to all form fields and make them visible
 document.addEventListener('DOMContentLoaded', function() {
     console.log('DOM loaded, styling form fields...');
@@ -469,17 +567,108 @@ document.getElementById('imageUpload').addEventListener('change', function(e) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            location.reload(); // Reload to show new images
+            // Add new images dynamically without page reload
+            const imagePreview = document.getElementById('imagePreview');
+            const noImagesDiv = imagePreview.parentElement.querySelector('.text-center.py-4');
+            
+            // Hide "No images" message if it exists
+            if (noImagesDiv) {
+                noImagesDiv.style.display = 'none';
+            }
+            
+            // Add each new image to the preview
+            data.images.forEach((imageData, index) => {
+                const newImageCol = document.createElement('div');
+                newImageCol.setAttribute('data-image-id', imageData.id);
+                newImageCol.innerHTML = `
+                    <div class="image-item">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-grip-vertical drag-handle"></i>
+                            <img src="${imageData.url}" class="image-preview me-3" alt="${imageData.caption}">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">${imageData.caption}</h6>
+                                <button type="button" class="btn btn-sm btn-outline-danger delete-image-btn" onclick="toggleImageDeletion(${imageData.id}, this)" data-marked="false">
+                                    <i class="bi bi-trash"></i> {% trans "Delete" %}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                // Prepend to show last added first
+                imagePreview.prepend(newImageCol);
+                
+                // Update image order after adding new image
+                updateImageOrder();
+            });
+            
+            // Update the image count badge
+            const countBadge = document.querySelector('.current-images .badge');
+            if (countBadge) {
+                const currentCount = parseInt(countBadge.textContent);
+                countBadge.textContent = currentCount + data.images.length;
+            }
+            
+            // Clear the file input
+            e.target.value = '';
         } else {
-            alert('Error uploading images: ' + data.message);
+            showModal('Error', 'Error uploading images: ' + data.message);
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        alert('Error uploading images');
+        showModal('Error', 'Error uploading images');
     });
 });
 
+// Function to show modal instead of alert
+function showModal(title, message) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalMessage').textContent = message;
+    const modal = new bootstrap.Modal(document.getElementById('alertModal'));
+    modal.show();
+}
+
+// Function to toggle image deletion mark
+function toggleImageDeletion(imageId, button) {
+    const imageItem = button.closest('.image-item');
+    const isMarked = button.dataset.marked === 'true';
+    
+    if (isMarked) {
+        // Unmark the image
+        imageItem.style.opacity = '1';
+        imageItem.style.textDecoration = 'none';
+        button.disabled = false;
+        button.innerHTML = '<i class="bi bi-trash"></i> {% trans "Delete" %}';
+        button.classList.remove('btn-secondary');
+        button.classList.add('btn-outline-danger');
+        button.dataset.marked = 'false';
+        
+        // Remove hidden input
+        const hiddenInput = document.querySelector(`input[name="images_to_delete"][value="${imageId}"]`);
+        if (hiddenInput) {
+            hiddenInput.remove();
+        }
+    } else {
+        // Mark the image for deletion
+        imageItem.style.opacity = '0.5';
+        imageItem.style.textDecoration = 'line-through';
+        // Don't disable the button to allow unmarking
+        button.innerHTML = '<i class="bi bi-clock"></i> {% trans "Marked for deletion" %}';
+        button.classList.remove('btn-outline-danger');
+        button.classList.add('btn-secondary');
+        button.dataset.marked = 'true';
+        
+        // Add hidden input to track images to delete
+        const form = document.getElementById('editForm');
+        const hiddenInput = document.createElement('input');
+        hiddenInput.type = 'hidden';
+        hiddenInput.name = 'images_to_delete';
+        hiddenInput.value = imageId;
+        form.appendChild(hiddenInput);
+    }
+}
+
+// Keep the old deleteImage function for backward compatibility but it won't be used
 function deleteImage(imageId) {
     if (!confirm('{% trans "Are you sure you want to delete this image?" %}')) {
         return;

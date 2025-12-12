@@ -26,5 +26,5 @@ app.conf.update(
 )
 
 @app.task(bind=True)
-def debug_task(self):
+def debug_task(self):  # pragma: no cover
     print(f'Request: {self.request!r}')
