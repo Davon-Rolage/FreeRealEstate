@@ -11,7 +11,6 @@ WORKDIR /app
 # Install system dependencies
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        postgresql-client \
         build-essential \
         libpq-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -23,16 +22,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy project
 COPY . /app/
 
-# Create directories for static and media files
-RUN mkdir -p /app/media /app/staticfiles /app/logs
-
 # Create and switch to non-root user
 RUN adduser --disabled-password --gecos '' appuser
 RUN chown -R appuser:appuser /app
 USER appuser
 
-# Expose port
-EXPOSE 8000
-
-# Run the application
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+# Default command (will be overridden by docker-compose)
+CMD ["celery", "-A", "FreeRealEstate", "worker", "--loglevel=info"]
