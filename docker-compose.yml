@@ -1,85 +1,62 @@
 services:
-  # Redis Service
-  redis:
-    image: redis:7-alpine
-    container_name: freerealestate_redis
-    ports:
-      - "${REDIS_PORT:-6379}:6379"
-    volumes:
-      - redis_data:/data
-    command: redis-server --appendonly yes
-    restart: unless-stopped
+  postgres:
+    image: postgres:15-alpine
+    container_name: FREE_postgres
     env_file:
       - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
 
-  # Django Web Application
+  redis:
+    image: redis:7-alpine
+    container_name: FREE_redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
   web:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: freerealestate_web
-    ports:
-      - "${WEB_PORT:-8000}:8000"
-    volumes:
-      - .:/app
-      - static_volume:/app/staticfiles
-      - ./media:/app/media
+    container_name: FREE_web
     env_file:
       - .env
-    restart: unless-stopped
-    command: >
-      sh -c "python manage.py migrate &&
-             python manage.py collectstatic --noinput --clear &&
-             python manage.py runserver 0.0.0.0:8000 --insecure"
+    command: gunicorn FreeRealEstate.wsgi:application --bind 0.0.0.0:8000 --workers=3
+    ports:
+      - "15051:8000"
     depends_on:
+      - postgres
       - redis
+    restart: unless-stopped
 
-  # Celery Worker
   celery-worker:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: freerealestate_celery_worker
-    volumes:
-      - .:/app
+    container_name: FREE_celery_worker
     env_file:
       - .env
-    restart: unless-stopped
     command: celery -A FreeRealEstate worker --loglevel=info
     depends_on:
+      - postgres
       - redis
+    restart: unless-stopped
 
   celery-beat:
-      build:
-        context: .
-        dockerfile: Dockerfile
-      container_name: freerealestate_celery_beat
-      volumes:
-        - .:/app
-      env_file:
-        - .env
-      restart: unless-stopped
-      command: celery -A FreeRealEstate beat --loglevel=info
-      depends_on:
-        - redis
-
-  flower:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: freerealestate_flower
-    volumes:
-      - .:/app
+    container_name: FREE_celery_beat
     env_file:
       - .env
-    restart: unless-stopped
-    command: celery -A FreeRealEstate flower --address=0.0.0.0 --port=${FLOWER_PORT:-5555} --basic_auth=${FLOWER_BASIC_AUTH:-}
+    command: celery -A FreeRealEstate beat --loglevel=info
     depends_on:
+      - postgres
       - redis
-      - celery-worker
-    ports:
-      - "${FLOWER_PORT:-5555}:5555"
+    restart: unless-stopped
 
 volumes:
-  static_volume:
+  postgres_data:
   redis_data:
