@@ -22,6 +22,8 @@ services:
     env_file:
       - .env
     command: gunicorn FreeRealEstate.wsgi:application --bind 0.0.0.0:8000 --workers=3
+    volumes:
+      - .:/app
     ports:
       - "15051:8000"
     depends_on:
