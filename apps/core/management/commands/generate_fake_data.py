@@ -308,7 +308,7 @@ class Command(BaseCommand):
                 name=fake.company(),
                 description=fake.paragraph(nb_sentences=3),
                 address=fake.address(),
-                phone=fake.phone_number(),
+                phone=fake.numerify(text='###-###-####'),  # Format: 123-456-7890
                 email=fake.company_email(),
                 website=fake.url(),
                 license_number=fake.bothify(text='???-#####'),
@@ -343,7 +343,7 @@ class Command(BaseCommand):
                 password='password123',
                 first_name=first_name,
                 last_name=last_name,
-                phone_number=fake.phone_number(),
+                phone_number=fake.numerify(text='###-###-####'),  # Format: 123-456-7890
                 is_agent=(i < NUM_AGENTS),  # First 15 users are agents
                 is_verified=fake.boolean(chance_of_getting_true=70),
                 date_of_birth=fake.date_of_birth(minimum_age=18, maximum_age=80)
@@ -352,7 +352,7 @@ class Command(BaseCommand):
             profile = Profile.objects.create(
                 user=user,
                 bio=fake.paragraph(nb_sentences=2),
-                phone=fake.phone_number(),
+                phone=fake.numerify(text='###-###-####'),  # Format: 123-456-7890
                 location=fake.city(),
                 website=fake.url() if fake.boolean() else '',
                 social_links={
@@ -389,7 +389,7 @@ class Command(BaseCommand):
                 agency=random.choice(agencies) if fake.boolean(chance_of_getting_true=80) else None,
                 license_number=fake.bothify(text='???-#####'),
                 bio=fake.paragraph(nb_sentences=3),
-                phone=fake.phone_number(),
+                phone=fake.numerify(text='###-###-####'),  # Format: 123-456-7890
                 is_verified=fake.boolean(chance_of_getting_true=60),
                 verification_documents=[f"doc_{i}.pdf" for i in range(random.randint(1, 3))],
                 years_of_experience=random.randint(1, 30),
