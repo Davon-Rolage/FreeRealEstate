@@ -174,8 +174,8 @@ debug.log
 node_modules/
 
 # Django migrations (uncomment if you don't want to track migrations)
- apps/*/migrations/0*.py
- !apps/*/migrations/__init__.py
+apps/*/migrations/0*.py
+!apps/*/migrations/__init__.py
 
 # Locale compiled files (keep source .po files)
 locale/*/LC_MESSAGES/*.mo
