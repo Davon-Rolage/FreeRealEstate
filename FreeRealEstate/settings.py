@@ -53,11 +53,6 @@ INSTALLED_APPS = [
 
 TESTING = config('TESTING', default=False, cast=bool)
 
-if TESTING:
-    INSTALLED_APPS = [app for app in INSTALLED_APPS if app != 'debug_toolbar']
-else:
-    INSTALLED_APPS = ['daphne', *INSTALLED_APPS]
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -71,9 +66,11 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# Add debug toolbar middleware only if not testing
-if not TESTING:
+if DEBUG:
+    INSTALLED_APPS = ['daphne', *INSTALLED_APPS]
     MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
+else:
+    INSTALLED_APPS = [app for app in INSTALLED_APPS if app != 'debug_toolbar']
 
 ROOT_URLCONF = 'FreeRealEstate.urls'
 
