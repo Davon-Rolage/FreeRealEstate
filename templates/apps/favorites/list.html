@@ -89,11 +89,20 @@
                                 <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
                             </span>
                             {% endif %}
-                            
-                            {% if favorite.listing.sale_price %}
-                            <span class="badge bg-success position-absolute top-0 end-0 m-2">For Sale</span>
-                            {% elif favorite.listing.rental_price %}
-                            <span class="badge bg-info position-absolute top-0 end-0 m-2">For Rent</span>
+
+                            {% if listing.availability %}
+                            <span class="badge" style="background-color: {{ listing.availability.color }}; color: white; font-size: 0.7rem;">
+                                {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                {% elif listing.availability.code == "for_sale_rent" %}{% trans "For Sale/Rent" %}
+                                {% elif listing.availability.code == "pending" %}{% trans "Pending" %}
+                                {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                {% elif listing.availability.code == "under_contract" %}{% trans "Under Contract" %}
+                                {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                {% elif listing.availability.code == "other" %}{% trans "Other" %}
+                                {% else %}{{ listing.availability.name }}{% endif %}
+                            </span>
                             {% endif %}
                             
                             <!-- Quick Actions -->

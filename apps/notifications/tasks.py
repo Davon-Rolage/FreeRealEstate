@@ -473,7 +473,7 @@ def rotate_featured_properties():
     # Get active listings
     active_listings = Listing.objects.filter(
         is_active=True,
-        availability__name='For Sale'
+        availability__code='for_sale'
     ).order_by('?')[:10]  # Get 10 random listings
     
     # You could store these in cache or a separate featured model

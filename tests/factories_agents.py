@@ -41,7 +41,5 @@ class AgentProfileFactory(factory.django.DjangoModelFactory):
     specialties = factory.LazyAttribute(lambda obj: "Residential, Commercial")
     languages = factory.LazyAttribute(lambda obj: "English, Spanish")
     service_areas = factory.LazyAttribute(lambda obj: ["New York", "Los Angeles"])
-    average_rating = factory.Faker("random_int", min=1, max=5)
-    total_sales = factory.Faker("random_int", min=0, max=100)
     commission_rate = factory.Faker("random_int", min=1, max=10)
     social_links = {}

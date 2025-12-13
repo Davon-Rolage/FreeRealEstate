@@ -182,16 +182,14 @@
                                         </h5>
                                         {% if listing.availability %}
                                         <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">
-                                            {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
-                                            {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
-                                            {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
-                                            {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
-                                            {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
-                                            {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
-                                            {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
-                                            {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
-                                            {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
-                                            {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                            {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                            {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                            {% elif listing.availability.code == "for_sale_rent" %}{% trans "For Sale/Rent" %}
+                                            {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                            {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                            {% elif listing.availability.code == "under_contract" %}{% trans "Under Contract" %}
+                                            {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                            {% elif listing.availability.code == "other" %}{% trans "Other" %}
                                             {% else %}{{ listing.availability.name }}{% endif %}
                                         </span>
                                         {% endif %}
@@ -304,16 +302,14 @@
                                                     {% endif %}
                                                     {% if listing.availability %}
                                                     <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">
-                                                        {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
-                                                        {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
-                                                        {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
-                                                        {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
-                                                        {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
-                                                        {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
-                                                        {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
-                                                        {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
-                                                        {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
-                                                        {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                                        {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                                        {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                                        {% elif listing.availability.code == "for_sale_rent" %}{% trans "For Sale/Rent" %}
+                                                        {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                                        {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                                        {% elif listing.availability.code == "under_contract" %}{% trans "Under Contract" %}
+                                                        {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                                        {% elif listing.availability.code == "other" %}{% trans "Other" %}
                                                         {% else %}{{ listing.availability.name }}{% endif %}
                                                     </span>
                                                     {% endif %}
@@ -349,13 +345,13 @@
                                                 </div>
                                             </div>
                                             <div class="d-grid gap-2">
-                                                <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary btn-sm">View Details</a>
+                                                <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
                                                 {% if user.is_authenticated %}
                                                 <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleFavorite({{ listing.id }}, this)">
-                                                    <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i> Save
+                                                    <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i> {% trans "Save to Favorites" %}
                                                 </button>
                                                 <button type="button" class="btn btn-outline-secondary btn-sm" onclick="compareListing({{ listing.id }})" title="compare">
-                                                    <i class="bi bi-columns-gap"></i> Compare
+                                                    <i class="bi bi-columns-gap"></i> {% trans "Compare" %}
                                                 </button>
                                                 {% endif %}
                                             </div>
@@ -421,16 +417,15 @@
                                     {% if listing.availability %}
                                     <span class="badge position-absolute top-0 end-0 m-1" 
                                           style="background-color: {{ listing.availability.color }}; color: white; font-size: 0.7rem;">
-                                        {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
-                                        {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
-                                        {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
-                                        {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
-                                        {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
-                                        {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
-                                        {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
-                                        {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
-                                        {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
-                                        {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                        {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                        {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                        {% elif listing.availability.code == "for_sale_rent" %}{% trans "For Sale/Rent" %}
+                                        {% elif listing.availability.code == "pending" %}{% trans "Pending" %}
+                                        {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                        {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                        {% elif listing.availability.code == "under_contract" %}{% trans "Under Contract" %}
+                                        {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                        {% elif listing.availability.code == "other" %}{% trans "Other" %}
                                         {% else %}{{ listing.availability.name }}{% endif %}
                                     </span>
                                     {% endif %}
@@ -516,16 +511,15 @@
                                                     {% endif %}
                                                     {% if listing.availability %}
                                                     <span class="badge" style="background-color: {{ listing.availability.color }}; color: white; font-size: 0.7rem;">
-                                                        {% if listing.availability.name == "For Sale" %}{% trans "For Sale" %}
-                                                        {% elif listing.availability.name == "For Rent" %}{% trans "For Rent" %}
-                                                        {% elif listing.availability.name == "For Sale/Rent" %}{% trans "For Sale/Rent" %}
-                                                        {% elif listing.availability.name == "Pending" %}{% trans "Pending" %}
-                                                        {% elif listing.availability.name == "Sold" %}{% trans "Sold" %}
-                                                        {% elif listing.availability.name == "Rented" %}{% trans "Rented" %}
-                                                        {% elif listing.availability.name == "Off Market" %}{% trans "Off Market" %}
-                                                        {% elif listing.availability.name == "Under Contract" %}{% trans "Under Contract" %}
-                                                        {% elif listing.availability.name == "Coming Soon" %}{% trans "Coming Soon" %}
-                                                        {% elif listing.availability.name == "Price Reduced" %}{% trans "Price Reduced" %}
+                                                        {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                                        {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                                        {% elif listing.availability.code == "for_sale_rent" %}{% trans "For Sale/Rent" %}
+                                                        {% elif listing.availability.code == "pending" %}{% trans "Pending" %}
+                                                        {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                                        {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                                        {% elif listing.availability.code == "under_contract" %}{% trans "Under Contract" %}
+                                                        {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                                        {% elif listing.availability.code == "other" %}{% trans "Other" %}
                                                         {% else %}{{ listing.availability.name }}{% endif %}
                                                     </span>
                                                     {% endif %}

@@ -62,9 +62,7 @@ class Profile(models.Model):
                                           help_text=_("Whether this agent is verified"))
     verification_documents = models.JSONField(default=list, blank=True,
                                              help_text=_("Uploaded verification documents"))
-    total_sales = models.PositiveIntegerField(default=0,
-                                            help_text=_("Total number of sales completed"))
-    
+
     # User Preferences
     preferred_language = models.CharField(max_length=10, default='en',
                                         help_text=_("Preferred interface language"))

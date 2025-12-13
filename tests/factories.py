@@ -57,8 +57,6 @@ class ProfileFactory(factory.django.DjangoModelFactory):
     commission_rate = factory.Faker("random_int", min=1, max=10)
     is_verified_agent = False
     verification_documents = []
-    average_rating = factory.Faker("random_int", min=1, max=5)
-    total_sales = factory.Faker("random_int", min=0, max=100)
     preferred_language = "en"
     email_notifications = True
     push_notifications = True
@@ -93,5 +91,3 @@ class AgentProfileFactory(ProfileFactory):
     commission_rate = factory.Faker("random_int", min=1, max=10)
     is_verified_agent = True
     verification_documents = []
-    average_rating = factory.Faker("random_int", min=1, max=5)
-    total_sales = factory.Faker("random_int", min=0, max=100)

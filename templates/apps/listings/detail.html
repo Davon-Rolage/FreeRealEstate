@@ -47,26 +47,24 @@
                                     </span>
                                     {% endif %}
                                     
-                                    {% if listing.availability.name == "For Sale" %}
+                                    {% if listing.availability.code == "for_sale" %}
                                     <span class="badge bg-success position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale" %}</span>
-                                    {% elif listing.availability.name == "For Rent" %}
+                                    {% elif listing.availability.code == "for_rent" %}
                                     <span class="badge bg-secondary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Rent" %}</span>
-                                    {% elif listing.availability.name == "For Sale/Rent" %}
+                                    {% elif listing.availability.code == "for_sale_rent" %}
                                     <span class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale/Rent" %}</span>
-                                    {% elif listing.availability.name == "Pending" %}
+                                    {% elif listing.availability.code == "pending" %}
                                     <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Pending" %}</span>
-                                    {% elif listing.availability.name == "Sold" %}
+                                    {% elif listing.availability.code == "sold" %}
                                     <span class="badge bg-danger position-absolute top-0 end-0 m-3 fs-6">{% trans "Sold" %}</span>
-                                    {% elif listing.availability.name == "Rented" %}
+                                    {% elif listing.availability.code == "rented" %}
                                     <span class="badge bg-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Rented" %}</span>
-                                    {% elif listing.availability.name == "Off Market" %}
-                                    <span class="badge bg-light text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Off Market" %}</span>
-                                    {% elif listing.availability.name == "Under Contract" %}
+                                    {% elif listing.availability.code == "under_contract" %}
                                     <span class="badge bg-info position-absolute top-0 end-0 m-3 fs-6">{% trans "Under Contract" %}</span>
-                                    {% elif listing.availability.name == "Coming Soon" %}
+                                    {% elif listing.availability.code == "coming_soon" %}
                                     <span class="badge bg-outline-primary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
-                                    {% elif listing.availability.name == "Price Reduced" %}
-                                    <span class="badge bg-outline-danger position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #dc3545; color: #dc3545 !important;">{% trans "Price Reduced" %}</span>
+                                    {% elif listing.availability.code == "other" %}
+                                    <span class="badge bg-outline-secondary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #6c757d; color: #6c757d !important;">{% trans "Other" %}</span>
                                     {% endif %}
                                 </div>
                             </div>
@@ -105,26 +103,22 @@
                         </span>
                         {% endif %}
                         
-                        {% if listing.availability.name == "For Sale" %}
+                        {% if listing.availability.code == "for_sale" %}
                         <span class="badge bg-success position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale" %}</span>
-                        {% elif listing.availability.name == "For Rent" %}
+                        {% elif listing.availability.code == "for_rent" %}
                         <span class="badge bg-secondary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Rent" %}</span>
-                        {% elif listing.availability.name == "For Sale/Rent" %}
+                        {% elif listing.availability.code == "for_sale_rent" %}
                         <span class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale/Rent" %}</span>
-                        {% elif listing.availability.name == "Pending" %}
-                        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Pending" %}</span>
-                        {% elif listing.availability.name == "Sold" %}
+                        {% elif listing.availability.code == "sold" %}
                         <span class="badge bg-danger position-absolute top-0 end-0 m-3 fs-6">{% trans "Sold" %}</span>
-                        {% elif listing.availability.name == "Rented" %}
+                        {% elif listing.availability.code == "rented" %}
                         <span class="badge bg-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Rented" %}</span>
-                        {% elif listing.availability.name == "Off Market" %}
-                        <span class="badge bg-light text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Off Market" %}</span>
-                        {% elif listing.availability.name == "Under Contract" %}
+                        {% elif listing.availability.code == "under_contract" %}
                         <span class="badge bg-info position-absolute top-0 end-0 m-3 fs-6">{% trans "Under Contract" %}</span>
-                        {% elif listing.availability.name == "Coming Soon" %}
+                        {% elif listing.availability.code == "coming_soon" %}
                         <span class="badge bg-outline-primary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
-                        {% elif listing.availability.name == "Price Reduced" %}
-                        <span class="badge bg-outline-danger position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #dc3545; color: #dc3545 !important;">{% trans "Price Reduced" %}</span>
+                        {% elif listing.availability.code == "other" %}
+                        <span class="badge bg-outline-secondary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #6c757d; color: #6c757d !important;">{% trans "Other" %}</span>
                         {% endif %}
                     </div>
                     {% endif %}
@@ -327,11 +321,6 @@
                                         {% endif %}
                                         {% if listing.user.agent_profile.years_of_experience %}
                                         <span class="badge bg-info me-1">{{ listing.user.agent_profile.years_of_experience }} {% trans "years exp." %}</span>
-                                        {% endif %}
-                                        {% if listing.user.agent_profile.average_rating %}
-                                        <span class="badge bg-warning">
-                                            <i class="bi bi-star-fill"></i> {{ listing.user.agent_profile.average_rating }}
-                                        </span>
                                         {% endif %}
                                     </div>
                                 </div>

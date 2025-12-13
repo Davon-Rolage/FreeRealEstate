@@ -37,18 +37,20 @@ class ListingPermissionsTestCase(TestCase):
         
         # Create test property type and availability
         self.property_type = PropertyType.objects.create(name='House')
-        self.availability = Availability.objects.create(name='For Sale')
+        self.availability, _ = Availability.objects.get_or_create(code='for_sale', defaults={'name': 'For Sale'})
         
         # Create test listing by agent
         self.listing = Listing.objects.create(
             title='Test Property',
+            slug='test-property',
             description='Test Description',
             user=self.agent,
             property_type=self.property_type,
             availability=self.availability,
             address='123 Test St',
             city='Test City',
-            state='Test State'
+            state='Test State',
+            sale_price=250000.00
         )
     
     def test_superuser_can_create_listing(self):
@@ -67,8 +69,14 @@ class ListingPermissionsTestCase(TestCase):
             'address': '456 Admin St',
             'city': 'Admin City',
             'state': 'Admin State',
+            'sale_price': '300000.00',
             'is_featured': True
         })
+        
+        # Debug form errors if not redirecting
+        if response.status_code != 302:
+            print("Form errors:", response.context['form'].errors)
+            print("Form data:", response.context['form'].data)
         
         # Should redirect to detail page on success
         self.assertEqual(response.status_code, 302)
@@ -78,11 +86,11 @@ class ListingPermissionsTestCase(TestCase):
         """Test that superuser can edit any listing"""
         self.client.login(username='admin', password='adminpass123')
         
-        response = self.client.get(reverse('listings:edit', kwargs={'pk': self.listing.pk}))
+        response = self.client.get(reverse('listings:edit', kwargs={'slug': self.listing.slug}))
         self.assertEqual(response.status_code, 200)
         
         # Test POST request
-        response = self.client.post(reverse('listings:edit', kwargs={'pk': self.listing.pk}), {
+        response = self.client.post(reverse('listings:edit', kwargs={'slug': self.listing.slug}), {
             'title': 'Updated by Admin',
             'description': 'Updated Description',
             'property_type': self.property_type.id,
@@ -90,6 +98,7 @@ class ListingPermissionsTestCase(TestCase):
             'address': '123 Test St',
             'city': 'Test City',
             'state': 'Test State',
+            'sale_price': '250000.00',
             'is_featured': True
         })
         
@@ -101,11 +110,11 @@ class ListingPermissionsTestCase(TestCase):
         """Test that superuser can delete any listing"""
         self.client.login(username='admin', password='adminpass123')
         
-        response = self.client.get(reverse('listings:delete', kwargs={'pk': self.listing.pk}))
+        response = self.client.get(reverse('listings:delete', kwargs={'slug': self.listing.slug}))
         self.assertEqual(response.status_code, 200)
         
         # Test POST request
-        response = self.client.post(reverse('listings:delete', kwargs={'pk': self.listing.pk}))
+        response = self.client.post(reverse('listings:delete', kwargs={'slug': self.listing.slug}))
         self.assertEqual(response.status_code, 302)
         self.assertFalse(Listing.objects.filter(pk=self.listing.pk).exists())
     
@@ -140,5 +149,5 @@ class ListingPermissionsTestCase(TestCase):
         """Test that regular user cannot edit listing"""
         self.client.login(username='user', password='testpass123')
         
-        response = self.client.get(reverse('listings:edit', kwargs={'pk': self.listing.pk}))
+        response = self.client.get(reverse('listings:edit', kwargs={'slug': self.listing.slug}))
         self.assertEqual(response.status_code, 403)

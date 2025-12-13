@@ -96,7 +96,7 @@ class Listing(models.Model):
         
         # Generate slug if it doesn't exist
         if not self.slug:
-            self.slug = slugify(self.title) + '-' + str(uuid.uuid4())[:8]
+            self.slug = slugify(self.title[:30]) + '-' + str(uuid.uuid4())[:8]
         else:
             # If slug is provided/edited, ensure it's unique
             original_slug = self.slug

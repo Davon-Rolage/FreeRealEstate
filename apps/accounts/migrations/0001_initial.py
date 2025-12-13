@@ -34,7 +34,6 @@ class Migration(migrations.Migration):
                 ('commission_rate', models.DecimalField(blank=True, decimal_places=2, help_text='Commission rate percentage (0-100)', max_digits=5, null=True, validators=[django.core.validators.MinValueValidator(0), django.core.validators.MaxValueValidator(100)])),
                 ('is_verified_agent', models.BooleanField(default=False, help_text='Whether this agent is verified')),
                 ('verification_documents', models.JSONField(blank=True, default=list, help_text='Uploaded verification documents')),
-                ('total_sales', models.PositiveIntegerField(default=0, help_text='Total number of sales completed')),
                 ('preferred_language', models.CharField(default='en', help_text='Preferred interface language', max_length=10)),
                 ('email_notifications', models.BooleanField(default=True, help_text='Receive email notifications')),
                 ('push_notifications', models.BooleanField(default=True, help_text='Receive push notifications')),

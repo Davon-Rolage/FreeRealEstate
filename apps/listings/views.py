@@ -10,6 +10,7 @@ from django.core.paginator import Paginator
 from django.utils.decorators import method_decorator
 from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.csrf import csrf_exempt
 import json
 
@@ -121,14 +122,7 @@ class ListingListView(ListView):
         city = self.request.GET.get('city')
         if city:
             queryset = queryset.filter(city__icontains=city)
-        
-        # Availability filter
-        availability = self.request.GET.get('availability')
-        if availability == 'For Sale':
-            queryset = queryset.filter(sale_price__isnull=False)
-        elif availability == 'For Rent':
-            queryset = queryset.filter(rental_price__isnull=False)
-        
+
         # Feature filters
         furnished = self.request.GET.get('furnished')
         if furnished:
@@ -234,7 +228,7 @@ class ListingDetailView(DetailView):
                 next_url = request.path
                 return redirect(f'{login_url}?next={next_url}')
             if not (request.user.is_superuser or request.user == obj.user):
-                raise PermissionDenied("You don't have permission to view this listing.")
+                raise PermissionDenied(_("You don't have permission to view this listing."))
         
         return super().dispatch(request, *args, **kwargs)
     
@@ -273,7 +267,7 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
         if not request.user.is_authenticated:
             return self.handle_no_permission()
         if not (request.user.is_agent or request.user.is_superuser):
-            messages.error(request, "You need to be an agent to access this page.")
+            messages.error(request, _("You need to be an agent to access this page."))
             raise PermissionDenied
         return super().dispatch(request, *args, **kwargs)
     
@@ -310,20 +304,20 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
                         # Continue with other images even if one fails
                         continue
             
-            messages.success(self.request, 'Property listing created successfully!')
+            messages.success(self.request, _("Property listing created successfully!"))
             
             return HttpResponseRedirect(self.get_success_url())
         except Exception as e:
-            messages.error(self.request, f'Error creating property: {str(e)}')
+            messages.error(self.request, _(f'Error creating property: {str(e)}'))
             return self.form_invalid(form)
     
     def get_success_url(self):
         if not self.object or not self.object.slug:
-            raise ValueError("Object not saved properly - no slug available")
+            raise ValueError(_("Object not saved properly - no slug available"))
         return reverse('listings:detail', kwargs={'slug': self.object.slug})
     
     def form_invalid(self, form):
-        messages.error(self.request, 'Please correct the errors below.')
+        messages.error(self.request, _('Please correct the errors below.'))
         return super().form_invalid(form)
 
 
@@ -374,7 +368,7 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
                 except (ListingImage.DoesNotExist, ValueError):
                     continue
         
-        messages.success(self.request, 'Property listing updated successfully!')
+        messages.success(self.request, _('Property listing updated successfully!'))
         return super().form_valid(form)
     
     def get_success_url(self):
@@ -393,7 +387,7 @@ class MyListingsView(LoginRequiredMixin, ListView):
         if not request.user.is_authenticated:
             return self.handle_no_permission()
         if not (request.user.is_agent or request.user.is_superuser):
-            messages.error(request, "You need to be an agent to access this page.")
+            messages.error(request, _("You need to be an agent to access this page."))
             raise PermissionDenied
         return super().dispatch(request, *args, **kwargs)
     
@@ -459,7 +453,7 @@ def toggle_favorite(request, listing_id):
         return JsonResponse({
             'success': True,
             'is_favorited': is_favorited,
-            'message': 'Added to favorites' if is_favorited else 'Removed from favorites'
+            'message': _('Added to favorites') if is_favorited else _('Removed from favorites')
         })
     
     except Exception as e:
@@ -536,7 +530,7 @@ def delete_image(request, image_id):
         image.delete()
         return JsonResponse({
             'success': True,
-            'message': 'Image deleted successfully'
+            'message': _('Image deleted successfully')
         })
     
     except Exception as e:
@@ -552,7 +546,7 @@ class ListingDeleteView(OwnerRequiredMixin, DeleteView):
     template_name = 'apps/listings/confirm_delete.html'
     
     def get_success_url(self):
-        messages.success(self.request, 'Property listing deleted successfully!')
+        messages.success(self.request, _('Property listing deleted successfully!'))
         return reverse('listings:my_listings')
     
     def delete(self, request, *args, **kwargs):
@@ -562,7 +556,7 @@ class ListingDeleteView(OwnerRequiredMixin, DeleteView):
         # Delete the listing (images will be deleted due to CASCADE)
         self.object.delete()
         
-        messages.success(request, f'"{listing_title}" has been deleted successfully.')
+        messages.success(request, _(f'"{listing_title}" has been deleted successfully.'))
         return HttpResponseRedirect(self.get_success_url())
 
 

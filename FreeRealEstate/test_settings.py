@@ -107,20 +107,49 @@ EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
 MEDIA_ROOT = '/tmp/test_media'
 STATIC_ROOT = '/tmp/test_static'
 
-# Logging for tests - commented out due to pytest buffer issue on Windows
-# LOGGING = {
-#     'version': 1,
-#     'disable_existing_loggers': False,
-#     'handlers': {
-#         'console': {
-#             'class': 'logging.StreamHandler',
-#         },
-#     },
-#     'root': {
-#         'handlers': ['console'],
-#         'level': 'WARNING',
-#     },
-# }
+# Logging configuration for tests
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'filters': {
+        'require_debug_false': {
+            '()': 'django.utils.log.RequireDebugFalse',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+        'null': {
+            'class': 'logging.NullHandler',
+        },
+    },
+    'loggers': {
+        'hijack': {
+            'handlers': ['null'],
+            'level': 'ERROR',  # Only show errors, not warnings
+            'propagate': False,
+        },
+        'django': {
+            'handlers': ['console'],
+            'level': 'ERROR',  # Only show errors, not warnings
+        },
+        'django.request': {
+            'handlers': ['null'],  # Suppress 404, 400, 403 errors during tests
+            'level': 'ERROR',
+            'propagate': False,
+        },
+        'django.security': {
+            'handlers': ['null'],  # Suppress security errors during tests
+            'level': 'ERROR',
+            'propagate': False,
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'ERROR',  # Only show errors at root level
+    },
+}
 
 # Celery configuration for testing
 CELERY_TASK_ALWAYS_EAGER = True

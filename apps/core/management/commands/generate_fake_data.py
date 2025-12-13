@@ -28,7 +28,7 @@ fake = Faker()
 NUM_USERS = 20 # 50
 NUM_AGENTS = 10 # 15
 NUM_AGENCIES = 3 # 8
-NUM_LISTINGS = 20 # 100
+NUM_LISTINGS = 50 # 100
 NUM_FAVORITES = 50 # 200
 NUM_THREADS = 20 # 60
 NUM_MESSAGES = 50 # 300
@@ -367,8 +367,6 @@ class Command(BaseCommand):
                 commission_rate=Decimal(str(round(random.uniform(1.0, 10.0), 2))) if user.is_agent else None,
                 is_verified_agent=fake.boolean(chance_of_getting_true=60) if user.is_agent else False,
                 verification_documents=[f"doc_{i}.pdf" for i in range(random.randint(1, 3))] if user.is_agent else [],
-                average_rating=Decimal(str(round(random.uniform(3.0, 5.0), 2))) if user.is_agent else Decimal('0.00'),
-                total_sales=random.randint(0, 100) if user.is_agent else 0,
                 preferred_language=random.choice(['en', 'es', 'fr', 'de']),
                 email_notifications=fake.boolean(chance_of_getting_true=80),
                 push_notifications=fake.boolean(chance_of_getting_true=70),
@@ -398,8 +396,6 @@ class Command(BaseCommand):
                 specialties=', '.join(random.sample(SPECIALTIES, random.randint(1, 4))),
                 languages=', '.join(random.sample(LANGUAGES, random.randint(1, 3))),
                 service_areas=fake.random_elements(elements=[fake.city() for _ in range(20)], unique=True, length=random.randint(3, 8)),
-                average_rating=Decimal(str(round(random.uniform(3.0, 5.0), 2))),
-                total_sales=random.randint(0, 100),
                 commission_rate=Decimal(str(round(random.uniform(1.0, 10.0), 2))),
                 social_links={
                     'facebook': fake.url(),

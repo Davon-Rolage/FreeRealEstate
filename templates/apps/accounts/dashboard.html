@@ -117,7 +117,7 @@
     <div class="row">
         {% if user.is_agent or user.is_superuser %}
         <!-- Agent/Admin Content -->
-        <div class="col-lg-8">
+        <div class="col-lg-12">
             <!-- Recent Listings -->
             <div class="card mb-4">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -141,6 +141,7 @@
                                     <th>{% trans "Type" %}</th>
                                     <th>{% trans "Price" %}</th>
                                     <th>{% trans "Status" %}</th>
+                                    <th>{% trans "Visibility" %}</th>
                                     <th>{% trans "Views" %}</th>
                                     <th>{% trans "Actions" %}</th>
                                 </tr>
@@ -150,7 +151,7 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <a href="{% url 'listings:detail' listing.id %}" class="text-decoration-none">
+                                            <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
                                                 {% if listing.images.first %}
                                                 <img src="{{ listing.images.first.image_file.url }}" class="me-2 img-width-40px img-height-30px img-cover border-radius-025rem">
                                                 {% endif %}
@@ -177,13 +178,26 @@
                                         <span class="badge bg-light text-dark">{{ listing.availability.name }}</span>
                                         {% endif %}
                                     </td>
+                                    <td>
+                                        {% if not listing.is_public  %}
+                                        <span class="badge bg-secondary ">
+                                            <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
+                                        </span>
+                                        {% endif %}
+
+                                        {% if listing.is_featured %}
+                                        <span class="badge featured-badge text-black" style="position: relative; left: 5px; top: 2px; ">
+                                            <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
+                                        </span>
+                                        {% endif %}
+                                    </td>
                                     <td>{{ listing.view_count }}</td>
                                     <td>
                                         <div class="btn-group btn-group-sm">
-                                            <a href="{% url 'listings:detail' listing.id %}" class="btn btn-outline-primary">
+                                            <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-outline-primary">
                                                 <i class="bi bi-eye"></i>
                                             </a>
-                                            <a href="{% url 'listings:edit' listing.id %}" class="btn btn-outline-secondary">
+                                            <a href="{% url 'listings:edit' listing.slug %}" class="btn btn-outline-secondary">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
                                         </div>

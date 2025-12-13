@@ -326,7 +326,7 @@ msgstr "Square Meters"
 #: .\templates\apps\listings\create.html:126
 #: .\templates\apps\search\search.html:167
 msgid "Year Built"
-msgstr "Year Built"
+msgstr "建造年份"
 
 #: .\apps\listings\forms.py:90 .\templates\apps\listings\create.html:130
 #: .\templates\apps\listings\detail.html:248
@@ -470,7 +470,7 @@ msgstr "仪表板"
 #: .\templates\errors\403.html:4 .\templates\errors\404.html:4
 #: .\templates\errors\500.html:4
 msgid "Real Estate Platform"
-msgstr "房地产平台"
+msgstr "房产平台"
 
 #: .\templates\apps\accounts\dashboard.html:23
 msgid "Welcome back,"
@@ -1401,7 +1401,7 @@ msgstr "We'll send a confirmation email to this 添加ress"
 #: .\templates\apps\agents\create.html:10
 #: .\templates\apps\agents\list.html:261
 msgid "Become an Agent"
-msgstr "Become an Agent"
+msgstr "成为经纪人"
 
 #: .\templates\apps\agents\create.html:11
 msgid "Join our platform and start connecting with buyers and sellers today."
@@ -1594,7 +1594,7 @@ msgstr "No active 列表ings at the moment."
 
 #: .\templates\apps\agents\list.html:6
 msgid "Real Estate Agents"
-msgstr "Real Estate Agents"
+msgstr "房产经纪人"
 
 #: .\templates\apps\agents\list.html:14
 msgid "Find Real Estate Agents"
@@ -1606,47 +1606,47 @@ msgstr "verified agents available"
 
 #: .\templates\apps\agents\list.html:19
 msgid "Sort by:"
-msgstr "排序 by:"
+msgstr "排序："
 
 #: .\templates\apps\agents\list.html:21
 msgid "Highest Rated"
-msgstr "高est Rated"
+msgstr "评分最高"
 
 #: .\templates\apps\agents\list.html:22
 msgid "Name: A to Z"
-msgstr "Name: A to Z"
+msgstr "名称：A到Z"
 
 #: .\templates\apps\agents\list.html:23
 msgid "Most Experienced"
-msgstr "Most Experienced"
+msgstr "经验最丰富"
 
 #: .\templates\apps\agents\list.html:24
 msgid "Most Listings"
-msgstr "Most 列表ings"
+msgstr "房源最多"
 
 #: .\templates\apps\agents\list.html:49
 msgid "Search by name, agency, or location..."
-msgstr "Search by name, agency, or location..."
+msgstr "按名称、机构或位置搜索..."
 
 #: .\templates\apps\agents\list.html:54
 msgid "All Specialties"
-msgstr "All Specialties"
+msgstr "所有专业"
 
 #: .\templates\apps\agents\list.html:55
 msgid "Residential"
-msgstr "Residential"
+msgstr "住宅"
 
 #: .\templates\apps\agents\list.html:56
 msgid "Commercial"
-msgstr "Commercial"
+msgstr "商业"
 
 #: .\templates\apps\agents\list.html:57
 msgid "Luxury Properties"
-msgstr "Luxury Properties"
+msgstr "豪华房产"
 
 #: .\templates\apps\agents\list.html:58
 msgid "Investment"
-msgstr "Investment"
+msgstr "投资"
 
 #: .\templates\apps\agents\list.html:59
 msgid "Foreclosure"
@@ -1654,27 +1654,27 @@ msgstr "止赎"
 
 #: .\templates\apps\agents\list.html:64
 msgid "Any Experience"
-msgstr "Any Experience"
+msgstr "任何经验"
 
 #: .\templates\apps\agents\list.html:65
 msgid "1+ Years"
-msgstr "1+ Years"
+msgstr "1年以上"
 
 #: .\templates\apps\agents\list.html:66
 msgid "5+ Years"
-msgstr "5+ Years"
+msgstr "5年以上"
 
 #: .\templates\apps\agents\list.html:67
 msgid "10+ Years"
-msgstr "10+ Years"
+msgstr "10年以上"
 
 #: .\templates\apps\agents\list.html:68
 msgid "15+ Years"
-msgstr "15+ Years"
+msgstr "15年以上"
 
 #: .\templates\apps\agents\list.html:72
 msgid "Service Area"
-msgstr "Service 面积"
+msgstr "服务区域"
 
 #: .\templates\apps\agents\list.html:90
 msgid "Verified Agents Only"
@@ -1682,7 +1682,7 @@ msgstr "Verified Agents Only"
 
 #: .\templates\apps\agents\list.html:94
 msgid "Top Rated Only"
-msgstr "Top Rated Only"
+msgstr "仅高评分"
 
 #: .\templates\apps\agents\list.html:98 .\templates\apps\agents\list.html:240
 msgid "Clear Filters"
@@ -1695,15 +1695,15 @@ msgstr "Verified"
 
 #: .\templates\apps\agents\list.html:144
 msgid "reviews"
-msgstr "reviews"
+msgstr "评论"
 
 #: .\templates\apps\agents\list.html:147
 msgid "No Reviews Yet"
-msgstr "No Reviews Yet"
+msgstr "暂无评论"
 
 #: .\templates\apps\agents\list.html:191
 msgid "Years Exp"
-msgstr "Years Exp"
+msgstr "年经验"
 
 #: .\templates\apps\agents\list.html:199
 #: .\templates\apps\listings\detail.html:59
@@ -1730,14 +1730,13 @@ msgstr "Try adjusting your 搜索 criteria or browse all agents."
 
 #: .\templates\apps\agents\list.html:251
 msgid "Are you a real estate agent?"
-msgstr "Are you a real estate agent?"
+msgstr "您是房产经纪人吗？"
 
 #: .\templates\apps\agents\list.html:252
 msgid ""
 "Join our platform and connect with thousands of potential buyers and "
 "sellers."
-msgstr ""
-"Join our platform and connect with thousands 共 potential buyers and sellers."
+msgstr "加入我们的平台，与数千名潜在买家和卖家建立联系。"
 
 #: .\templates\apps\agents\list.html:257 .\templates\includes\navbar.html:114
 msgid "Agent Dashboard"
@@ -2325,7 +2324,7 @@ msgstr "Property Stats"
 
 #: .\templates\apps\listings\detail.html:330
 msgid "years exp."
-msgstr "年s exp."
+msgstr "年经验"
 
 #: .\templates\apps\listings\detail.html:345
 #: .\templates\apps\messaging\compose.html:85
@@ -2376,17 +2375,17 @@ msgstr "Add this 房产 to favorites to save personal notes"
 
 #: .\templates\apps\listings\detail.html:690
 msgid "Processing..."
-msgstr "Processing..."
+msgstr "处理中..."
 
 #: .\templates\apps\listings\detail.html:789
 #: .\templates\apps\search\search.html:1055
 msgid "Check out this property"
-msgstr "Check out this 房产"
+msgstr "查看此房产"
 
 #: .\templates\apps\listings\detail.html:794
 #: .\templates\apps\search\search.html:1060
 msgid "Property link copied to clipboard!"
-msgstr "Property link copied to clipboard!"
+msgstr "房产链接已复制到剪贴板！"
 
 #: .\templates\apps\listings\detail.html:864
 msgid "Update Notes"
@@ -2674,17 +2673,17 @@ msgstr "清除"
 #: .\templates\apps\listings\list.html:682
 #: .\templates\apps\search\search.html:1029
 msgid "Added to favorites"
-msgstr "Added to favorites"
+msgstr "已添加到收藏"
 
 #: .\templates\apps\listings\list.html:685
 #: .\templates\apps\search\search.html:1032
 msgid "Removed from favorites"
-msgstr "Removed from favorites"
+msgstr "已从收藏中移除"
 
 #: .\templates\apps\listings\list.html:694
 #: .\templates\apps\search\search.html:1043
 msgid "Error updating favorites"
-msgstr "错误 updating favorites"
+msgstr "更新收藏时出错"
 
 #: .\templates\apps\listings\my_listings.html:6
 #: .\templates\apps\listings\my_listings.html:18
@@ -3057,7 +3056,7 @@ msgstr "日期 Added"
 
 #: .\templates\apps\search\search.html:6
 msgid "Advanced Search"
-msgstr "Advanced 搜索"
+msgstr "高级搜索"
 
 #: .\templates\apps\search\search.html:20
 msgid "Find Your Perfect Property"
@@ -3077,7 +3076,7 @@ msgstr "Clear All 筛选s"
 
 #: .\templates\apps\search\search.html:58
 msgid "Quick Search"
-msgstr "Quick 搜索"
+msgstr "快速搜索"
 
 #: .\templates\apps\search\search.html:65
 msgid "Location, keywords..."
@@ -3089,7 +3088,7 @@ msgstr "价格 Ranges"
 
 #: .\templates\apps\search\search.html:105
 msgid "Sale Price Range"
-msgstr "Sale 价格 Range"
+msgstr "售价范围"
 
 #: .\templates\apps\search\search.html:117
 msgid "Rent Price Range"
@@ -3157,27 +3156,27 @@ msgstr "Start by entering a 位置 or using the filters to find properties."
 
 #: .\templates\apps\search\search.html:880
 msgid "Clear Search"
-msgstr "Clear 搜索"
+msgstr "清除搜索"
 
 #: .\templates\apps\search\search.html:883
 msgid "Browse All Properties"
-msgstr "Browse All Properties"
+msgstr "浏览所有房产"
 
 #: .\templates\apps\search\search.html:1071
 msgid "Removed from comparison"
-msgstr "Removed from comparison"
+msgstr "已从比较中移除"
 
 #: .\templates\apps\search\search.html:1074
 msgid "You can compare up to 3 properties at a time"
-msgstr "You can compare up to 3 properties at a 时间"
+msgstr "您一次最多可以比较3个房产"
 
 #: .\templates\apps\search\search.html:1078
 msgid "Added to comparison"
-msgstr "Added to comparison"
+msgstr "已添加到比较"
 
 #: .\templates\apps\search\search.html:1101
 msgid "Comparison cleared"
-msgstr "Comparison cleared"
+msgstr "比较已清除"
 
 #: .\templates\base.html:119
 msgid "New Message Received"

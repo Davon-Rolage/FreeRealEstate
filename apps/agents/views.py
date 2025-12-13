@@ -73,21 +73,14 @@ class AgentListView(ListView):
         if verified_only:
             queryset = queryset.filter(is_verified=True)
         
-        # Top rated filter
-        top_rated = self.request.GET.get('top_rated')
-        if top_rated:
-            queryset = queryset.filter(average_rating__gte=4.5)
-        
         # Sorting
-        sort = self.request.GET.get('sort', '-average_rating')
+        sort = self.request.GET.get('sort', 'name')
         if sort == 'name':
             queryset = queryset.order_by('user__first_name', 'user__last_name')
         elif sort == 'experience':
             queryset = queryset.order_by('-years_of_experience')
         elif sort == '-listings_count':
             queryset = queryset.order_by('-listings_count')
-        elif sort == '-rating':
-            queryset = queryset.order_by('-average_rating')  # Use existing field
         else:
             queryset = queryset.order_by(sort)
         
@@ -134,12 +127,9 @@ class AgentDetailView(DetailView):
                 is_public=True
             ).select_related('property_type').prefetch_related('images')[:6]
             total_listings = Listing.objects.filter(user=agent.user, is_active=True, is_public=True).count()
-        
-        # Calculate statistics
+
         context.update({
             'total_listings': total_listings,
-            'sold_properties': agent.total_sales,
-            'average_rating': agent.average_rating,
         })
         
         return context
@@ -153,7 +143,7 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
         'agency', 'license_number', 'years_of_experience', 'bio',
         'phone', 'specialties', 'languages'
     ]
-    success_url = reverse_lazy('agents:dashboard')
+    success_url = reverse_lazy('accounts:dashboard')
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -173,33 +163,10 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-
-
-class AgentDashboardView(LoginRequiredMixin, AgentRequiredMixin, TemplateView):
-    """Agent dashboard"""
-    template_name = 'apps/agents/dashboard.html'
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        agent = getattr(self.request.user, 'agent_profile', None)
-        
-        if agent:
-            # Get agent statistics
-            context.update({
-                'total_listings': Listing.objects.filter(user=self.request.user).count(),
-                'active_listings': Listing.objects.filter(user=self.request.user, is_active=True).count(),
-                'pending_listings': Listing.objects.filter(user=self.request.user, is_active=False).count(),
-                'sold_properties': agent.total_sales,
-                'recent_listings': Listing.objects.filter(user=self.request.user).order_by('-created_at')[:5],
-            })
-        
-        return context
-
-
 class AgencyListView(ListView):
     """List all agencies"""
     model = Agency
-    template_name = 'apps/agents/agencies.html'
+    template_name = 'apps/agents/list.html'
     context_object_name = 'agencies'
     paginate_by = 12
     

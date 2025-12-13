@@ -14,7 +14,7 @@ class AgentProfileInline(admin.TabularInline):
 class AgencyAdmin(admin.ModelAdmin):
     list_display = [
         'name', 'website', 'phone', 'address', 
-        'agent_count', 'average_rating', 'is_active'
+        'agent_count', 'is_active'
     ]
     list_filter = ['is_active', 'created_at']
     search_fields = ['name', 'description', 'email']
@@ -26,20 +26,13 @@ class AgencyAdmin(admin.ModelAdmin):
         count = obj.agentprofile_set.count()
         return format_html('<span style="color: blue;">{}</span>', count)
     agent_count.short_description = 'Agents'
-    
-    def average_rating(self, obj):
-        avg = obj.agentprofile_set.aggregate(avg_rating=Avg('average_rating'))['avg_rating']
-        if avg:
-            return format_html('<span style="color: green;">{} ⭐</span>', f"{avg:.1f}")
-        return "No ratings"
-    average_rating.short_description = 'Avg Rating'
 
 
 @admin.register(AgentProfile)
 class AgentProfileAdmin(admin.ModelAdmin):
     list_display = [
         'user', 'agency', 'license_number', 'specialties', 
-        'years_of_experience', 'average_rating', 'is_verified'
+        'years_of_experience', 'is_verified'
     ]
     list_filter = [
         'is_verified', 'agency', 
@@ -62,7 +55,7 @@ class AgentProfileAdmin(admin.ModelAdmin):
             'fields': ('phone', 'social_links')
         }),
         ('Status', {
-            'fields': ('is_verified', 'average_rating')
+            'fields': ('is_verified',)
         }),
         ('Metadata', {
             'fields': ('created_at',),

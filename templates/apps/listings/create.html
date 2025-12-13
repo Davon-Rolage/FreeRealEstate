@@ -444,6 +444,8 @@ function generateReview() {
 const imageUploadArea = document.getElementById('imageUploadArea');
 const imageInput = document.getElementById('imageInput');
 const uploadedImages = document.getElementById('uploadedImages');
+let uploadedFiles = []; // Track uploaded files
+let removedFiles = new Set(); // Track removed files
 
 imageUploadArea.addEventListener('click', () => imageInput.click());
 
@@ -471,16 +473,19 @@ function handleFiles(files) {
         if (file.type.startsWith('image/')) {
             const reader = new FileReader();
             reader.onload = (e) => {
-                addImagePreview(e.target.result, file.name);
+                // Add file to our tracking array
+                uploadedFiles.push(file);
+                addImagePreview(e.target.result, file.name, uploadedFiles.length - 1);
             };
             reader.readAsDataURL(file);
         }
     });
 }
 
-function addImagePreview(src, filename) {
+function addImagePreview(src, filename, fileIndex) {
     const imageDiv = document.createElement('div');
     imageDiv.className = 'uploaded-image';
+    imageDiv.setAttribute('data-file-index', fileIndex);
     imageDiv.style.cssText = 'position: relative !important; width: 100px !important; height: 100px !important; border: 1px solid #ddd !important; border-radius: 8px !important; overflow: hidden !important; display: inline-block !important; flex-shrink: 0 !important;';
     
     const img = document.createElement('img');
@@ -497,7 +502,13 @@ function addImagePreview(src, filename) {
     removeBtn.title = 'Remove';
     removeBtn.style.cssText = 'background: rgba(220, 53, 69, 0.9) !important; color: white !important; border: none !important; border-radius: 50% !important; width: 24px !important; height: 24px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; font-size: 12px !important;';
     removeBtn.innerHTML = '<i class="bi bi-x"></i>';
-    removeBtn.onclick = function() { imageDiv.remove(); };
+    removeBtn.onclick = function() { 
+        // Mark file as removed
+        if (fileIndex !== undefined && uploadedFiles[fileIndex]) {
+            removedFiles.add(fileIndex);
+        }
+        imageDiv.remove(); 
+    };
     
     imageActions.appendChild(removeBtn);
     imageDiv.appendChild(img);
@@ -523,15 +534,80 @@ document.getElementById('listingForm').addEventListener('submit', function(e) {
         return;
     }
     
+    // Check if terms are accepted
+    const termsAccepted = document.getElementById('termsAccepted');
+    if (!termsAccepted.checked) {
+        e.preventDefault();
+        alert('{% trans "Please accept the Terms and Conditions to submit your listing." %}');
+        return;
+    }
+    
     // Add loading state
     const submitBtn = document.getElementById('submitBtn');
     submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>{% trans "Submitting..." %}';
     submitBtn.disabled = true;
     
-    // Show success alert (this will be handled by Django messages on the next page)
-    setTimeout(() => {
-        alert('✅ Form submitted successfully! Redirecting to your listing...');
-    }, 1500);
+    // Create a new FormData object with only non-removed files
+    const formData = new FormData();
+    
+    // Add all form fields except images
+    const formElements = this.elements;
+    for (let element of formElements) {
+        if (element.name && element.name !== 'images' && element.type !== 'file') {
+            if (element.type === 'checkbox') {
+                if (element.checked) {
+                    formData.append(element.name, 'on');
+                }
+                // If unchecked, don't append anything (Django expects no value for unchecked checkboxes)
+            } else {
+                formData.append(element.name, element.value);
+            }
+        }
+    }
+    
+    // Add only the files that weren't removed
+    const validFiles = uploadedFiles.filter((file, index) => !removedFiles.has(index));
+    validFiles.forEach(file => {
+        formData.append('images', file);
+    });
+    
+    // Submit via fetch to handle the custom FormData
+    e.preventDefault();
+    
+    fetch(this.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+    })
+    .then(response => {
+        if (response.ok) {
+            // Check if response is JSON (AJAX) or redirect
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                return response.json();
+            } else {
+                // Regular form submission - redirect to the response location
+                window.location.href = response.url || window.location.href;
+            }
+        } else {
+            throw new Error('Network response was not ok');
+        }
+    })
+    .then(data => {
+        if (data && data.redirect) {
+            window.location.href = data.redirect;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        // Reset button state
+        submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> {% trans "Submit Listing" %}';
+        submitBtn.disabled = false;
+        alert('{% trans "An error occurred while submitting your listing. Please try again." %}');
+    });
+
 });
 </script>
 {% endblock %}

@@ -45,7 +45,7 @@ class Command(BaseCommand):
         django.setup()
         
         # Get the test runner
-        TestRunner = get_runner(settings)
+        TestRunner = get_runner(settings=settings)
         
         # Prepare test runner kwargs
         test_runner_kwargs = {}
@@ -67,7 +67,15 @@ class Command(BaseCommand):
         failures = test_runner.run_tests(test_labels)
         
         if failures:
-            self.stdout.write(self.style.ERROR(f"Tests failed: {failures} failures"))
+            try:
+                self.stdout.write(self.style.ERROR(f"Tests failed: {failures} failures"))
+            except ValueError:
+                # Handle buffer detachment on Windows
+                print(f"Tests failed: {failures} failures", file=sys.stderr)
             raise CommandError("Test failures detected")
         else:
-            self.stdout.write(self.style.SUCCESS("All tests passed successfully!"))
+            try:
+                self.stdout.write(self.style.SUCCESS("All tests passed successfully!"))
+            except ValueError:
+                # Handle buffer detachment on Windows
+                print("All tests passed successfully!")

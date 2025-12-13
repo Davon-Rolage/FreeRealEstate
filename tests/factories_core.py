@@ -22,7 +22,8 @@ class PropertyTypeFactory(factory.django.DjangoModelFactory):
 class AvailabilityFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = "core.Availability"
-    
+
+    code = factory.Iterator(["for_sale", "for_rent", "sold", "rented"])
     name = factory.Iterator(["For Sale", "For Rent", "Sold", "Rented"])
     color = factory.Iterator(["#007bff", "#28a745", "#dc3545", "#ffc107"])
 

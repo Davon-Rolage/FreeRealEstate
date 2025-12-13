@@ -36,7 +36,6 @@ def test_dashboard_translations():
     
     dashboard_strings = [
         "Welcome back,",
-        "Agent Dashboard - Manage your properties and client inquiries",
         "User Dashboard - Track your saved properties and searches",
         "Total Listings",
         "Total Views", 

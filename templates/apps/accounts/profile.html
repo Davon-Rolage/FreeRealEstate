@@ -96,10 +96,6 @@
                             <h4 class="mb-0">{{ user.listings.count }}</h4>
                             <small class="text-muted">{% trans "Listings" %}</small>
                         </div>
-                        <div class="col-6 mb-2">
-                            <h4 class="mb-0">{{ user.agent_profile.average_rating|default:0 }}</h4>
-                            <small class="text-muted">{% trans "Rating" %}</small>
-                        </div>
                         <div class="col-6">
                             <h4 class="mb-0">{{ user.agent_profile.years_of_experience|default:0 }}</h4>
                             <small class="text-muted">{% trans "Years Exp." %}</small>
@@ -120,6 +116,12 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">{% trans "Profile Information" %}</h5>
                     <div class="d-flex gap-2">
+                        {% if user.is_superuser %}
+                        <a href="{% url 'accounts:impersonate_select' %}?q={{ profile_user.username }}" class="btn btn-warning btn-sm rounded-pill px-4 py-2 shadow-sm align-content-center">
+                            <i class="bi bi-person-workspace me-2"></i>{% trans "Impersonate" %}
+                        </a>
+                        {% endif %}
+
                         {% if user.is_authenticated and user != profile_user %}
                         <a href="{% url 'messaging:compose' %}?recipient={{ profile_user.id }}" class="btn btn-outline-success btn-sm">
                             <i class="bi bi-envelope"></i> {% trans "Message" %}

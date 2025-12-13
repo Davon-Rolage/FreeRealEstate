@@ -68,7 +68,7 @@
                             {% if thread.recipient.profile and thread.recipient.profile.profile_picture %}
                             <img src="{{ thread.recipient.profile.profile_picture.url }}" alt="{{ thread.recipient.username }}" class="conversation-avatar">
                             {% else %}
-                            <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 22px; border: 2px solid rgba(255,255,255,0.4);">
+                            <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 20px; border: 2px solid rgba(255,255,255,0.4);">
                                 {{ thread.recipient.username.0|upper }}
                             </div>
                             {% endif %}
@@ -105,7 +105,7 @@
                             {% if thread.sender.profile.profile_picture %}
                                 <img src="{{ thread.sender.profile.profile_picture.url }}" alt="{{ thread.sender.username }}" class="rounded-circle me-2" style="width: 50px; height: 50px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
                             {% else %}
-                                <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 22px; border: 2px solid rgba(255,255,255,0.4);">
+                                <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 20px; border: 2px solid rgba(255,255,255,0.4);">
                                     {{ thread.sender.username.0|upper }}
                                 </div>
                             {% endif %}

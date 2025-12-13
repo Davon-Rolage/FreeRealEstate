@@ -4,95 +4,50 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="chore(project): record infra, messaging, and avatar updates since last commit&#10;&#10;- refresh environment config, Docker prod compose, nginx/docs, and requirements&#10;- add new management commands, migrations, notifications tasks, and email templates&#10;- expand messaging experience (property inquiry params, compose/inbox/thread tweaks)&#10;- adjust account/agent templates, navbar CSS, listings/favorites views, and roadmap&#10;- remove legacy static agent avatars in favor of dynamic profile images">
-      <change afterPath="$PROJECT_DIR$/apps/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/FreeRealEstate.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/FreeRealEstate.iml" afterDir="false" />
+    <list default="true" id="eb7e0c28-2912-4648-92d3-fdacdb0b64a6" name="Changes" comment="feat(accounts,i18n): add reincarnation as another user for superusers, add unified translation management system and update translations">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FreeRealEstate/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FreeRealEstate/celery.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/celery.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FreeRealEstate/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FreeRealEstate/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ROADMAP.md" beforeDir="false" afterPath="$PROJECT_DIR$/ROADMAP.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FreeRealEstate/test_settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/FreeRealEstate/test_settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/accounts/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/apps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/accounts/management/commands/migrate_profiles.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/management/commands/migrate_profiles.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/accounts/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/migrations/0002_profile_unified.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/migrations/0003_remove_user_bio_remove_user_location_and_more.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/migrations/0004_alter_profile_commission_rate_delete_userprofile.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/migrations/0005_add_message_popup_notifications.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/accounts/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/accounts/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/agents/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/agents/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/agents/migrations/0002_remove_agentprofile_profile_picture.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/agents/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/agents/templatetags/agent_helpers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/templatetags/agent_helpers.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/agents/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/agents/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/agents/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/admin_site.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/admin_site.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/management/commands/seed_data.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/migrations/0002_alter_propertytype_description.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/migrations/0003_alter_propertytype_description.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/migrations/0004_remove_listing_availabilities_and_more.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/migrations/0005_update_listing_slugs.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/migrations/0006_listing_core_listin_city_978b37_idx_and_more.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core/migrations/0007_rename_image_listingimage_alter_listingimage_options_and_more.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core/management/commands/generate_fake_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/management/commands/generate_fake_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core/management/commands/run_tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/management/commands/run_tests.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/core/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/favorites/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/favorites/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/favorites/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/favorites/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/favorites/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/favorites/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/listings/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/listings/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/listings/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/listings/tests.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/listings/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/listings/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/migrations/0002_auto_20251130_0044.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/migrations/0003_auto_20251130_0046.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/migrations/0004_auto_20251130_0047.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/migrations/0005_delete_messageattachment.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/migrations/0006_add_message_soft_delete.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/migrations/0007_thread_is_pinned_by_recipient_and_more.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/messaging/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/messaging/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/notifications/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/notifications/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/notifications/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/notifications/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/admin.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/apps.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/migrations/0001_initial.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/migrations/0002_remove_property_review.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/migrations/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/models.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/tests.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/urls.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/reviews/views.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/search/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/search/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/search/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/search/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/notifications/tasks.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/notifications/tasks.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/ru/LC_MESSAGES/django.po" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/components/carousel.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/carousel.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/components/messaging.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/messaging.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/main.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/pages/detail.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/pages/detail.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/pages/edit.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/pages/edit.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/pages/search.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/pages/search.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/th/LC_MESSAGES/django.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locale/zh/LC_MESSAGES/django.po" beforeDir="false" afterPath="$PROJECT_DIR$/locale/zh/LC_MESSAGES/django.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/project_recreation_prompt.md" beforeDir="false" afterPath="$PROJECT_DIR$/project_recreation_prompt.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/components/agents.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/components/agents.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/pages/messaging.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/pages/messaging.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/dashboard.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/accounts/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/accounts/profile.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/agents/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/detail.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/agents/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/agents/list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/compare.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/compare.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/favorites/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/favorites/list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/create.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/create.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/detail.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/listings/edit.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/edit.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/listings/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/listings/list.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/listings/list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/compose.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/compose.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/inbox.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/apps/messaging/thread.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/messaging/thread.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/apps/search/search.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/apps/search/search.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/includes/navbar.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/includes/navbar.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/factories.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/factories.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/factories_agents.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/factories_agents.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/factories_core.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/factories_core.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_agents_django.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_agents_django.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_core_django.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_core_django.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_favorites_django.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_favorites_django.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/translations/test_dashboard_translations.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/translations/test_dashboard_translations.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/helpers.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/helpers.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -155,7 +110,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.Python&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
   &quot;keyToStringList&quot;: {
@@ -285,7 +240,8 @@
       <workItem from="1765531658911" duration="3675000" />
       <workItem from="1765540480890" duration="17397000" />
       <workItem from="1765558065261" duration="16429000" />
-      <workItem from="1765576431842" duration="2139000" />
+      <workItem from="1765576431842" duration="2449000" />
+      <workItem from="1765604854911" duration="11024000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
@@ -447,7 +403,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765394801321</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="refactor(core): add unittests, remove reviews app, clean up migrations, and add notification system&#10;&#10;- Add comprehensive test suite with factories for all apps&#10;- Remove entire reviews app and all related files&#10;- Clean up old migrations across accounts, agents, core, and messaging apps&#10;- Add Celery-based notification system with email templates&#10;- Add production Docker configuration and maintenance commands&#10;- Update UI templates with improved layouts and remove static agent images">
+      <option name="closed" value="true" />
+      <created>1765578837861</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1765578837861</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -484,7 +448,8 @@
     <MESSAGE value="feat(i18n): complete internationalization and disable Chinese language for the time being&#10;&#10;- Add {% trans %} tags to all templates including favorites list, error pages, and review templates&#10;- Replace pluralize filter with {% blocktrans %} for proper pluralization support&#10;- Add translation for textarea placeholder attributes using {% trans ... as var %} syntax&#10;- Complete translations for Russian and Thai languages&#10;- Disable Chinese language option in navbar with &quot;Coming soon&quot; status" />
     <MESSAGE value="feat(docker,redis,celery): add dev Docker files, configure Redis-backed Celery app with test tasks&#10;&#10;- Add Celery configuration to settings using Redis for broker and result backend&#10;- Define periodic beat schedule for log_heartbeat task running every 10 seconds" />
     <MESSAGE value="chore(project): record infra, messaging, and avatar updates since last commit&#10;&#10;- refresh environment config, Docker prod compose, nginx/docs, and requirements&#10;- add new management commands, migrations, notifications tasks, and email templates&#10;- expand messaging experience (property inquiry params, compose/inbox/thread tweaks)&#10;- adjust account/agent templates, navbar CSS, listings/favorites views, and roadmap&#10;- remove legacy static agent avatars in favor of dynamic profile images" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore(project): record infra, messaging, and avatar updates since last commit&#10;&#10;- refresh environment config, Docker prod compose, nginx/docs, and requirements&#10;- add new management commands, migrations, notifications tasks, and email templates&#10;- expand messaging experience (property inquiry params, compose/inbox/thread tweaks)&#10;- adjust account/agent templates, navbar CSS, listings/favorites views, and roadmap&#10;- remove legacy static agent avatars in favor of dynamic profile images" />
+    <MESSAGE value="refactor(core): add unittests, remove reviews app, clean up migrations, and add notification system&#10;&#10;- Add comprehensive test suite with factories for all apps&#10;- Remove entire reviews app and all related files&#10;- Clean up old migrations across accounts, agents, core, and messaging apps&#10;- Add Celery-based notification system with email templates&#10;- Add production Docker configuration and maintenance commands&#10;- Update UI templates with improved layouts and remove static agent images" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor(core): add unittests, remove reviews app, clean up migrations, and add notification system&#10;&#10;- Add comprehensive test suite with factories for all apps&#10;- Remove entire reviews app and all related files&#10;- Clean up old migrations across accounts, agents, core, and messaging apps&#10;- Add Celery-based notification system with email templates&#10;- Add production Docker configuration and maintenance commands&#10;- Update UI templates with improved layouts and remove static agent images" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/FreeRealEstate$test_trans.coverage" NAME="test_trans Coverage Results" MODIFIED="1765238321081" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />

@@ -48,8 +48,6 @@ class Migration(migrations.Migration):
                 ('specialties', models.CharField(blank=True, max_length=255)),
                 ('languages', models.CharField(blank=True, max_length=255)),
                 ('service_areas', models.JSONField(blank=True, default=list)),
-                ('average_rating', models.DecimalField(decimal_places=2, default=0, max_digits=3)),
-                ('total_sales', models.PositiveIntegerField(default=0)),
                 ('commission_rate', models.DecimalField(blank=True, decimal_places=2, max_digits=5, null=True)),
                 ('social_links', models.JSONField(blank=True, default=dict)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),

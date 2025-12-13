@@ -72,8 +72,6 @@ class Command(BaseCommand):
                         profile.specialties = agent_profile.specialties
                         profile.languages = agent_profile.languages
                         profile.service_areas = agent_profile.service_areas
-                        profile.average_rating = agent_profile.average_rating
-                        profile.total_sales = agent_profile.total_sales
                         profile.commission_rate = agent_profile.commission_rate
                         profile.social_links = agent_profile.social_links
                         self.stdout.write(f"  -> Migrated AgentProfile data for {user.email}")

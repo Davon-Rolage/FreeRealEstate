@@ -20,7 +20,7 @@ class ProfileInline(admin.StackedInline):
             'classes': ('collapse',)
         }),
         ('Verification & Performance', {
-            'fields': ('is_verified_agent', 'verification_documents', 'total_sales'),
+            'fields': ('is_verified_agent', 'verification_documents',),
             'classes': ('collapse',)
         }),
         ('Preferences', {
@@ -90,7 +90,7 @@ class ProfileAdmin(admin.ModelAdmin):
             'description': 'Only applicable for users with is_agent=True'
         }),
         ('Verification & Performance', {
-            'fields': ('is_verified_agent', 'verification_documents', 'total_sales'),
+            'fields': ('is_verified_agent', 'verification_documents',),
             'classes': ('collapse',)
         }),
         ('Preferences', {

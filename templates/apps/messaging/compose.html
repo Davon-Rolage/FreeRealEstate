@@ -86,7 +86,9 @@
                 
                 <!-- Actions -->
                 <div class="form-actions">
-                    <a href="{% url 'messaging:inbox' %}" class="btn btn-secondary-compose btn-compose">
+                    <a href="{{ request.META.HTTP_REFERER|default:'#' }}"
+                       class="btn btn-secondary-compose btn-compose"
+                       onclick="handleCancel(event)">
                         {% trans "Cancel" %}
                     </a>
                     <button type="submit" class="btn btn-primary-compose btn-compose" id="sendBtn" disabled>
@@ -301,5 +303,14 @@ document.addEventListener('DOMContentLoaded', function() {
         sessionStorage.removeItem('propertyTitle');
     }
 });
+
+function handleCancel(event) {
+    event.preventDefault();
+    if (document.referrer) {
+        window.location = document.referrer;
+    } else {
+        window.location = '{% url "messaging:inbox" %}';
+    }
+}
 </script>
 {% endblock %}

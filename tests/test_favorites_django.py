@@ -27,7 +27,7 @@ class TestFavoriteModel(TestCase):
             password='testpass123'
         )
         self.property_type = PropertyType.objects.create(name='Apartment')
-        self.availability = Availability.objects.create(name='For Sale')
+        self.availability, _ = Availability.objects.get_or_create(code='for_sale', defaults={'name': 'For Sale'})
         self.listing = Listing.objects.create(
             title='Test Property',
             description='A test property',
@@ -117,8 +117,8 @@ class TestFavoriteViews(TestCase):
         )
         self.property_type = PropertyType.objects.create(name='Apartment')
         self.property_type2 = PropertyType.objects.create(name='House')
-        self.availability = Availability.objects.create(name='For Sale')
-        self.availability2 = Availability.objects.create(name='For Rent')
+        self.availability, _ = Availability.objects.get_or_create(code='for_sale', defaults={'name': 'For Sale'})
+        self.availability2, _ = Availability.objects.get_or_create(code='for_rent', defaults={'name': 'For Rent'})
         
         # Create active listings
         self.listing = Listing.objects.create(

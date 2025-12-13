@@ -97,7 +97,6 @@ class TestAgentProfileModel(TestCase):
         self.assertEqual(agent_profile.license_number, 'AG123456')
         self.assertEqual(agent_profile.years_of_experience, 5)
         self.assertFalse(agent_profile.is_verified)
-        self.assertEqual(agent_profile.average_rating, 0)
         self.assertEqual(str(agent_profile), f"{self.user.get_full_name()} - Agent")
     
     def test_agent_profile_str(self):

@@ -37,8 +37,6 @@ class AgentProfile(models.Model):
     specialties = models.CharField(max_length=255, blank=True)
     languages = models.CharField(max_length=255, blank=True)
     service_areas = models.JSONField(default=list, blank=True)
-    average_rating = models.DecimalField(max_digits=3, decimal_places=2, default=0)
-    total_sales = models.PositiveIntegerField(default=0)
     commission_rate = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
     social_links = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -56,5 +54,5 @@ class AgentProfile(models.Model):
     def get_visible_listings_count(self):
         return self.user.listings.filter(is_public=True).count()
 
-    def get_sold_listings_count(self):
+    def properties_sold(self):
         return self.user.listings.filter(availability__code='sold').count()

@@ -47,23 +47,24 @@ class TestAvailabilityModel(TestCase):
         """Set up test data"""
         self.availability = Availability.objects.create(
             name='For Sale',
+            code='for_sale',
             color='#ff0000'
         )
     
     def test_availability_creation(self):
         """Test creating an availability status"""
-        self.assertEqual(self.availability.name, 'For Sale')
+        self.assertEqual(self.availability.code, 'for_sale')
         self.assertEqual(self.availability.color, '#ff0000')
         self.assertEqual(str(self.availability), 'For Sale')
     
     def test_availability_default_color(self):
         """Test availability has default color"""
-        availability = Availability.objects.create(name='For Rent')
+        availability = Availability.objects.create(name='For Rent', code='for_rent')
         self.assertEqual(availability.color, '#007bff')
     
     def test_availability_str(self):
         """Test availability string representation"""
-        availability = Availability.objects.create(name='Sold')
+        availability = Availability.objects.create(name='Sold', code='sold')
         self.assertEqual(str(availability), 'Sold')
 
 
@@ -80,7 +81,7 @@ class TestListingModel(TestCase):
             last_name='User'
         )
         self.property_type = PropertyType.objects.create(name='Apartment')
-        self.availability = Availability.objects.create(name='For Sale')
+        self.availability, _ = Availability.objects.get_or_create(code='for_sale', defaults={'name': 'For Sale'})
         
         self.listing = Listing.objects.create(
             title='Beautiful Apartment',
@@ -216,7 +217,7 @@ class TestListingImageModel(TestCase):
             password='testpass123'
         )
         self.property_type = PropertyType.objects.create(name='Apartment')
-        self.availability = Availability.objects.create(name='For Sale')
+        self.availability, _ = Availability.objects.get_or_create(code='for_sale', defaults={'name': 'For Sale'})
         self.listing = Listing.objects.create(
             title='Test Property',
             property_type=self.property_type,
@@ -269,7 +270,7 @@ class TestPropertyFeatureModel(TestCase):
             password='testpass123'
         )
         self.property_type = PropertyType.objects.create(name='Apartment')
-        self.availability = Availability.objects.create(name='For Sale')
+        self.availability, _ = Availability.objects.get_or_create(code='for_sale', defaults={'name': 'For Sale'})
         self.listing = Listing.objects.create(
             title='Test Property',
             property_type=self.property_type,
@@ -324,7 +325,7 @@ class TestCoreViews(TestCase):
             last_name='User'
         )
         self.property_type = PropertyType.objects.create(name='Apartment')
-        self.availability = Availability.objects.create(name='For Sale')
+        self.availability, _ = Availability.objects.get_or_create(code='for_sale', defaults={'name': 'For Sale'})
         
         self.listing = Listing.objects.create(
             title='Test Property',
