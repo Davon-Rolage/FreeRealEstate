@@ -36,7 +36,7 @@ services:
     container_name: FREE_web
     env_file:
       - .env
-    command: gunicorn FreeRealEstate.wsgi:application --bind 0.0.0.0:8000 --workers=3
+    command: daphne -b 0.0.0.0 -p 8000 FreeRealEstate.asgi:application
     volumes:
       - staticfiles:/app/staticfiles
       - mediafiles:/app/media
