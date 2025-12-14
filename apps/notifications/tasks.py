@@ -183,6 +183,7 @@ def optimize_property_images(self):
     optimized_count = 0
     
     for image in images:
+        print(f"Start optimizing image {image.id}. Name {image.image_file.name}. Size {image.image_file.size} bytes...")
         try:
             if image.image_file:
                 img = Image.open(image.image_file.path)
@@ -210,7 +211,8 @@ def optimize_property_images(self):
                     save=True
                 )
                 optimized_count += 1
-                
+                print(f"************ Optimized image {image.id}. Name {image.image_file.name}. New size {image.image_file.size} bytes...")
+
         except Exception as e:
             print(f"Failed to optimize image {image.id}: {e}")
             continue

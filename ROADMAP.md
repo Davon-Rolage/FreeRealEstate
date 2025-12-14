@@ -1,11 +1,14 @@
 # Free Real Estate - Project Roadmap
 
 ### Quick Wins & Bug Fixes (Fastest to implement)
+- [ ] Fix showing and adding property features to listings
+- [ ] Fix optimizing images with celery command `python manage.py run_maintenance --task images`
 - [ ] Finish cleanup_expired_tokens celery beat task
 - [ ] Finish internationalization
 - [ ] Implement db extension in PyCharm
 - [ ] API endpoints for agents
 - [ ] Mobile app development (React Native)
+- [x] In production, replace `gunicorn` for `daphne` for messaging websockets
 - [x] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
 - [x] Fix avatars not displaying properly
 - [x] On the favorites page, refactor "Export to CSV" functionality
