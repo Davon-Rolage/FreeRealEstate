@@ -38,8 +38,13 @@ urlpatterns = [
 
 # Static and media files in development
 if settings.DEBUG:
+    from django.conf.urls.static import static
+    from django.contrib.staticfiles.urls import staticfiles_urlpatterns
+    
+    # Serve media files
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    # Serve static files using Django's staticfiles server (collects from STATICFILES_DIRS)
+    urlpatterns += staticfiles_urlpatterns()
     
     # Django Debug Toolbar (only if not testing)
     if not getattr(settings, 'TESTING', False):

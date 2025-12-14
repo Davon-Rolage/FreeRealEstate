@@ -6,10 +6,12 @@ from django.db.models import Count, Avg, Q
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
+from django.contrib.auth.mixins import UserPassesTestMixin
 from django.core.paginator import Paginator
 from django.conf import settings
 from django.utils import translation
 from django.urls import reverse
+import markdown
 import json
 
 from .models import PropertyType, Availability, Listing, PropertyFeature
@@ -78,6 +80,57 @@ class TermsView(TemplateView):
 class PrivacyView(TemplateView):
     """Privacy policy view"""
     template_name = 'apps/core/privacy.html'
+
+
+class ChangelogView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
+    """Changelog view - staff only"""
+    template_name = 'apps/core/changelog.html'
+    
+    def test_func(self):
+        return self.request.user.is_staff
+    
+    def handle_no_permission(self):
+        if self.request.user.is_authenticated:
+            messages.error(self.request, "Access denied. Staff privileges required.")
+            return redirect('core:home')
+        return redirect('accounts:login')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        # Read and parse CHANGELOG.md
+        changelog_path = settings.BASE_DIR / 'CHANGELOG.md'
+        try:
+            with open(changelog_path, 'r', encoding='utf-8') as f:
+                changelog_content = f.read()
+            
+            # Split the content to separate Planned Features
+            sections = changelog_content.split('## Planned Features')
+            
+            # Main changelog content (everything before Planned Features)
+            main_content = sections[0]
+            
+            # Parse main content to HTML
+            context['changelog_html'] = markdown.markdown(
+                main_content,
+                extensions=['nl2br', 'fenced_code', 'tables']
+            )
+            
+            # Parse Planned Features if it exists
+            if len(sections) > 1:
+                planned_features = sections[1]
+                context['planned_features_html'] = markdown.markdown(
+                    planned_features,
+                    extensions=['nl2br', 'fenced_code', 'tables']
+                )
+            else:
+                context['planned_features_html'] = ''
+                
+        except FileNotFoundError:
+            context['changelog_html'] = '<p>Changelog file not found.</p>'
+            context['planned_features_html'] = ''
+        
+        return context
 
 
 class PropertyTypesView(ListView):

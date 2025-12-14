@@ -360,7 +360,6 @@ class Command(BaseCommand):
                     'twitter': fake.url(),
                     'linkedin': fake.url()
                 } if fake.boolean() else {},
-                years_of_experience=random.randint(0, 30) if user.is_agent else 0,
                 specialties=', '.join(random.sample(SPECIALTIES, random.randint(1, 4))) if user.is_agent else '',
                 languages=', '.join(random.sample(LANGUAGES, random.randint(1, 3))) if user.is_agent else '',
                 service_areas=fake.random_elements(elements=[fake.city() for _ in range(20)], unique=True, length=random.randint(3, 8)) if user.is_agent else [],
@@ -392,7 +391,6 @@ class Command(BaseCommand):
                 phone=fake.numerify(text='###-###-####'),  # Format: 123-456-7890
                 is_verified=fake.boolean(chance_of_getting_true=60),
                 verification_documents=[f"doc_{i}.pdf" for i in range(random.randint(1, 3))],
-                years_of_experience=random.randint(1, 30),
                 specialties=', '.join(random.sample(SPECIALTIES, random.randint(1, 4))),
                 languages=', '.join(random.sample(LANGUAGES, random.randint(1, 3))),
                 service_areas=fake.random_elements(elements=[fake.city() for _ in range(20)], unique=True, length=random.randint(3, 8)),

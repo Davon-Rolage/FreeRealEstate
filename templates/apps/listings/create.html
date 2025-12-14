@@ -218,8 +218,11 @@
                                     <button type="button" class="btn btn-outline-primary">{% trans "Choose Files" %}</button>
                                     <input type="file" name="images" multiple accept="image/*" id="imageInput" style="display: none;">
                                     <div class="form-text mt-3">
-                                        {% trans "Upload up to 20 images. First image will be the primary photo. Supported formats: JPG, PNG, WEBP. Max size: 5MB per image." %}
+                                        {% trans "Upload up to 10 images. First image will be the primary photo. Supported formats: JPG, PNG, WEBP. Max size: 5MB per image." %}
                                     </div>
+                                </div>
+                                <div class="alert alert-warning mt-3" id="imageLimitWarning" style="display: none;">
+                                    <i class="bi bi-exclamation-triangle"></i> {% trans "Only 10 images can be saved. Please remove some images." %}
                                 </div>
                                 <div class="uploaded-images" id="uploadedImages"></div>
                             </div>
@@ -469,6 +472,20 @@ imageInput.addEventListener('change', (e) => {
 });
 
 function handleFiles(files) {
+    const maxImages = 10;
+    const currentImages = uploadedFiles.length;
+    const totalImages = currentImages + files.length;
+    const warningDiv = document.getElementById('imageLimitWarning');
+    
+    if (totalImages > maxImages) {
+        // Show warning message instead of alert
+        warningDiv.style.display = 'block';
+        return;
+    }
+    
+    // Hide warning if under the limit
+    warningDiv.style.display = 'none';
+    
     Array.from(files).forEach(file => {
         if (file.type.startsWith('image/')) {
             const reader = new FileReader();
@@ -507,7 +524,14 @@ function addImagePreview(src, filename, fileIndex) {
         if (fileIndex !== undefined && uploadedFiles[fileIndex]) {
             removedFiles.add(fileIndex);
         }
-        imageDiv.remove(); 
+        imageDiv.remove();
+        
+        // Hide warning if under the limit
+        const warningDiv = document.getElementById('imageLimitWarning');
+        const currentImageCount = document.querySelectorAll('.uploaded-image').length;
+        if (currentImageCount < 10) {
+            warningDiv.style.display = 'none';
+        }
     };
     
     imageActions.appendChild(removeBtn);

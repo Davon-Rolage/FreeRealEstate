@@ -88,9 +88,86 @@
 @media (max-width: 991.98px) {
     .navbar-nav {
         margin-top: 1rem;
+        width: 100%;
     }
     
     .navbar-nav .nav-link {
-        margin: 0.25rem 0;
+        margin: 0;
+        padding: 0.75rem 1rem !important;
+        text-align: center;
+        display: block;
+        width: 100%;
+        border-radius: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        width: 100%;
+    }
+    
+    .navbar-nav .nav-item {
+        width: 100%;
+    }
+    
+    .navbar .dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        margin-top: 0 !important;
+        padding: 0;
+        width: 100% !important;
+        min-width: unset !important;
+    }
+    
+    .navbar .dropdown-item {
+        text-align: center;
+        padding: 0.75rem 1rem !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        width: 100% !important;
+        display: block;
+    }
+    
+    .navbar .dropdown-item:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+    }
+    
+    .navbar .dropdown-item.active,
+    .navbar .dropdown-item:active {
+        background-color: rgba(255, 255, 255, 0.2) !important;
+        color: white !important;
+    }
+    
+    /* Center profile dropdown and auth buttons */
+    .navbar-nav:last-child {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .navbar-nav:last-child .nav-item {
+        width: 100%;
+        min-width: 200px;
+    }
+    
+    .navbar-nav:last-child .dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    /* Ensure all dropdown forms are full width */
+    .navbar .dropdown-menu form {
+        width: 100%;
+    }
+    
+    .navbar .dropdown-menu button {
+        width: 100% !important;
+        text-align: center !important;
     }
 }

@@ -86,7 +86,6 @@ class TestAgentProfileModel(TestCase):
             license_number='AG123456',
             bio='Experienced real estate agent',
             phone='1234567890',
-            years_of_experience=5,
             specialties='Residential, Commercial',
             languages='English, Spanish',
             service_areas=['New York', 'Los Angeles'],
@@ -95,7 +94,6 @@ class TestAgentProfileModel(TestCase):
         self.assertEqual(agent_profile.user, self.user)
         self.assertEqual(agent_profile.agency, self.agency)
         self.assertEqual(agent_profile.license_number, 'AG123456')
-        self.assertEqual(agent_profile.years_of_experience, 5)
         self.assertFalse(agent_profile.is_verified)
         self.assertEqual(str(agent_profile), f"{self.user.get_full_name()} - Agent")
     
@@ -196,7 +194,6 @@ class TestAgentViews(TestCase):
             'license_number': 'AG123456',
             'bio': 'I am a great agent',
             'phone': '1234567890',
-            'years_of_experience': 3,
             'specialties': 'Residential',
             'languages': 'English',
             'commission_rate': 2.5
@@ -227,7 +224,6 @@ class TestAgentViews(TestCase):
             'license_number': 'NEW456',
             'bio': 'Updated bio',
             'phone': '9876543210',
-            'years_of_experience': 10,
             'specialties': 'Commercial',
             'languages': 'Spanish',
             'commission_rate': 3.0
@@ -241,4 +237,3 @@ class TestAgentViews(TestCase):
         # Check agent profile was updated
         agent_profile.refresh_from_db()
         self.assertEqual(agent_profile.license_number, 'NEW456')
-        self.assertEqual(agent_profile.years_of_experience, 10)

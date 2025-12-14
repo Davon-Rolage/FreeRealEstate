@@ -1,13 +1,25 @@
 # Free Real Estate - Project Roadmap
 
-### Quick Wins & Bug Fixes (Fastest to implement)
-- [ ] Fix showing and adding property features to listings
+
+### Project-specific tasks
+- [x] Make filter sidebar wider upon clicking
+- [x] Put limit to the number of property images
+- [x] Fix sockets in mobile messaging app
+- [x] Fix messaging layout for mobile version
+- [x] Remove experience field from agents
+
+### Quick Wins & Bug Fixes
+- [ ] Revise user dashboard content
+- [ ] On `listings` and `favorites` page, on mobile view fix the layout issue
+- [ ] Fix styling of property compare page
+- [ ] Fix showing and adding `property_features` to listings
 - [ ] Fix optimizing images with celery command `python manage.py run_maintenance --task images`
 - [ ] Finish cleanup_expired_tokens celery beat task
 - [ ] Finish internationalization
-- [ ] Implement db extension in PyCharm
 - [ ] API endpoints for agents
 - [ ] Mobile app development (React Native)
+- [x] Create a changelog (or release notes) including date of implementation accessible from the navbar to staff in nice style. 
+- [x] Implement db extension in PyCharm
 - [x] In production, replace `gunicorn` for `daphne` for messaging websockets
 - [x] Add tests (unittests, integration tests for API endpoints, websocket tests for messaging)
 - [x] Fix avatars not displaying properly

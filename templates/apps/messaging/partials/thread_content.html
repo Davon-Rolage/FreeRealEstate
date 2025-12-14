@@ -1,6 +1,11 @@
 {% load static %}
 {% load i18n %}
 
+<!-- Mobile Back Button -->
+<button type="button" class="btn btn-outline-secondary mobile-back-btn" id="mobileBackBtn" onclick="showConversationList()" style="display: none;">
+    <i class="bi bi-arrow-left"></i> {% trans "Back" %}
+</button>
+
 <!-- Chat Header -->
 <div class="chat-header">
     <div class="chat-user-info">

@@ -44,8 +44,6 @@ class Profile(models.Model):
                               null=True, blank=True,
                               related_name='agents',
                               help_text=_("Optional for agents"))
-    years_of_experience = models.PositiveIntegerField(default=0,
-                                                     help_text=_("Years of professional experience"))
     specialties = models.CharField(max_length=255, blank=True,
                                  help_text=_("Comma-separated specialties"))
     languages = models.CharField(max_length=255, blank=True,

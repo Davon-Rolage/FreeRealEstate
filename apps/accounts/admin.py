@@ -15,7 +15,7 @@ class ProfileInline(admin.StackedInline):
             'fields': ('profile_picture', 'bio', 'phone', 'location', 'website', 'social_links')
         }),
         ('Agent Information (if applicable)', {
-            'fields': ('license_number', 'agency', 'years_of_experience', 'specialties', 
+            'fields': ('license_number', 'agency', 'specialties', 
                       'languages', 'service_areas', 'commission_rate'),
             'classes': ('collapse',)
         }),
@@ -84,7 +84,7 @@ class ProfileAdmin(admin.ModelAdmin):
             'fields': ('profile_picture', 'bio', 'phone', 'location', 'website', 'social_links')
         }),
         ('Agent Information', {
-            'fields': ('license_number', 'agency', 'years_of_experience', 'specialties', 
+            'fields': ('license_number', 'agency', 'specialties', 
                       'languages', 'service_areas', 'commission_rate'),
             'classes': ('collapse',),
             'description': 'Only applicable for users with is_agent=True'
