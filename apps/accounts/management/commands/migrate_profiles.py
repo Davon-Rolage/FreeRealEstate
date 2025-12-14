@@ -68,7 +68,6 @@ class Command(BaseCommand):
                             profile.profile_picture = agent_profile.profile_picture
                         profile.is_verified_agent = agent_profile.is_verified
                         profile.verification_documents = agent_profile.verification_documents
-                        profile.years_of_experience = agent_profile.years_of_experience
                         profile.specialties = agent_profile.specialties
                         profile.languages = agent_profile.languages
                         profile.service_areas = agent_profile.service_areas

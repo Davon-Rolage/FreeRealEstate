@@ -50,7 +50,6 @@ class ProfileFactory(factory.django.DjangoModelFactory):
     social_links = {}
     license_number = factory.Faker("bothify", text="???###")
     agency = None
-    years_of_experience = factory.Faker("random_int", min=0, max=20)
     specialties = factory.Faker("sentence", nb_words=3)
     languages = factory.Faker("sentence", nb_words=2)
     service_areas = factory.LazyFunction(lambda: ["Bangkok", "Phuket"])
@@ -84,7 +83,6 @@ class ProfileFactory(factory.django.DjangoModelFactory):
 class AgentProfileFactory(ProfileFactory):
     user = factory.SubFactory(AgentUserFactory)
     license_number = factory.Faker("bothify", text="??????####")
-    years_of_experience = factory.Faker("random_int", min=1, max=30)
     specialties = factory.Faker("sentence", nb_words=3)
     languages = factory.Faker("sentence", nb_words=2)
     service_areas = factory.LazyFunction(lambda: ["Bangkok", "Phuket", "Chiang Mai"])

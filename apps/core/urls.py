@@ -26,4 +26,7 @@ urlpatterns = [
     
     # Language switching
     path('set-language/', views.switch_language, name='switch_language'),
+    
+    # Staff only
+    path('changelog/', views.ChangelogView.as_view(), name='changelog'),
 ]

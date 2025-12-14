@@ -97,10 +97,6 @@
                             <small class="text-muted">{% trans "Listings" %}</small>
                         </div>
                         <div class="col-6">
-                            <h4 class="mb-0">{{ user.agent_profile.years_of_experience|default:0 }}</h4>
-                            <small class="text-muted">{% trans "Years Exp." %}</small>
-                        </div>
-                        <div class="col-6">
                             <h4 class="mb-0">{{ total_views|default:0 }}</h4>
                             <small class="text-muted">{% trans "Total Views" %}</small>
                         </div>
@@ -192,10 +188,6 @@
                         
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">{% trans "Years of Experience" %}</label>
-                                <input type="number" class="form-control" value="{{ user.agent_profile.years_of_experience }}" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
                                 <label class="form-label">{% trans "Specialties" %}</label>
                                 <input type="text" class="form-control" value="{{ user.agent_profile.specialties }}" readonly>
                                 <small class="form-text text-muted">{% trans "e.g., Residential, Commercial, Luxury" %}</small>
@@ -277,10 +269,6 @@
                             </div>
                             
                             <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="id_years_of_experience" class="form-label">{% trans "Years of Experience" %}</label>
-                                    <input type="number" class="form-control" name="years_of_experience" id="id_years_of_experience" value="{{ user.agent_profile.years_of_experience }}">
-                                </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="id_specialties" class="form-label">{% trans "Specialties" %}</label>
                                     <input type="text" class="form-control" name="specialties" id="id_specialties" value="{{ user.agent_profile.specialties }}">

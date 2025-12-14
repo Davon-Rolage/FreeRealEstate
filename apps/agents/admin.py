@@ -7,7 +7,7 @@ from .models import Agency, AgentProfile
 class AgentProfileInline(admin.TabularInline):
     model = AgentProfile
     extra = 1
-    fields = ['user', 'license_number', 'specialties', 'years_of_experience', 'is_verified']
+    fields = ['user', 'license_number', 'specialties', 'is_verified']
 
 
 @admin.register(Agency)
@@ -32,11 +32,10 @@ class AgencyAdmin(admin.ModelAdmin):
 class AgentProfileAdmin(admin.ModelAdmin):
     list_display = [
         'user', 'agency', 'license_number', 'specialties', 
-        'years_of_experience', 'is_verified'
+        'is_verified'
     ]
     list_filter = [
-        'is_verified', 'agency', 
-        'years_of_experience'
+        'is_verified', 'agency'
     ]
     search_fields = [
         'user__first_name', 'user__last_name', 'user__email', 
@@ -49,7 +48,7 @@ class AgentProfileAdmin(admin.ModelAdmin):
             'fields': ('user', 'agency', 'license_number', 'specialties')
         }),
         ('Experience', {
-            'fields': ('years_of_experience', 'bio', 'languages')
+            'fields': ('bio', 'languages')
         }),
         ('Contact', {
             'fields': ('phone', 'social_links')

@@ -13,23 +13,6 @@
                 <h1 class="mb-0">{% trans "Find Real Estate Agents" %}</h1>
                 <p class="mb-0 opacity-75">{{ total_count }} {% trans "verified agents available" %}</p>
             </div>
-            <div class="col-md-6 text-md-end">
-                <form method="GET" action="{% url 'agents:list' %}" class="d-inline-flex gap-2 align-items-center">
-                    <label class="mb-0">{% trans "Sort by:" %}</label>
-                    <select class="form-select form-select-sm" name="sort" style="width: auto;" onchange="this.form.submit()">
-                        <option value="-rating" {% if request.GET.sort == '-rating' or not request.GET.sort %}selected{% endif %}>{% trans "Highest Rated" %}</option>
-                        <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>{% trans "Name: A to Z" %}</option>
-                        <option value="experience" {% if request.GET.sort == 'experience' %}selected{% endif %}>{% trans "Most Experienced" %}</option>
-                        <option value="-listings_count" {% if request.GET.sort == '-listings_count' %}selected{% endif %}>{% trans "Most Listings" %}</option>
-                    </select>
-                    <!-- Preserve other filter parameters -->
-                    {% for key, value in request.GET.items %}
-                        {% if key != 'sort' and value %}
-                            <input type="hidden" name="{{ key }}" value="{{ value }}">
-                        {% endif %}
-                    {% endfor %}
-                </form>
-            </div>
         </div>
     </div>
 </section>
@@ -49,25 +32,6 @@
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-select" name="specialties">
-                        <option value="">{% trans "All Specialties" %}</option>
-                        <option value="residential" {% if request.GET.specialties == 'residential' %}selected{% endif %}>{% trans "Residential" %}</option>
-                        <option value="commercial" {% if request.GET.specialties == 'commercial' %}selected{% endif %}>{% trans "Commercial" %}</option>
-                        <option value="luxury" {% if request.GET.specialties == 'luxury' %}selected{% endif %}>{% trans "Luxury Properties" %}</option>
-                        <option value="investment" {% if request.GET.specialties == 'investment' %}selected{% endif %}>{% trans "Investment" %}</option>
-                        <option value="foreclosure" {% if request.GET.specialties == 'foreclosure' %}selected{% endif %}>{% trans "Foreclosure" %}</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <select class="form-select" name="experience">
-                        <option value="">{% trans "Any Experience" %}</option>
-                        <option value="1" {% if request.GET.experience == '1' %}selected{% endif %}>{% trans "1+ Years" %}</option>
-                        <option value="5" {% if request.GET.experience == '5' %}selected{% endif %}>{% trans "5+ Years" %}</option>
-                        <option value="10" {% if request.GET.experience == '10' %}selected{% endif %}>{% trans "10+ Years" %}</option>
-                        <option value="15" {% if request.GET.experience == '15' %}selected{% endif %}>{% trans "15+ Years" %}</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
                     <input type="text" class="form-control" name="location" placeholder="{% trans 'Service Area' %}" 
                            value="{{ request.GET.location }}">
                 </div>
@@ -78,19 +42,10 @@
                 </div>
             </div>
             
-            <!-- Preserve sort parameter -->
-            {% if request.GET.sort %}
-                <input type="hidden" name="sort" value="{{ request.GET.sort }}">
-            {% endif %}
-            
             <div class="mt-3">
                 <div class="form-check form-check-inline">
                     <input class="form-check-input" type="checkbox" name="verified_only" id="verifiedOnly" {% if request.GET.verified_only %}checked{% endif %}>
                     <label class="form-check-label" for="verifiedOnly">{% trans "Verified Agents Only" %}</label>
-                </div>
-                <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="top_rated" id="topRated" {% if request.GET.top_rated %}checked{% endif %}>
-                    <label class="form-check-label" for="topRated">{% trans "Top Rated Only" %}</label>
                 </div>
                 {% if request.GET %}
                 <a href="{% url 'agents:list' %}" class="btn btn-outline-danger btn-sm ms-2">
@@ -172,10 +127,6 @@
                         
                         <!-- Stats -->
                         <div class="agent-stats">
-                            <div class="stat">
-                                <div class="stat-value">{{ agent.years_of_experience|default:0 }}</div>
-                                <div class="stat-label">{% trans "Years Exp" %}</div>
-                            </div>
                             <div class="stat">
                                 <div class="stat-value">{{ agent.get_visible_listings_count|default:0 }}</div>
                                 <div class="stat-label">{% trans "Listings" %}</div>

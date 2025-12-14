@@ -28,7 +28,7 @@
 <section class="container mb-4">
     <div class="row" style="position: relative;">
         <!-- Filters Sidebar -->
-        <div class="col-lg-3" id="filterSidebar" style="position: fixed; top: 100px; left: 15px; width: 280px; z-index: 1000; transition: transform 0.3s ease; background: white; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border-radius: 0.5rem;">
+        <div class="col-lg-5" id="filterSidebar" style="position: fixed; top: 100px; left: -450px; width: 450px; z-index: 1000; transition: left 0.3s ease; background: white; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border-radius: 0.5rem; max-height: calc(100vh - 120px); overflow-y: auto; overflow-x: hidden; padding: 20px;">
             <div class="search-filters">
                 <!-- Toggle Filter Button -->
                 <div class="d-flex justify-content-end mb-2">
@@ -256,12 +256,12 @@
         </div>
         
         <!-- Results Section -->
-        <div class="col-12" id="resultsSection" style="transition: all 0.3s ease;">
-            <!-- Floating Toggle Button (hidden by default) -->
+        <div class="col-12" id="resultsSection">
+            <!-- Floating Toggle Button (shown by default) -->
             <button type="button" class="btn btn-success position-fixed"
                     id="floatingToggleBtn" 
                     onclick="toggleFilters()" 
-                    style="top: 100px; left: 10px; z-index: 1000; display: none;">
+                    style="top: 100px; left: 15px; z-index: 1000;">
                 <i class="bi bi-chevron-right" id="floatingToggleIcon"></i>
                 <i class="bi bi-funnel" style="margin-left: 5px;"></i>
             </button>
@@ -1169,16 +1169,12 @@ function getCookie(name) {
 // Toggle filters sidebar
 function toggleFilters() {
     const filterSidebar = document.getElementById('filterSidebar');
-    const resultsSection = document.getElementById('resultsSection');
     const toggleIcon = document.getElementById('toggleIcon');
     const floatingToggleBtn = document.getElementById('floatingToggleBtn');
     
-    if (filterSidebar.style.display === 'none') {
+    if (filterSidebar.style.left === '-450px' || filterSidebar.style.left === '') {
         // Show filters
-        filterSidebar.style.display = 'block';
-        setTimeout(() => {
-            filterSidebar.style.transform = 'translateX(0)';
-        }, 10);
+        filterSidebar.style.left = '15px';
         toggleIcon.className = 'bi bi-chevron-left';
         floatingToggleBtn.style.display = 'none';
         
@@ -1186,10 +1182,7 @@ function toggleFilters() {
         localStorage.setItem('filtersHidden', 'false');
     } else {
         // Hide filters
-        filterSidebar.style.transform = 'translateX(-100%)';
-        setTimeout(() => {
-            filterSidebar.style.display = 'none';
-        }, 300);
+        filterSidebar.style.left = '-450px';
         toggleIcon.className = 'bi bi-chevron-right';
         floatingToggleBtn.style.display = 'block';
         
@@ -1202,12 +1195,18 @@ function toggleFilters() {
 document.addEventListener('DOMContentLoaded', function() {
     const filtersHidden = localStorage.getItem('filtersHidden');
     const floatingToggleBtn = document.getElementById('floatingToggleBtn');
+    const filterSidebar = document.getElementById('filterSidebar');
     
     if (filtersHidden === 'true') {
         // Apply hidden state
-        document.getElementById('filterSidebar').style.display = 'none';
+        filterSidebar.style.left = '-450px';
         document.getElementById('toggleIcon').className = 'bi bi-chevron-right';
         floatingToggleBtn.style.display = 'block';
+    } else {
+        // Show sidebar by default
+        filterSidebar.style.left = '15px';
+        document.getElementById('toggleIcon').className = 'bi bi-chevron-left';
+        floatingToggleBtn.style.display = 'none';
     }
 });
 

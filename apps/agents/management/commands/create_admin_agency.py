@@ -53,7 +53,6 @@ class Command(BaseCommand):
                     'agency': agency,
                     'license_number': '',
                     'specialties': '',
-                    'years_of_experience': 0,
                     'bio': '',
                     'languages': '',
                     'phone': '',

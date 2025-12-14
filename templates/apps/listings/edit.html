@@ -322,6 +322,9 @@
                                 <h6 class="mb-3">{% trans "Upload New Images" %}</h6>
                                 <p class="text-muted mb-3">{% trans "Click to browse or drag and drop images here" %}</p>
                                 <input type="file" class="form-control" id="imageUpload" multiple accept="image/*" style="max-width: 400px; margin: 0 auto;">
+                                <div class="alert alert-warning mt-3" id="imageLimitWarning" style="display: none;">
+                                    <i class="bi bi-exclamation-triangle"></i> {% trans "Only 10 images can be saved. Please remove some images." %}
+                                </div>
                                 <small class="d-block mt-2 text-muted">
                                     <i class="bi bi-info-circle"></i> {% trans "Supported formats: JPG, PNG, GIF. Max size: 5MB per image." %}
                                 </small>
@@ -549,6 +552,20 @@ document.addEventListener('DOMContentLoaded', function() {
 document.getElementById('imageUpload').addEventListener('change', function(e) {
     const files = e.target.files;
     if (files.length === 0) return;
+    
+    // Check current image count
+    const currentImageCount = document.querySelectorAll('#imagePreview > div[data-image-id]').length;
+    const maxImages = 10;
+    const warningDiv = document.getElementById('imageLimitWarning');
+    
+    if (currentImageCount + files.length > maxImages) {
+        warningDiv.style.display = 'block';
+        e.target.value = '';
+        return;
+    }
+    
+    // Hide warning if under the limit
+    warningDiv.style.display = 'none';
     
     const formData = new FormData();
     formData.append('listing_id', '{{ listing.id }}');

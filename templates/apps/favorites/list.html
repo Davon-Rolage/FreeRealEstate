@@ -35,13 +35,15 @@
     <div class="container">
         {% if favorites %}
             <!-- View Options -->
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div class="d-flex gap-2">
-                    {% include "apps/partials/layout_buttons.html" with include_card_view=True include_list_view=True include_grid_view=True include_table_view=True active_view='card' %}
-                </div>
-                
-                <div class="d-flex align-items-center gap-3">
-                    {% include "apps/partials/sort_options.html" with width="250px" onchange="sortFavorites(this.value)" include_title_sort=True include_property_features=True include_date_added=True %}
+            <div class="search-summary">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="d-flex gap-2">
+                        {% include "apps/partials/layout_buttons.html" with include_card_view=True include_list_view=True include_grid_view=True include_table_view=True active_view='card' %}
+                    </div>
+                    
+                    <div class="d-flex align-items-center gap-3">
+                        {% include "apps/partials/sort_options.html" with width="250px" onchange="sortFavorites(this.value)" include_title_sort=True include_property_features=True include_date_added=True %}
+                    </div>
                 </div>
             </div>
             

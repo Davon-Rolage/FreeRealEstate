@@ -58,10 +58,7 @@ class AgentListView(ListView):
         if specialties:
             queryset = queryset.filter(specialties__icontains=specialties)
         
-        # Experience filter
-        experience = self.request.GET.get('experience')
-        if experience:
-            queryset = queryset.filter(years_of_experience__gte=int(experience))
+        # Experience filter removed
         
         # Location filter
         location = self.request.GET.get('location')
@@ -77,8 +74,6 @@ class AgentListView(ListView):
         sort = self.request.GET.get('sort', 'name')
         if sort == 'name':
             queryset = queryset.order_by('user__first_name', 'user__last_name')
-        elif sort == 'experience':
-            queryset = queryset.order_by('-years_of_experience')
         elif sort == '-listings_count':
             queryset = queryset.order_by('-listings_count')
         else:
@@ -140,7 +135,7 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
     model = AgentProfile
     template_name = 'apps/agents/create.html'
     fields = [
-        'agency', 'license_number', 'years_of_experience', 'bio',
+        'agency', 'license_number', 'bio',
         'phone', 'specialties', 'languages'
     ]
     success_url = reverse_lazy('accounts:dashboard')

@@ -33,7 +33,6 @@ class AgentProfile(models.Model):
     phone = models.CharField(max_length=20, blank=True)
     is_verified = models.BooleanField(default=False)
     verification_documents = models.JSONField(default=list, blank=True)
-    years_of_experience = models.PositiveIntegerField(default=0)
     specialties = models.CharField(max_length=255, blank=True)
     languages = models.CharField(max_length=255, blank=True)
     service_areas = models.JSONField(default=list, blank=True)

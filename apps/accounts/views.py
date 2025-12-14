@@ -225,11 +225,6 @@ class ProfileView(LoginRequiredMixin, DetailView):
                 
                 if 'license_number' in request.POST:
                     agent_profile.license_number = request.POST.get('license_number', '').strip()
-                if 'years_of_experience' in request.POST:
-                    try:
-                        agent_profile.years_of_experience = int(request.POST.get('years_of_experience', 0))
-                    except ValueError:
-                        agent_profile.years_of_experience = 0
                 if 'specialties' in request.POST:
                     agent_profile.specialties = request.POST.get('specialties', '').strip()
                 if 'languages' in request.POST:

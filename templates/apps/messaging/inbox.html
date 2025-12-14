@@ -18,7 +18,7 @@
                 <div class="sidebar-header">
                     <div class="search-and-new-container">
                         <div class="search-container">
-                            <input type="text" class="search-input" placeholder="{% trans 'Search conversations...' %}" id="searchInput">
+                            <input type="text" class="search-input" placeholder="{% trans 'Search chats...' %}" id="searchInput">
                             <i class="fas fa-search search-icon"></i>
                         </div>
                         <a href="{% url 'messaging:compose' %}" class="sidebar-new-message-btn">
@@ -155,7 +155,11 @@
 
             <!-- Chat Area -->
             <main class="chat-area" id="chatArea">
-                <div class="empty-state">
+                <!-- Mobile Back Button (hidden by default) -->
+                <button type="button" class="btn btn-outline-secondary mobile-back-btn" id="mobileBackBtn" onclick="showConversationList()" style="display: none;">
+                    <i class="bi bi-arrow-left"></i> {% trans "Back" %}
+                </button>
+                <div class="empty-state" id="emptyState">
                     <i class="fas fa-comments empty-icon"></i>
                     <h3 class="empty-title">{% trans "Select a conversation" %}</h3>
                     <p class="empty-text">{% trans "Choose a conversation from the list to start messaging" %}</p>
@@ -253,6 +257,14 @@ const currentUserInitial = '{{ request.user.username|first|upper }}';
 
 // Initialize
 document.addEventListener('DOMContentLoaded', function() {
+    // On mobile, show conversation list by default
+    if (window.innerWidth <= 768) {
+        const sidebar = document.querySelector('.conversations-sidebar');
+        if (sidebar) {
+            sidebar.classList.add('show');
+        }
+    }
+    
     // Check if thread parameter is in URL
     const urlParams = new URLSearchParams(window.location.search);
     const threadId = urlParams.get('thread');
@@ -563,9 +575,21 @@ function loadConversation(threadId) {
         activeItem.classList.add('active');
     }
     
+    // On mobile, hide conversation list and show chat
+    if (window.innerWidth <= 768) {
+        const sidebar = document.querySelector('.conversations-sidebar');
+        if (sidebar) {
+            sidebar.classList.remove('show');
+        }
+    }
+    
     // Show loading state
     const chatArea = document.getElementById('chatArea');
     chatArea.innerHTML = `
+        <!-- Mobile Back Button (hidden by default) -->
+        <button type="button" class="btn btn-outline-secondary mobile-back-btn" id="mobileBackBtn" onclick="showConversationList()" style="${window.innerWidth <= 768 ? 'display: block;' : 'display: none;'}">
+            <i class="bi bi-arrow-left"></i> {% trans "Back" %}
+        </button>
         <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
             <div style="text-align: center;">
                 <i class="fas fa-spinner fa-spin" style="font-size: 48px; color: #667eea; margin-bottom: 20px;"></i>
@@ -624,6 +648,16 @@ function initializeChat() {
     const messageForm = document.getElementById('messageForm');
     const messageInput = document.getElementById('messageInput');
     const sendButton = document.getElementById('sendButton');
+    
+    // Show/hide mobile back button based on screen size
+    const mobileBackBtn = document.getElementById('mobileBackBtn');
+    if (mobileBackBtn) {
+        if (window.innerWidth <= 768) {
+            mobileBackBtn.style.display = 'block';
+        } else {
+            mobileBackBtn.style.display = 'none';
+        }
+    }
     
     // Hide typing indicator when loading new conversation
     const typingIndicator = document.getElementById('typingIndicator');
@@ -1015,8 +1049,41 @@ function updateConversationFromNotification(data) {
     }
 }
 
+// Show conversation list (mobile)
+function showConversationList() {
+    const sidebar = document.querySelector('.conversations-sidebar');
+    const chatArea = document.getElementById('chatArea');
+    
+    if (window.innerWidth <= 768) {
+        // Show sidebar
+        if (sidebar) {
+            sidebar.classList.add('show');
+        }
+        
+        // Reset chat area to empty state
+        chatArea.innerHTML = `
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-comments empty-icon"></i>
+                <h3 class="empty-title">{% trans "Select a conversation" %}</h3>
+                <p class="empty-text">{% trans "Choose a conversation from the list to start messaging" %}</p>
+            </div>
+        `;
+        
+        // Clear current thread
+        currentThreadId = null;
+        window.currentThreadId = null;
+        
+        // Close WebSocket connection
+        if (chatSocket) {
+            chatSocket.close();
+            chatSocket = null;
+        }
+    }
+}
+
 // Expose the function globally
 window.updateConversationFromNotification = updateConversationFromNotification;
+window.showConversationList = showConversationList;
 
 // Remove orphaned date dividers (dividers with no messages after them)
 function removeOrphanedDateDividers() {
