@@ -114,6 +114,24 @@
                     </tr>
                     {% endif %}
 
+                    {% if has_min_lease %}
+                    <!-- Minimum Lease Months -->
+                    <tr>
+                        <td class="fw-bold">{% trans "Min. Lease Months" %}</td>
+                        {% for listing in listings %}
+                        <td class="text-center">
+                            {% if listing.minimum_lease_months %}
+                                <span class="fw-semibold">
+                                    {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">{% trans "N/A" %}</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endif %}
+
                     <!-- Property Type -->
                     <tr>
                         <td class="fw-bold">{% trans "Property Type" %}</td>
@@ -272,7 +290,7 @@
                         <td class="fw-bold">{% trans "Description" %}</td>
                         {% for listing in listings %}
                         <td>
-                            <div class="max-height-150px overflow-y-auto">
+                            <div class="max-height-150px overflow-y-auto text-center">
                                 {{ listing.description|truncatechars:200|default:"<span class='text-muted'>No description</span>" }}
                             </div>
                         </td>
@@ -376,6 +394,18 @@
     font-weight: 600;
     font-size: 0.85rem;
     color: inherit;
+}
+
+.availability-pill {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* Fix availability text colors */
+.availability-pill {
+    color: #000 !important;
 }
 
 @media (max-width: 768px) {

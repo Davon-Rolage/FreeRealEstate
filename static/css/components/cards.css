@@ -303,8 +303,13 @@
 
 .property-price.both-prices {
     flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.property-price.both-prices .price-sale {
+    margin-bottom: 0.5rem;
 }
 
 .price-sale {
@@ -341,6 +346,14 @@
 .card-view .price-sale,
 .card-view .price-rent {
     font-size: 1.5rem;
+}
+
+/* Minimum lease months styling */
+.minimum-lease-info {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: -0.25rem;
+    margin-bottom: 0.5rem;
 }
 
 /* Grid view container fixes */

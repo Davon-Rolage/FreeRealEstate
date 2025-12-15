@@ -181,7 +181,7 @@
                                 </h5>
                                 <p class="text-primary fw-bold mb-2">
                                     {% if favorite.listing.sale_price and favorite.listing.rental_price %}
-                                        <div class="property-price both-prices" style="flex-direction: column; align-items: flex-start;">
+                                        <div class="property-price both-prices justify-content-between" style="flex-direction: column; align-items: flex-start;">
                                             <span class="price-sale fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
                                             <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                         </div>

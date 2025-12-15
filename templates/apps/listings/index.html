@@ -142,12 +142,19 @@
                         <h5 class="card-title">
                             <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                         </h5>
-                        <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                        <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices justify-content-between {% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                             {% if listing.sale_price %}
                             <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                             {% endif %}
                             {% if listing.rental_price %}
-                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                            <div>
+                                <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                {% if listing.minimum_lease_months %}
+                                <div class="minimum-lease-info">
+                                    {% trans "min." %} {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
                             {% endif %}
                         </div>
                         <div class="d-flex gap-3 text-muted small mb-2">
@@ -192,21 +199,14 @@
                 <div class="stat-card">
                     <i class="bi bi-house-door display-4 mb-3"></i>
                     <h3 class="fw-bold">{{ total_listings }}</h3>
-                    <p>{% trans "Total Properties" %}</p>
+                    <p>{% trans "Active Properties" %}</p>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="stat-card">
                     <i class="bi bi-people display-4 mb-3"></i>
                     <h3 class="fw-bold">{{ total_agents }}</h3>
-                    <p>{% trans "Verified Agents" %}</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <i class="bi bi-star display-4 mb-3"></i>
-                    <h3 class="fw-bold"></h3>
-                    <p>{% trans "" %}</p>
+                    <p>{% trans "Professional Agents" %}</p>
                 </div>
             </div>
             <div class="col-md-3">
@@ -214,6 +214,13 @@
                     <i class="bi bi-geo-alt display-4 mb-3"></i>
                     <h3 class="fw-bold">{{ total_cities }}</h3>
                     <p>{% trans "Cities Covered" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-star-fill display-4 mb-3"></i>
+                    <h3 class="fw-bold">{{ featured_listings|length }}</h3>
+                    <p>{% trans "Featured Properties" %}</p>
                 </div>
             </div>
         </div>
@@ -224,8 +231,8 @@
 <section class="py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold">{% trans "Why Choose Us" %}</h2>
-            <p class="lead text-muted">{% trans "We provide the best real estate services" %}</p>
+            <h2 class="display-5 fw-bold">{% trans "Why Choose FreeRealEstate Property 99" %}</h2>
+            <p class="lead text-muted">{% trans "Your trusted partner in finding the perfect property" %}</p>
         </div>
         
         <div class="row g-4">
@@ -233,21 +240,21 @@
                 <div class="service-card p-4">
                     <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
                     <h4>{% trans "Verified Listings" %}</h4>
-                    <p class="text-muted">{% trans "All properties are verified by our team to ensure authenticity and accuracy." %}</p>
+                    <p class="text-muted">{% trans "All properties undergo strict verification to ensure authenticity and accuracy. No fake listings, no hidden surprises." %}</p>
                 </div>
             </div>
             <div class="col-md-4 text-center">
                 <div class="service-card p-4">
                     <i class="bi bi-camera display-4 text-primary mb-3"></i>
-                    <h4>{% trans "High Quality Photos" %}</h4>
-                    <p class="text-muted">{% trans "Professional photography and virtual tours for better property visualization." %}</p>
+                    <h4>{% trans "Professional Media" %}</h4>
+                    <p class="text-muted">{% trans "High-quality photos, virtual tours, and detailed floor plans help you explore properties from anywhere." %}</p>
                 </div>
             </div>
             <div class="col-md-4 text-center">
                 <div class="service-card p-4">
                     <i class="bi bi-headset display-4 text-primary mb-3"></i>
-                    <h4>{% trans "24/7 Support" %}</h4>
-                    <p class="text-muted">{% trans "Round-the-clock customer support to help you with your real estate needs." %}</p>
+                    <h4>{% trans "Expert Support" %}</h4>
+                    <p class="text-muted">{% trans "Our dedicated team is here to help you every step of the way, from search to closing the deal." %}</p>
                 </div>
             </div>
         </div>

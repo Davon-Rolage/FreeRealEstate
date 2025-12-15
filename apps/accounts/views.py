@@ -24,6 +24,7 @@ import logging
 
 from .models import User, Profile
 from .forms import CustomUserCreationForm, UserUpdateForm, UserProfileUpdateForm
+from .utils import record_failed_login, is_login_blocked, clear_failed_login_attempts, get_remaining_attempts
 from utils.helpers import send_email_notification
 
 logger = logging.getLogger(__name__)
@@ -41,12 +42,80 @@ class CustomAuthenticationForm(AuthenticationForm):
 
 
 class CustomLoginView(LoginView):
-    """Custom login view with remember me functionality"""
+    """Custom login view with remember me functionality and login attempt limiting"""
     template_name = 'apps/accounts/login.html'
     redirect_authenticated_user = True
     authentication_form = CustomAuthenticationForm
     
+    def dispatch(self, request, *args, **kwargs):
+        # Get client IP address
+        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            ip_address = x_forwarded_for.split(',')[0]
+        else:
+            ip_address = request.META.get('REMOTE_ADDR')
+        
+        # Get username from form if it's a POST request
+        username = ''
+        if request.method == 'POST':
+            username = request.POST.get('username', '')
+        
+        # Check if login is blocked
+        if username and is_login_blocked(username, ip_address):
+            messages.error(
+                request, 
+                'Too many failed login attempts. Your account has been temporarily blocked for 24 hours. '
+                'Please reset your password or try again later.'
+            )
+            return self.form_invalid(self.get_form())
+        
+        return super().dispatch(request, *args, **kwargs)
+    
+    def form_invalid(self, form):
+        # Get client IP address
+        x_forwarded_for = self.request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            ip_address = x_forwarded_for.split(',')[0]
+        else:
+            ip_address = self.request.META.get('REMOTE_ADDR')
+        
+        username = form.cleaned_data.get('username', '')
+        
+        # Record failed login attempt
+        if username:
+            username_attempts, ip_attempts = record_failed_login(username, ip_address)
+            remaining = get_remaining_attempts(username, ip_address)
+            
+            if remaining > 0:
+                messages.error(
+                    self.request, 
+                    f'Invalid login credentials. {remaining} attempt{"s" if remaining != 1 else ""} remaining.'
+                )
+            else:
+                messages.error(
+                    self.request, 
+                    'Too many failed login attempts. Your account has been temporarily blocked for 24 hours. '
+                    'Please reset your password or try again later.'
+                )
+        else:
+            messages.error(self.request, 'Invalid login credentials.')
+        
+        return super().form_invalid(form)
+    
     def form_valid(self, form):
+        # Get client IP address
+        x_forwarded_for = self.request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            ip_address = x_forwarded_for.split(',')[0]
+        else:
+            ip_address = self.request.META.get('REMOTE_ADDR')
+        
+        username = form.cleaned_data.get('username', '')
+        
+        # Clear failed login attempts on successful login
+        if username:
+            clear_failed_login_attempts(username, ip_address)
+        
         remember_me = self.request.POST.get('remember_me')
         if not remember_me:
             self.request.session.set_expiry(0)  # Browser session
@@ -306,6 +375,7 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
     """Update user profile"""
     model = User
     # form_class = UserUpdateForm
+    fields = ['first_name', 'last_name', 'username']
     template_name = 'apps/accounts/profile_edit.html'
     success_url = reverse_lazy('accounts:profile')
     
@@ -314,26 +384,61 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Temporarily disable profile form until forms are created
-        # if self.request.POST:
-        #     context['profile_form'] = UserProfileUpdateForm(
-        #         self.request.POST, 
-        #         self.request.FILES,
-        #         instance=getattr(self.request.user, 'userprofile', None)
-        #     )
-        # else:
-        #     context['profile_form'] = UserProfileUpdateForm(
-        #         instance=getattr(self.request.user, 'userprofile', None)
-        #     )
+        # Ensure profile exists
+        profile, created = Profile.objects.get_or_create(user=self.request.user)
+        
+        if self.request.POST:
+            context['profile_form'] = UserProfileUpdateForm(
+                self.request.POST, 
+                self.request.FILES,
+                instance=profile
+            )
+        else:
+            context['profile_form'] = UserProfileUpdateForm(
+                instance=profile
+            )
         return context
     
+    def form_invalid(self, form):
+        # Check if this is an AJAX request
+        if self.request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({
+                'success': False,
+                'message': '\n'.join([f'{k}: {v[0]}' for k, v in form.errors.items()])
+            })
+        else:
+            return super().form_invalid(form)
+    
     def form_valid(self, form):
-        # Temporarily simplified form_valid until forms are created
-        with transaction.atomic():
-            self.object = form.save()
+        # Get profile form from POST data
+        profile, created = Profile.objects.get_or_create(user=self.request.user)
+        profile_form = UserProfileUpdateForm(
+            self.request.POST,
+            self.request.FILES,
+            instance=profile
+        )
         
-        messages.success(self.request, 'Profile updated successfully!')
-        return super().form_valid(form)
+        if profile_form.is_valid():
+            # Save user form
+            form.save()
+            # Save profile form
+            profile_form.save()
+            
+            # Check if this is an AJAX request
+            if self.request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({'success': True})
+            else:
+                messages.success(self.request, 'Your profile has been updated successfully!')
+                return super().form_valid(form)
+        else:
+            # If profile form is invalid, check if AJAX
+            if self.request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                return JsonResponse({
+                    'success': False,
+                    'message': '\n'.join([f'{k}: {v[0]}' for k, v in profile_form.errors.items()])
+                })
+            else:
+                return self.form_invalid(form)
 
 
 class DashboardView(LoginRequiredMixin, TemplateView):
@@ -402,7 +507,7 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             context.update({
                 'total_favorites': favorites_query.count(),
                 'saved_searches': SavedSearch.objects.filter(user=user).count(),
-                'recent_favorites': favorites_query.order_by('-created_at')[:5],
+                'recent_favorites': favorites_query.order_by('-created_at')[:3],
                 'recent_searches': SavedSearch.objects.filter(user=user).order_by('-created_at')[:5],
             })
         

@@ -3,6 +3,7 @@
 {% load i18n %}
 {% load crispy_forms_tags %}
 {% load agent_helpers %}
+{% load humanize %}
 
 {% block title %}Profile - Real Estate Platform{% endblock %}
 
@@ -11,6 +12,23 @@
 <link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
 <link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">
 <link rel="stylesheet" href="{% static 'css/utilities.css' %}">
+<style>
+.profile-field {
+    transition: all 0.3s ease;
+}
+.profile-field.read-only {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+}
+.edit-mode .profile-field {
+    background-color: white;
+    border-color: #ced4da;
+}
+.edit-mode .profile-field:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+</style>
 {% endblock %}
 
 {% block content %}
@@ -25,26 +43,26 @@
 
                             {% if is_own_profile %}
                                 {% if user.profile.profile_picture %}
-                                    <img src="{{ user.profile.profile_picture.url }}" 
-                                         alt="{{ user.username }}" 
-                                         class="avatar-image" 
+                                    <img src="{{ user.profile.profile_picture.url }}"
+                                         alt="{{ user.username }}"
+                                         class="avatar-image"
                                          id="avatarImage"
                                          style="width: 150px; height: 150px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
                                 {% else %}
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center"
                                          style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 66px; border: 2px solid rgba(255,255,255,0.4);">
                                         {{ user.username.0|upper }}
                                     </div>
                                 {% endif %}
                             {% else %}
                                 {% if profile_user.profile.profile_picture %}
-                                    <img src="{{ profile_user.profile.profile_picture.url }}" 
-                                         alt="{{ profile_user.username }}" 
-                                         class="avatar-image" 
+                                    <img src="{{ profile_user.profile.profile_picture.url }}"
+                                         alt="{{ profile_user.username }}"
+                                         class="avatar-image"
                                          id="avatarImage"
                                          style="width: 150px; height: 150px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
                                 {% else %}
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center"
                                          style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 66px; border: 2px solid rgba(255,255,255,0.4);">
                                         {{ profile_user.username.0|upper }}
                                     </div>
@@ -57,53 +75,38 @@
                             </label>
                             <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/gif" class="d-none">
 
-                            {% if profile.profile_picture %}
-                            <button type="button" class="avatar-remove d-none" id="avatarRemoveBtn" title="{% trans 'Remove Photo' %}">
-                                <i class="bi bi-x-lg"></i>
-                            </button>
-                            {% endif %}
+                                {% if profile.profile_picture %}
+                                <button type="button" class="avatar-remove d-none" id="avatarRemoveBtn" title="{% trans 'Remove Photo' %}">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                                {% endif %}
                             {% endif %}
                         </div>
                     </div>
-                    <h4>
-                    {% if profile_user.is_agent %}
-                        {{ profile_user.get_full_name|default:profile_user.username }} (@{{ profile_user.username }})
-                    {% else %}
-                        {{ profile_user.get_full_name|default:profile_user.username }}
+                    <h4 class="mb-1">{{ profile_user.get_full_name|default:profile_user.username }}</h4>
+                    <p class="text-muted mb-2">@{{ profile_user.username }}</p>
+                    {% if profile_user.profile.bio %}
+                        <p class="mb-3">{{ profile_user.profile.bio|truncatewords:30 }}</p>
                     {% endif %}
-                    </h4>
-                    <p class="text-muted">{{ profile_user.email }}</p>
-                    {% if profile_user.is_agent and profile_user.agent_profile %}
-                        <div class="mt-3">
-                            {% if profile_user.agent_profile.is_verified %}
-                            <span class="badge bg-success me-1">Verified Agent</span>
-                            {% endif %}
-                            {% if profile_user.agent_profile.agency %}
-                            <span class="badge bg-info">{{ profile_user.agent_profile.agency.name }}</span>
-                            {% endif %}
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
-
-            <!-- Quick Stats -->
-            {% if user.is_agent %}
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title mb-3">{% trans "Agent Stats" %}</h5>
-                    <div class="row text-center">
-                        <div class="col-6 mb-2">
-                            <h4 class="mb-0">{{ user.listings.count }}</h4>
+                    
+                    <div class="d-flex justify-content-around text-center">
+                        <div>
+                            <h4 class="mb-0">{{ profile_listings|length }}</h4>
                             <small class="text-muted">{% trans "Listings" %}</small>
                         </div>
-                        <div class="col-6">
+                        <div>
+                            <h4 class="mb-0">{{ total_favorites|default:0 }}</h4>
+                            <small class="text-muted">{% trans "Favorites" %}</small>
+                        </div>
+                        {% if is_own_profile %}
+                        <div>
                             <h4 class="mb-0">{{ total_views|default:0 }}</h4>
                             <small class="text-muted">{% trans "Total Views" %}</small>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
-            {% endif %}
         </div>
 
         <div class="col-lg-8">
@@ -137,148 +140,68 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div id="profileDisplay" class="profile-display">
-                        <!-- Read-only display mode -->
-                        <div class="row">
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">{% trans "Username" %}</label>
-                                <input type="text" class="form-control" value="{{ profile_user.username }}" readonly>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">{% trans "First Name" %}</label>
-                                <input type="text" class="form-control" value="{{ profile_user.first_name }}" readonly>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label">{% trans "Last Name" %}</label>
-                                <input type="text" class="form-control" value="{{ profile_user.last_name }}" readonly>
-                            </div>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Email Address" %}</label>
-                            <input type="email" class="form-control" value="{{ profile_user.email }}" readonly>
-                            <small class="form-text text-muted">{% trans "Contact support to change your email address." %}</small>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Phone Number" %}</label>
-                            <input type="tel" class="form-control" value="{{ profile_user.phone_number }}" readonly>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Bio" %}</label>
-                            <textarea class="form-control" rows="4" readonly>{{ profile.bio }}</textarea>
-                            <small class="form-text text-muted">{% trans "Tell us about yourself. This will be visible on your public profile." %}</small>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Location" %}</label>
-                            <input type="text" class="form-control" value="{{ profile.location }}" readonly>
-                            <small class="form-text text-muted">{% trans "City, State/Country" %}</small>
-                        </div>
-
-                        {% if user.is_agent and user.agent_profile %}
-                        <!-- Agent Specific Fields Display -->
-                        <h6 class="mt-4 mb-3">{% trans "Agent Information" %}</h6>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "License Number" %}</label>
-                            <input type="text" class="form-control" value="{{ user.agent_profile.license_number }}" readonly>
-                        </div>
-                        
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">{% trans "Specialties" %}</label>
-                                <input type="text" class="form-control" value="{{ user.agent_profile.specialties }}" readonly>
-                                <small class="form-text text-muted">{% trans "e.g., Residential, Commercial, Luxury" %}</small>
-                            </div>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Agency" %}</label>
-                            <input type="text" class="form-control" value="{{ user.agent_profile.agency.name|default:'Independent Agent' }}" readonly>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Languages" %}</label>
-                            <input type="text" class="form-control" value="{{ user.agent_profile.languages }}" readonly>
-                            <small class="form-text text-muted">{% trans "e.g., English, Spanish, French" %}</small>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Website" %}</label>
-                            <input type="url" class="form-control" value="{{ user.agent_profile.website }}" readonly>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">{% trans "Social Media" %}</label>
-                            <input type="text" class="form-control" value="{{ user.agent_profile.social_media }}" readonly>
-                        </div>
-                        {% endif %}
-                    </div>
-
-                    <form method="POST" id="profileEditForm" class="d-none">
+                    <form method="POST" id="profileForm" class="profile-form">
                         {% csrf_token %}
-                        <div class="edit-mode">
-                            <!-- Edit mode form -->
+                        <div id="profileContent">
+                            <!-- Single form with toggleable read-only/editable fields -->
                             <div class="row">
                                 <div class="col-md-4 mb-3">
-                                    <label for="id_username" class="form-label">{% trans "Username" %}</label>
-                                    <input type="text" class="form-control" name="username" id="id_username" value="{{ user.username }}">
+                                    <label for="username" class="form-label">{% trans "Username" %}</label>
+                                    <input type="text" class="form-control profile-field read-only" name="username" id="username" value="{{ profile_user.username }}" readonly>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label for="id_first_name" class="form-label">{% trans "First Name" %}</label>
-                                    <input type="text" class="form-control" name="first_name" id="id_first_name" value="{{ user.first_name }}">
+                                    <label for="first_name" class="form-label">{% trans "First Name" %}</label>
+                                    <input type="text" class="form-control profile-field read-only" name="first_name" id="first_name" value="{{ profile_user.first_name }}" readonly>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label for="id_last_name" class="form-label">{% trans "Last Name" %}</label>
-                                    <input type="text" class="form-control" name="last_name" id="id_last_name" value="{{ user.last_name }}">
+                                    <label for="last_name" class="form-label">{% trans "Last Name" %}</label>
+                                    <input type="text" class="form-control profile-field read-only" name="last_name" id="last_name" value="{{ profile_user.last_name }}" readonly>
                                 </div>
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_email" class="form-label">{% trans "Email Address" %}</label>
-                                <input type="email" class="form-control" name="email" id="id_email" value="{{ user.email }}" readonly>
+                                <label for="email" class="form-label">{% trans "Email Address" %}</label>
+                                <input type="email" class="form-control profile-field read-only" name="email" id="email" value="{{ profile_user.email }}" readonly>
                                 <small class="form-text text-muted">{% trans "Contact support to change your email address." %}</small>
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_phone_number" class="form-label">{% trans "Phone Number" %}</label>
-                                <input type="tel" class="form-control" name="phone_number" id="id_phone_number" value="{{ user.phone_number }}">
+                                <label for="phone" class="form-label">{% trans "Phone Number" %}</label>
+                                <input type="tel" class="form-control profile-field read-only" name="phone" id="phone" value="{{ profile_user.profile.phone }}" readonly>
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_bio" class="form-label">{% trans "Bio" %}</label>
-                                <textarea class="form-control" name="bio" id="id_bio" rows="4">{{ user.bio }}</textarea>
+                                <label for="bio" class="form-label">{% trans "Bio" %}</label>
+                                <textarea class="form-control profile-field read-only" name="bio" id="bio" rows="4" readonly>{{ profile_user.profile.bio }}</textarea>
                                 <small class="form-text text-muted">{% trans "Tell us about yourself. This will be visible on your public profile." %}</small>
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_location" class="form-label">{% trans "Location" %}</label>
-                                <input type="text" class="form-control" name="location" id="id_location" value="{{ user.location }}">
+                                <label for="location" class="form-label">{% trans "Location" %}</label>
+                                <input type="text" class="form-control profile-field read-only" name="location" id="location" value="{{ profile_user.profile.location }}" readonly>
                                 <small class="form-text text-muted">{% trans "City, State/Country" %}</small>
                             </div>
 
                             {% if user.is_agent and user.agent_profile %}
-                            <!-- Agent Specific Fields Edit -->
+                            <!-- Agent Specific Fields -->
                             <h6 class="mt-4 mb-3">{% trans "Agent Information" %}</h6>
                             
                             <div class="mb-3">
-                                <label for="id_license_number" class="form-label">{% trans "License Number" %}</label>
-                                <input type="text" class="form-control" name="license_number" id="id_license_number" value="{{ user.agent_profile.license_number }}">
+                                <label for="license_number" class="form-label">{% trans "License Number" %}</label>
+                                <input type="text" class="form-control profile-field read-only" name="license_number" id="license_number" value="{{ user.agent_profile.license_number }}" readonly>
                             </div>
                             
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_specialties" class="form-label">{% trans "Specialties" %}</label>
-                                    <input type="text" class="form-control" name="specialties" id="id_specialties" value="{{ user.agent_profile.specialties }}">
+                                    <label for="specialties" class="form-label">{% trans "Specialties" %}</label>
+                                    <input type="text" class="form-control profile-field read-only" name="specialties" id="specialties" value="{{ user.agent_profile.specialties }}" readonly>
                                     <small class="form-text text-muted">{% trans "e.g., Residential, Commercial, Luxury" %}</small>
                                 </div>
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_agency" class="form-label">{% trans "Agency" %}</label>
-                                <select class="form-select" name="agency" id="id_agency">
+                                <label for="agency" class="form-label">{% trans "Agency" %}</label>
+                                <select class="form-select profile-field read-only" name="agency" id="agency" disabled>
                                     <option value="">{% trans "Independent Agent" %}</option>
                                     {% for agency in agencies %}
                                     <option value="{{ agency.id }}" {% if user.agent_profile.agency.id == agency.id %}selected{% endif %}>{{ agency.name }}</option>
@@ -287,141 +210,211 @@
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_languages" class="form-label">{% trans "Languages" %}</label>
-                                <input type="text" class="form-control" name="languages" id="id_languages" value="{{ user.agent_profile.languages }}">
+                                <label for="languages" class="form-label">{% trans "Languages" %}</label>
+                                <input type="text" class="form-control profile-field read-only" name="languages" id="languages" value="{{ user.agent_profile.languages }}" readonly>
                                 <small class="form-text text-muted">{% trans "e.g., English, Spanish, French" %}</small>
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_website" class="form-label">{% trans "Website" %}</label>
-                                <input type="url" class="form-control" name="website" id="id_website" value="{{ user.agent_profile.website }}" placeholder="https://">
+                                <label for="website" class="form-label">{% trans "Website" %}</label>
+                                <input type="url" class="form-control profile-field read-only" name="website" id="website" value="{{ user.agent_profile.website }}" readonly>
                             </div>
                             
                             <div class="mb-3">
-                                <label for="id_social_media" class="form-label">{% trans "Social Media" %}</label>
-                                <input type="text" class="form-control" name="social_media" id="id_social_media" value="{{ user.agent_profile.social_media }}" placeholder="{% trans 'LinkedIn, Facebook, etc.' %}">
+                                <label for="social_media" class="form-label">{% trans "Social Media" %}</label>
+                                <input type="text" class="form-control profile-field read-only" name="social_media" id="social_media" value="{{ user.agent_profile.social_media }}" readonly>
                             </div>
                             {% endif %}
-                            
-                            <!-- Hidden field for notification settings -->
-                            <input type="hidden" name="message_popup_notifications" id="messagePopupNotificationsHidden" value="{% if profile.message_popup_notifications %}true{% else %}false{% endif %}">
-                            <input type="hidden" name="email_notifications" id="emailNotificationsHidden" value="{% if profile.email_notifications %}true{% else %}false{% endif %}">
                         </div>
                     </form>
                 </div>
             </div>
 
+            <!-- Agent Stats (if agent) -->
+            {% if profile_user.is_agent %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Agent Statistics" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h4 class="text-primary mb-1">{{ active_listings|default:0 }}</h4>
+                            <small class="text-muted">{% trans "Active Listings" %}</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-success mb-1">{{ sold_properties|default:0 }}</h4>
+                            <small class="text-muted">{% trans "Sold Properties" %}</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-info mb-1">{{ avg_response_time|default:'N/A' }}</h4>
+                            <small class="text-muted">{% trans "Avg Response Time" %}</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-warning mb-1">{{ rating|default:'N/A' }}</h4>
+                            <small class="text-muted">{% trans "Rating" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Recent Listings -->
+            {% if profile_listings %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Recent Listings" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for listing in profile_listings|slice:":3" %}
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                {% if listing.images.exists %}
+                                    <img src="{{ listing.images.first.image_file.url }}" class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                                {% else %}
+                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                        <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                                    </div>
+                                {% endif %}
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ listing.title|truncatechars:30 }}</h6>
+                                    <p class="card-text text-muted">{{ listing.address|truncatechars:40 }}</p>
+                                    <p class="card-text">
+                                        {% if listing.sale_price %}
+                                            <strong>฿{{ listing.sale_price|floatformat:0|intcomma }}</strong>
+                                        {% elif listing.rental_price %}
+                                            <strong>฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</strong>
+                                        {% endif %}
+                                    </p>
+                                    <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-sm btn-outline-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% if profile_listings|length > 3 %}
+                    <div class="text-center mt-3">
+                        <a href="{% url 'listings:my_listings' %}" class="btn btn-primary">View All Listings</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
         {% if user == profile_user %}
-                <!-- Notification Settings -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="mb-0">{% trans "Notification Settings" %}</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="mb-3">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input notification-toggle" type="checkbox" id="messagePopupNotifications" 
-                                       {% if profile.message_popup_notifications %}checked{% endif %} disabled>
-                                <label class="form-check-label" for="messagePopupNotifications">
-                                    <strong>{% trans "Message Popup Notifications" %}</strong>
-                                </label>
-                            </div>
-                            <small class="text-muted d-block mt-1">
-                                {% trans "Show popup notifications when you receive new messages" %}
-                            </small>
-                        </div>
-                        
-                        {% if user.is_agent %}
-                        <div class="mb-3">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" id="propertyInquiryEmails" 
-                                       {% if profile.email_notifications %}checked{% endif %} disabled>
-                                <label class="form-check-label" for="propertyInquiryEmails">
-                                    <strong>{% trans "Property Inquiry Emails" %}</strong>
-                                </label>
-                            </div>
-                            <small class="text-muted d-block mt-1">
-                                {% trans "Receive email notifications when users inquire about your properties" %}
-                            </small>
-                        </div>
-                        {% else %}
-                        <div class="mb-3">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" id="propertyInquiryEmails" 
-                                       {% if profile.email_notifications %}checked{% endif %} disabled>
-                                <label class="form-check-label" for="propertyInquiryEmails">
-                                    <strong>{% trans "Property Inquiry Emails" %}</strong>
-                                </label>
-                            </div>
-                            <small class="text-muted d-block mt-1">
-                                {% trans "Receive email confirmations when you send property inquiries" %}
-                            </small>
-                        </div>
-                        {% endif %}
-                        
-                        <div class="mb-3">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" id="generalEmailNotifications" disabled>
-                                <label class="form-check-label text-muted" for="generalEmailNotifications">
-                                    <strong>{% trans "Email Notifications" %}</strong>
-                                    <span class="badge bg-secondary ms-2">{% trans "Coming Soon" %}</span>
-                                </label>
-                            </div>
-                            <small class="text-muted d-block mt-1">
-                                {% trans "Receive email notifications for important updates" %}
-                            </small>
-                        </div>
-                    </div>
+            <!-- Notification Settings -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Notification Settings" %}</h5>
                 </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input notification-toggle" type="checkbox" id="messagePopupNotifications" 
+                                   {% if profile_user.profile.message_popup_notifications %}checked{% endif %} disabled>
+                            <label class="form-check-label" for="messagePopupNotifications">
+                                <strong>{% trans "Message Popup Notifications" %}</strong>
+                            </label>
+                        </div>
+                        <small class="text-muted d-block mt-1">
+                            {% trans "Show popup notifications when you receive new messages" %}
+                        </small>
+                    </div>
+                    
+                    {% if user.is_agent %}
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="propertyInquiryEmails" 
+                                   {% if profile_user.profile.email_notifications %}checked{% endif %} disabled>
+                            <label class="form-check-label" for="propertyInquiryEmails">
+                                <strong>{% trans "Property Inquiry Emails" %}</strong>
+                            </label>
+                        </div>
+                        <small class="text-muted d-block mt-1">
+                            {% trans "Receive email notifications when users inquire about your properties" %}
+                        </small>
+                    </div>
+                    {% else %}
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="propertyInquiryEmails" 
+                                   {% if profile_user.profile.email_notifications %}checked{% endif %} disabled>
+                            <label class="form-check-label" for="propertyInquiryEmails">
+                                <strong>{% trans "Property Inquiry Emails" %}</strong>
+                            </label>
+                        </div>
+                        <small class="text-muted d-block mt-1">
+                            {% trans "Receive email confirmations when you send property inquiries" %}
+                        </small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
 
-                <!-- Security Settings -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="mb-0">{% trans "Security Settings" %}</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-12 mb-3">
-                                <h6>{% trans "Change Password" %}</h6>
-                                <p class="text-muted">{% trans "Last changed:" %} {{ user.password_updated_at|default:"Never" }}</p>
-                                <button type="button" class="btn btn-outline-primary security-action-btn" data-bs-toggle="modal" data-bs-target="#changePasswordModal" disabled>
-                                    <i class="bi bi-lock"></i> {% trans "Change Password" %}
-                                </button>
-                            </div>
+            <!-- Security Settings -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Security Settings" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <h6>{% trans "Change Password" %}</h6>
+                            <p class="text-muted">{% trans "Last changed:" %} {{ user.password_updated_at|default:"Never" }}</p>
+                            <button type="button" class="btn btn-outline-primary security-action-btn" data-bs-toggle="modal" data-bs-target="#changePasswordModal" disabled>
+                                <i class="bi bi-lock"></i> {% trans "Change Password" %}
+                            </button>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Account Actions -->
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="mb-0">{% trans "Account Actions" %}</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <button type="button" class="btn btn-outline-warning w-100 account-action-btn" data-bs-toggle="modal" data-bs-target="#deactivateModal" disabled>
-                                    <i class="bi bi-pause-circle"></i> {% trans "Deactivate Account" %}
-                                </button>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <button type="button" class="btn btn-outline-danger w-100 account-action-btn" data-bs-toggle="modal" data-bs-target="#deleteModal" disabled>
-                                    <i class="bi bi-trash"></i> {% trans "Delete Account" %}
-                                </button>
-                            </div>
+            <!-- Account Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{% trans "Account Actions" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <button type="button" class="btn btn-outline-warning w-100 account-action-btn" data-bs-toggle="modal" data-bs-target="#deactivateModal" disabled>
+                                <i class="bi bi-pause-circle"></i> {% trans "Deactivate Account" %}
+                            </button>
                         </div>
-                        <p class="text-muted small mt-3">
-                            <strong>{% trans "Warning:" %}</strong> {% trans "Deleting your account is permanent and cannot be undone." %}
-                            {% trans "All your data including listings, messages, and reviews will be permanently removed." %}
-                        </p>
+                        <div class="col-md-6 mb-3">
+                            <button type="button" class="btn btn-outline-danger w-100 account-action-btn" data-bs-toggle="modal" data-bs-target="#deleteModal" disabled>
+                                <i class="bi bi-trash"></i> {% trans "Delete Account" %}
+                            </button>
+                        </div>
                     </div>
                 </div>
-                </div>
+            </div>
         {% endif %}
+        </div>
     </div>
 </div>
 
-{% if is_own_profile %}
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="successModalLabel">
+                    <i class="bi bi-check-circle"></i> {% trans "Success" %}
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage">{% trans "Profile updated successfully!" %}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Change Password Modal -->
 <div class="modal fade" id="changePasswordModal" tabindex="-1">
     <div class="modal-dialog">
@@ -585,141 +578,239 @@
     </div>
 </div>
 
+<!-- Toast Container -->
+<div class="position-fixed end-0 p-3" style="z-index: 111; top: 80px;">
+    <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+        <div class="toast-header bg-success text-white">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong class="me-auto">{% trans "Success" %}</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="{% trans 'Close' %}"></button>
+        </div>
+        <div class="toast-body">
+            {% trans "Profile updated successfully!" %}
+        </div>
+    </div>
+</div>
+
 <!-- Error Modal -->
 <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="errorModalLabel">{% trans "Error" %}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-danger">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title d-flex align-items-center" id="errorModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    {% trans "Error" %}
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
             </div>
             <div class="modal-body">
-                <p id="errorMessage"></p>
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-exclamation-circle text-danger me-3" style="font-size: 2rem;"></i>
+                    <p id="errorMessage" class="mb-0 fs-6"></p>
+                </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Close" %}</button>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>{% trans "Close" %}
+                </button>
             </div>
         </div>
     </div>
 </div>
 
-{% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
-// Profile Edit Mode Functions
-function toggleEditMode() {
-    const displayMode = document.getElementById('profileDisplay');
-    const editForm = document.getElementById('profileEditForm');
-    const editBtn = document.getElementById('editProfileBtn');
-    const saveBtn = document.getElementById('saveProfileBtn');
-    const cancelBtn = document.getElementById('cancelEditBtn');
-    const avatarEditBtn = document.getElementById('avatarEditBtn');
-    
-    // Hide display mode and show edit form
-    displayMode.classList.add('d-none');
-    editForm.classList.remove('d-none');
-    
-    // Hide edit button and show save/cancel buttons
-    editBtn.classList.add('d-none');
-    saveBtn.classList.remove('d-none');
-    cancelBtn.classList.remove('d-none');
-    
-    // Show avatar edit button and remove button
-    if (avatarEditBtn) {
-        avatarEditBtn.classList.remove('d-none');
-    }
-    const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
-    if (avatarRemoveBtn) {
-        avatarRemoveBtn.classList.remove('d-none');
-    }
-    
-    // Focus first input field
-    const firstInput = editForm.querySelector('input:not([readonly])');
-    if (firstInput) {
-        firstInput.focus();
-    }
-    
-    // Enable notification toggles
-    const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
-    notificationToggles.forEach(toggle => toggle.disabled = false);
-    
-    // Enable security and account action buttons
-    const securityActionBtns = document.querySelectorAll('.security-action-btn');
-    securityActionBtns.forEach(btn => btn.disabled = false);
-    
-    const accountActionBtns = document.querySelectorAll('.account-action-btn');
-    accountActionBtns.forEach(btn => btn.disabled = false);
-}
+let isEditMode = false;
+let originalValues = {};
 
-function cancelEdit() {
-    const displayMode = document.getElementById('profileDisplay');
-    const editForm = document.getElementById('profileEditForm');
+// Store original values when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    const fields = document.querySelectorAll('.profile-field');
+    fields.forEach(field => {
+        originalValues[field.name] = field.value;
+    });
+});
+
+function toggleEditMode() {
+    isEditMode = !isEditMode;
+    const form = document.getElementById('profileForm');
+    const fields = document.querySelectorAll('.profile-field');
     const editBtn = document.getElementById('editProfileBtn');
     const saveBtn = document.getElementById('saveProfileBtn');
     const cancelBtn = document.getElementById('cancelEditBtn');
     const avatarEditBtn = document.getElementById('avatarEditBtn');
     
-    // Show display mode and hide edit form
-    displayMode.classList.remove('d-none');
-    editForm.classList.add('d-none');
-    
-    // Show edit button and hide save/cancel buttons
-    editBtn.classList.remove('d-none');
-    saveBtn.classList.add('d-none');
-    cancelBtn.classList.add('d-none');
-    
-    // Hide avatar edit button and remove button
-    if (avatarEditBtn) {
-        avatarEditBtn.classList.add('d-none');
+    if (isEditMode) {
+        // Enter edit mode
+        form.classList.add('edit-mode');
+        fields.forEach(field => {
+            field.classList.remove('read-only');
+            if (field.id !== 'email') {  // Keep these readonly
+                field.removeAttribute('readonly');
+                field.removeAttribute('disabled');
+            }
+        });
+        
+        editBtn.classList.add('d-none');
+        saveBtn.classList.remove('d-none');
+        cancelBtn.classList.remove('d-none');
+
+        // Show avatar edit button and remove button
+        if (avatarEditBtn) {
+            avatarEditBtn.classList.remove('d-none');
+        }
+        const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
+        if (avatarRemoveBtn) {
+            avatarRemoveBtn.classList.remove('d-none');
+        }
+        
+        // Enable notification toggles
+        const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
+        notificationToggles.forEach(toggle => toggle.disabled = false);
+        
+        // Enable security and account action buttons
+        const securityActionBtns = document.querySelectorAll('.security-action-btn');
+        securityActionBtns.forEach(btn => btn.disabled = false);
+        
+        const accountActionBtns = document.querySelectorAll('.account-action-btn');
+        accountActionBtns.forEach(btn => btn.disabled = false);
+    } else {
+        // Exit edit mode without saving
+        form.classList.remove('edit-mode');
+        fields.forEach(field => {
+            field.classList.add('read-only');
+            field.setAttribute('readonly', true);
+            if (field.tagName === 'SELECT') {
+                field.setAttribute('disabled', true);
+            }
+        });
+        
+        // Restore original values
+        fields.forEach(field => {
+            if (field.name in originalValues) {
+                field.value = originalValues[field.name];
+            }
+        });
+        
+        editBtn.classList.remove('d-none');
+        saveBtn.classList.add('d-none');
+        cancelBtn.classList.add('d-none');
+        if (avatarEditBtn) {
+            avatarEditBtn.classList.add('d-none');
+        }
+        const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
+        if (avatarRemoveBtn) {
+            avatarRemoveBtn.classList.add('d-none');
+        }
+        
+        // Disable notification toggles
+        const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
+        notificationToggles.forEach(toggle => toggle.disabled = true);
+        
+        // Disable security and account action buttons
+        const securityActionBtns = document.querySelectorAll('.security-action-btn');
+        securityActionBtns.forEach(btn => btn.disabled = true);
+        
+        const accountActionBtns = document.querySelectorAll('.account-action-btn');
+        accountActionBtns.forEach(btn => btn.disabled = true);
     }
-    const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
-    if (avatarRemoveBtn) {
-        avatarRemoveBtn.classList.add('d-none');
-    }
-    
-    // Disable notification toggles
-    const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
-    notificationToggles.forEach(toggle => toggle.disabled = true);
-    
-    // Disable security and account action buttons
-    const securityActionBtns = document.querySelectorAll('.security-action-btn');
-    securityActionBtns.forEach(btn => btn.disabled = true);
-    
-    const accountActionBtns = document.querySelectorAll('.account-action-btn');
-    accountActionBtns.forEach(btn => btn.disabled = true);
 }
 
 function saveProfile() {
-    const editForm = document.getElementById('profileEditForm');
-    editForm.submit();
+    const form = document.getElementById('profileForm');
+    const formData = new FormData(form);
+    
+    // Add profile picture if changed
+    const avatarInput = document.getElementById('avatarInput');
+    if (avatarInput && avatarInput.files.length > 0) {
+        formData.append('profile_picture', avatarInput.files[0]);
+    }
+    
+    fetch('{% url "accounts:profile_edit" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => {
+        console.log('Response status:', response.status);
+        console.log('Response headers:', response.headers);
+        return response.text().then(text => {
+            console.log('Raw response:', text);
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                console.error('JSON parse error:', e);
+                throw new Error('Invalid JSON response');
+            }
+        });
+    })
+    .then(data => {
+        if (data.success) {
+            // Update original values
+            const fields = document.querySelectorAll('.profile-field');
+            fields.forEach(field => {
+                originalValues[field.name] = field.value;
+            });
+            
+            // Show success toast
+            const successToast = new bootstrap.Toast(document.getElementById('successToast'));
+            successToast.show();
+            
+            // Exit edit mode
+            toggleEditMode();
+        } else {
+            // Show error modal
+            document.getElementById('errorMessage').textContent = data.message || 'Error updating profile';
+            const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+            errorModal.show();
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        // Show error modal
+        document.getElementById('errorMessage').textContent = 'Error updating profile';
+        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+        errorModal.show();
+    });
+}
+
+function cancelEdit() {
+    toggleEditMode();
 }
 
 // Avatar Upload Function
 function uploadAvatar(file) {
     // Validate file size (5MB max)
     if (file.size > 5 * 1024 * 1024) {
-        alert('{% trans "Photo size must be less than 5MB" %}');
+        document.getElementById('errorMessage').textContent = '{% trans "Photo size must be less than 5MB" %}';
+        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+        errorModal.show();
         return;
     }
-    
+
     // Validate file type
     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
     if (!allowedTypes.includes(file.type)) {
-        alert('{% trans "Only JPG, PNG, and GIF files are allowed" %}');
+        document.getElementById('errorMessage').textContent = '{% trans "Only JPG, PNG, and GIF files are allowed" %}';
+        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+        errorModal.show();
         return;
     }
-    
+
     const formData = new FormData();
     formData.append('profile_picture', file);
     formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
-    
+
     // Show loading state
     const avatarContainer = document.querySelector('.avatar-container');
     const originalContent = avatarContainer.innerHTML;
     avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
-    
+
     fetch('{% url "accounts:change_photo" %}', {
         method: 'POST',
         body: formData,
@@ -735,13 +826,17 @@ function uploadAvatar(file) {
         } else {
             // Restore original content on error
             avatarContainer.innerHTML = originalContent;
-            alert(data.error || '{% trans "Error uploading photo. Please try again." %}');
+            document.getElementById('errorMessage').textContent = data.error || '{% trans "Error uploading photo. Please try again." %}';
+            const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+            errorModal.show();
         }
     })
     .catch(error => {
         console.error('Error:', error);
         avatarContainer.innerHTML = originalContent;
-        alert('{% trans "Error uploading photo. Please try again." %}');
+        document.getElementById('errorMessage').textContent = '{% trans "Error uploading photo. Please try again." %}';
+        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+        errorModal.show();
     });
 }
 
@@ -750,19 +845,19 @@ function removeAvatar() {
     // Show the confirmation modal instead of browser confirm
     const modal = new bootstrap.Modal(document.getElementById('confirmRemoveAvatarModal'));
     modal.show();
-    
+
     // Handle the confirm button click
     document.getElementById('confirmRemoveAvatarBtn').onclick = function() {
         modal.hide();
-        
+
         const formData = new FormData();
         formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
-        
+
         // Show loading state
         const avatarContainer = document.querySelector('.avatar-container');
         const originalContent = avatarContainer.innerHTML;
         avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
-        
+
         fetch('{% url "accounts:remove_photo" %}', {
             method: 'POST',
             body: formData,
@@ -789,13 +884,6 @@ function removeAvatar() {
     };
 }
 
-// Show error modal function
-function showErrorModal(message) {
-    document.getElementById('errorMessage').textContent = message;
-    const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-    errorModal.show();
-}
-
 document.addEventListener('DOMContentLoaded', function() {
     // Avatar input handler
     const avatarInput = document.getElementById('avatarInput');
@@ -809,13 +897,13 @@ document.addEventListener('DOMContentLoaded', function() {
             e.target.value = '';
         });
     }
-    
+
     // Avatar remove handler
     const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
     if (avatarRemoveBtn) {
         avatarRemoveBtn.addEventListener('click', removeAvatar);
     }
-    
+
     // Form validation for password change
     const forms = document.querySelectorAll('form');
     forms.forEach(form => {
@@ -823,22 +911,26 @@ document.addEventListener('DOMContentLoaded', function() {
             if (form.id === 'changePasswordForm') {
                 const newPassword = document.getElementById('id_new_password').value;
                 const confirmPassword = document.getElementById('id_confirm_password').value;
-                
+
                 if (newPassword !== confirmPassword) {
                     e.preventDefault();
-                    alert('{% trans "New passwords do not match!" %}');
+                    document.getElementById('errorMessage').textContent = '{% trans "New passwords do not match!" %}';
+                    const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+                    errorModal.show();
                     return false;
                 }
-                
+
                 if (newPassword.length < 8) {
                     e.preventDefault();
-                    alert('{% trans "Password must be at least 8 characters long!" %}');
+                    document.getElementById('errorMessage').textContent = '{% trans "Password must be at least 8 characters long!" %}';
+                    const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+                    errorModal.show();
                     return false;
                 }
             }
         });
     });
-    
+
     // Password strength checker
     const newPasswordInput = document.getElementById('id_new_password');
     if (newPasswordInput) {
@@ -848,7 +940,7 @@ document.addEventListener('DOMContentLoaded', function() {
             updatePasswordStrength(strength);
         });
     }
-    
+
     // Password match checker
     const confirmPasswordInput = document.getElementById('id_confirm_password');
     if (confirmPasswordInput) {
@@ -856,7 +948,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const password = document.getElementById('id_new_password').value;
             const confirmPassword = this.value;
             const container = document.getElementById('changePasswordMatchContainer');
-            
+
             if (container && confirmPassword) {
                 if (password === confirmPassword) {
                     container.innerHTML = '<div class="form-text text-success"><i class="bi bi-check-circle"></i> {% trans "Passwords match" %}</div>';
@@ -874,7 +966,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function togglePasswordVisibility(fieldId) {
     const field = document.getElementById(fieldId);
     const icon = document.getElementById(fieldId + '_icon');
-    
+
     if (field && icon) {
         if (field.type === 'password') {
             field.type = 'text';
@@ -903,7 +995,7 @@ function updatePasswordStrength(strength) {
     const strengthText = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
     const strengthColor = ['', 'danger', 'warning', 'info', 'success', 'success'];
     const container = document.getElementById('changePasswordStrengthContainer');
-    
+
     if (container) {
         if (strength > 0) {
             container.innerHTML = `<div class="form-text text-${strengthColor[strength]}">{% trans "Password strength" %}: ${strengthText[strength]}</div>`;
@@ -917,16 +1009,16 @@ function updatePasswordStrength(strength) {
 document.addEventListener('DOMContentLoaded', function() {
     const messagePopupToggle = document.getElementById('messagePopupNotifications');
     const messagePopupHidden = document.getElementById('messagePopupNotificationsHidden');
-    
+
     if (messagePopupToggle && messagePopupHidden) {
         messagePopupToggle.addEventListener('change', function() {
             messagePopupHidden.value = this.checked ? 'true' : 'false';
         });
     }
-    
+
     const propertyInquiryToggle = document.getElementById('propertyInquiryEmails');
     const emailNotificationsHidden = document.getElementById('emailNotificationsHidden');
-    
+
     if (propertyInquiryToggle && emailNotificationsHidden) {
         propertyInquiryToggle.addEventListener('change', function() {
             emailNotificationsHidden.value = this.checked ? 'true' : 'false';

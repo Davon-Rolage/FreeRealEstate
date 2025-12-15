@@ -1,6 +1,22 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
-from apps.core.models import Listing, PropertyType, Availability
+from apps.core.models import Listing, PropertyType, Availability, PropertyFeature
+
+
+class PropertyFeatureForm(forms.ModelForm):
+    """Form for property features"""
+    class Meta:
+        model = PropertyFeature
+        fields = ['feature', 'icon']
+        widgets = {
+            'feature': forms.TextInput(attrs={
+                'placeholder': _('e.g., Swimming Pool, Air Conditioning')
+            }),
+            'icon': forms.TextInput(attrs={
+                'placeholder': _('e.g., bi-water, bi-wind')
+            })
+        }
+
 
 class ListingForm(forms.ModelForm):
     """Form for creating and editing property listings"""
@@ -9,14 +25,15 @@ class ListingForm(forms.ModelForm):
         model = Listing
         fields = [
             'title', 'slug', 'description', 'property_type', 'availability',
-            'sale_price', 'rental_price', 'bedrooms', 'bathrooms',
+            'sale_price', 'rental_price', 'minimum_lease_months', 'bedrooms', 'bathrooms',
             'square_meters', 'year_built', 'parking_spaces',
             'furnished', 'pet_friendly', 'is_featured', 'is_public',
             'address', 'city', 'state', 'postal_code', 'country'
         ]
         widgets = {
             'title': forms.TextInput(attrs={
-                'placeholder': _('Enter property title')
+                'placeholder': _('Enter property title'),
+                'class': 'form-control'
             }),
             'slug': forms.TextInput(attrs={
                 'placeholder': _('URL-friendly version of title'),
@@ -24,51 +41,75 @@ class ListingForm(forms.ModelForm):
             }),
             'description': forms.Textarea(attrs={
                 'rows': 4,
-                'placeholder': _('Describe your property...')
+                'placeholder': _('Describe your property...'),
+                'class': 'form-control'
             }),
             'sale_price': forms.NumberInput(attrs={
                 'placeholder': '0.00',
-                'step': '0.01'
+                'step': '0.01',
+                'class': 'form-control'
             }),
             'rental_price': forms.NumberInput(attrs={
                 'placeholder': '0.00',
-                'step': '0.01'
+                'step': '0.01',
+                'class': 'form-control'
+            }),
+            'minimum_lease_months': forms.NumberInput(attrs={
+                'min': '1',
+                'max': '120',
+                'placeholder': '0',
+                'class': 'form-control'
             }),
             'bedrooms': forms.NumberInput(attrs={
                 'min': '0',
-                'placeholder': '0'
+                'placeholder': '0',
+                'class': 'form-control'
             }),
             'bathrooms': forms.NumberInput(attrs={
                 'min': '0',
-                'placeholder': '0'
+                'placeholder': '0',
+                'class': 'form-control'
             }),
             'square_meters': forms.NumberInput(attrs={
                 'step': '0.01',
-                'placeholder': '0.00'
+                'placeholder': '0.00',
+                'class': 'form-control'
             }),
             'year_built': forms.NumberInput(attrs={
                 'min': '1800',
                 'max': '2030',
-                'placeholder': '2024'
+                'placeholder': '2025',
+                'class': 'form-control'
             }),
             'parking_spaces': forms.NumberInput(attrs={
                 'min': '0',
-                'placeholder': '0'
+                'placeholder': '0',
+                'class': 'form-control'
             }),
             'address': forms.TextInput(attrs={
-                'placeholder': _('Enter street address')
+                'placeholder': _('Enter street address'),
+                'class': 'form-control'
             }),
             'city': forms.TextInput(attrs={
-                'placeholder': _('Enter city')
+                'placeholder': _('Enter city'),
+                'class': 'form-control'
             }),
             'state': forms.TextInput(attrs={
-                'placeholder': _('Enter state/province')
+                'placeholder': _('Enter state/province'),
+                'class': 'form-control'
             }),
             'postal_code': forms.TextInput(attrs={
-                'placeholder': _('Enter postal code')
+                'placeholder': _('Enter postal code'),
+                'class': 'form-control'
             }),
-            'country': forms.TextInput(attrs={
-                'placeholder': _('Enter country')
+            'country': forms.Select(attrs={
+                'class': 'form-select'
+            }),
+            'property_type': forms.Select(attrs={
+                'class': 'form-select'
+            }),
+            'availability': forms.Select(attrs={
+                'class': 'form-select'
             }),
         }
     
@@ -83,6 +124,7 @@ class ListingForm(forms.ModelForm):
         self.fields['availability'].label = _('Availability')
         self.fields['sale_price'].label = _('Sale Price (฿)')
         self.fields['rental_price'].label = _('Monthly Rent (฿)')
+        self.fields['minimum_lease_months'].label = _('Minimum Lease Months')
         self.fields['bedrooms'].label = _('Bedrooms')
         self.fields['bathrooms'].label = _('Bathrooms')
         self.fields['square_meters'].label = _('Square Meters')
@@ -108,7 +150,7 @@ class ListingForm(forms.ModelForm):
         
         # Add help text
         self.fields['sale_price'].help_text = _('Leave blank if for rent only')
-        self.fields['rental_price'].help_text = _('Monthly rent, leave blank if for sale only')
+        self.fields['rental_price'].help_text = _('Leave blank if for sale only')
         self.fields['year_built'].help_text = _('Year the property was built')
         self.fields['is_public'].help_text = _('Visible to others on the website')
         self.fields['slug'].help_text = _('URL-friendly version. Will be auto-generated from title if left blank. Unique suffix will be added if needed.')

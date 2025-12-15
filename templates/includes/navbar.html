@@ -49,7 +49,7 @@
                                 {% csrf_token %}
                                 <input name="next" type="hidden" value="{{ request.path }}" />
                                 <input name="language" type="hidden" value="en" />
-                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'en' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: center; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'en' %}background-color: #e9ecef; color: #000;{% endif %}">
+                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'en' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: center; padding: 0.25rem 1rem; cursor: pointer; color: #212529; {% if LANGUAGE_CODE == 'en' %}background-color: #e9ecef;{% endif %}">
                                     English
                                 </button>
                             </form>
@@ -59,7 +59,7 @@
                                 {% csrf_token %}
                                 <input name="next" type="hidden" value="{{ request.path }}" />
                                 <input name="language" type="hidden" value="th" />
-                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'th' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: center; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'th' %}background-color: #e9ecef; color: #000;{% endif %}">
+                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'th' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: center; padding: 0.25rem 1rem; cursor: pointer; color: #212529; {% if LANGUAGE_CODE == 'th' %}background-color: #e9ecef;{% endif %}">
                                     ไทย
                                 </button>
                             </form>
@@ -69,7 +69,7 @@
                                 {% csrf_token %}
                                 <input name="next" type="hidden" value="{{ request.path }}" />
                                 <input name="language" type="hidden" value="ru" />
-                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'ru' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: center; padding: 0.25rem 1rem; cursor: pointer; {% if LANGUAGE_CODE == 'ru' %}background-color: #e9ecef; color: #000;{% endif %}">
+                                <button type="submit" class="dropdown-item {% if LANGUAGE_CODE == 'ru' %}active{% endif %}" style="border: none; background: none; width: 100%; text-align: center; padding: 0.25rem 1rem; cursor: pointer; color: #212529; {% if LANGUAGE_CODE == 'ru' %}background-color: #e9ecef;{% endif %}">
                                     Русский
                                 </button>
                             </form>

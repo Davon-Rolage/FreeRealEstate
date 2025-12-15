@@ -123,6 +123,18 @@
                                            value="{{ request.GET.max_rent_price }}" placeholder="{% trans 'Max' %}">
                                 </div>
                             </div>
+                            
+                            <!-- Minimum Lease Months. TODO: Make it work -->
+                            <div class="mb-3">
+                                <label class="form-label small text-primary">{% trans "Minimum Lease" %}</label><span class="text-muted"> (coming soon)</span>
+                                <select class="form-select form-select-sm" name="minimum_lease_months" disabled>
+                                    <option value="">{% trans "Any" %}</option>
+                                    <option value="1" {% if request.GET.minimum_lease_months == '1' %}selected{% endif %}>1+ {% trans "month" %}</option>
+                                    <option value="3" {% if request.GET.minimum_lease_months == '3' %}selected{% endif %}>3+ {% trans "months" %}</option>
+                                    <option value="6" {% if request.GET.minimum_lease_months == '6' %}selected{% endif %}>6+ {% trans "months" %}</option>
+                                    <option value="12" {% if request.GET.minimum_lease_months == '12' %}selected{% endif %}>1+ {% trans "year" %}</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                     
@@ -382,12 +394,19 @@
                                 {% endif %}
                             </div>
                             
-                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices justify-content-between {% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                 {% if listing.sale_price %}
                                     <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                 {% endif %}
                                 {% if listing.rental_price %}
-                                    <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                    <div>
+                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                        {% if listing.minimum_lease_months %}
+                                        <div class="minimum-lease-info">
+                                            {% trans "min." %} {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
+                                        </div>
+                                        {% endif %}
+                                    </div>
                                 {% endif %}
                             </div>
                             
