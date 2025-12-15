@@ -264,6 +264,27 @@
                         </div>
                         {% endif %}
                         
+                        <!-- Property Features -->
+                        {% if listing.propertyfeature_set.all %}
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-3">{% trans "Features & Amenities" %}</h6>
+                            </div>
+                            {% for feature in listing.propertyfeature_set.all %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="d-flex align-items-center">
+                                    {% if feature.icon %}
+                                    <i class="{{ feature.icon }} text-primary me-2"></i>
+                                    {% else %}
+                                    <i class="bi bi-check-circle text-primary me-2"></i>
+                                    {% endif %}
+                                    <span>{{ feature.feature }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
                         <!-- Property Stats -->
                         {% if request.user == listing.user or request.user.is_superuser %}
                             {% if listing.view_count %}

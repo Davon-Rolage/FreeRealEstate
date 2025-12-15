@@ -35,10 +35,14 @@
                         </div>
                         <div class="step" id="step4">
                             <div class="step-number">4</div>
-                            <div class="step-label">{% trans "Photos" %}</div>
+                            <div class="step-label">{% trans "Features" %}</div>
                         </div>
                         <div class="step" id="step5">
                             <div class="step-number">5</div>
+                            <div class="step-label">{% trans "Photos" %}</div>
+                        </div>
+                        <div class="step" id="step6">
+                            <div class="step-number">6</div>
                             <div class="step-label">{% trans "Review & Submit" %}</div>
                         </div>
                     </div>
@@ -96,7 +100,7 @@
                                     <label class="form-label">{% trans "Sale Price" %} <span class="text-muted">({% trans "or Rental Price required" %})</span></label>
                                     <div class="price-input-group">
                                         <input type="number" class="form-control" name="sale_price" id="sale_price"
-                                               placeholder="0.00" step="0.01">
+                                               placeholder="0.00" step="1">
                                     </div>
                                     <div class="form-text">{% trans "Leave blank if for rent only" %}</div>
                                     <div class="invalid-feedback" id="sale_price_error"></div>
@@ -105,10 +109,16 @@
                                     <label class="form-label">{% trans "Rental Price" %} <span class="text-muted">({% trans "or Sale Price required" %})</span></label>
                                     <div class="price-input-group">
                                         <input type="number" class="form-control" name="rental_price" id="rental_price"
-                                               placeholder="0.00" step="0.01">
+                                               placeholder="0.00" step="1">
                                     </div>
-                                    <div class="form-text">{% trans "Monthly rent, leave blank if for sale only" %}</div>
+                                    <div class="form-text">{% trans "Leave blank if for sale only" %}</div>
                                     <div class="invalid-feedback" id="rental_price_error"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">{% trans "Min. Lease Months" %}</label>
+                                    <input type="number" class="form-control" name="minimum_lease_months" id="minimum_lease_months"
+                                           placeholder="0" min="1" max="120">
+                                    <div class="form-text">{% trans "Minimum lease duration for rental properties (optional)" %}</div>
                                 </div>
                                 <div class="col-md-3">
                                     <label class="form-label">{% trans "Bedrooms" %}</label>
@@ -116,11 +126,11 @@
                                 </div>
                                 <div class="col-md-3">
                                     <label class="form-label">{% trans "Bathrooms" %}</label>
-                                    <input type="number" class="form-control" name="bathrooms" min="0" step="0.5" placeholder="0">
+                                    <input type="number" class="form-control" name="bathrooms" min="0" step="1" placeholder="0">
                                 </div>
                                 <div class="col-md-3">
                                     <label class="form-label">{% trans "Square Meters" %}</label>
-                                    <input type="number" class="form-control" name="square_meters" min="0" step="0.01" placeholder="0">
+                                    <input type="number" class="form-control" name="square_meters" min="0" step="1" placeholder="0">
                                 </div>
                                 <div class="col-md-3">
                                     <label class="form-label">{% trans "Year Built" %}</label>
@@ -206,8 +216,37 @@
                             </div>
                         </div>
                         
-                        <!-- Step 4: Photos -->
+                        <!-- Step 4: Property Features -->
                         <div class="form-section" id="section4">
+                            <h4 class="mb-4">{% trans "Property Features" %}</h4>
+                            <div class="mb-4">
+                                <label class="form-label">{% trans "Add Features" %}</label>
+                                <div id="featuresContainer">
+                                    <div class="row feature-row mb-2">
+                                        <div class="col-md-5">
+                                            <input type="text" class="form-control" name="features" placeholder="{% trans 'e.g., Swimming Pool' %}">
+                                        </div>
+                                        <div class="col-md-5">
+                                            <input type="text" class="form-control" name="feature_icons" placeholder="{% trans 'e.g., bi-water' %}">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeFeature(this)">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-outline-primary btn-sm mt-2" onclick="addFeature()">
+                                    <i class="bi bi-plus"></i> {% trans "Add Feature" %}
+                                </button>
+                                <div class="form-text mt-2">
+                                    {% trans "Add property features like Swimming Pool, Air Conditioning, etc. You can use Bootstrap Icons (e.g., bi-water, bi-wind) for icons." %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 5: Photos -->
+                        <div class="form-section" id="section5">
                             <h4 class="mb-4">{% trans "Property Photos" %}</h4>
                             <div class="mb-4">
                                 <label class="form-label">{% trans "Upload Images" %}</label>
@@ -228,8 +267,8 @@
                             </div>
                         </div>
                         
-                        <!-- Step 5: Review & Submit -->
-                        <div class="form-section" id="section5">
+                        <!-- Step 6: Review & Submit -->
+                        <div class="form-section" id="section6">
                             <h4 class="mb-4">{% trans "Review Your Listing" %}</h4>
                             <div class="alert alert-info">
                                 <i class="bi bi-info-circle"></i> {% trans "Please review all information before submitting. You can edit your listing after submission." %}
@@ -305,7 +344,7 @@
 {% block extra_js %}
 <script>
 let currentStep = 1;
-const totalSteps = 5;
+const totalSteps = 6;
 
 function changeStep(direction) {
     // Validate current step before moving forward
@@ -551,9 +590,34 @@ function addImagePreview(src, filename, fileIndex) {
     }, 10);
 }
 
+// Feature management functions
+function addFeature() {
+    const container = document.getElementById('featuresContainer');
+    const newRow = document.createElement('div');
+    newRow.className = 'row feature-row mb-2';
+    newRow.innerHTML = `
+        <div class="col-md-5">
+            <input type="text" class="form-control" name="features" placeholder="{% trans 'e.g., Swimming Pool' %}">
+        </div>
+        <div class="col-md-5">
+            <input type="text" class="form-control" name="feature_icons" placeholder="{% trans 'e.g., bi-water' %}">
+        </div>
+        <div class="col-md-2">
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeFeature(this)">
+                <i class="bi bi-trash"></i>
+            </button>
+        </div>
+    `;
+    container.appendChild(newRow);
+}
+
+function removeFeature(button) {
+    button.closest('.feature-row').remove();
+}
+
 // Form submission
 document.getElementById('listingForm').addEventListener('submit', function(e) {
-    if (currentStep !== 5) {
+    if (currentStep !== 6) {
         e.preventDefault();
         return;
     }

@@ -2,6 +2,25 @@
 
 All notable changes to the platform `Peeraphat Property 99` will be documented on this page.
 
+## [1.3.1] - 16/12/2025
+
+### Fixed
+- Profile page bio and location fields becoming blank when editing
+- Property features display and styling on edit listing page
+- Compare page styling and layout issues
+- Price alignment for properties with both sale and rent prices
+
+### Added
+- Minimum lease months field to property model, soon to be added to the filter sidebar
+- Consistent styling for "min. X months" text across all property views
+- User search button on `compose message` page for mobile experience
+- Login attempt limit: 15 failed attempts blocks user for 24 hours
+
+### Improved
+- Restyled index page, listing create/edit/detail page
+- Enhanced security by using slugs instead of IDs in compare page URLs
+---
+
 ## [1.3.0] - 15/12/2025
 
 ### Added

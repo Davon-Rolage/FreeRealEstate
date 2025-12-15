@@ -37,6 +37,7 @@ class Listing(models.Model):
     description = models.TextField(null=True, blank=True)
     sale_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     rental_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    minimum_lease_months = models.PositiveIntegerField(null=True, blank=True, help_text="Minimum lease months for rental properties")
     property_type = models.ForeignKey(PropertyType, on_delete=models.SET_NULL, null=True)
     availability = models.ForeignKey(Availability, on_delete=models.SET_NULL, null=True, blank=True, related_name='listings_primary')
     bedrooms = models.PositiveIntegerField(null=True, blank=True)

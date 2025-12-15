@@ -2,6 +2,10 @@
 
 
 ### Project-specific tasks
+- [ ] Fix the `minimum_lease` search field in the /search/ page
+- [ ] In prod, when creating a listing, when uploading images, it takes long time and there is an error adding image, but it is saved after all despite the error, debug
+- [x] Add `minimum_lease_months` field to the property model
+- [x] Limit No. of unsuccessful login attempts to 15, then block for 24 hours
 - [x] Make filter sidebar wider upon clicking
 - [x] Put limit to the number of property images
 - [x] Fix sockets in mobile messaging app
@@ -9,15 +13,20 @@
 - [x] Remove experience field from agents
 
 ### Quick Wins & Bug Fixes
-- [ ] Revise user dashboard content
+- [ ] On listing create page, restyle layout (incl. property features page)
 - [ ] On `listings` and `favorites` page, on mobile view fix the layout issue
-- [ ] Fix styling of property compare page
-- [ ] Fix showing and adding `property_features` to listings
 - [ ] Fix optimizing images with celery command `python manage.py run_maintenance --task images`
+- [ ] Implement registering as an agent and becoming an agent from user
 - [ ] Finish cleanup_expired_tokens celery beat task
 - [ ] Finish internationalization
 - [ ] API endpoints for agents
 - [ ] Mobile app development (React Native)
+- [x] Add user search button on `compose` page for mobile experience
+- [x] Fix and style index page
+- [x] Revise user dashboard content
+- [x] Fix styling of property compare page
+- [x] On compare page, in the URL fields, there are listings ID shown, not secure
+- [x] Fix showing and adding `property_features` to listings
 - [x] Create a changelog (or release notes) including date of implementation accessible from the navbar to staff in nice style. 
 - [x] Implement db extension in PyCharm
 - [x] In production, replace `gunicorn` for `daphne` for messaging websockets

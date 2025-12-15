@@ -102,16 +102,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <i class="bi bi-star display-4 text-warning"></i>
-                    <h3 class="mt-2">{{ reviews_count|default:0 }}</h3>
-                    <p class="text-muted">{% trans "Reviews Written" %}</p>
-                </div>
-            </div>
-        </div>
-        {% endif %}
+                {% endif %}
     </div>
 
     <div class="row">
@@ -233,39 +224,52 @@
                 </div>
                 <div class="card-body">
                     {% if recent_favorites %}
-                    <div class="row">
+                    <div class="row g-3">
                         {% for favorite in recent_favorites %}
-                        <div class="col-md-6 mb-3">
-                            <div class="card">
-                                <div class="row g-0">
+                        <div class="col-12">
+                            <div class="card h-100">
+                                <div class="row g-0 h-100">
                                     <div class="col-md-4">
                                         {% if favorite.listing.images.first %}
-                                        <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
-                                            <img src="{{ favorite.listing.images.first.image_file.url }}" class="img-fluid rounded-start h-100 img-cover" alt="Property">
+                                        <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none h-100 d-block">
+                                            <img src="{{ favorite.listing.images.first.image_file.url }}" class="img-fluid rounded-start h-100 w-100 img-cover" alt="Property" style="object-fit: cover;">
                                         </a>
                                         {% else %}
-                                        <a href="{% url 'listings:detail' favorite.listing.id %}" class="text-decoration-none">
-                                            <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="img-fluid rounded-start h-100 img-cover" alt="Property">
+                                        <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none h-100 d-block">
+                                            <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="img-fluid rounded-start h-100 w-100 img-cover" alt="Property" style="object-fit: cover;">
                                         </a>
                                         {% endif %}
                                     </div>
                                     <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h6 class="card-title">{{ favorite.listing.title|truncatechars:25 }}</h6>
-                                            <p class="card-text text-muted">
-                                                <small>{{ favorite.listing.city }}, {{ favorite.listing.state }}</small>
+                                        <div class="card-body d-flex flex-column h-100">
+                                            <h6 class="card-title">{{ favorite.listing.title|truncatechars:35 }}</h6>
+                                            <p class="card-text text-muted mb-2">
+                                                <i class="bi bi-geo-alt"></i> {{ favorite.listing.city }}, {{ favorite.listing.state }}
                                             </p>
-                                            <p class="card-text">
-                                                <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rental_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
-                                                    {% if favorite.listing.sale_price %}
-                                                    <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
-                                                    {% endif %}
-                                                    {% if favorite.listing.rental_price %}
-                                                    <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "month" %}</span>
-                                                    {% endif %}
+                                            <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rental_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %} mb-2">
+                                                {% if favorite.listing.sale_price %}
+                                                <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
+                                                {% endif %}
+                                                {% if favorite.listing.rental_price %}
+                                                <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "month" %}</span>
+                                                {% endif %}
+                                            </div>
+                                            {% if favorite.listing.rental_price and favorite.listing.minimum_lease_months %}
+                                            <div class="text-muted small mb-2">
+                                                {% trans "min." %} {{ favorite.listing.minimum_lease_months }} {% if favorite.listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
+                                            </div>
+                                            {% endif %}
+                                            <div class="d-flex gap-3 text-muted small mb-3">
+                                                {% if favorite.listing.bedrooms %}<span><i class="bi bi-door-closed"></i> {{ favorite.listing.bedrooms }} {% trans "beds" %}</span>{% endif %}
+                                                {% if favorite.listing.bathrooms %}<span><i class="bi bi-droplet"></i> {{ favorite.listing.bathrooms }} {% trans "baths" %}</span>{% endif %}
+                                                {% if favorite.listing.square_meters %}<span><i class="bi bi-rulers"></i> {{ favorite.listing.square_meters|floatformat:0 }} m²</span>{% endif %}
+                                            </div>
+                                            <div class="mt-auto">
+                                                <small class="text-muted">{% trans "Saved" %} {{ favorite.created_at|timesince }} {% trans "ago" %}</small>
+                                                <div class="mt-2">
+                                                    <a href="{% url 'listings:detail' favorite.listing.slug %}" class="btn btn-sm btn-outline-primary">{% trans "View Details" %}</a>
                                                 </div>
-                                            </p>
-                                            <a href="{% url 'listings:detail' favorite.listing.id %}" class="btn btn-sm btn-outline-primary">{% trans "View Details" %}</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

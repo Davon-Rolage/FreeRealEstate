@@ -27,13 +27,22 @@
     z-index: 10001 !important;
 }
 
+/* Language dropdown hover fix */
+.navbar .dropdown-menu button.dropdown-item {
+    color: #212529 !important;
+}
+
+.navbar .dropdown-menu button.dropdown-item:hover {
+    background-color: #e9ecef !important;
+    color: #212529 !important;
+}
+
 /* Badge styling in dropdown */
 .navbar .dropdown-item .badge {
     font-size: 0.7em;
     padding: 0.25em 0.5em;
     min-width: 1.5em;
     text-align: center;
-}
     transition: all 0.3s ease;
     border-radius: var(--border-radius);
     padding: 0.5rem 1rem !important;

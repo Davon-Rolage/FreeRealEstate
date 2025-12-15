@@ -167,7 +167,7 @@
                                         <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="toggleFavorite({{ listing.id }}, this)">
                                             <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="compareListing({{ listing.id }})" title="compare">
+                                        <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="compareListing('{{ listing.slug }}')" title="compare">
                                             <i class="bi bi-columns-gap"></i>
                                         </button>
                                         {% endif %}
@@ -196,12 +196,19 @@
                                         {% endif %}
                                     </div>
                                     
-                                    <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                                    <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices justify-content-between {% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                         {% if listing.sale_price %}
                                         <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                         {% endif %}
                                         {% if listing.rental_price %}
-                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                        <div>
+                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                            {% if listing.minimum_lease_months %}
+                                            <div class="minimum-lease-info">
+                                                {% trans "min." %} {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
+                                            </div>
+                                            {% endif %}
+                                        </div>
                                         {% endif %}
                                     </div>
                                     
@@ -341,7 +348,14 @@
                                                     <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                                     {% endif %}
                                                     {% if listing.rental_price %}
-                                                    <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                                    <div>
+                                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                                        {% if listing.minimum_lease_months %}
+                                                        <div class="minimum-lease-info">
+                                                            {% trans "min." %} {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -351,7 +365,7 @@
                                                 <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleFavorite({{ listing.id }}, this)">
                                                     <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i> {% trans "Save to Favorites" %}
                                                 </button>
-                                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="compareListing({{ listing.id }})" title="compare">
+                                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="compareListing('{{ listing.slug }}')" title="compare">
                                                     <i class="bi bi-columns-gap"></i> {% trans "Compare" %}
                                                 </button>
                                                 {% endif %}
@@ -437,7 +451,7 @@
                                         <button type="button" class="btn btn-sm btn-light me-1" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="toggleFavorite({{ listing.id }}, this)">
                                             <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-light me-1" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="compareListing({{ listing.id }})" title="compare">
+                                        <button type="button" class="btn btn-sm btn-light me-1" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="compareListing('{{ listing.slug }}')" title="compare">
                                             <i class="bi bi-columns-gap"></i>
                                         </button>
                                         {% endif %}
@@ -455,7 +469,14 @@
                                         <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                         {% endif %}
                                         {% if listing.rental_price %}
-                                        <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                        <div>
+                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                            {% if listing.minimum_lease_months %}
+                                            <div class="minimum-lease-info">
+                                                {% trans "min." %} {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
+                                            </div>
+                                            {% endif %}
+                                        </div>
                                         {% endif %}
                                     </div>
                                     <p class="card-text small text-muted mb-1">
@@ -537,6 +558,9 @@
                                             {% if listing.rental_price %}
                                             <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                             {% endif %}
+                                            {% if listing.rental_price and listing.minimum_lease_months %}
+                                            <span class="text-muted small" style="margin-top: 4px;">{% trans "min." %} {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}</span>
+                                            {% endif %}
                                         </div>
                                     </td>
                                     <td>
@@ -567,7 +591,7 @@
                                             <button type="button" class="btn btn-outline-primary" onclick="toggleFavorite({{ listing.id }}, this)" title="Favorite">
                                                 <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                             </button>
-                                            <button type="button" class="btn btn-outline-secondary" onclick="compareListing({{ listing.id }})" title="compare">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="compareListing('{{ listing.slug }}')" title="compare">
                                                 <i class="bi bi-columns-gap"></i>
                                             </button>
                                             {% endif %}
@@ -710,8 +734,8 @@ function shareListing(listingId) {
 // Compare functionality
 let compareList = [];
 
-function compareListing(listingId) {
-    const index = compareList.indexOf(listingId);
+function compareListing(listingSlug) {
+    const index = compareList.indexOf(listingSlug);
     if (index > -1) {
         compareList.splice(index, 1);
         showToast('Removed from comparison', 'info');
@@ -720,7 +744,7 @@ function compareListing(listingId) {
             showToast('You can compare up to 3 properties at a time', 'warning');
             return;
         }
-        compareList.push(listingId);
+        compareList.push(listingSlug);
         showToast('Added to comparison', 'success');
     }
     updateComparePanel();
@@ -750,7 +774,7 @@ function clearCompare() {
 
 function compareSelected() {
     if (compareList.length >= 2) {
-        window.location = `/properties/compare/?ids=${compareList.join(',')}`;
+        window.location = `/properties/compare/?slugs=${compareList.join(',')}`;
     }
 }
 
