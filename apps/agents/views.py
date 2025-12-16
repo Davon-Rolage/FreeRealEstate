@@ -13,6 +13,7 @@ import json
 from .models import Agency, AgentProfile
 from apps.core.models import Listing
 from apps.messaging.models import Thread, Message
+from django.utils.translation import gettext_lazy as _
 from apps.notifications.tasks import (
     notify_agent_of_inquiry_task,
     notify_user_inquiry_receipt_task,
@@ -99,7 +100,7 @@ class AgentDetailView(DetailView):
     def get_queryset(self):
         return AgentProfile.objects.filter(
             user__is_active=True
-        ).select_related('user', 'agency')
+        ).select_related('user', 'agency').prefetch_related('verification_request')
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -139,6 +140,19 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
         'phone', 'specialties', 'languages'
     ]
     success_url = reverse_lazy('accounts:dashboard')
+    
+    def dispatch(self, request, *args, **kwargs):
+        # Check if user already has an agent profile
+        if hasattr(request.user, 'agent_profile'):
+            # If already verified, go to profile
+            if request.user.agent_profile.is_verified:
+                messages.info(request, _("Your agent profile is already created and verified."))
+                return redirect('agents:detail', username=request.user.username)
+            # If not verified, redirect to verification submission
+            else:
+                messages.info(request, _("You already have an agent profile. Please submit your verification request."))
+                return redirect('agents:submit_verification')
+        return super().dispatch(request, *args, **kwargs)
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

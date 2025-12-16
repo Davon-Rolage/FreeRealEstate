@@ -1,9 +1,8 @@
 # Free Real Estate - Project Roadmap
 
-
 ### Project-specific tasks
-- [ ] Fix the `minimum_lease` search field in the /search/ page
-- [ ] In prod, when creating a listing, when uploading images, it takes long time and there is an error adding image, but it is saved after all despite the error, debug
+- [x] In prod, when creating a listing, when uploading images, it takes long time and there is an error adding image, but it is saved after all despite the error, debug
+- [x] Fix the `minimum_lease_months` search field in the /search/ page
 - [x] Add `minimum_lease_months` field to the property model
 - [x] Limit No. of unsuccessful login attempts to 15, then block for 24 hours
 - [x] Make filter sidebar wider upon clicking
@@ -13,14 +12,91 @@
 - [x] Remove experience field from agents
 
 ### Quick Wins & Bug Fixes
-- [ ] On listing create page, restyle layout (incl. property features page)
-- [ ] On `listings` and `favorites` page, on mobile view fix the layout issue
-- [ ] Fix optimizing images with celery command `python manage.py run_maintenance --task images`
-- [ ] Implement registering as an agent and becoming an agent from user
-- [ ] Finish cleanup_expired_tokens celery beat task
 - [ ] Finish internationalization
 - [ ] API endpoints for agents
 - [ ] Mobile app development (React Native)
+- [ ] Add feature for users to block other users and not receive messages from them
+- [x] On the create listing page, fix boolean fields not being selected upon clicking
+
+### Security and Performance
+Block obvious junk at the edge (optional)
+If you use Nginx / Cloudflare / similar:
+- [ ] Block requests containing certain keywords
+- [ ] Rate-limit unknown paths
+
+### Image Optimization
+For even better performance, consider:
+- [ ] WebP format support (smaller than JPEG with same quality)
+- [ ] Client-side thumbnail generation during upload
+- [ ] CDN integration for image delivery
+- [ ] Implementing image placeholders (blur-up technique)
+
+
+### Redis & Celery
+- [ ] Featured property rotation, data cleanup (remove old sessions, expired tokens, unused images)
+- [ ] Cashing with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
+- [ ] Real time features: live notifications, online status, view counters, message queues
+- [ ] Form submission limits
+- [ ] Search throttling
+- [ ] Login attempt tracking
+- [ ] cAPI rate limiting
+
+### Phase 1 - Core Enhancements (Next 1-2 months)
+- [ ] Add commission rate validation (0-100%)
+- [x] Implement property comparison feature
+- [ ] Add mortgage calculator
+- [ ] Enhance image gallery with lightbox
+- [x] Implement advanced search filters
+
+### Phase 2 - User Experience (Next 2-4 months)
+- [ ] Virtual tour integration (360° images)
+- [ ] Mobile app development (React Native)
+- [x] Real-time notifications system
+- [ ] Appointment scheduling system
+- [ ] Enhanced messaging with file attachments
+
+### Phase 3 - Business Features (Next 4-6 months)
+- [ ] Market analytics dashboard
+- [ ] MLS system integration
+- [ ] AI-powered property recommendations
+- [ ] Document management system
+- [ ] Blockchain smart contracts
+
+### Phase 4 - Advanced Features (Future)
+- [ ] Multi-language support expansion
+- [ ] International property listings
+- [ ] Investment property analysis tools
+- [ ] Property management software integration
+- [ ] CRM system for agents
+
+## Technical Improvements Needed
+- [ ] Optimize database queries for large datasets
+- [ ] Implement Redis caching
+- [ ] Add comprehensive test coverage
+- [ ] Set up CI/CD pipeline
+- [ ] Enhance security with 2FA
+
+## Marketing & Growth Ideas
+- [ ] SEO optimization for property pages
+- [ ] Social media integration
+- [ ] Email marketing campaigns
+- [ ] Referral program implementation
+- [ ] Partnership with real estate agencies
+
+## Notes & Ideas
+*Add your brainstorming and random ideas here*
+
+- [ ] Add Sentry for Error Tracking (explore the package first)
+
+### Fixed and Implemented
+- [x] Implement registering as an agent and becoming an agent from user
+- [x] Finish cleanup_expired_tokens celery beat task
+- [x] On `listings` and `favorites` page, on mobile view fix the layout issue
+- [x] Fix optimizing images with celery command `python manage.py run_maintenance --task images`
+- [x] On listing create page, restyle layout (incl. property features page)
+- [x] Add celery task to backup database and run it daily
+- [x] On the listing detail page, show `minimum_lease_months` field and restyle
+- [x] On the property list page, fix the badge colors ("sold" gray color on list page, but red color in detail page)
 - [x] Add user search button on `compose` page for mobile experience
 - [x] Fix and style index page
 - [x] Revise user dashboard content
@@ -84,62 +160,6 @@
 - [x] On the listing details, refactor the "Add notes" field
 - [x] On image hovering, show favorites and share buttons
 - [x] When "Writing to Agent", check if already have conversation with this agent, and redirect to it if so, otherwise just create a new conversation
-
-### Redis & Celery
-- [ ] Featured property rotation, data cleanup (remove old sessions, expired tokens, unused images)
-- [ ] Cashing with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
-- [ ] Real time features: live notifications, online status, view counters, message queues
-- [ ] Form submission limits
-- [ ] Search throttling
-- [ ] Login attempt tracking
-- [ ] cAPI rate limiting
-
-### Phase 1 - Core Enhancements (Next 1-2 months)
-- [ ] Add commission rate validation (0-100%)
-- [x] Implement property comparison feature
-- [ ] Add mortgage calculator
-- [ ] Enhance image gallery with lightbox
-- [x] Implement advanced search filters
-
-### Phase 2 - User Experience (Next 2-4 months)
-- [ ] Virtual tour integration (360° images)
-- [ ] Mobile app development (React Native)
-- [x] Real-time notifications system
-- [ ] Appointment scheduling system
-- [ ] Enhanced messaging with file attachments
-
-### Phase 3 - Business Features (Next 4-6 months)
-- [ ] Market analytics dashboard
-- [ ] MLS system integration
-- [ ] AI-powered property recommendations
-- [ ] Document management system
-- [ ] Blockchain smart contracts
-
-### Phase 4 - Advanced Features (Future)
-- [ ] Multi-language support expansion
-- [ ] International property listings
-- [ ] Investment property analysis tools
-- [ ] Property management software integration
-- [ ] CRM system for agents
-
-## Technical Improvements Needed
-- [ ] Optimize database queries for large datasets
-- [ ] Implement Redis caching
-- [ ] Add comprehensive test coverage
-- [ ] Set up CI/CD pipeline
-- [ ] Enhance security with 2FA
-
-## Marketing & Growth Ideas
-- [ ] SEO optimization for property pages
-- [ ] Social media integration
-- [ ] Email marketing campaigns
-- [ ] Referral program implementation
-- [ ] Partnership with real estate agencies
-
-## Notes & Ideas
-*Add your brainstorming and random ideas here*
-
-- [ ] Add Sentry for Error Tracking (explore the package first)
 
 ---
 *Last updated: December 2025*

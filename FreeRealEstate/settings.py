@@ -271,6 +271,10 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'apps.notifications.tasks.cleanup_old_sessions',
         'schedule': 86400.0,  # Daily at 2 AM
     },
+    'cleanup-expired-tokens': {
+        'task': 'apps.core.tasks.cleanup_expired_tokens',
+        'schedule': 21600.0,  # Every 6 hours
+    },
     'rotate-featured': {
         'task': 'apps.notifications.tasks.rotate_featured_properties',
         'schedule': 3600.0,  # Hourly

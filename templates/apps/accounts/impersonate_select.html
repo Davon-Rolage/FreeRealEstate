@@ -44,6 +44,7 @@
                                     <tr>
                                         <th>{% trans "User" %}</th>
                                         <th>{% trans "Type" %}</th>
+                                        <th>{% trans "Verified" %}</th>
                                         <th>{% trans "Joined" %}</th>
                                         <th>{% trans "Status" %}</th>
                                         <th>{% trans "Action" %}</th>
@@ -79,6 +80,13 @@
                                                     <span class="badge bg-secondary">{% trans "User" %}</span>
                                                 {% endif %}
                                             </td>
+                                        <td>
+                                            {% if user.agent_profile.is_verified %}
+                                                <span class="badge bg-success">{% trans "Verified" %}</span>
+                                            {% elif user.is_agent %}
+                                                <span class="badge bg-danger">{% trans "Not Verified" %}</span>
+                                            {% endif %}
+                                        </td>
                                             <td>
                                                 <small>{{ user.date_joined|date:"M d, Y" }}</small>
                                             </td>

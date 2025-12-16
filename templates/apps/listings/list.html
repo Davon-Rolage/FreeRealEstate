@@ -102,11 +102,11 @@
             <div class="col-12">
 
                 <!-- Results Header -->
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div>
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-4">
+                    <div class="mb-3 mb-md-0">
                         <span class="text-muted">{% trans "Showing" %} {% if page_obj.start_index %}{{ page_obj.start_index }}{% else %}0{% endif %}-{% if page_obj.end_index %}{{ page_obj.end_index }}{% else %}0{% endif %} {% trans "of" %} {{ page_obj.paginator.count }} {% trans "properties" %}</span>
                     </div>
-                    <div class="d-flex gap-2 align-items-center">
+                    <div class="d-flex flex-column flex-md-row gap-2 align-items-md-start">
                         {% include "apps/partials/sort_options.html" with width="250px" include_size_sort=True %}
                         
                         {% include "apps/partials/layout_buttons.html" with include_card_view=True include_list_view=True include_grid_view=True include_table_view=True active_view='card' %}
@@ -130,6 +130,7 @@
                                                     <img src="{{ image.image_file.url }}" 
                                                          class="d-block w-100 card-img-top" 
                                                          alt="{{ image.caption|default:listing.title }}" 
+                                                         loading="lazy"
                                                          style="height: 200px; object-fit: cover;">
                                                 </a>
                                             </div>
@@ -147,7 +148,7 @@
                                     <!-- Single image -->
                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
                                         <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                             class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                                             class="card-img-top" alt="{{ listing.title }}" loading="lazy" style="height: 200px; object-fit: cover;">
                                     </a>
                                     {% endif %}
                                     
@@ -396,6 +397,7 @@
                                                     <img src="{{ image.image_file.url }}" 
                                                          class="d-block w-100 card-img-top" 
                                                          alt="{{ image.caption|default:listing.title }}" 
+                                                         loading="lazy"
                                                          style="height: 150px; object-fit: cover;">
                                                 </a>
                                             </div>
@@ -413,7 +415,7 @@
                                     <!-- Single image -->
                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
                                         <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                             class="card-img-top" alt="{{ listing.title }}" style="height: 150px; object-fit: cover;">
+                                             class="card-img-top" alt="{{ listing.title }}" loading="lazy" style="height: 150px; object-fit: cover;">
                                     </a>
                                     {% endif %}
                                     

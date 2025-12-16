@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Resubmit Verification" %} - {% trans "Real Estate Platform" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/components/forms.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-arrow-clockwise"></i> {% trans "Resubmit Verification Request" %}
+                    </h4>
+                </div>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> {% trans "Your previous verification request was rejected. Please update your information and provide any additional details to address the rejection reason." %}
+                        </div>
+                        
+                        {% if verification_request.rejection_reason %}
+                        <div class="alert alert-danger">
+                            <h6>{% trans "Previous Rejection Reason:" %}</h6>
+                            <p class="mb-0">{{ verification_request.rejection_reason }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Agency Selection -->
+                        <div class="mb-3">
+                            <label for="{{ form.agency.id_for_label }}" class="form-label">{{ form.agency.label }}</label>
+                            {{ form.agency }}
+                            {% if form.agency.errors %}
+                                <div class="text-danger">{{ form.agency.errors }}</div>
+                            {% endif %}
+                            {% if form.agency.help_text %}
+                                <small class="form-text text-muted">{{ form.agency.help_text }}</small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- License Number -->
+                        <div class="mb-3">
+                            <label for="{{ form.license_number.id_for_label }}" class="form-label">{{ form.license_number.label }}</label>
+                            {{ form.license_number }}
+                            {% if form.license_number.errors %}
+                                <div class="text-danger">{{ form.license_number.errors }}</div>
+                            {% endif %}
+                            {% if form.license_number.help_text %}
+                                <small class="form-text text-muted">{{ form.license_number.help_text }}</small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Bio -->
+                        <div class="mb-3">
+                            <label for="{{ form.bio.id_for_label }}" class="form-label">{{ form.bio.label }}</label>
+                            {{ form.bio }}
+                            {% if form.bio.errors %}
+                                <div class="text-danger">{{ form.bio.errors }}</div>
+                            {% endif %}
+                            {% if form.bio.help_text %}
+                                <small class="form-text text-muted">{{ form.bio.help_text }}</small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label for="{{ form.phone.id_for_label }}" class="form-label">{{ form.phone.label }}</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <div class="text-danger">{{ form.phone.errors }}</div>
+                            {% endif %}
+                            {% if form.phone.help_text %}
+                                <small class="form-text text-muted">{{ form.phone.help_text }}</small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Specialties -->
+                        <div class="mb-3">
+                            <label for="{{ form.specialties.id_for_label }}" class="form-label">{{ form.specialties.label }}</label>
+                            {{ form.specialties }}
+                            {% if form.specialties.errors %}
+                                <div class="text-danger">{{ form.specialties.errors }}</div>
+                            {% endif %}
+                            {% if form.specialties.help_text %}
+                                <small class="form-text text-muted">{{ form.specialties.help_text }}</small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Languages -->
+                        <div class="mb-3">
+                            <label for="{{ form.languages.id_for_label }}" class="form-label">{{ form.languages.label }}</label>
+                            {{ form.languages }}
+                            {% if form.languages.errors %}
+                                <div class="text-danger">{{ form.languages.errors }}</div>
+                            {% endif %}
+                            {% if form.languages.help_text %}
+                                <small class="form-text text-muted">{{ form.languages.help_text }}</small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Verification Documents -->
+                        <div class="mb-3">
+                            <label for="documents" class="form-label">{% trans "Verification Documents" %}</label>
+                            <input type="file" class="form-control" id="documents" name="documents" 
+                                   accept=".pdf,.jpg,.jpeg,.png" multiple>
+                            <small class="form-text text-muted">
+                                {% trans "Upload any additional documents to support your verification (PDF, JPG, PNG)" %}
+                            </small>
+                        </div>
+                        
+                        <!-- Additional Notes -->
+                        <div class="mb-4">
+                            <label for="notes" class="form-label">{% trans "Additional Notes" %}</label>
+                            <textarea class="form-control" name="notes" id="notes" rows="4" 
+                                      placeholder="{% trans 'Provide any additional information or explain changes made to address the rejection reason...' %}"></textarea>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'agents:detail' username=request.user.username %}" class="btn btn-secondary">
+                                {% trans "Cancel" %}
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-send"></i> {% trans "Resubmit Request" %}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add form classes to all form elements
+    const formElements = document.querySelectorAll('input, select, textarea');
+    formElements.forEach(element => {
+        if (!element.classList.contains('form-control')) {
+            element.classList.add('form-control');
+        }
+    });
+});
+</script>
+{% endblock %}
