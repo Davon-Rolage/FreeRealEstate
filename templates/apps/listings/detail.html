@@ -39,6 +39,7 @@
                                     <img src="{{ image.image_file.url }}" 
                                          class="d-block w-100 main-image" 
                                          alt="{{ image.caption|default:listing.title }}"
+                                         loading="lazy"
                                          onclick="openFullscreen({{ forloop.counter0 }})">
                                     
                                     {% if listing.is_featured %}
@@ -47,24 +48,8 @@
                                     </span>
                                     {% endif %}
                                     
-                                    {% if listing.availability.code == "for_sale" %}
-                                    <span class="badge bg-success position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale" %}</span>
-                                    {% elif listing.availability.code == "for_rent" %}
-                                    <span class="badge bg-secondary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Rent" %}</span>
-                                    {% elif listing.availability.code == "for_sale_rent" %}
-                                    <span class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale/Rent" %}</span>
-                                    {% elif listing.availability.code == "pending" %}
-                                    <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Pending" %}</span>
-                                    {% elif listing.availability.code == "sold" %}
-                                    <span class="badge bg-danger position-absolute top-0 end-0 m-3 fs-6">{% trans "Sold" %}</span>
-                                    {% elif listing.availability.code == "rented" %}
-                                    <span class="badge bg-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Rented" %}</span>
-                                    {% elif listing.availability.code == "under_contract" %}
-                                    <span class="badge bg-info position-absolute top-0 end-0 m-3 fs-6">{% trans "Under Contract" %}</span>
-                                    {% elif listing.availability.code == "coming_soon" %}
-                                    <span class="badge bg-outline-primary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
-                                    {% elif listing.availability.code == "other" %}
-                                    <span class="badge bg-outline-secondary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #6c757d; color: #6c757d !important;">{% trans "Other" %}</span>
+                                    {% if listing.availability %}
+                                    <span class="badge position-absolute top-0 end-0 m-3 fs-6 text-white" style="background-color: {{ listing.availability.color }};">{{ listing.availability.name }}</span>
                                     {% endif %}
                                 </div>
                             </div>
@@ -140,11 +125,19 @@
                             <div class="d-flex flex-column">
                                 <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                 <span class="fs-4 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                {% if listing.minimum_lease_months %}
+                                <small class="text-muted">{% trans "Min lease:" %} {{ listing.minimum_lease_months }} {% trans "months" %}</small>
+                                {% endif %}
                             </div>
                         {% elif listing.sale_price %}
                             <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                         {% elif listing.rental_price %}
-                            <span class="fs-2 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                            <div class="d-flex flex-column">
+                                <span class="fs-2 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                {% if listing.minimum_lease_months %}
+                                <small class="text-muted">{% trans "Min lease:" %} {{ listing.minimum_lease_months }} {% trans "months" %}</small>
+                                {% endif %}
+                            </div>
                         {% endif %}
                     </div>
                     

@@ -38,6 +38,13 @@
                 <div class="mb-3">
                     {% if agent.is_verified %}
                     <span class="badge bg-success me-2"><i class="bi bi-patch-check-fill"></i> {% trans "Verified Agent" %}</span>
+                    {% else %}
+                    <span class="badge bg-secondary me-2"><i class="bi bi-patch-exclamation"></i> {% trans "Not Verified" %}</span>
+                    {% if user == agent.user %}
+                    <a href="#" class="badge bg-warning text-decoration-none" data-bs-toggle="modal" data-bs-target="#verificationStatusModal">
+                        <i class="bi bi-info-circle"></i> {% trans "Check Status" %}
+                    </a>
+                    {% endif %}
                     {% endif %}
                 </div>
                 {% if agent.bio %}
@@ -285,6 +292,100 @@
         {% endif %}
     </div>
 </section>
+
+<!-- Verification Status Modal -->
+{% if user == agent.user and not agent.is_verified %}
+<div class="modal fade" id="verificationStatusModal" tabindex="-1" aria-labelledby="verificationStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="verificationStatusModalLabel">
+                    <i class="bi bi-shield-check"></i> {% trans "Verification Status" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {% if agent.verification_request %}
+                <div class="alert alert-{{ agent.verification_request.status|default:'info' }}">
+                    <h6>{% trans "Current Status:" %} 
+                        {% if agent.verification_request.status == 'pending' %}
+                        <span class="badge bg-warning">{% trans "Pending Review" %}</span>
+                        {% elif agent.verification_request.status == 'rejected' %}
+                        <span class="badge bg-danger">{% trans "Rejected" %}</span>
+                        {% elif agent.verification_request.status == 'resubmitted' %}
+                        <span class="badge bg-info">{% trans "Resubmitted" %}</span>
+                        {% endif %}
+                    </h6>
+                    <p class="mb-2">
+                        <strong>{% trans "Submitted:" %}</strong> {{ agent.verification_request.submitted_at|date:"M d, Y H:i" }}
+                    </p>
+                    {% if agent.verification_request.reviewed_at %}
+                    <p class="mb-2">
+                        <strong>{% trans "Reviewed:" %}</strong> {{ agent.verification_request.reviewed_at|date:"M d, Y H:i" }}
+                    </p>
+                    {% endif %}
+                    {% if agent.verification_request.rejection_reason %}
+                    <div class="mt-3">
+                        <strong>{% trans "Rejection Reason:" %}</strong>
+                        <p class="text-danger mb-0">{{ agent.verification_request.rejection_reason }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                {% if agent.verification_request.status == 'rejected' %}
+                <div class="d-grid">
+                    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#resubmitModal">
+                        <i class="bi bi-arrow-clockwise"></i> {% trans "Resubmit Request" %}
+                    </button>
+                </div>
+                {% endif %}
+                {% else %}
+                <p class="text-muted">{% trans "No verification request found." %}</p>
+                <div class="d-grid">
+                    <a href="{% url 'agents:profile_create' %}" class="btn btn-primary">
+                        <i class="bi bi-send"></i> {% trans "Submit Verification Request" %}
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Resubmit Modal -->
+{% if agent.verification_request and agent.verification_request.status == 'rejected' %}
+<div class="modal fade" id="resubmitModal" tabindex="-1" aria-labelledby="resubmitModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="resubmitModalLabel">
+                    <i class="bi bi-arrow-clockwise"></i> {% trans "Resubmit Verification" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="{% url 'agents:verification_resubmit' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <p class="text-muted">{% trans "Please provide any additional information or corrections to address the rejection reason." %}</p>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">{% trans "Additional Notes" %}</label>
+                        <textarea class="form-control" name="notes" id="notes" rows="4" 
+                                  placeholder="{% trans 'Explain any changes or additional information...' %}"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-send"></i> {% trans "Resubmit" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endif %}
+
 {% endblock %}
 
 {% block extra_js %}

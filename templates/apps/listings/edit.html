@@ -179,6 +179,7 @@
                                                 {% endif %}
                                             </div>
                                         </div>
+                                        {% if user.is_staff or user.is_superuser %}
                                         <div class="col-md-6">
                                             <div class="mb-3">
                                                 <div class="form-check d-flex align-items-center" style="cursor: pointer;" onclick="toggleCheckbox('is_featured')">
@@ -192,16 +193,23 @@
                                                 {% endif %}
                                             </div>
                                         </div>
+                                        {% endif %}
                                         <div class="col-md-6">
                                             <div class="mb-3">
-                                                <div class="form-check d-flex align-items-center" style="cursor: pointer;" onclick="toggleCheckbox('is_public')">
+                                                <div class="form-check d-flex align-items-center" style="cursor: pointer;" 
+                                                     {% if user.is_agent and not user.agent_profile.is_verified %}onclick="event.preventDefault();"{% else %}onclick="toggleCheckbox('is_public');"{% endif %}>
                                                     {{ form.is_public }}
                                                     <label class="form-check-label ms-2 mb-0" for="{{ form.is_public.id_for_label }}">
                                                         {{ form.is_public.label }}
                                                     </label>
                                                 </div>
-                                                {% if form.is_public.help_text %}
-                                                    <small class="form-text text-muted">{{ form.is_public.help_text }}</small>
+                                                {% if user.is_agent and not user.agent_profile.is_verified %}
+                                                <small class="form-text text-muted">
+                                                    <i class="bi bi-info-circle"></i> {% trans "Verify agent account to make listings public" %} 
+                                                    <a href="{% url 'agents:submit_verification' %}" class="text-primary">{% trans "(Verify Now)" %}</a>
+                                                </small>
+                                                {% elif form.is_public.help_text %}
+                                                <small class="form-text text-muted">{{ form.is_public.help_text }}</small>
                                                 {% endif %}
                                             </div>
                                         </div>
@@ -458,19 +466,17 @@
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="row mb-4">
-                            <div class="col-12">
-                                <div class="d-flex gap-2 justify-content-center">
-                                    <button type="submit" class="btn btn-success btn-lg">
-                                        <i class="bi bi-check-circle"></i> {% trans "Update Listing" %}
-                                    </button>
-                                    <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-secondary btn-lg">
-                                        <i class="bi bi-x-circle"></i> {% trans "Cancel" %}
-                                    </a>
-                                    <button type="button" class="btn btn-danger btn-lg" data-bs-toggle="modal" data-bs-target="#deleteModal">
-                                        <i class="bi bi-trash"></i> {% trans "Delete Listing" %}
-                                    </button>
-                                </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> {% trans "Back to Listing" %}
+                            </a>
+                            <div class="ms-auto">
+                                <button type="button" class="btn btn-danger me-2" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="bi bi-trash"></i> {% trans "Delete" %}
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-check-circle"></i> {% trans "Update Listing" %}
+                                </button>
                             </div>
                         </div>
 
@@ -556,7 +562,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                <form method="post" action="{% url 'listings:delete' listing.pk %}" style="display: inline;">
+                <form method="post" action="{% url 'listings:delete' listing.slug %}" style="display: inline;">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-danger">
                         <i class="bi bi-trash"></i> {% trans "Delete Listing" %}

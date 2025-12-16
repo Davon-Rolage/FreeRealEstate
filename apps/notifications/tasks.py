@@ -201,7 +201,7 @@ def optimize_property_images(self):
                 
                 # Save with optimization
                 buffer = io.BytesIO()
-                img.save(buffer, format='JPEG', quality=85, optimize=True)
+                img.save(buffer, format='JPEG', quality=80, optimize=True, progressive=True)
                 buffer.seek(0)
                 
                 # Update the file

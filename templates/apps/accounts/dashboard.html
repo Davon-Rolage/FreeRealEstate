@@ -42,6 +42,58 @@
         </div>
     </div>
 
+    <!-- Verification Alert for Unverified Agents -->
+    {% if user.is_agent and not user.agent_profile.is_verified %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-3"></i>
+                <div class="flex-grow-1">
+                    <h6 class="alert-heading mb-1">{% trans "Agent Account Not Verified" %}</h6>
+                    <p class="mb-2">{% trans "To make your listings public and visible to others, you need to verify your agent account." %}</p>
+                    {% if user.agent_profile.verification_request %}
+                        {% if user.agent_profile.verification_request.status == 'pending' or user.agent_profile.verification_request.status == 'resubmitted' %}
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-warning" disabled>
+                                    <i class="bi bi-clock"></i> {% trans "Verification in Process" %}
+                                </button>
+                                <a href="#" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#verificationStatusModal">
+                                    <i class="bi bi-eye"></i> {% trans "View Request" %}
+                                </a>
+                                <a href="#" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelVerificationModal">
+                                    <i class="bi bi-x-circle"></i> {% trans "Cancel Request" %}
+                                </a>
+                            </div>
+                        {% elif user.agent_profile.verification_request.status == 'rejected' %}
+                            <div class="d-flex gap-2">
+                                <a href="#" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#verificationStatusModal">
+                                    <i class="bi bi-exclamation-triangle"></i> {% trans "Request Rejected" %}
+                                </a>
+                                <a href="{% url 'agents:profile_create' %}" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-arrow-clockwise"></i> {% trans "Resubmit Request" %}
+                                </a>
+                            </div>
+                        {% elif user.agent_profile.verification_request.status == 'cancelled' %}
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'agents:submit_verification' %}" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-send"></i> {% trans "Submit New Request" %}
+                                </a>
+                                <a href="#" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#verificationStatusModal">
+                                    <i class="bi bi-eye"></i> {% trans "View History" %}
+                                </a>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'agents:submit_verification' %}" class="btn btn-sm btn-warning">
+                            <i class="bi bi-shield-check"></i> {% trans "Verify Account Now" %}
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
     <!-- Stats Cards -->
     <div class="row mb-4">
         {% if user.is_agent or user.is_superuser %}
@@ -386,6 +438,209 @@
         {% endif %}
     </div>
 </div>
+
+<!-- Cancel Verification Modal -->
+{% if user.is_agent and not user.agent_profile.is_verified %}
+<div class="modal fade" id="cancelVerificationModal" tabindex="-1" aria-labelledby="cancelVerificationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cancelVerificationModalLabel">
+                    <i class="bi bi-x-circle"></i> {% trans "Cancel Verification Request" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "Are you sure you want to cancel your verification request?" %}</p>
+                <p class="text-muted">{% trans "You can submit a new verification request at any time." %}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "No, Keep It" %}</button>
+                <a href="{% url 'agents:verification_cancel' user.agent_profile.verification_request.pk %}" 
+                   class="btn btn-outline-danger">
+                    <i class="bi bi-x-circle"></i> {% trans "Yes, Cancel Request" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Verification Status Modal -->
+{% if user.is_agent and not user.agent_profile.is_verified %}
+<div class="modal fade" id="verificationStatusModal" tabindex="-1" aria-labelledby="verificationStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="verificationStatusModalLabel">
+                    <i class="bi bi-shield-check"></i> {% trans "Verification Status" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                {% if user.agent_profile.verification_request %}
+                <div class="alert alert-{{ user.agent_profile.verification_request.status|default:'info' }}">
+                    <h6>{% trans "Current Status:" %} 
+                        {% if user.agent_profile.verification_request.status == 'pending' %}
+                        <span class="badge bg-warning">{% trans "Pending Review" %}</span>
+                        {% elif user.agent_profile.verification_request.status == 'rejected' %}
+                        <span class="badge bg-danger">{% trans "Rejected" %}</span>
+                        {% elif user.agent_profile.verification_request.status == 'resubmitted' %}
+                        <span class="badge bg-info">{% trans "Resubmitted" %}</span>
+                        {% elif user.agent_profile.verification_request.status == 'cancelled' %}
+                        <span class="badge bg-secondary">{% trans "Cancelled" %}</span>
+                        {% endif %}
+                    </h6>
+                    <p class="mb-2">
+                        <strong>{% trans "Submitted:" %}</strong> {{ user.agent_profile.verification_request.submitted_at|date:"M d, Y H:i" }}
+                    </p>
+                    {% if user.agent_profile.verification_request.reviewed_at %}
+                    <p class="mb-2">
+                        <strong>{% trans "Reviewed:" %}</strong> {{ user.agent_profile.verification_request.reviewed_at|date:"M d, Y H:i" }}
+                    </p>
+                    {% endif %}
+                    {% if user.agent_profile.verification_request.rejection_reason %}
+                    <div class="mt-3">
+                        <strong>{% trans "Rejection Reason:" %}</strong>
+                        <p class="text-danger mb-0">{{ user.agent_profile.verification_request.rejection_reason }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Agent Information -->
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">{% trans "Agent Information" %}</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-2">
+                                    <strong>{% trans "Full Name:" %}</strong><br>
+                                    {{ user.get_full_name|default:user.username }}
+                                </p>
+                                <p class="mb-2">
+                                    <strong>{% trans "Email:" %}</strong><br>
+                                    {{ user.email }}
+                                </p>
+                                <p class="mb-2">
+                                    <strong>{% trans "Username:" %}</strong><br>
+                                    @{{ user.username }}
+                                </p>
+                                {% if user.agent_profile.phone %}
+                                <p class="mb-2">
+                                    <strong>{% trans "Phone:" %}</strong><br>
+                                    {{ user.agent_profile.phone }}
+                                </p>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {% if user.agent_profile.agency %}
+                                <p class="mb-2">
+                                    <strong>{% trans "Agency:" %}</strong><br>
+                                    {{ user.agent_profile.agency.name }}
+                                </p>
+                                {% endif %}
+                                {% if user.agent_profile.license_number %}
+                                <p class="mb-2">
+                                    <strong>{% trans "License Number:" %}</strong><br>
+                                    {{ user.agent_profile.license_number }}
+                                </p>
+                                {% endif %}
+                                {% if user.agent_profile.specialties %}
+                                <p class="mb-2">
+                                    <strong>{% trans "Specialties:" %}</strong><br>
+                                    {{ user.agent_profile.specialties|linebreaksbr }}
+                                </p>
+                                {% endif %}
+                                {% if user.agent_profile.languages %}
+                                <p class="mb-0">
+                                    <strong>{% trans "Languages:" %}</strong><br>
+                                    {{ user.agent_profile.languages|linebreaksbr }}
+                                </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if user.agent_profile.bio %}
+                        <div class="mt-3">
+                            <strong>{% trans "Bio:" %}</strong>
+                            <p class="mb-0 mt-1">{{ user.agent_profile.bio }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        {% if user.agent_profile.verification_request.documents.all %}
+                        <div class="mt-3">
+                            <strong>{% trans "Submitted Documents:" %}</strong>
+                            <div class="list-group mt-2">
+                                {% for doc in user.agent_profile.verification_request.documents.all %}
+                                <div class="list-group-item">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 me-3">
+                                            {% if doc.is_image %}
+                                                <img src="{{ doc.file.url }}" alt="{{ doc.filename }}" 
+                                                     class="rounded" style="width: 40px; height: 40px; object-fit: cover;">
+                                            {% elif doc.is_pdf %}
+                                                <i class="bi bi-file-earmark-pdf text-danger fs-4"></i>
+                                            {% else %}
+                                                <i class="bi bi-file-earmark text-secondary fs-4"></i>
+                                            {% endif %}
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <small class="fw-medium">{{ doc.filename }}</small>
+                                            <div class="text-muted" style="font-size: 0.75rem;">
+                                                {% trans "Uploaded" %} {{ doc.uploaded_at|date:"M d, Y H:i" }}
+                                            </div>
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            {% if doc.is_image %}
+                                                <button type="button" class="btn btn-sm btn-outline-info me-1" 
+                                                        onclick="window.open('{{ doc.file.url }}', '_blank')">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                            {% endif %}
+                                            <a href="{{ doc.file.url }}" download="{{ doc.filename }}" 
+                                               class="text-muted text-decoration-none" 
+                                               title="{% trans 'Download' %}">
+                                                <i class="bi bi-download fs-5"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if user.agent_profile.verification_request.notes %}
+                        <div class="mt-3">
+                            <strong>{% trans "Additional Notes:" %}</strong>
+                            <p class="mb-0 mt-1">{{ user.agent_profile.verification_request.notes }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if user.agent_profile.verification_request.status == 'rejected' %}
+                <div class="d-grid">
+                    <a href="{% url 'agents:profile_create' %}" class="btn btn-warning">
+                        <i class="bi bi-arrow-clockwise"></i> {% trans "Resubmit Request" %}
+                    </a>
+                </div>
+                {% endif %}
+                {% else %}
+                <p class="text-muted">{% trans "No verification request found." %}</p>
+                <div class="d-grid">
+                    <a href="{% url 'agents:submit_verification' %}" class="btn btn-primary">
+                        <i class="bi bi-send"></i> {% trans "Submit Verification Request" %}
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
 {% endblock %}
 
 {% block extra_js %}

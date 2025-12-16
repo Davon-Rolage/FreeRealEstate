@@ -123,17 +123,15 @@
                                            value="{{ request.GET.max_rent_price }}" placeholder="{% trans 'Max' %}">
                                 </div>
                             </div>
-                            
-                            <!-- Minimum Lease Months. TODO: Make it work -->
-                            <div class="mb-3">
-                                <label class="form-label small text-primary">{% trans "Minimum Lease" %}</label><span class="text-muted"> (coming soon)</span>
-                                <select class="form-select form-select-sm" name="minimum_lease_months" disabled>
-                                    <option value="">{% trans "Any" %}</option>
-                                    <option value="1" {% if request.GET.minimum_lease_months == '1' %}selected{% endif %}>1+ {% trans "month" %}</option>
-                                    <option value="3" {% if request.GET.minimum_lease_months == '3' %}selected{% endif %}>3+ {% trans "months" %}</option>
-                                    <option value="6" {% if request.GET.minimum_lease_months == '6' %}selected{% endif %}>6+ {% trans "months" %}</option>
-                                    <option value="12" {% if request.GET.minimum_lease_months == '12' %}selected{% endif %}>1+ {% trans "year" %}</option>
-                                </select>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-12">
+                                    <label class="form-label small text-primary">{% trans "Rent Duration (months)" %}</label>
+                                    <input type="number" class="form-control form-control-sm" name="minimum_lease_months"
+                                           value="{{ request.GET.minimum_lease_months }}" placeholder="{% trans 'Any' %}"
+                                           min="1" max="120">
+                                    <small class="text-muted">{% trans "Leave empty to include all rental durations" %}</small>
+                                </div>
                             </div>
                         </div>
                     </div>

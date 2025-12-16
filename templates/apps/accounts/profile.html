@@ -88,23 +88,7 @@
                     {% if profile_user.profile.bio %}
                         <p class="mb-3">{{ profile_user.profile.bio|truncatewords:30 }}</p>
                     {% endif %}
-                    
-                    <div class="d-flex justify-content-around text-center">
-                        <div>
-                            <h4 class="mb-0">{{ profile_listings|length }}</h4>
-                            <small class="text-muted">{% trans "Listings" %}</small>
-                        </div>
-                        <div>
-                            <h4 class="mb-0">{{ total_favorites|default:0 }}</h4>
-                            <small class="text-muted">{% trans "Favorites" %}</small>
-                        </div>
-                        {% if is_own_profile %}
-                        <div>
-                            <h4 class="mb-0">{{ total_views|default:0 }}</h4>
-                            <small class="text-muted">{% trans "Total Views" %}</small>
-                        </div>
-                        {% endif %}
-                    </div>
+
                 </div>
             </div>
         </div>

@@ -150,6 +150,7 @@ class SearchView(ListView):
         square_meters = self.request.GET.get('square_meters')
         year_built = self.request.GET.get('year_built')
         parking_spaces = self.request.GET.get('parking_spaces')
+        minimum_lease_months = self.request.GET.get('minimum_lease_months')
         
         if bedrooms:
             queryset = queryset.filter(bedrooms__gte=bedrooms)
@@ -161,6 +162,17 @@ class SearchView(ListView):
             queryset = queryset.filter(year_built__gte=year_built)
         if parking_spaces:
             queryset = queryset.filter(parking_spaces__gte=parking_spaces)
+        if minimum_lease_months:
+            # When minimum_lease_months is specified, ONLY show rental properties
+            # Exclude all sale-only properties
+            queryset = queryset.filter(
+                rental_price__isnull=False  # Must be a rental property
+            ).filter(
+                Q(minimum_lease_months__lte=minimum_lease_months) |  # Rentals with acceptable lease
+                Q(
+                    Q(minimum_lease_months__isnull=True) | Q(minimum_lease_months=0)  # Rentals with no minimum lease
+                )
+            )
         
         # Features and amenities
         features = self.request.GET.getlist('features')

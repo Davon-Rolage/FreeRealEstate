@@ -2,6 +2,27 @@
 
 All notable changes to the platform `Peeraphat Property 99` will be documented on this page.
 
+## [1.3.2] - 17/12/2025
+
+### Added
+- Agent profile creation and verification workflow
+- Image upload error in production (slow upload with error but saves successfully)
+- Minimum lease search field not working in search page
+- Boolean fields not selectable when clicking on create listing page
+- Mobile layout issues on listings and favorites pages
+- Image optimization with celery maintenance command
+- Minimum lease months field display on listing detail page
+
+### Fixed
+- Celery beat task for cleanup of expired tokens
+- Daily database backup celery task
+
+### Improved
+- Property features section styling and functionality
+- Mobile responsive design across multiple pages
+
+---
+
 ## [1.3.1] - 16/12/2025
 
 ### Fixed
@@ -15,6 +36,7 @@ All notable changes to the platform `Peeraphat Property 99` will be documented o
 - Consistent styling for "min. X months" text across all property views
 - User search button on `compose message` page for mobile experience
 - Login attempt limit: 15 failed attempts blocks user for 24 hours
+- Agent registration and profile creation workflow
 
 ### Improved
 - Restyled index page, listing create/edit/detail page
@@ -96,8 +118,7 @@ All notable changes to the platform `Peeraphat Property 99` will be documented o
 
 ### Quick Wins & Bug Fixes
 - On `listings` and `favorites` pages, fix the layout issue in mobile view
-- Fix styling of property compare page
-- Fix showing and adding `property_features` to listings
+- Fix adding `property_features` to on create listing page
 
 ### In Development
 - Image upload optimization with Celery

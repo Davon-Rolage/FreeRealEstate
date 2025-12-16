@@ -114,6 +114,14 @@
                                     <i class="bi bi-person-badge"></i> {% trans "Reincarnate" %}
                                 </a></li>
                             {% endif %}
+{% for group in user.groups.all %}
+                                {% if group.name == 'moderators' %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-info" href="{% url 'agents:verification_list' %}">
+                                    <i class="bi bi-shield-check"></i> {% trans "Agent Verification" %}
+                                </a></li>
+                                {% endif %}
+                            {% endfor %}
                             {% if user.is_staff %}
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item text-info" href="{% url 'core:changelog' %}">

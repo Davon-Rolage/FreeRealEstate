@@ -36,8 +36,8 @@
         {% if favorites %}
             <!-- View Options -->
             <div class="search-summary">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div class="d-flex gap-2">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-4">
+                    <div class="d-flex gap-2 mb-3 mb-md-0">
                         {% include "apps/partials/layout_buttons.html" with include_card_view=True include_list_view=True include_grid_view=True include_table_view=True active_view='card' %}
                     </div>
                     

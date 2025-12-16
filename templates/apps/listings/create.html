@@ -35,14 +35,10 @@
                         </div>
                         <div class="step" id="step4">
                             <div class="step-number">4</div>
-                            <div class="step-label">{% trans "Features" %}</div>
+                            <div class="step-label">{% trans "Photos" %}</div>
                         </div>
                         <div class="step" id="step5">
                             <div class="step-number">5</div>
-                            <div class="step-label">{% trans "Photos" %}</div>
-                        </div>
-                        <div class="step" id="step6">
-                            <div class="step-number">6</div>
                             <div class="step-label">{% trans "Review & Submit" %}</div>
                         </div>
                     </div>
@@ -142,40 +138,70 @@
                                 </div>
                                 <div class="col-md-9">
                                     <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-check">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="checkbox-card">
                                                 <input class="form-check-input" type="checkbox" name="furnished" id="furnished">
                                                 <label class="form-check-label" for="furnished">
-                                                    {% trans "Furnished" %}
+                                                    <i class="bi bi-lamp"></i>
+                                                    <span>{% trans "Furnished" %}</span>
                                                 </label>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-check">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="checkbox-card">
                                                 <input class="form-check-input" type="checkbox" name="pet_friendly" id="pet_friendly">
                                                 <label class="form-check-label" for="pet_friendly">
-                                                    {% trans "Pet Friendly" %}
+                                                    <i class="bi bi-heart"></i>
+                                                    <span>{% trans "Pet Friendly" %}</span>
                                                 </label>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-check">
+                                        {% if user.is_staff or user.is_superuser %}
+                                        <div class="col-md-6 mb-3">
+                                            <div class="checkbox-card">
                                                 <input class="form-check-input" type="checkbox" name="is_featured" id="is_featured">
                                                 <label class="form-check-label" for="is_featured">
-                                                    {% trans "Featured Listing" %}
+                                                    <i class="bi bi-star"></i>
+                                                    <span>{% trans "Featured Listing" %}</span>
                                                 </label>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="is_public" id="is_public" checked>
+                                        {% endif %}
+                                        <div class="col-md-6 mb-3">
+                                            <div class="checkbox-card {% if user.is_agent and not user.agent_profile.is_verified %}disabled-card{% endif %}">
+                                                <input class="form-check-input" type="checkbox" name="is_public" id="is_public" 
+                                                       {% if user.is_agent and not user.agent_profile.is_verified %}disabled{% else %}checked{% endif %}>
                                                 <label class="form-check-label" for="is_public">
-                                                    {% trans "Show on website" %}
+                                                    <i class="bi bi-eye"></i>
+                                                    <span>{% trans "Show on website" %}</span>
                                                 </label>
-                                                <div class="form-text">{% trans "Visible to others on the website" %}</div>
+                                                {% if user.is_agent and not user.agent_profile.is_verified %}
+                                                <small class="form-text text-muted w-100 mt-2">
+                                                    <i class="bi bi-info-circle"></i> {% trans "Verify agent account to make listings public" %} 
+                                                    <a href="{% url 'agents:submit_verification' %}" class="text-primary">{% trans "(Verify Now)" %}</a>
+                                                </small>
+                                                {% else %}
+                                                <small class="form-text text-muted">{% trans "Visible to others on the website" %}</small>
+                                                {% endif %}
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-4">
+                                <!-- Property Features Section -->
+                                <h5><i class="bi bi-stars"></i> {% trans "Property Features" %}</h5>
+                                <div class="feature-input-group">
+                                    <input type="text" id="featureInput" class="form-control" placeholder="{% trans 'Enter a feature (e.g., Swimming Pool, Gym, etc.)' %}">
+                                    <button type="button" class="btn btn-primary" onclick="addFeature()">
+                                        <i class="bi bi-plus-circle"></i> {% trans "Add" %}
+                                    </button>
+                                </div>
+                                <div id="featuresList" class="mt-3">
+                                    <!-- Features will be added here dynamically -->
+                                </div>
+                                <div class="form-text mt-2">
+                                    {% trans "Add property features like Swimming Pool, Air Conditioning, etc." %}
                                 </div>
                             </div>
                         </div>
@@ -215,38 +241,8 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Step 4: Property Features -->
+                        <!-- Step 3: Photos -->
                         <div class="form-section" id="section4">
-                            <h4 class="mb-4">{% trans "Property Features" %}</h4>
-                            <div class="mb-4">
-                                <label class="form-label">{% trans "Add Features" %}</label>
-                                <div id="featuresContainer">
-                                    <div class="row feature-row mb-2">
-                                        <div class="col-md-5">
-                                            <input type="text" class="form-control" name="features" placeholder="{% trans 'e.g., Swimming Pool' %}">
-                                        </div>
-                                        <div class="col-md-5">
-                                            <input type="text" class="form-control" name="feature_icons" placeholder="{% trans 'e.g., bi-water' %}">
-                                        </div>
-                                        <div class="col-md-2">
-                                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeFeature(this)">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <button type="button" class="btn btn-outline-primary btn-sm mt-2" onclick="addFeature()">
-                                    <i class="bi bi-plus"></i> {% trans "Add Feature" %}
-                                </button>
-                                <div class="form-text mt-2">
-                                    {% trans "Add property features like Swimming Pool, Air Conditioning, etc. You can use Bootstrap Icons (e.g., bi-water, bi-wind) for icons." %}
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Step 5: Photos -->
-                        <div class="form-section" id="section5">
                             <h4 class="mb-4">{% trans "Property Photos" %}</h4>
                             <div class="mb-4">
                                 <label class="form-label">{% trans "Upload Images" %}</label>
@@ -267,8 +263,8 @@
                             </div>
                         </div>
                         
-                        <!-- Step 6: Review & Submit -->
-                        <div class="form-section" id="section6">
+                        <!-- Step 4: Review & Submit -->
+                        <div class="form-section" id="section5">
                             <h4 class="mb-4">{% trans "Review Your Listing" %}</h4>
                             <div class="alert alert-info">
                                 <i class="bi bi-info-circle"></i> {% trans "Please review all information before submitting. You can edit your listing after submission." %}
@@ -344,7 +340,7 @@
 {% block extra_js %}
 <script>
 let currentStep = 1;
-const totalSteps = 6;
+const totalSteps = 5;
 
 function changeStep(direction) {
     // Validate current step before moving forward
@@ -591,33 +587,41 @@ function addImagePreview(src, filename, fileIndex) {
 }
 
 // Feature management functions
+// Property Features Management
 function addFeature() {
-    const container = document.getElementById('featuresContainer');
-    const newRow = document.createElement('div');
-    newRow.className = 'row feature-row mb-2';
-    newRow.innerHTML = `
-        <div class="col-md-5">
-            <input type="text" class="form-control" name="features" placeholder="{% trans 'e.g., Swimming Pool' %}">
-        </div>
-        <div class="col-md-5">
-            <input type="text" class="form-control" name="feature_icons" placeholder="{% trans 'e.g., bi-water' %}">
-        </div>
-        <div class="col-md-2">
-            <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeFeature(this)">
-                <i class="bi bi-trash"></i>
-            </button>
-        </div>
-    `;
-    container.appendChild(newRow);
+    var input = document.getElementById('featureInput');
+    var feature = input.value.trim();
+    
+    if (feature) {
+        var featuresList = document.getElementById('featuresList');
+        var badge = document.createElement('span');
+        badge.className = 'feature-badge';
+        badge.innerHTML = `
+            ${feature}
+            <span class="remove-feature" onclick="removeFeature(this)">×</span>
+            <input type="hidden" name="features" value="${feature}">
+            <input type="hidden" name="feature_icons" value="">
+        `;
+        featuresList.appendChild(badge);
+        input.value = '';
+    }
 }
 
-function removeFeature(button) {
-    button.closest('.feature-row').remove();
+function removeFeature(element) {
+    element.parentElement.remove();
 }
+
+// Allow Enter key to add feature
+document.getElementById('featureInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        addFeature();
+    }
+});
 
 // Form submission
 document.getElementById('listingForm').addEventListener('submit', function(e) {
-    if (currentStep !== 6) {
+    if (currentStep !== 5) {
         e.preventDefault();
         return;
     }

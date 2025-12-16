@@ -43,12 +43,8 @@
             </div>
             
             <div class="mt-3">
-                <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="verified_only" id="verifiedOnly" {% if request.GET.verified_only %}checked{% endif %}>
-                    <label class="form-check-label" for="verifiedOnly">{% trans "Verified Agents Only" %}</label>
-                </div>
                 {% if request.GET %}
-                <a href="{% url 'agents:list' %}" class="btn btn-outline-danger btn-sm ms-2">
+                <a href="{% url 'agents:list' %}" class="btn btn-outline-danger btn-sm">
                     <i class="bi bi-x-circle"></i> {% trans "Clear Filters" %}
                 </a>
                 {% endif %}
@@ -194,8 +190,8 @@
                     <i class="bi bi-person-plus"></i> {% trans "Become an Agent" %}
                 </a>
                 {% else %}
-                <a href="{% url 'accounts:agent_register' %}" class="btn btn-primary btn-lg">
-                    <i class="bi bi-person-plus"></i> {% trans "Register as Agent" %}
+                <a href="{% url 'accounts:register' %}?next={% url 'agents:profile_create' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus"></i> {% trans "Become an Agent" %}
                 </a>
                 {% endif %}
             </div>

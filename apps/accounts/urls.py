@@ -27,9 +27,6 @@ urlpatterns = [
     path('profile/<str:username>/', views.ProfileView.as_view(), name='user_profile'),
     path('dashboard/', views.DashboardView.as_view(), name='dashboard'),
     
-    # Agent Registration
-    path('agent-register/', views.SignUpView.as_view(), name='agent_register'),
-    
     # AJAX endpoints
     path('update-notifications/', views.update_notification_settings, name='update_notifications'),
     path('delete-account/', views.delete_account, name='delete_account'),
