@@ -12,6 +12,7 @@ All notable changes to the platform `FreeRealEstate Property 99` will be documen
 - Mobile layout issues on listings and favorites pages
 - Image optimization with celery maintenance command
 - Minimum lease months field display on listing detail page
+- Minimum lease months data generation for rental properties in fake data command
 
 ### Fixed
 - Celery beat task for cleanup of expired tokens
@@ -117,8 +118,7 @@ All notable changes to the platform `FreeRealEstate Property 99` will be documen
 ## Planned Features
 
 ### Quick Wins & Bug Fixes
-- On `listings` and `favorites` pages, fix the layout issue in mobile view
-- Fix adding `property_features` to on create listing page
+- 
 
 ### In Development
 - Image upload optimization with Celery
