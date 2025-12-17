@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
+from .validators import validate_file_size, validate_file_extension
 
 
 class AgentVerificationRequest(models.Model):
@@ -85,7 +86,8 @@ class VerificationDocument(models.Model):
     )
     file = models.FileField(
         upload_to='verification_documents/%Y/%m/',
-        verbose_name=_("Document")
+        verbose_name=_("Document"),
+        validators=[validate_file_size, validate_file_extension]
     )
     filename = models.CharField(max_length=255)
     uploaded_at = models.DateTimeField(auto_now_add=True)
@@ -97,7 +99,7 @@ class VerificationDocument(models.Model):
         ordering = ['-uploaded_at']
     
     def __str__(self):
-        return f"{self.filename} - {self.verification_request.agent_profile.user.get_full_name()}"
+        return f"{self.filename} - {self.verification_request.agent_profile.user.email}"
     
     @property
     def is_image(self):
@@ -119,6 +121,12 @@ def create_verification_request(sender, instance, created, **kwargs):
 
 
 class Agency(models.Model):
+    """Real estate agency model.
+    
+    Represents a real estate agency that employs agents.
+    Stores agency information including contact details, license,
+    and branding.
+    """
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
     address = models.TextField()
@@ -140,6 +148,12 @@ class Agency(models.Model):
 
 
 class AgentProfile(models.Model):
+    """Agent profile model extending user information.
+    
+    Links to Django's User model and stores agent-specific
+    information like license, specialties, service areas,
+    and verification status.
+    """
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='agent_profile')
     agency = models.ForeignKey(Agency, on_delete=models.SET_NULL, null=True, blank=True, related_name='agent_profiles')
     license_number = models.CharField(max_length=50, blank=True)
@@ -162,10 +176,25 @@ class AgentProfile(models.Model):
         return f"{self.user.get_full_name() or self.user.email} - Agent"
 
     def get_absolute_url(self):
+        """Return the URL for this agent's detail page.
+        
+        Returns:
+            str: URL path to agent detail view
+        """
         return reverse('agents:detail', kwargs={'username': self.user.username})
 
     def get_visible_listings_count(self):
+        """Count of public listings for this agent.
+        
+        Returns:
+            int: Number of public listings
+        """
         return self.user.listings.filter(is_public=True).count()
 
     def properties_sold(self):
+        """Count of properties marked as sold.
+        
+        Returns:
+            int: Number of sold properties
+        """
         return self.user.listings.filter(availability__code='sold').count()

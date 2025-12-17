@@ -68,7 +68,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-if DEBUG:
+if DEBUG and not TESTING:
     INSTALLED_APPS = ['daphne', *INSTALLED_APPS]
     MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 else:
@@ -108,16 +108,25 @@ CHANNEL_LAYERS = {
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('POSTGRES_DB'),
-        'USER': os.environ.get('POSTGRES_USER'),
-        'HOST': os.environ.get('POSTGRES_HOST'),
-        'PASSWORD': os.environ.get('POSTGRES_PASSWORD'),
-        'PORT': os.environ.get('POSTGRES_PORT'),
+# Use SQLite for testing to avoid issues with parallel tests
+if TESTING or os.environ.get('DJANGO_SETTINGS_MODULE') == 'FreeRealEstate.test_settings':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'test_db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ.get('POSTGRES_DB') or 'frealestate',
+            'USER': os.environ.get('POSTGRES_USER') or 'postgres',
+            'HOST': os.environ.get('POSTGRES_HOST') or 'localhost',
+            'PASSWORD': os.environ.get('POSTGRES_PASSWORD') or 'postgres',
+            'PORT': os.environ.get('POSTGRES_PORT') or '5432',
+        }
+    }
 
 
 # Password validation

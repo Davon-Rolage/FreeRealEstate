@@ -7,6 +7,7 @@ from django.urls import reverse_lazy
 from django.views.generic.edit import FormView
 from django import forms
 from django.db import models
+import os
 
 from .models import AgentVerificationRequest, AgentProfile, VerificationDocument
 from .forms import AgentProfileForm
@@ -15,7 +16,11 @@ from django.utils.translation import gettext_lazy as _
 
 
 class VerificationRequestForm(forms.Form):
-    """Form for approving/rejecting verification requests"""
+    """Form for approving/rejecting verification requests.
+    
+    Used by moderators to review agent verification requests.
+    Requires a rejection reason when rejecting.
+    """
     action = forms.ChoiceField(
         choices=[('approve', 'Approve'), ('reject', 'Reject')],
         widget=forms.RadioSelect
@@ -27,14 +32,26 @@ class VerificationRequestForm(forms.Form):
     )
     
     def clean(self):
+        """Validate form data.
+        
+        Ensures rejection reason is provided when action is reject.
+        
+        Returns:
+            dict: Cleaned form data
+        """
         cleaned_data = super().clean()
         if cleaned_data.get('action') == 'reject' and not cleaned_data.get('rejection_reason'):
-            raise forms.ValidationError("Rejection reason is required when rejecting a request")
+            self.add_error('rejection_reason', 'This field is required.')
         return cleaned_data
 
 
 class VerificationRequestListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
-    """List all verification requests for moderators"""
+    """List all verification requests for moderators.
+    
+    Displays paginated list of verification requests with filtering
+    by status and search functionality. Requires 'view_agentverificationrequest'
+    permission.
+    """
     model = AgentVerificationRequest
     template_name = 'apps/agents/verification_list.html'
     context_object_name = 'requests'
@@ -83,7 +100,12 @@ class VerificationRequestListView(LoginRequiredMixin, PermissionRequiredMixin, L
 
 
 class VerificationRequestDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView, FormView):
-    """View and manage a single verification request"""
+    """View and manage a single verification request.
+    
+    Shows verification request details and allows moderators to approve
+    or reject the request. Requires 'change_agentverificationrequest'
+    permission.
+    """
     model = AgentVerificationRequest
     template_name = 'apps/agents/verification_detail.html'
     context_object_name = 'verification_request'
@@ -152,12 +174,30 @@ def resubmit_verification_request(request):
                 # Update agent profile
                 agent_profile = form.save()
                 
-                # Handle document uploads
+                # Handle document uploads with server-side validation
                 documents = request.FILES.getlist('documents')
                 if documents:
                     for doc in documents:
+                        # Server-side validation
+                        if doc.size > 10 * 1024 * 1024:  # 10MB
+                            messages.error(request, f"File {doc.name} is too large. Maximum size is 10MB.")
+                            return render(request, 'apps/agents/resubmit_verification.html', {
+                                'form': form,
+                                'verification_request': verification_request
+                            })
+                        
+                        # Check file extension
+                        allowed_extensions = ['.pdf', '.jpg', '.jpeg', '.png']
+                        file_ext = os.path.splitext(doc.name)[1].lower()
+                        if file_ext not in allowed_extensions:
+                            messages.error(request, f"File {doc.name} has invalid type. Allowed types: PDF, JPG, JPEG, PNG.")
+                            return render(request, 'apps/agents/resubmit_verification.html', {
+                                'form': form,
+                                'verification_request': verification_request
+                            })
+                        
                         # Get file extension
-                        file_extension = doc.name.split('.')[-1].lower()
+                        file_extension = file_ext.lstrip('.')
                         VerificationDocument.objects.create(
                             verification_request=verification_request,
                             file=doc,
@@ -181,15 +221,21 @@ def resubmit_verification_request(request):
                 from apps.notifications.models import Notification
                 from django.contrib.auth.models import Group
                 
-                moderators = Group.objects.get(name='moderators').user_set.all()
-                for moderator in moderators:
-                    Notification.objects.create(
-                        user=moderator,
-                        title="New Verification Request Resubmitted",
-                        message=f"{request.user.get_full_name() or request.user.email} has resubmitted their agent verification request.",
-                        notification_type='message',
-                        sender_id=request.user.id
-                    )
+                try:
+                    moderators = Group.objects.get(name='moderators').user_set.all()
+                    for moderator in moderators:
+                        Notification.objects.create(
+                            user=moderator,
+                            title="New Verification Request Resubmitted",
+                            message=f"{request.user.get_full_name() or request.user.email} has resubmitted their agent verification request.",
+                            notification_type='message',
+                            sender_id=request.user.id
+                        )
+                except Group.DoesNotExist:
+                    # If moderators group doesn't exist, log the issue
+                    import logging
+                    logger = logging.getLogger(__name__)
+                    logger.warning("Moderators group not found - unable to send notifications")
                 
                 return redirect('agents:detail', username=request.user.username)
         else:
@@ -247,17 +293,38 @@ def submit_verification_request(request):
                         'reviewed_at': None,
                         'reviewed_by': None,
                         'rejection_reason': '',
-                        'notes': request.POST.get('notes', ''),
                         'resubmitted_at': None
                     }
                 )
                 
-                # Handle document uploads
+                # Always update notes field (defaults don't apply on updates)
+                verification_request.notes = request.POST.get('notes', '')
+                verification_request.save()
+                
+                # Handle document uploads with server-side validation
                 documents = request.FILES.getlist('documents')
                 if documents:
                     for doc in documents:
+                        # Server-side validation
+                        if doc.size > 10 * 1024 * 1024:  # 10MB
+                            messages.error(request, f"File {doc.name} is too large. Maximum size is 10MB.")
+                            return render(request, 'apps/agents/submit_verification.html', {
+                                'form': form,
+                                'agent_profile': agent_profile
+                            })
+                        
+                        # Check file extension
+                        allowed_extensions = ['.pdf', '.jpg', '.jpeg', '.png']
+                        file_ext = os.path.splitext(doc.name)[1].lower()
+                        if file_ext not in allowed_extensions:
+                            messages.error(request, f"File {doc.name} has invalid type. Allowed types: PDF, JPG, JPEG, PNG.")
+                            return render(request, 'apps/agents/submit_verification.html', {
+                                'form': form,
+                                'agent_profile': agent_profile
+                            })
+                        
                         # Get file extension
-                        file_extension = doc.name.split('.')[-1].lower()
+                        file_extension = file_ext.lstrip('.')
                         VerificationDocument.objects.create(
                             verification_request=verification_request,
                             file=doc,
@@ -274,15 +341,21 @@ def submit_verification_request(request):
                 from django.contrib.auth.models import Group
                 from apps.notifications.models import Notification
                 
-                moderators = Group.objects.get(name='moderators').user_set.all()
-                for moderator in moderators:
-                    Notification.objects.create(
-                        user=moderator,
-                        title="New Verification Request",
-                        message=f"{request.user.get_full_name() or request.user.email} has submitted their agent verification request.",
-                        notification_type='message',
-                        sender_id=request.user.id
-                    )
+                try:
+                    moderators = Group.objects.get(name='moderators').user_set.all()
+                    for moderator in moderators:
+                        Notification.objects.create(
+                            user=moderator,
+                            title="New Verification Request",
+                            message=f"{request.user.get_full_name() or request.user.email} has submitted their agent verification request.",
+                            notification_type='message',
+                            sender_id=request.user.id
+                        )
+                except Group.DoesNotExist:
+                    # If moderators group doesn't exist, log the issue
+                    import logging
+                    logger = logging.getLogger(__name__)
+                    logger.warning("Moderators group not found - unable to send notifications")
                 
                 return redirect('agents:detail', username=request.user.username)
         else:

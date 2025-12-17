@@ -9,6 +9,7 @@ from PIL import Image
 
 from faker import Faker
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils.text import slugify
 from django.utils import timezone
@@ -259,6 +260,7 @@ class Command(BaseCommand):
             User.objects.all().exclude(is_superuser=True).delete()
         
         # Create base data
+        self.create_moderators_group()
         self.create_property_types()
         self.create_availabilities()
         agencies = self.create_agencies()
@@ -279,6 +281,45 @@ class Command(BaseCommand):
         self.stdout.write(f"Created: {NUM_FAVORITES} favorites, {NUM_THREADS} message threads")
         self.stdout.write(f"Created: {NUM_MESSAGES} messages, {NUM_NOTIFICATIONS} notifications")
         self.stdout.write("You can now login with any user email and password 'password123'")
+
+    def create_moderators_group(self):
+        """Create moderators group with necessary permissions"""
+        self.stdout.write("Creating moderators group...")
+        
+        # Get or create the moderators group
+        moderators_group, created = Group.objects.get_or_create(name='moderators')
+        
+        if created:
+            # Add permissions for managing agent verification requests
+            permissions = [
+                'view_agentverificationrequest',
+                'change_agentverificationrequest',
+                'delete_agentverificationrequest',
+                'add_agentverificationrequest',
+                'view_verificationdocument',
+                'change_verificationdocument',
+                'delete_verificationdocument',
+                'add_verificationdocument',
+            ]
+            
+            for perm in permissions:
+                try:
+                    permission = Permission.objects.get(
+                        codename=perm,
+                        content_type__app_label='agents'
+                    )
+                    moderators_group.permissions.add(permission)
+                    self.stdout.write(f"  ✓ Added permission: {perm}")
+                except Permission.DoesNotExist:
+                    self.stdout.write(f"  ✗ Permission not found: {perm}")
+        
+        # Assign superuser to moderators group
+        superuser = User.objects.filter(is_superuser=True).first()
+        if superuser:
+            superuser.groups.add(moderators_group)
+            self.stdout.write("  ✓ Added superuser to moderators group")
+        
+        return moderators_group
 
     def create_property_types(self):
         """Create property types"""
@@ -498,6 +539,7 @@ class Command(BaseCommand):
                 description=fake.paragraph(nb_sentences=4),
                 sale_price=Decimal(str(round(random.uniform(50000, 2000000), 2))) if is_for_sale else None,
                 rental_price=Decimal(str(round(random.uniform(500, 5000), 2))) if is_for_rent else None,
+                minimum_lease_months=random.randint(1, 12) if is_for_rent else None,
                 property_type=property_type,
                 availability=random.choice(availabilities),
                 bedrooms=random.randint(1, 6),
