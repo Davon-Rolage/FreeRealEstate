@@ -596,8 +596,9 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         
         # Price range filter (within 50% of average price)
         if avg_price > 0:
-            min_price = avg_price * 0.5
-            max_price = avg_price * 1.5
+            from decimal import Decimal
+            min_price = avg_price * Decimal('0.5')
+            max_price = avg_price * Decimal('1.5')
             queryset = queryset.filter(sale_price__gte=min_price, sale_price__lte=max_price)
         
         # Get recommended properties with some randomness

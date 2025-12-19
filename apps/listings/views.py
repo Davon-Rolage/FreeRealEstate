@@ -293,13 +293,33 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
             features = self.request.POST.getlist('features')
             icons = self.request.POST.getlist('feature_icons')
             
-            for feature, icon in zip(features, icons):
-                if feature.strip():  # Only save if feature is not empty
-                    PropertyFeature.objects.create(
-                        listing=self.object,
-                        feature=feature.strip(),
-                        icon=icon.strip() if icon else ''
-                    )
+            # Check if we have ordered features
+            features_order = self.request.POST.get('features_order', '')
+            icons_order = self.request.POST.get('feature_icons_order', '')
+            
+            if features_order:
+                # Use ordered features
+                features = features_order.split(',') if features_order else []
+                icons = icons_order.split(',') if icons_order else []
+                
+                for index, (feature, icon) in enumerate(zip(features, icons)):
+                    if feature.strip():  # Only save if feature is not empty
+                        PropertyFeature.objects.create(
+                            listing=self.object,
+                            feature=feature.strip(),
+                            icon=icon.strip() if icon else '',
+                            order=index  # Save the order
+                        )
+            else:
+                # Fallback to original method if no order provided
+                for index, (feature, icon) in enumerate(zip(features, icons)):
+                    if feature.strip():  # Only save if feature is not empty
+                        PropertyFeature.objects.create(
+                            listing=self.object,
+                            feature=feature.strip(),
+                            icon=icon.strip() if icon else '',
+                            order=index  # Save the order
+                        )
             
             # Handle image uploads
             images = self.request.FILES.getlist('images')
@@ -360,16 +380,37 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
         
         # Handle property features - clear existing and add new
         PropertyFeature.objects.filter(listing=self.object).delete()
-        features = self.request.POST.getlist('features')
-        icons = self.request.POST.getlist('feature_icons')
         
-        for feature, icon in zip(features, icons):
-            if feature.strip():  # Only save if feature is not empty
-                PropertyFeature.objects.create(
-                    listing=self.object,
-                    feature=feature.strip(),
-                    icon=icon.strip() if icon else ''
-                )
+        # Check if we have ordered features
+        features_order = self.request.POST.get('features_order', '')
+        icons_order = self.request.POST.get('feature_icons_order', '')
+        
+        if features_order:
+            # Use ordered features
+            features = features_order.split(',') if features_order else []
+            icons = icons_order.split(',') if icons_order else []
+            
+            for index, (feature, icon) in enumerate(zip(features, icons)):
+                if feature.strip():  # Only save if feature is not empty
+                    PropertyFeature.objects.create(
+                        listing=self.object,
+                        feature=feature.strip(),
+                        icon=icon.strip() if icon else '',
+                        order=index  # Save the order
+                    )
+        else:
+            # Fallback to original method if no order provided
+            features = self.request.POST.getlist('features')
+            icons = self.request.POST.getlist('feature_icons')
+            
+            for index, (feature, icon) in enumerate(zip(features, icons)):
+                if feature.strip():  # Only save if feature is not empty
+                    PropertyFeature.objects.create(
+                        listing=self.object,
+                        feature=feature.strip(),
+                        icon=icon.strip() if icon else '',
+                        order=index  # Save the order
+                    )
         
         # Handle images marked for deletion
         images_to_delete = self.request.POST.getlist('images_to_delete')
@@ -394,6 +435,35 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
                     image.order = index
                     image.save(update_fields=['order'])
                 except (ListingImage.DoesNotExist, ValueError):
+                    continue
+        
+        # Handle new image uploads
+        images = self.request.FILES.getlist('images')
+        if images:
+            from apps.core.models import ListingImage
+            # Check image limit
+            current_count = self.object.images.count()
+            max_images = 10
+            
+            if current_count + len(images) > max_images:
+                messages.error(self.request, _('Maximum of %(max)s images allowed') % {'max': max_images})
+                return self.form_invalid(form)
+            
+            # Get the current max order value
+            from django.db.models import Max
+            max_order = self.object.images.aggregate(Max('order'))['order__max'] or 0
+            
+            for i, image in enumerate(images):
+                try:
+                    # Create image instance
+                    img_instance = ListingImage.objects.create(
+                        listing=self.object,
+                        image_file=image,
+                        caption=f"Listing image {i+1} for {self.object.title}",
+                        order=max_order + i + 1
+                    )
+                except Exception as img_error:
+                    # Continue with other images even if one fails
                     continue
         
         messages.success(self.request, _('Property listing updated successfully!'))
@@ -576,69 +646,6 @@ class ListingDeleteView(OwnerRequiredMixin, DeleteView):
     def get_success_url(self):
         messages.success(self.request, _('Property listing deleted successfully!'))
         return reverse('listings:my_listings')
-
-
-@login_required
-@require_POST
-def upload_images(request):
-    """AJAX view to upload images for a listing"""
-    try:
-        # Get the listing
-        listing_id = request.POST.get('listing_id')
-        if not listing_id:
-            return JsonResponse({
-                'success': False,
-                'message': _('Listing ID is required')
-            }, status=400)
-        
-        listing = get_object_or_404(Listing, id=listing_id)
-        
-        # Check ownership
-        if listing.user != request.user and not request.user.is_superuser:
-            return JsonResponse({
-                'success': False,
-                'message': _('Permission denied')
-            }, status=403)
-        
-        # Check image limit
-        current_count = listing.images.count()
-        max_images = 10
-        
-        uploaded_files = request.FILES.getlist('images')
-        if current_count + len(uploaded_files) > max_images:
-            return JsonResponse({
-                'success': False,
-                'message': _('Maximum of %(max)s images allowed') % {'max': max_images}
-            }, status=400)
-        
-        # Process uploaded images
-        uploaded_images = []
-        for i, image_file in enumerate(uploaded_files):
-            # Create new image instance
-            image = ListingImage(
-                listing=listing,
-                image_file=image_file,
-                order=current_count + i + 1,
-                caption=f'Image {current_count + i + 1}'
-            )
-            image.save()
-            
-            uploaded_images.append({
-                'id': image.id,
-                'url': image.image_file.url,
-                'caption': image.caption
-            })
-        
-        return JsonResponse({
-            'success': True,
-            'images': uploaded_images
-        })
-        
-    except Exception as e:
-        return JsonResponse({
-            'success': False,
-            'message': str(e)
-        }, status=500)
     
     def delete(self, request, *args, **kwargs):
         self.object = self.get_object()

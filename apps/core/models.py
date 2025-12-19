@@ -197,11 +197,13 @@ class PropertyFeature(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='propertyfeature_set', null=True)
     feature = models.CharField(max_length=100)
     icon = models.CharField(max_length=50, blank=True)
+    order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
         verbose_name = _('Property Feature')
         verbose_name_plural = _('Property Features')
+        ordering = ['order', 'created_at']
 
     def __str__(self):
         return f"{self.listing.title} - {self.feature}"
