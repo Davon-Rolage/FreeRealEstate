@@ -1,22 +1,10 @@
 # Free Real Estate - Project Roadmap
 
 ### Project-specific tasks
-- [x] In prod, when creating a listing, when uploading images, it takes long time and there is an error adding image, but it is saved after all despite the error, debug
-- [x] Fix the `minimum_lease_months` search field in the /search/ page
-- [x] Add `minimum_lease_months` field to the property model
-- [x] Limit No. of unsuccessful login attempts to 15, then block for 24 hours
-- [x] Make filter sidebar wider upon clicking
-- [x] Put limit to the number of property images
-- [x] Fix sockets in mobile messaging app
-- [x] Fix messaging layout for mobile version
-- [x] Remove experience field from agents
+- [ ] Add functionality for recommended listings
 
 ### Quick Wins & Bug Fixes
-- [ ] Finish internationalization
-- [ ] API endpoints for agents
 - [ ] Mobile app development (React Native)
-- [ ] Add feature for users to block other users and not receive messages from them
-- [x] On the create listing page, fix boolean fields not being selected upon clicking
 
 ### Security and Performance
 Block obvious junk at the edge (optional)
@@ -31,8 +19,8 @@ For even better performance, consider:
 - [ ] CDN integration for image delivery
 - [ ] Implementing image placeholders (blur-up technique)
 
-
 ### Redis & Celery
+- [ ] API endpoints for agents
 - [ ] Featured property rotation, data cleanup (remove old sessions, expired tokens, unused images)
 - [ ] Cashing with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
 - [ ] Real time features: live notifications, online status, view counters, message queues
@@ -40,19 +28,20 @@ For even better performance, consider:
 - [ ] Search throttling
 - [ ] Login attempt tracking
 - [ ] cAPI rate limiting
+- [ ] Mobile app development (React Native)
+- [ ] Appointment scheduling system
+- [ ] Optimize database queries for large datasets
+- [ ] Implement Redis caching
 
 ### Phase 1 - Core Enhancements (Next 1-2 months)
 - [ ] Add commission rate validation (0-100%)
 - [x] Implement property comparison feature
 - [ ] Add mortgage calculator
-- [ ] Enhance image gallery with lightbox
 - [x] Implement advanced search filters
 
 ### Phase 2 - User Experience (Next 2-4 months)
 - [ ] Virtual tour integration (360° images)
-- [ ] Mobile app development (React Native)
 - [x] Real-time notifications system
-- [ ] Appointment scheduling system
 - [ ] Enhanced messaging with file attachments
 
 ### Phase 3 - Business Features (Next 4-6 months)
@@ -70,8 +59,6 @@ For even better performance, consider:
 - [ ] CRM system for agents
 
 ## Technical Improvements Needed
-- [ ] Optimize database queries for large datasets
-- [ ] Implement Redis caching
 - [ ] Add comprehensive test coverage
 - [ ] Set up CI/CD pipeline
 - [ ] Enhance security with 2FA
@@ -89,7 +76,20 @@ For even better performance, consider:
 - [ ] Add Sentry for Error Tracking (explore the package first)
 
 ### Fixed and Implemented
+- [x] Add feature for users to block other users and not receive messages from them
+- [x] Finish internationalization
+- [x] On the create listing page, fix boolean fields not being selected upon clicking
 - [x] Implement registering as an agent and becoming an agent from user
+- [x] Add functionality for saved searches
+- [x] In prod, when creating a listing, when uploading images, it takes long time and there is an error adding image, but it is saved after all despite the error, debug
+- [x] Fix the `minimum_lease_months` search field in the /search/ page
+- [x] Add `minimum_lease_months` field to the property model
+- [x] Limit No. of unsuccessful login attempts to 15, then block for 24 hours
+- [x] Make filter sidebar wider upon clicking
+- [x] Put limit to the number of property images
+- [x] Fix sockets in mobile messaging app
+- [x] Fix messaging layout for mobile version
+- [x] Remove experience field from agents
 - [x] Finish cleanup_expired_tokens celery beat task
 - [x] On `listings` and `favorites` page, on mobile view fix the layout issue
 - [x] Fix optimizing images with celery command `python manage.py run_maintenance --task images`

@@ -289,6 +289,13 @@
                         </p>
                     </div>
                     <div class="d-flex gap-2 align-items-center">
+                        {% if user.is_authenticated %}
+                        <button type="button" class="btn btn-outline-primary btn-sm" 
+                                data-bs-toggle="modal" data-bs-target="#saveSearchModal"
+                                title="{% trans 'Save this search for later' %}">
+                            <i class="bi bi-bookmark"></i> {% trans "Save Search" %}
+                        </button>
+                        {% endif %}
                         {% include "apps/partials/sort_options.html" %}
                         
                         {% include "apps/partials/layout_buttons.html" with include_card_view=True include_list_view=True include_grid_view=True include_table_view=True active_view='card' %}
@@ -1270,5 +1277,177 @@ document.addEventListener('DOMContentLoaded', function() {
     opacity: 1 !important;
 }
 </style>
+
+<!-- Save Search Modal -->
+{% if user.is_authenticated %}
+<div class="modal fade" id="saveSearchModal" tabindex="-1" aria-labelledby="saveSearchModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="saveSearchModalLabel">
+                    <i class="bi bi-bookmark"></i> {% trans "Save Current Search" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="saveSearchForm" method="POST" action="{% url 'search:ajax_save_search' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="searchName" class="form-label">{% trans "Search Name" %}</label>
+                        <input type="text" class="form-control" id="searchName" name="name" required
+                               placeholder="{% trans 'e.g., Bangkok Condos under 5M' %}">
+                        <div id="searchNameError" class="invalid-feedback"></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="emailAlerts" name="email_alerts">
+                            <label class="form-check-label" for="emailAlerts">
+                                {% trans "Send me email alerts for new matching properties" %}
+                            </label>
+                        </div>
+                    </div>
+                    <input type="hidden" id="searchParams" name="search_params">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-bookmark"></i> {% trans "Save Search" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Get current search parameters from URL
+const currentSearchParams = new URLSearchParams(window.location.search);
+const searchParamsObj = {};
+for (const [key, value] of currentSearchParams) {
+    if (searchParamsObj[key]) {
+        // Convert to array if multiple values
+        if (!Array.isArray(searchParamsObj[key])) {
+            searchParamsObj[key] = [searchParamsObj[key]];
+        }
+        searchParamsObj[key].push(value);
+    } else {
+        searchParamsObj[key] = value;
+    }
+}
+
+// Set search parameters in the form
+const searchParamsInput = document.getElementById('searchParams');
+if (searchParamsInput) {
+    searchParamsInput.value = JSON.stringify(searchParamsObj);
+}
+
+// Clear error when user starts typing
+const searchNameInput = document.getElementById('searchName');
+if (searchNameInput) {
+    searchNameInput.addEventListener('input', function() {
+        const errorDiv = document.getElementById('searchNameError');
+        if (errorDiv && errorDiv.textContent) {
+            errorDiv.textContent = '';
+            this.classList.remove('is-invalid');
+        }
+    });
+}
+
+// Save search form submission
+const saveSearchForm = document.getElementById('saveSearchForm');
+if (saveSearchForm) {
+    saveSearchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const searchName = formData.get('name');
+        
+        // Validate search name is not empty or whitespace only
+        if (!searchName || !searchName.trim()) {
+            const errorDiv = document.getElementById('searchNameError');
+            const searchNameInput = document.getElementById('searchName');
+            errorDiv.textContent = '{% trans "Please enter a valid search name." %}';
+            searchNameInput.classList.add('is-invalid');
+            searchNameInput.focus();
+            return;
+        }
+        
+        // Clear any previous error
+        document.getElementById('searchNameError').textContent = '';
+        document.getElementById('searchName').classList.remove('is-invalid');
+        
+        const data = {
+            name: searchName.trim(),
+            email_alerts: formData.get('email_alerts') === 'on',
+            search_params: JSON.parse(formData.get('search_params'))
+        };
+        
+        fetch('{% url "search:ajax_save_search" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show success message
+                const alertHtml = `
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle"></i> ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                const searchSummary = document.querySelector('.search-summary');
+                if (searchSummary) {
+                    searchSummary.insertAdjacentHTML('afterbegin', alertHtml);
+                }
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('saveSearchModal'));
+                if (modal) {
+                    modal.hide();
+                }
+                
+                // Reset form
+                this.reset();
+                if (searchParamsInput) {
+                    searchParamsInput.value = JSON.stringify(searchParamsObj);
+                }
+            } else {
+                // Show error inline
+                const errorDiv = document.getElementById('searchNameError');
+                const searchNameInput = document.getElementById('searchName');
+                
+                // Extract error message from response
+                let errorMessage = 'Error saving search';
+                if (data.message) {
+                    if (typeof data.message === 'string') {
+                        errorMessage = data.message;
+                    } else if (data.message.name && data.message.name[0]) {
+                        errorMessage = data.message.name[0];
+                    }
+                }
+                
+                errorDiv.textContent = errorMessage;
+                searchNameInput.classList.add('is-invalid');
+                searchNameInput.focus();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            // Show error inline
+            const errorDiv = document.getElementById('searchNameError');
+            const searchNameInput = document.getElementById('searchName');
+            errorDiv.textContent = 'Error saving search';
+            searchNameInput.classList.add('is-invalid');
+            searchNameInput.focus();
+        });
+    });
+}
+</script>
+{% endif %}
 
 {% endblock %}

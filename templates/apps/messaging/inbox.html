@@ -32,9 +32,11 @@
                     {% for thread in threads %}
                     <div class="conversation-item {% if thread.unread_count > 0 %}unread{% endif %} {% if thread.is_pinned %}pinned{% endif %}" 
                          onclick="loadConversation({{ thread.pk }})"
-                         oncontextmenu="showConversationContextMenu(event, {{ thread.pk }}, {{ thread.is_pinned|yesno:'true,false' }})"
+                         oncontextmenu="showConversationContextMenu(event, {{ thread.pk }}, {{ thread.is_pinned|yesno:'true,false' }}, {% if thread.sender == request.user %}{{ thread.recipient.id }}{% elif thread.recipient == request.user %}{{ thread.sender.id }}{% else %}null{% endif %}, {% if thread.is_blocked %}true{% else %}false{% endif %})"
                          data-thread-id="{{ thread.pk }}"
-                         data-is-pinned="{{ thread.is_pinned|yesno:'true,false' }}">
+                         data-is-pinned="{{ thread.is_pinned|yesno:'true,false' }}"
+                         data-other-user-id="{% if thread.sender == request.user %}{{ thread.recipient.id }}{% elif thread.recipient == request.user %}{{ thread.sender.id }}{% else %}null{% endif %}"
+                         data-is-blocked="{% if thread.is_blocked %}true{% else %}false{% endif %}">
                         
                         <!-- Pin indicator -->
                         {% if thread.is_pinned %}
@@ -187,6 +189,10 @@
         <i class="fas fa-trash"></i>
         <span>{% trans "Delete conversation" %}</span>
     </div>
+    <div class="context-menu-item danger" id="blockUserMenuItem" onclick="blockSelectedUser()">
+        <i class="fas fa-user-slash"></i>
+        <span id="blockMenuText">{% trans "Block user" %}</span>
+    </div>
 </div>
 
 <!-- Delete Message Modal -->
@@ -238,6 +244,26 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
                 <button type="button" class="btn btn-danger" onclick="confirmDeleteConversation()">{% trans "Delete" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Block User Modal -->
+<div class="modal fade" id="blockUserModal" tabindex="-1" aria-labelledby="blockUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="blockUserModalLabel">{% trans "Block User" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>{% trans "Are you sure you want to block this user?" %}</p>
+                <p class="text-muted">{% trans "You will no longer receive messages from this user, and they will not be able to send you messages." %}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-danger" onclick="confirmBlockUser()">{% trans "Block User" %}</button>
             </div>
         </div>
     </div>
@@ -407,14 +433,18 @@ function setupSearch() {
 const conversationContextMenu = document.getElementById('conversationContextMenu');
 let selectedConversationId = null;
 let selectedConversationIsPinned = false;
+let selectedOtherUserId = null;
+let selectedIsBlocked = false;
 
 // Show conversation context menu on right-click
-function showConversationContextMenu(e, threadId, isPinned) {
+function showConversationContextMenu(e, threadId, isPinned, otherUserId, isBlocked) {
     e.preventDefault();
     e.stopPropagation();
     
     selectedConversationId = threadId;
     selectedConversationIsPinned = isPinned;
+    selectedOtherUserId = otherUserId;
+    selectedIsBlocked = isBlocked;
     
     // Update menu text based on pin status
     const pinMenuText = document.getElementById('pinMenuText');
@@ -427,19 +457,37 @@ function showConversationContextMenu(e, threadId, isPinned) {
         pinMenuItem.querySelector('i').style.color = '';
     }
     
-    // Position context menu
-    conversationContextMenu.style.left = e.pageX + 'px';
-    conversationContextMenu.style.top = e.pageY + 'px';
+    // Update block/unblock menu item
+    const blockMenuText = document.getElementById('blockMenuText');
+    const blockMenuItem = document.getElementById('blockUserMenuItem');
+    if (isBlocked) {
+        blockMenuText.textContent = '{% trans "Unblock user" %}';
+        blockMenuItem.querySelector('i').className = 'fas fa-user-check';
+    } else {
+        blockMenuText.textContent = '{% trans "Block user" %}';
+        blockMenuItem.querySelector('i').className = 'fas fa-user-slash';
+    }
+    
+    // Hide block option for Saved Messages (when otherUserId is null)
+    if (otherUserId === null || otherUserId === 'null') {
+        blockMenuItem.style.display = 'none';
+    } else {
+        blockMenuItem.style.display = 'block';
+    }
+    
+    // Position context menu closer to cursor
+    conversationContextMenu.style.left = (e.pageX + 5) + 'px';
+    conversationContextMenu.style.top = (e.pageY + 5) + 'px';
     conversationContextMenu.classList.add('show');
     
     // Adjust position if menu goes off screen
     setTimeout(() => {
         const menuRect = conversationContextMenu.getBoundingClientRect();
         if (menuRect.right > window.innerWidth) {
-            conversationContextMenu.style.left = (e.pageX - menuRect.width) + 'px';
+            conversationContextMenu.style.left = (e.pageX - menuRect.width + 5) + 'px';
         }
         if (menuRect.bottom > window.innerHeight) {
-            conversationContextMenu.style.top = (e.pageY - menuRect.height) + 'px';
+            conversationContextMenu.style.top = (e.pageY - menuRect.height + 5) + 'px';
         }
     }, 0);
 }
@@ -454,10 +502,13 @@ function pinSelectedConversation() {
 
 // Delete conversation modal
 let deleteConversationModal = null;
+// Block user modal
+let blockUserModal = null;
 
 // Initialize delete conversation modal when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
     deleteConversationModal = new bootstrap.Modal(document.getElementById('deleteConversationModal'));
+    blockUserModal = new bootstrap.Modal(document.getElementById('blockUserModal'));
 });
 
 // Delete selected conversation from context menu - show modal
@@ -508,6 +559,70 @@ function confirmDeleteConversation() {
     });
 }
 
+// Block selected user from context menu - show modal
+function blockSelectedUser() {
+    conversationContextMenu.classList.remove('show');
+    if (selectedConversationId) {
+        // Hide block option for Saved Messages
+        const conversationItem = document.querySelector(`[data-thread-id="${selectedConversationId}"]`);
+        if (conversationItem && conversationItem.querySelector('.saved-messages-avatar')) {
+            // This is Saved Messages, don't show block modal
+            return;
+        }
+        blockUserModal.show();
+    }
+}
+
+// Confirm and block/unblock user
+function confirmBlockUser() {
+    if (!selectedConversationId || !selectedOtherUserId) return;
+    
+    // Make the block/unblock request
+    fetch(`/accounts/block-user/${selectedOtherUserId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update the conversation item's block status
+            const conversationItem = document.querySelector(`[data-thread-id="${selectedConversationId}"]`);
+            if (conversationItem) {
+                conversationItem.dataset.isBlocked = data.is_blocked ? 'true' : 'false';
+                // Update the oncontextmenu handler
+                conversationItem.setAttribute('oncontextmenu', `showConversationContextMenu(event, ${selectedConversationId}, ${selectedConversationIsPinned}, ${selectedOtherUserId}, ${data.is_blocked})`);
+            }
+            
+            // Clear chat area if this was the active conversation
+            if (currentThreadId == selectedConversationId) {
+                const chatArea = document.getElementById('chatArea');
+                chatArea.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comments empty-icon"></i>
+                        <h3 class="empty-title">{% trans "Select a conversation" %}</h3>
+                        <p class="empty-text">{% trans "Choose a conversation from the list to start messaging" %}</p>
+                    </div>
+                `;
+                currentThreadId = null;
+            }
+            
+            blockUserModal.hide();
+            selectedConversationId = null;
+            selectedOtherUserId = null;
+            selectedIsBlocked = false;
+        } else {
+            alert(data.message || '{% trans "Error updating block status" %}');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating block status:', error);
+        alert('{% trans "Error updating block status" %}');
+    });
+}
+
 // Toggle pin status for a conversation
 function togglePin(threadId) {
     fetch(`/messages/toggle-pin/${threadId}/`, {
@@ -554,7 +669,7 @@ function togglePin(threadId) {
                 }
                 
                 // Update the oncontextmenu handler with new pin status
-                conversationItem.setAttribute('oncontextmenu', `showConversationContextMenu(event, ${threadId}, ${isPinned})`);
+                conversationItem.setAttribute('oncontextmenu', `showConversationContextMenu(event, ${threadId}, ${isPinned}, ${conversationItem.dataset.otherUserId}, ${conversationItem.dataset.isBlocked})`);
             }
         }
     })
@@ -709,6 +824,13 @@ function sendMessage(e) {
     const content = messageInput.value.trim();
     
     if (!content || !currentThreadId) return;
+    
+    // Check block status before sending
+    const activeConversation = document.querySelector(`[data-thread-id="${currentThreadId}"]`);
+    if (activeConversation && activeConversation.dataset.isBlocked === 'true') {
+        alert('{% trans "You blocked this user and cannot send messages to them." %}');
+        return;
+    }
     
     // Stop typing indicator
     sendTypingIndicator(false);

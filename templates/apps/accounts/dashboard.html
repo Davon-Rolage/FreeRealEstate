@@ -346,8 +346,8 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">{% trans "Recent Searches" %}</h5>
-                    <a href="{% url 'search:saved_searches' %}" class="btn btn-sm btn-outline-primary">
-                        {% trans "Manage" %}
+                    <a href="{% url 'search:search_history' %}" class="btn btn-sm btn-outline-primary">
+                        {% trans "View All" %}
                     </a>
                 </div>
                 <div class="card-body">
@@ -357,10 +357,10 @@
                         <div class="list-group-item">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
-                                    <h6 class="mb-1">{{ search.name|default:"Untitled Search" }}</h6>
+                                    <h6 class="mb-1">{{ search.get_display_name }}</h6>
                                     <small class="text-muted">{{ search.created_at|timesince }} {% trans "ago" %}</small>
                                 </div>
-                                <a href="{{ search.url }}" class="btn btn-sm btn-outline-primary">
+                                <a href="{{ search.get_search_url }}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-arrow-right"></i> {% trans "Run Again" %}
                                 </a>
                             </div>

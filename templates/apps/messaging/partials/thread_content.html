@@ -108,6 +108,15 @@
 </div>
 
 <!-- Message Input -->
+{% if is_blocked %}
+<div class="alert alert-warning m-3">
+    <i class="bi bi-info-circle"></i> {% trans "You blocked this user and cannot send messages to them." %}
+</div>
+{% elif is_blocked_by %}
+<div class="alert alert-danger m-3">
+    <i class="bi bi-exclamation-triangle"></i> {% trans "Cannot send messages to this user." %}
+</div>
+{% else %}
 <div class="message-input-container">
     <form id="messageForm" class="message-input-form" method="post">
         {% csrf_token %}
@@ -123,6 +132,7 @@
         </button>
     </form>
 </div>
+{% endif %}
 
 <script>
 // Set other user avatar info for real-time messages

@@ -1,0 +1,19 @@
+New Property Listings - {{ search.name }}
+
+Hi {{ user.get_full_name|default:user.username }},
+
+We found {{ listings|length }} new propert{{ listings|length|pluralize:"y,ies" }} that match your search criteria:
+
+{% for property in listings %}
+---
+{{ property.title }}
+Price: {% if property.sale_price %}฿{{ property.sale_price|intcomma }}{% endif %}{% if property.rent_price %} / ฿{{ property.rent_price|intcomma }}/mo{% endif %}
+{{ property.bedrooms }} bed{{ property.bedrooms|pluralize }}, {{ property.bathrooms }} bath{{ property.bathrooms|pluralize }}, {{ property.square_meters }}m²{% if property.city %}, {{ property.city }}{% endif %}
+View: {{ site_url }}{% url 'listings:detail' property.id %}
+{% endfor %}
+
+---
+Manage your saved searches: {{ site_url }}{% url 'search:saved_searches' %}
+
+You're receiving this email because you enabled alerts for this saved search.
+To unsubscribe, visit: {{ site_url }}{% url 'search:saved_searches' %}

@@ -120,3 +120,22 @@ class Profile(models.Model):
         return []
 
 
+class BlockedUser(models.Model):
+    """Model to track blocked users"""
+    blocker = models.ForeignKey(User, on_delete=models.CASCADE, related_name='blocked_users')
+    blocked = models.ForeignKey(User, on_delete=models.CASCADE, related_name='blocked_by_users')
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        verbose_name = _('Blocked User')
+        verbose_name_plural = _('Blocked Users')
+        indexes = [
+            models.Index(fields=['blocker', 'blocked']),
+            models.Index(fields=['blocked']),
+        ]
+        unique_together = ['blocker', 'blocked']
+    
+    def __str__(self):
+        return f"{self.blocker.email} blocked {self.blocked.email}"
+
+

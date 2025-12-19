@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% load i18n %}
+
+{% block title %}{% trans "Search History" %} - {% trans "Real Estate Platform" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/components/cards.css' %}">
+<link rel="stylesheet" href="{% static 'css/utilities.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-2">{% trans "Search History" %}</h1>
+                    <p class="text-muted">{% trans "View your recent property searches" %}</p>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-outline-danger" onclick="clearHistory()">
+                        <i class="bi bi-trash"></i> {% trans "Clear History" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search History List -->
+    <div class="row">
+        <div class="col-12">
+            {% if search_history %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>{% trans "Search Description" %}</th>
+                                    <th>{% trans "Search Parameters" %}</th>
+                                    <th>{% trans "Date" %}</th>
+                                    <th>{% trans "Actions" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for search in search_history %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ search.get_display_name }}</strong>
+                                    </td>
+                                    <td>
+                                        <div class="search-summary">
+                                            {% if search.search_params %}
+                                                {% with params=search.search_params %}
+                                                    {% if params.search or params.location or params.keywords %}
+                                                        <span class="badge bg-light text-dark me-1">
+                                                            <i class="bi bi-geo-alt"></i> 
+                                                            {{ params.search|default:params.location|default:params.keywords }}
+                                                        </span>
+                                                    {% endif %}
+                                                    {% if params.property_type %}
+                                                        {% for pt in params.property_type %}
+                                                            <span class="badge bg-info text-white me-1">{{ pt }}</span>
+                                                        {% endfor %}
+                                                    {% endif %}
+                                                    {% if params.availability %}
+                                                        {% for av in params.availability %}
+                                                            <span class="badge bg-secondary text-white me-1">
+                                                                {% if av == '1' %}{% trans "For Sale" %}{% elif av == '2' %}{% trans "For Rent" %}{% elif av == '3' %}{% trans "Sold" %}{% else %}{{ av }}{% endif %}
+                                                            </span>
+                                                        {% endfor %}
+                                                    {% endif %}
+                                                    {% if params.min_price or params.max_price %}
+                                                        <span class="badge bg-success text-white me-1">
+                                                            {% if params.min_price %}฿{{ params.min_price }}{% endif %}
+                                                            {% if params.min_price and params.max_price %} - {% endif %}
+                                                            {% if params.max_price %}฿{{ params.max_price }}{% endif %}
+                                                        </span>
+                                                    {% endif %}
+                                                    {% if params.bedrooms %}
+                                                        <span class="badge bg-warning text-dark me-1">{{ params.bedrooms }}+ {% trans "beds" %}</span>
+                                                    {% endif %}
+                                                {% endwith %}
+                                            {% else %}
+                                                <span class="text-muted">{% trans "All properties" %}</span>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ search.created_at|date:"M d, Y H:i" }}</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ search.get_search_url }}" class="btn btn-outline-primary">
+                                                <i class="bi bi-search"></i> {% trans "Run Again" %}
+                                            </a>
+                                            <button type="button" class="btn btn-outline-success" 
+                                                    onclick="saveAsSearch({{ search.id }})">
+                                                <i class="bi bi-bookmark"></i> {% trans "Save" %}
+                                            </button>
+                                            <button type="button" class="btn btn-outline-danger" 
+                                                    onclick="deleteHistoryItem({{ search.id }})">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    {% if is_paginated %}
+                    <nav aria-label="Search history pagination">
+                        <ul class="pagination justify-content-center">
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page=1">{% trans "First" %}</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>
+                                </li>
+                            {% endif %}
+                            
+                            <li class="page-item active">
+                                <span class="page-link">
+                                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                                </span>
+                            </li>
+                            
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">{% trans "Last" %}</a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-clock-history display-1 text-muted"></i>
+                <h3 class="mt-3">{% trans "No search history yet" %}</h3>
+                <p class="text-muted">{% trans "Your recent searches will appear here." %}</p>
+                <a href="{% url 'search:search' %}" class="btn btn-primary">
+                    <i class="bi bi-search"></i> {% trans "Start Searching" %}
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Save Search Modal -->
+<div class="modal fade" id="saveSearchModal" tabindex="-1" aria-labelledby="saveSearchModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="saveSearchModalLabel">
+                    <i class="bi bi-bookmark"></i> {% trans "Save Search" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="saveSearchForm" method="POST" action="{% url 'search:ajax_save_search' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <input type="hidden" id="searchId" name="search_id">
+                    <input type="hidden" id="searchParams" name="search_params">
+                    <div class="mb-3">
+                        <label for="searchName" class="form-label">{% trans "Search Name" %}</label>
+                        <input type="text" class="form-control" id="searchName" name="name" required
+                               placeholder="{% trans 'e.g., Bangkok Condos under 5M' %}">
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="emailAlerts" name="email_alerts">
+                            <label class="form-check-label" for="emailAlerts">
+                                {% trans "Send me email alerts for new matching properties" %}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-bookmark"></i> {% trans "Save Search" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Clear all history
+function clearHistory() {
+    if (confirm('{% trans "Are you sure you want to clear all search history?" %}')) {
+        fetch('/search/clear-history/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.message || 'Error clearing history');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error clearing history');
+        });
+    }
+}
+
+// Delete single history item
+function deleteHistoryItem(historyId) {
+    if (confirm('{% trans "Are you sure you want to delete this search from history?" %}')) {
+        fetch(`/search/delete-history/${historyId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.message || 'Error deleting item');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error deleting item');
+        });
+    }
+}
+
+// Save search from history
+let currentSearchParams = {};
+function saveAsSearch(historyId) {
+    // Get search parameters from the row
+    const row = document.querySelector(`tr:has(button[onclick="saveAsSearch(${historyId})"])`);
+    const searchParamsElement = row.querySelector('.search-summary');
+    
+    // Extract parameters (this is simplified - in production you'd get this from the server)
+    currentSearchParams = {
+        // This should be populated with actual search params
+    };
+    
+    document.getElementById('searchId').value = historyId;
+    document.getElementById('searchParams').value = JSON.stringify(currentSearchParams);
+    
+    const modal = new bootstrap.Modal(document.getElementById('saveSearchModal'));
+    modal.show();
+}
+
+// Save search form submission
+document.getElementById('saveSearchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = {
+        name: formData.get('name'),
+        email_alerts: formData.get('email_alerts') === 'on',
+        search_params: JSON.parse(formData.get('search_params'))
+    };
+    
+    fetch('{% url "search:ajax_save_search" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Close modal and show success message
+            const modal = bootstrap.Modal.getInstance(document.getElementById('saveSearchModal'));
+            modal.hide();
+            
+            // Show success message
+            const alertHtml = `
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle"></i> ${data.message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            document.querySelector('.container').insertAdjacentHTML('afterbegin', alertHtml);
+        } else {
+            alert(data.message || 'Error saving search');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error saving search');
+    });
+});
+
+// Helper function to get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+{% endblock %}

@@ -50,17 +50,30 @@
                     
                     <!-- Selected User Display -->
                     <div class="selected-user" id="selectedUser" style="display: none;">
-                        <div class="selected-user-info">
+                        <a href="#" id="selectedUserLink" class="selected-user-info" style="text-decoration: none; color: inherit; flex: 1;">
                             <div class="user-avatar" id="selectedAvatar"></div>
                             <div>
                                 <div class="user-name" id="selectedName"></div>
                                 <div class="user-email" id="selectedEmail"></div>
                             </div>
-                        </div>
+                        </a>
                         <button type="button" class="remove-user" onclick="clearRecipient()">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>
+                    
+                    <!-- Block status message -->
+                    {% if recipient %}
+                    {% if is_blocked %}
+                    <div class="alert alert-warning mt-3">
+                        <i class="bi bi-info-circle"></i> {% trans "You blocked this user and cannot send messages to them." %}
+                    </div>
+                    {% elif is_blocked_by %}
+                    <div class="alert alert-danger mt-3">
+                        <i class="bi bi-exclamation-triangle"></i> {% trans "Cannot send messages to this user." %}
+                    </div>
+                    {% endif %}
+                    {% endif %}
                 </div>
                 
                                 
@@ -81,7 +94,12 @@
                         class="form-control"
                         placeholder="{% trans 'Type your message here...' %}"
                         required
-                        maxlength="2000"></textarea>
+                        maxlength="2000"
+                        {% if recipient %}
+                                {% if is_blocked or is_blocked_by %}
+                                    disabled
+                                {% endif %}
+                            {% endif %}></textarea>
                     <div class="char-count">
                         <span id="contentCount">0</span> / 2000
                     </div>
@@ -94,7 +112,12 @@
                        onclick="handleCancel(event)">
                         {% trans "Cancel" %}
                     </a>
-                    <button type="submit" class="btn btn-primary-compose btn-compose" id="sendBtn" disabled>
+                    <button type="submit" class="btn btn-primary-compose btn-compose" id="sendBtn" 
+                            {% if recipient %}
+                                {% if is_blocked or is_blocked_by %}
+                                    disabled
+                                {% endif %}
+                            {% endif %}>
                         <i class="bi bi-send"></i> {% trans "Send Message" %}
                     </button>
                 </div>
@@ -221,6 +244,7 @@ function selectUser(userId, username, email, fullName, isSelf = false) {
     // Show selected user display
     const selectedDiv = document.getElementById('selectedUser');
     const avatarDiv = document.getElementById('selectedAvatar');
+    const userLink = document.getElementById('selectedUserLink');
     
     if (isSelf) {
         // Saved Messages style
@@ -228,18 +252,110 @@ function selectUser(userId, username, email, fullName, isSelf = false) {
         avatarDiv.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
         document.getElementById('selectedName').textContent = '{% trans "Saved Messages" %}';
         document.getElementById('selectedEmail').textContent = '{% trans "Save messages to yourself" %}';
+        
+        // Set link to own profile
+        userLink.href = '{% url "accounts:profile" %}';
+        
+        // Enable form for Saved Messages
+        enableComposeForm();
     } else {
         avatarDiv.innerHTML = '';
         avatarDiv.textContent = username[0].toUpperCase();
         avatarDiv.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
         document.getElementById('selectedName').textContent = fullName;
         document.getElementById('selectedEmail').textContent = email ? `@${username}` : username;
+        
+        // Set link to user profile
+        userLink.href = `/accounts/profile/${username}/`;
+        
+        // Check block status for other users
+        checkBlockStatus(userId);
     }
     
     selectedDiv.style.display = 'flex';
     hideSuggestions();
     
     validateForm();
+}
+
+// Check block status for selected user
+function checkBlockStatus(userId) {
+    fetch(`/accounts/check-block-status/${userId}/`)
+    .then(response => response.json())
+    .then(data => {
+        if (data.is_blocked || data.is_blocked_by) {
+            // Disable form
+            disableComposeForm(data.is_blocked, data.is_blocked_by);
+        } else {
+            // Enable form
+            enableComposeForm();
+        }
+    })
+    .catch(error => {
+        console.error('Error checking block status:', error);
+        // Enable form on error
+        enableComposeForm();
+    });
+}
+
+// Disable compose form when blocked
+function disableComposeForm(isBlocked, isBlockedBy) {
+    const textarea = document.getElementById('content');
+    const sendBtn = document.getElementById('sendBtn');
+    const selectedUser = document.getElementById('selectedUser');
+    
+    // Disable inputs
+    textarea.disabled = true;
+    sendBtn.disabled = true;
+    
+    // Only disable the selected user box if this user is blocked by someone else
+    // If this user blocked someone else, allow them to remove the selection
+    if (isBlockedBy) {
+        // Add muted/disabled styling to selected user
+        selectedUser.style.opacity = '0.6';
+        selectedUser.style.pointerEvents = 'none';
+    } else {
+        // Keep normal styling but show warning
+        selectedUser.style.opacity = '1';
+        selectedUser.style.pointerEvents = 'auto';
+    }
+    
+    // Show alert message if not already shown
+    let alertDiv = selectedUser.querySelector('.alert');
+    if (!alertDiv) {
+        alertDiv = document.createElement('div');
+        alertDiv.className = 'alert mt-2';
+        selectedUser.appendChild(alertDiv);
+    }
+    
+    if (isBlocked) {
+        alertDiv.className = 'alert alert-warning mt-2';
+        alertDiv.innerHTML = '<i class="bi bi-info-circle"></i> {% trans "You blocked this user and cannot send messages to them." %}';
+    } else if (isBlockedBy) {
+        alertDiv.className = 'alert alert-danger mt-2';
+        alertDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> {% trans "Cannot send messages to this user." %}';
+    }
+}
+
+// Enable compose form
+function enableComposeForm() {
+    const textarea = document.getElementById('content');
+    const sendBtn = document.getElementById('sendBtn');
+    const selectedUser = document.getElementById('selectedUser');
+    
+    // Enable inputs
+    textarea.disabled = false;
+    // Don't enable send button until content is entered
+    
+    // Remove muted styling
+    selectedUser.style.opacity = '1';
+    selectedUser.style.pointerEvents = 'auto';
+    
+    // Remove alert message
+    const alertDiv = selectedUser.querySelector('.alert');
+    if (alertDiv) {
+        alertDiv.remove();
+    }
 }
 
 // Clear recipient

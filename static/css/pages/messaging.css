@@ -405,7 +405,6 @@
 /* Modern Messaging App - Complete Rewrite */
 .messages-app * {
     margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
@@ -1163,12 +1162,17 @@
 .context-menu-item {
     padding: 10px 16px;
     cursor: pointer;
-    display: flex;
     align-items: center;
     gap: 10px;
     font-size: 14px;
     color: #212529;
     transition: background-color 0.15s;
+}
+
+.context-menu-item i {
+    width: 16px;
+    text-align: center;
+    font-size: 14px;
 }
 
 .context-menu-item:hover {
