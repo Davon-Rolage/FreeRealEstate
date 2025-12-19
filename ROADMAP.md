@@ -1,10 +1,13 @@
 # Free Real Estate - Project Roadmap
 
 ### Project-specific tasks
+- [ ] Add watermark to uploaded listing images
 - [ ] Add functionality for recommended listings
+- [ ] Mobile app development (React Native)
 
 ### Quick Wins & Bug Fixes
-- [ ] Mobile app development (React Native)
+- [ ] On the listing create and edit pages, when uploading images, use celery to upload the image to db and serve to the user an optimized image with `django-imagekit` 
+- [ ] Add ordering to property features
 
 ### Security and Performance
 Block obvious junk at the edge (optional)
@@ -72,7 +75,6 @@ For even better performance, consider:
 
 ## Notes & Ideas
 *Add your brainstorming and random ideas here*
-
 - [ ] Add Sentry for Error Tracking (explore the package first)
 
 ### Fixed and Implemented

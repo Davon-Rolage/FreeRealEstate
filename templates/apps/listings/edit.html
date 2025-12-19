@@ -6,7 +6,6 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/edit.css' %}">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.css">
 <style>
 .sortable-ghost {
     opacity: 0.4;
@@ -78,12 +77,23 @@
     border-radius: 20px;
     font-size: 0.9rem;
     margin: 4px;
-    transition: all 0.3s ease;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    cursor: grab;
 }
 .feature-badge:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.feature-badge.sortable-ghost {
+    opacity: 0.4;
+}
+.feature-badge.sortable-drag {
+    opacity: 0.9;
+    transform: rotate(5deg);
+}
+.feature-badge.dragging {
+    background: linear-gradient(135deg, #4c63d2 0%, #5a3a7e 100%);
+    border: 2px dashed #fff;
 }
 .feature-badge .remove-feature {
     cursor: pointer;
@@ -91,10 +101,36 @@
     line-height: 1;
     opacity: 0.8;
     transition: opacity 0.2s;
+    margin-left: 4px;
 }
 .feature-badge .remove-feature:hover {
     opacity: 1;
 }
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+.feature-grid .feature-badge {
+    margin: 0;
+    justify-content: center;
+}
+
+.listing_action_buttons {
+    position: fixed;
+    top: 50%;
+    right: 50px;
+    z-index: 1000;
+}
+
+/* Hide fixed buttons on mobile */
+@media (max-width: 768px) {
+    .listing_action_buttons {
+        display: none;
+    }
+}
+
 </style>
 {% endblock %}
 
@@ -108,78 +144,77 @@
                         <i class="bi bi-pencil"></i> {% trans "Edit Property Listing" %}
                     </h4>
                 </div>
-                <div class="card-body">
-                    <form method="POST" enctype="multipart/form-data" id="editForm">
-                        {% csrf_token %}
-                        
-                        <!-- First Row: Main Info and Pricing -->
-                        <div class="row mb-4">
-                            <!-- Left Column: Main Info -->
-                            <div class="col-lg-8">
-                                <div class="form-section">
-                                    <h5><i class="bi bi-info-circle"></i> {% trans "Basic Information" %}</h5>
-                                    <div class="row g-3">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label for="{{ form.title.id_for_label }}" class="form-label">{{ form.title.label }}</label>
-                                                {{ form.title }}
-                                                {% if form.title.errors %}
-                                                    <div class="text-danger">{{ form.title.errors }}</div>
-                                                {% endif %}
-                                                {% if form.title.help_text %}
-                                                    <small class="form-text text-muted">{{ form.title.help_text }}</small>
-                                                {% endif %}
-                                            </div>
+                <form method="POST" enctype="multipart/form-data" id="editForm">
+                    {% csrf_token %}
+
+                    <!-- First Row: Main Info and Pricing -->
+                    <div class="row mb-4" style="display: flex; align-items: start;">
+                        <!-- Left Column: Main Info -->
+                        <div class="col-lg-8">
+                            <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
+                                <h5><i class="bi bi-info-circle"></i> {% trans "Basic Information" %}</h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="{{ form.title.id_for_label }}" class="form-label">{{ form.title.label }}</label>
+                                            {{ form.title }}
+                                            {% if form.title.errors %}
+                                                <div class="text-danger">{{ form.title.errors }}</div>
+                                            {% endif %}
+                                            {% if form.title.help_text %}
+                                                <small class="form-text text-muted">{{ form.title.help_text }}</small>
+                                            {% endif %}
                                         </div>
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label for="{{ form.slug.id_for_label }}" class="form-label">{{ form.slug.label }}</label>
-                                                {{ form.slug }}
-                                                {% if form.slug.errors %}
-                                                    <div class="text-danger">{{ form.slug.errors }}</div>
-                                                {% endif %}
-                                                {% if form.slug.help_text %}
-                                                    <small class="form-text text-muted">{{ form.slug.help_text }}</small>
-                                                {% endif %}
-                                            </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="{{ form.slug.id_for_label }}" class="form-label">{{ form.slug.label }}</label>
+                                            {{ form.slug }}
+                                            {% if form.slug.errors %}
+                                                <div class="text-danger">{{ form.slug.errors }}</div>
+                                            {% endif %}
+                                            {% if form.slug.help_text %}
+                                                <small class="form-text text-muted">{{ form.slug.help_text }}</small>
+                                            {% endif %}
                                         </div>
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label for="{{ form.description.id_for_label }}" class="form-label">{{ form.description.label }}</label>
-                                                {{ form.description }}
-                                                {% if form.description.errors %}
-                                                    <div class="text-danger">{{ form.description.errors }}</div>
-                                                {% endif %}
-                                                {% if form.description.help_text %}
-                                                    <small class="form-text text-muted">{{ form.description.help_text }}</small>
-                                                {% endif %}
-                                            </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="{{ form.description.id_for_label }}" class="form-label">{{ form.description.label }}</label>
+                                            {{ form.description }}
+                                            {% if form.description.errors %}
+                                                <div class="text-danger">{{ form.description.errors }}</div>
+                                            {% endif %}
+                                            {% if form.description.help_text %}
+                                                <small class="form-text text-muted">{{ form.description.help_text }}</small>
+                                            {% endif %}
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="{{ form.property_type.id_for_label }}" class="form-label">{{ form.property_type.label }}</label>
-                                                {{ form.property_type }}
-                                                {% if form.property_type.errors %}
-                                                    <div class="text-danger">{{ form.property_type.errors }}</div>
-                                                {% endif %}
-                                                {% if form.property_type.help_text %}
-                                                    <small class="form-text text-muted">{{ form.property_type.help_text }}</small>
-                                                {% endif %}
-                                            </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="{{ form.property_type.id_for_label }}" class="form-label">{{ form.property_type.label }}</label>
+                                            {{ form.property_type }}
+                                            {% if form.property_type.errors %}
+                                                <div class="text-danger">{{ form.property_type.errors }}</div>
+                                            {% endif %}
+                                            {% if form.property_type.help_text %}
+                                                <small class="form-text text-muted">{{ form.property_type.help_text }}</small>
+                                            {% endif %}
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="{{ form.availability.id_for_label }}" class="form-label">{{ form.availability.label }}</label>
-                                                {{ form.availability }}
-                                                {% if form.availability.errors %}
-                                                    <div class="text-danger">{{ form.availability.errors }}</div>
-                                                {% endif %}
-                                                {% if form.availability.help_text %}
-                                                    <small class="form-text text-muted">{{ form.availability.help_text }}</small>
-                                                {% endif %}
-                                            </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="{{ form.availability.id_for_label }}" class="form-label">{{ form.availability.label }}</label>
+                                            {{ form.availability }}
+                                            {% if form.availability.errors %}
+                                                <div class="text-danger">{{ form.availability.errors }}</div>
+                                            {% endif %}
+                                            {% if form.availability.help_text %}
+                                                <small class="form-text text-muted">{{ form.availability.help_text }}</small>
+                                            {% endif %}
                                         </div>
-                                        {% if user.is_staff or user.is_superuser %}
+                                    </div>
+                                    {% if user.is_staff or user.is_superuser %}
                                         <div class="col-md-6">
                                             <div class="mb-3">
                                                 <div class="form-check d-flex align-items-center" style="cursor: pointer;" onclick="toggleCheckbox('is_featured')">
@@ -193,74 +228,146 @@
                                                 {% endif %}
                                             </div>
                                         </div>
-                                        {% endif %}
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <div class="form-check d-flex align-items-center" style="cursor: pointer;" 
-                                                     {% if user.is_agent and not user.agent_profile.is_verified %}onclick="event.preventDefault();"{% else %}onclick="toggleCheckbox('is_public');"{% endif %}>
-                                                    {{ form.is_public }}
-                                                    <label class="form-check-label ms-2 mb-0" for="{{ form.is_public.id_for_label }}">
-                                                        {{ form.is_public.label }}
-                                                    </label>
-                                                </div>
-                                                {% if user.is_agent and not user.agent_profile.is_verified %}
+                                    {% endif %}
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <div class="form-check d-flex align-items-center" style="cursor: pointer;"
+                                                 {% if user.is_agent and not user.agent_profile.is_verified %}onclick="event.preventDefault();"{% else %}onclick="toggleCheckbox('is_public');"{% endif %}>
+                                                {{ form.is_public }}
+                                                <label class="form-check-label ms-2 mb-0" for="{{ form.is_public.id_for_label }}">
+                                                    {{ form.is_public.label }}
+                                                </label>
+                                            </div>
+                                            {% if user.is_agent and not user.agent_profile.is_verified %}
                                                 <small class="form-text text-muted">
-                                                    <i class="bi bi-info-circle"></i> {% trans "Verify agent account to make listings public" %} 
+                                                    <i class="bi bi-info-circle"></i> {% trans "Verify agent account to make listings public" %}
                                                     <a href="{% url 'agents:submit_verification' %}" class="text-primary">{% trans "(Verify Now)" %}</a>
                                                 </small>
-                                                {% elif form.is_public.help_text %}
+                                            {% elif form.is_public.help_text %}
                                                 <small class="form-text text-muted">{{ form.is_public.help_text }}</small>
-                                                {% endif %}
-                                            </div>
+                                            {% endif %}
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            
-                            <!-- Right Column: Pricing -->
-                            <div class="col-lg-4">
-                                <div class="form-section">
-                                    <h5>฿ {% trans "Pricing" %}</h5>
-                                    <div class="row g-3">
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label for="{{ form.sale_price.id_for_label }}" class="form-label">{{ form.sale_price.label }}</label>
-                                                <div class="price-input-group">
-                                                    {{ form.sale_price }}
-                                                </div>
-                                                {% if form.sale_price.help_text %}
-                                                    <small class="form-text text-muted">{{ form.sale_price.help_text }}</small>
-                                                {% endif %}
-                                                {% if form.sale_price.errors %}
-                                                    <div class="text-danger">{{ form.sale_price.errors }}</div>
-                                                {% endif %}
+                        </div>
+
+                        <!-- Right Column: Pricing -->
+                        <div class="col-lg-4">
+                            <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
+                                <h5>฿ {% trans "Pricing" %}</h5>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="{{ form.sale_price.id_for_label }}" class="form-label">{{ form.sale_price.label }}</label>
+                                            <div class="price-input-group">
+                                                {{ form.sale_price }}
                                             </div>
+                                            {% if form.sale_price.help_text %}
+                                                <small class="form-text text-muted">{{ form.sale_price.help_text }}</small>
+                                            {% endif %}
+                                            {% if form.sale_price.errors %}
+                                                <div class="text-danger">{{ form.sale_price.errors }}</div>
+                                            {% endif %}
                                         </div>
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label for="{{ form.rental_price.id_for_label }}" class="form-label">{{ form.rental_price.label }}</label>
-                                                <div class="price-input-group">
-                                                    {{ form.rental_price }}
-                                                </div>
-                                                {% if form.rental_price.help_text %}
-                                                    <small class="form-text text-muted">{{ form.rental_price.help_text }}</small>
-                                                {% endif %}
-                                                {% if form.rental_price.errors %}
-                                                    <div class="text-danger">{{ form.rental_price.errors }}</div>
-                                                {% endif %}
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="{{ form.rental_price.id_for_label }}" class="form-label">{{ form.rental_price.label }}</label>
+                                            <div class="price-input-group">
+                                                {{ form.rental_price }}
                                             </div>
+                                            {% if form.rental_price.help_text %}
+                                                <small class="form-text text-muted">{{ form.rental_price.help_text }}</small>
+                                            {% endif %}
+                                            {% if form.rental_price.errors %}
+                                                <div class="text-danger">{{ form.rental_price.errors }}</div>
+                                            {% endif %}
                                         </div>
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label for="{{ form.minimum_lease_months.id_for_label }}" class="form-label">{{ form.minimum_lease_months.label }} <span class="text-muted">({% trans "optional" %})</span></label>
-                                                {{ form.minimum_lease_months }}
-                                                {% if form.minimum_lease_months.help_text %}
-                                                    <small class="form-text text-muted">{{ form.minimum_lease_months.help_text }}</small>
-                                                {% endif %}
-                                                {% if form.minimum_lease_months.errors %}
-                                                    <div class="text-danger">{{ form.minimum_lease_months.errors }}</div>
-                                                {% endif %}
-                                            </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="{{ form.minimum_lease_months.id_for_label }}" class="form-label">{{ form.minimum_lease_months.label }} <span class="text-muted">({% trans "optional" %})</span></label>
+                                            {{ form.minimum_lease_months }}
+                                            {% if form.minimum_lease_months.help_text %}
+                                                <small class="form-text text-muted">{{ form.minimum_lease_months.help_text }}</small>
+                                            {% endif %}
+                                            {% if form.minimum_lease_months.errors %}
+                                                <div class="text-danger">{{ form.minimum_lease_months.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Location Section -->
+                            <div class="form-section mt-4">
+                                <h5><i class="bi bi-geo-alt"></i> {% trans "Location" %}</h5>
+                                <div class="row g-3">
+                                    <div class="col-auto">
+                                        <div class="mb-3">
+                                            <label for="{{ form.address.id_for_label }}" class="form-label">{{ form.address.label }}</label>
+                                            {{ form.address }}
+                                            {% if form.address.errors %}
+                                                <div class="text-danger">{{ form.address.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="mb-3">
+                                            <label for="{{ form.city.id_for_label }}" class="form-label">{{ form.city.label }}</label>
+                                            {{ form.city }}
+                                            {% if form.city.errors %}
+                                                <div class="text-danger">{{ form.city.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="mb-3">
+                                            <label for="{{ form.state.id_for_label }}" class="form-label">{{ form.state.label }}</label>
+                                            {{ form.state }}
+                                            {% if form.state.errors %}
+                                                <div class="text-danger">{{ form.state.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="mb-3">
+                                            <label for="{{ form.postal_code.id_for_label }}" class="form-label">{{ form.postal_code.label }}</label>
+                                            {{ form.postal_code }}
+                                            {% if form.postal_code.errors %}
+                                                <div class="text-danger">{{ form.postal_code.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="mb-3">
+                                            <label for="{{ form.country.id_for_label }}" class="form-label">{{ form.country.label }}</label>
+                                            {{ form.country }}
+                                            {% if form.country.errors %}
+                                                <div class="text-danger">{{ form.country.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="mb-3">
+                                            <label for="{{ form.neighborhood.id_for_label }}" class="form-label">{{ form.neighborhood.label }}</label>
+                                            {{ form.neighborhood }}
+                                            {% if form.neighborhood.errors %}
+                                                <div class="text-danger">{{ form.neighborhood.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label for="{{ form.coordinates.id_for_label }}" class="form-label">{{ form.coordinates.label }}</label>
+                                            {{ form.coordinates }}
+                                            {% if form.coordinates.help_text %}
+                                                <small class="form-text text-muted">{{ form.coordinates.help_text }}</small>
+                                            {% endif %}
+                                            {% if form.coordinates.errors %}
+                                                <div class="text-danger">{{ form.coordinates.errors }}</div>
+                                            {% endif %}
                                         </div>
                                     </div>
                                 </div>
@@ -271,7 +378,7 @@
                         <div class="row mb-4">
                             <!-- Property Details Section -->
                             <div class="col-lg-6">
-                                <div class="form-section">
+                                <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
                                     <h5><i class="bi bi-house"></i> {% trans "Property Details" %}</h5>
                                     <div class="row g-3">
                                         <div class="col-md-6">
@@ -369,7 +476,7 @@
 
                             <!-- Property Features Section -->
                             <div class="col-lg-6">
-                                <div class="form-section">
+                                <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
                                     <h5><i class="bi bi-stars"></i> {% trans "Property Features" %}</h5>
                                     <div class="feature-input-group">
                                         <input type="text" id="featureInput" class="form-control" placeholder="{% trans 'Enter a feature (e.g., Swimming Pool, Gym, etc.)' %}">
@@ -377,11 +484,11 @@
                                             <i class="bi bi-plus-circle"></i> {% trans "Add" %}
                                         </button>
                                     </div>
-                                    <div id="featuresList" class="mt-3">
+                                    <div id="featuresList" class="feature-grid">
                                         {% for feature in listing.propertyfeature_set.all %}
-                                        <span class="feature-badge">
+                                            <span class="feature-badge">
                                             {% if feature.icon %}<i class="{{ feature.icon }}"></i>{% endif %}
-                                            {{ feature.feature }}
+                                                {{ feature.feature }}
                                             <span class="remove-feature" onclick="removeFeature(this)">×</span>
                                             <input type="hidden" name="features" value="{{ feature.feature }}">
                                             <input type="hidden" name="feature_icons" value="{{ feature.icon }}">
@@ -390,98 +497,28 @@
                                     </div>
                                 </div>
 
-                                <!-- Location Section -->
-                                <div class="form-section mt-4">
-                                    <h5><i class="bi bi-geo-alt"></i> {% trans "Location" %}</h5>
-                                    <div class="row g-3">
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="{{ form.address.id_for_label }}" class="form-label">{{ form.address.label }}</label>
-                                                {{ form.address }}
-                                                {% if form.address.errors %}
-                                                    <div class="text-danger">{{ form.address.errors }}</div>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="{{ form.city.id_for_label }}" class="form-label">{{ form.city.label }}</label>
-                                                {{ form.city }}
-                                                {% if form.city.errors %}
-                                                    <div class="text-danger">{{ form.city.errors }}</div>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="{{ form.state.id_for_label }}" class="form-label">{{ form.state.label }}</label>
-                                                {{ form.state }}
-                                                {% if form.state.errors %}
-                                                    <div class="text-danger">{{ form.state.errors }}</div>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="{{ form.postal_code.id_for_label }}" class="form-label">{{ form.postal_code.label }}</label>
-                                                {{ form.postal_code }}
-                                                {% if form.postal_code.errors %}
-                                                    <div class="text-danger">{{ form.postal_code.errors }}</div>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="{{ form.country.id_for_label }}" class="form-label">{{ form.country.label }}</label>
-                                                {{ form.country }}
-                                                {% if form.country.errors %}
-                                                    <div class="text-danger">{{ form.country.errors }}</div>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="{{ form.neighborhood.id_for_label }}" class="form-label">{{ form.neighborhood.label }}</label>
-                                                {{ form.neighborhood }}
-                                                {% if form.neighborhood.errors %}
-                                                    <div class="text-danger">{{ form.neighborhood.errors }}</div>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                        <div class="col-12">
-                                            <div class="mb-3">
-                                                <label for="{{ form.coordinates.id_for_label }}" class="form-label">{{ form.coordinates.label }}</label>
-                                                {{ form.coordinates }}
-                                                {% if form.coordinates.help_text %}
-                                                    <small class="form-text text-muted">{{ form.coordinates.help_text }}</small>
-                                                {% endif %}
-                                                {% if form.coordinates.errors %}
-                                                    <div class="text-danger">{{ form.coordinates.errors }}</div>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Action Buttons -->
-                        <div class="d-flex justify-content-between mt-4">
-                            <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-secondary">
+                    <!-- Mobile Action Buttons -->
+                    <div class="d-block d-md-none mb-4">
+                        <div class="d-flex flex-column gap-2">
+                            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#backToListingModal">
                                 <i class="bi bi-arrow-left"></i> {% trans "Back to Listing" %}
-                            </a>
-                            <div class="ms-auto">
-                                <button type="submit" class="btn btn-success">
-                                    <i class="bi bi-check-circle"></i> {% trans "Update Listing" %}
-                                </button>
-                                <button type="button" class="btn btn-danger me-2" data-bs-toggle="modal" data-bs-target="#deleteModal">
-                                    <i class="bi bi-trash"></i> {% trans "Delete" %}
-                                </button>
-                            </div>
+                            </button>
+                            <button type="submit" form="editForm" class="btn btn-success py-5">
+                                <i class="bi bi-check-circle"></i> {% trans "Update Listing" %}
+                            </button>
+                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                <i class="bi bi-trash"></i> {% trans "Delete" %}
+                            </button>
                         </div>
+                    </div>
 
-                        <!-- Images -->
-                        <div class="form-section">
+                    <!-- Images -->
+                        <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
                             <h5><i class="bi bi-images"></i> {% trans "Property Images" %}</h5>
 
                             <!-- Upload New Images -->
@@ -496,6 +533,20 @@
                                 <small class="d-block mt-2 text-muted">
                                     <i class="bi bi-info-circle"></i> {% trans "Supported formats: JPG, PNG, GIF. Max size: 5MB per image." %}
                                 </small>
+                            </div>
+
+                            <!-- New Images Preview -->
+                            <div class="new-images mb-4" id="newImagesSection" style="display: none;">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle"></i> {% trans "These images will be added once the listing is saved" %}
+                                </div>
+                                <h6 class="mb-3">
+                                    <i class="bi bi-image"></i> {% trans "New Images" %}
+                                    <span class="badge bg-success ms-2" id="newImagesCount">0</span>
+                                </h6>
+                                <div class="row" id="newImagesPreview">
+                                    <!-- New image previews will be added here -->
+                                </div>
                             </div>
 
                             <!-- Current Images -->
@@ -537,6 +588,21 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- Fixed Action Buttons - Outside main container -->
+<div class="listing_action_buttons">
+    <div class="d-flex flex-column gap-2">
+        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#backToListingModal">
+            <i class="bi bi-arrow-left"></i> {% trans "Back to Listing" %}
+        </button>
+        <button type="submit" form="editForm" class="btn btn-success py-lg-5">
+            <i class="bi bi-check-circle"></i> {% trans "Update Listing" %}
+        </button>
+        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            <i class="bi bi-trash"></i> {% trans "Delete" %}
+        </button>
     </div>
 </div>
 
@@ -589,16 +655,43 @@
     </div>
 </div>
 
+<!-- Back to Listing Confirmation Modal -->
+<div class="modal fade" id="backToListingModal" tabindex="-1" aria-labelledby="backToListingModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="backToListingModalLabel">
+                    <i class="bi bi-exclamation-circle"></i> {% trans "Discard Changes?" %}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning mb-3">
+                    <i class="bi bi-info-circle"></i> <strong>{% trans "Unsaved Changes" %}</strong>
+                </div>
+                <p>{% trans "Are you sure you want to go back? Any unsaved changes will be lost." %}</p>
+            </div>
+            <div class="modal-footer">
+                <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-outline-warning" id="confirmBackToListing">
+                    <i class="bi bi-arrow-left"></i> {% trans "Discard & Go Back" %}
+                </a>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{% trans "Continue Editing" %}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
 
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 <script>
-// Initialize Sortable for image reordering
+// Initialize Sortable for image and feature reordering
 document.addEventListener('DOMContentLoaded', function() {
-    var el = document.getElementById('imagePreview');
-    if (el) {
-        new Sortable(el, {
+    // Initialize image sorting
+    var imageEl = document.getElementById('imagePreview');
+    if (imageEl) {
+        new Sortable(imageEl, {
             animation: 150,
             handle: '.drag-handle',
             ghostClass: 'sortable-ghost',
@@ -608,13 +701,30 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+    
+    // Initialize feature sorting
+    var featureEl = document.getElementById('featuresList');
+    if (featureEl) {
+        new Sortable(featureEl, {
+            animation: 150,
+            ghostClass: 'sortable-ghost',
+            dragClass: 'sortable-drag',
+            onStart: function(evt) {
+                evt.item.classList.add('dragging');
+            },
+            onEnd: function(evt) {
+                evt.item.classList.remove('dragging');
+                updateFeatureOrder();
+            }
+        });
+    }
 });
 
 // Property Features Management
 function addFeature() {
     var input = document.getElementById('featureInput');
     var feature = input.value.trim();
-    
+
     if (feature) {
         var featuresList = document.getElementById('featuresList');
         var badge = document.createElement('span');
@@ -623,15 +733,56 @@ function addFeature() {
             ${feature}
             <span class="remove-feature" onclick="removeFeature(this)">×</span>
             <input type="hidden" name="features" value="${feature}">
-            <input type="hidden" name="feature_icons" value="">
         `;
         featuresList.appendChild(badge);
         input.value = '';
+        
+        // Update order after adding
+        updateFeatureOrder();
     }
 }
 
 function removeFeature(element) {
     element.parentElement.remove();
+    // Update order after removing
+    updateFeatureOrder();
+}
+
+// Function to update feature order
+function updateFeatureOrder() {
+    const featureItems = document.querySelectorAll('#featuresList .feature-badge');
+    const features = [];
+    const icons = [];
+    
+    featureItems.forEach(item => {
+        const featureInput = item.querySelector('input[name="features"]');
+        const iconInput = item.querySelector('input[name="feature_icons"]');
+        if (featureInput) {
+            features.push(featureInput.value);
+        }
+        if (iconInput) {
+            icons.push(iconInput.value);
+        }
+    });
+
+    // Create or update hidden inputs for feature order
+    let featuresOrderInput = document.querySelector('input[name="features_order"]');
+    if (!featuresOrderInput) {
+        featuresOrderInput = document.createElement('input');
+        featuresOrderInput.type = 'hidden';
+        featuresOrderInput.name = 'features_order';
+        document.getElementById('editForm').appendChild(featuresOrderInput);
+    }
+    featuresOrderInput.value = features.join(',');
+    
+    let iconsOrderInput = document.querySelector('input[name="feature_icons_order"]');
+    if (!iconsOrderInput) {
+        iconsOrderInput = document.createElement('input');
+        iconsOrderInput.type = 'hidden';
+        iconsOrderInput.name = 'feature_icons_order';
+        document.getElementById('editForm').appendChild(iconsOrderInput);
+    }
+    iconsOrderInput.value = icons.join(',');
 }
 
 // Allow Enter key to add feature
@@ -649,7 +800,7 @@ document.getElementById('{{ form.title.id_for_label }}').addEventListener('input
         .replace(/[^\w\s-]/g, '')  // Remove special characters
         .replace(/\s+/g, '-')      // Replace spaces with hyphens
         .replace(/-+/g, '-');      // Replace multiple hyphens with single
-    
+
     document.getElementById('{{ form.slug.id_for_label }}').value = slug;
 });
 
@@ -660,7 +811,7 @@ function updateImageOrder() {
     imageItems.forEach((item, index) => {
         order.push(item.dataset.imageId);
     });
-    
+
     // Create or update hidden input for image order
     let orderInput = document.querySelector('input[name="image_order"]');
     if (!orderInput) {
@@ -680,17 +831,21 @@ function toggleCheckbox(checkboxId) {
     }
 }
 
-// Image upload and deletion
+// Store new images client-side
+let newImages = [];
+let newImageCounter = 0;
+
+// Image upload and client-side preview
 document.getElementById('imageUpload').addEventListener('change', function(e) {
     const files = e.target.files;
     if (files.length === 0) return;
 
-    // Check current image count
+    // Check current image count (existing + new)
     const currentImageCount = document.querySelectorAll('#imagePreview > div[data-image-id]').length;
     const maxImages = 10;
     const warningDiv = document.getElementById('imageLimitWarning');
 
-    if (currentImageCount + files.length > maxImages) {
+    if (currentImageCount + newImages.length + files.length > maxImages) {
         warningDiv.style.display = 'block';
         e.target.value = '';
         return;
@@ -699,75 +854,178 @@ document.getElementById('imageUpload').addEventListener('change', function(e) {
     // Hide warning if under the limit
     warningDiv.style.display = 'none';
 
-    const formData = new FormData();
-    formData.append('listing_id', '{{ listing.id }}');
-
-    for (let file of files) {
-        formData.append('images', file);
-    }
-
-    fetch('{% url "listings:upload_images" %}', {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest',
-            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+    // Process each file
+    Array.from(files).forEach(file => {
+        // Validate file type
+        if (!file.type.startsWith('image/')) {
+            showModal('Error', 'Only image files are allowed');
+            return;
         }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            // Add new images dynamically without page reload
-            const imagePreview = document.getElementById('imagePreview');
-            const noImagesDiv = imagePreview.parentElement.querySelector('.text-center.py-4');
 
-            // Hide "No images" message if it exists
-            if (noImagesDiv) {
-                noImagesDiv.style.display = 'none';
-            }
+        // Validate file size (5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            showModal('Error', 'Image size must be less than 5MB');
+            return;
+        }
 
-            // Add each new image to the preview
-            data.images.forEach((imageData, index) => {
-                const newImageCol = document.createElement('div');
-                newImageCol.setAttribute('data-image-id', imageData.id);
-                newImageCol.innerHTML = `
-                    <div class="image-item">
-                        <div class="d-flex align-items-start">
-                            <i class="bi bi-grip-vertical drag-handle"></i>
-                            <img src="${imageData.url}" class="image-preview me-3" alt="${imageData.caption}">
-                            <div class="flex-grow-1">
-                                <h6 class="mb-1">${imageData.caption}</h6>
-                                <button type="button" class="btn btn-sm btn-outline-danger delete-image-btn" onclick="toggleImageDeletion(${imageData.id}, this)" data-marked="false">
-                                    <i class="bi bi-trash"></i> {% trans "Delete" %}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                // Prepend to show last added first
-                imagePreview.prepend(newImageCol);
-
-                // Update image order after adding new image
-                updateImageOrder();
+        // Create FileReader to preview
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const imageId = 'new-' + (++newImageCounter);
+            newImages.push({
+                id: imageId,
+                file: file,
+                url: event.target.result,
+                name: file.name
             });
 
-            // Update the image count badge
-            const countBadge = document.querySelector('.current-images .badge');
-            if (countBadge) {
-                const currentCount = parseInt(countBadge.textContent);
-                countBadge.textContent = currentCount + data.images.length;
+            // Add to preview
+            addNewImagePreview(imageId, event.target.result, file.name);
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Clear the file input
+    e.target.value = '';
+});
+
+function addNewImagePreview(imageId, url, fileName) {
+    const newImagesSection = document.getElementById('newImagesSection');
+    const newImagesPreview = document.getElementById('newImagesPreview');
+
+    // Show the new images section if hidden
+    if (newImagesSection.style.display === 'none') {
+        newImagesSection.style.display = 'block';
+    }
+
+    // Create image element
+    const imageCol = document.createElement('div');
+    imageCol.className = 'col-12';
+    imageCol.setAttribute('data-new-image-id', imageId);
+    imageCol.innerHTML = `
+        <div class="image-item" style="background: #e8f5e8;">
+            <div class="d-flex align-items-start">
+                <img src="${url}" class="image-preview me-3" alt="New image preview">
+                <div class="flex-grow-1">
+                    <h6 class="mb-1">${fileName}</h6>
+                    <small class="text-muted d-block mb-2">{% trans "New image" %}</small>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeNewImage('${imageId}', this)">
+                        <i class="bi bi-trash"></i> {% trans "Remove" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Add to preview
+    newImagesPreview.appendChild(imageCol);
+
+    // Update count
+    updateNewImagesCount();
+}
+
+function removeNewImage(imageId, button) {
+    // Remove from array
+    newImages = newImages.filter(img => img.id !== imageId);
+
+    // Remove from DOM
+    button.closest('.col-12').remove();
+
+    // Update count
+    updateNewImagesCount();
+
+    // Hide section if no new images
+    if (newImages.length === 0) {
+        document.getElementById('newImagesSection').style.display = 'none';
+    }
+}
+
+function updateNewImagesCount() {
+    const countBadge = document.getElementById('newImagesCount');
+    if (countBadge) {
+        countBadge.textContent = newImages.length;
+    }
+}
+
+// Modify form submission to include new images
+document.getElementById('editForm').addEventListener('submit', function(e) {
+    if (newImages.length > 0) {
+        e.preventDefault(); // Prevent normal form submission
+
+        // Create FormData from the form
+        const formData = new FormData(this);
+
+        // Append each new image file to FormData
+        newImages.forEach(img => {
+            formData.append('images', img.file);
+        });
+
+        // Submit via fetch to maintain multipart/form-data
+        fetch(this.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            // Check if response is a redirect or has content
+            if (response.redirected) {
+                // Follow the redirect
+                window.location.href = response.url;
+                return;
             }
 
-            // Clear the file input
-            e.target.value = '';
-        } else {
-            showModal('Error', 'Error uploading images: ' + data.message);
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showModal('Error', 'Error uploading images');
-    });
+            // Try to get response as text first
+            return response.text().then(text => {
+                if (text) {
+                    // If there's content, it might be HTML
+                    // Check if it's a full HTML page (indicating success)
+                    if (text.includes('<!DOCTYPE html>') || text.includes('<html')) {
+                        // Extract any redirect URL from meta tags or handle as needed
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(text, 'text/html');
+
+                        // Look for a redirect meta tag
+                        const redirectMeta = doc.querySelector('meta[http-equiv="refresh"]');
+                        if (redirectMeta) {
+                            const content = redirectMeta.getAttribute('content');
+                            const url = content.split('url=')[1];
+                            if (url) {
+                                window.location.href = url;
+                                return;
+                            }
+                        }
+
+                        // If no redirect, just reload the page
+                        window.location.reload();
+                    } else {
+                        // Try to parse as JSON
+                        try {
+                            const data = JSON.parse(text);
+                            if (data.redirect) {
+                                window.location.href = data.redirect;
+                            } else {
+                                window.location.reload();
+                            }
+                        } catch (e) {
+                            // Not JSON, just reload
+                            window.location.reload();
+                        }
+                    }
+                } else {
+                    // Empty response, reload the page
+                    window.location.reload();
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showModal('Error', 'Error saving listing. Please try again.');
+        });
+
+        return false; // Prevent default form submission
+    }
 });
 
 // Function to show modal instead of alert

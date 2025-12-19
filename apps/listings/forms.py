@@ -40,7 +40,7 @@ class ListingForm(forms.ModelForm):
                 'class': 'form-control'
             }),
             'description': forms.Textarea(attrs={
-                'rows': 4,
+                'rows': 13,
                 'placeholder': _('Describe your property...'),
                 'class': 'form-control'
             }),
@@ -102,8 +102,8 @@ class ListingForm(forms.ModelForm):
                 'placeholder': _('Enter postal code'),
                 'class': 'form-control'
             }),
-            'country': forms.Select(attrs={
-                'class': 'form-select'
+            'country': forms.TextInput(attrs={
+                'placeholder': _('Enter country'),
             }),
             'property_type': forms.Select(attrs={
                 'class': 'form-select'
