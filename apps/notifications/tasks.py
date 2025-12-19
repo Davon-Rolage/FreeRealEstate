@@ -173,51 +173,51 @@ def notify_user_inquiry_receipt_task(self, user_id, agent_user_id, message, thre
 
 @shared_task(bind=True, autoretry_for=(Exception,), retry_backoff=True, retry_kwargs={"max_retries": 3})
 def optimize_property_images(self):
-    """Optimize images for all active listings"""
+    """Generate cached images for all ListingImage instances using django-imagekit"""
     from apps.core.models import ListingImage
-    from PIL import Image
-    import io
-    from django.core.files.base import ContentFile
+    from django.db import transaction
+    
+    # Get all ImageSpecField attributes for ListingImage
+    spec_fields = [
+        'thumbnail',
+        'medium', 
+        'large',
+        'thumbnail_webp',
+        'medium_webp',
+        'large_webp'
+    ]
     
     images = ListingImage.objects.all()
+    total_images = images.count()
     optimized_count = 0
+    error_count = 0
     
-    for image in images:
-        print(f"Start optimizing image {image.id}. Name {image.image_file.name}. Size {image.image_file.size} bytes...")
-        try:
-            if image.image_file:
-                img = Image.open(image.image_file.path)
-                
-                # Convert to RGB if necessary
-                if img.mode != 'RGB':
-                    img = img.convert('RGB')
-                
-                # Resize if too large (max width 1920px, max height 1080px)
-                max_width = 1920
-                max_height = 1080
-                
-                if img.width > max_width or img.height > max_height:
-                    img.thumbnail((max_width, max_height), Image.Resampling.LANCZOS)
-                
-                # Save with optimization
-                buffer = io.BytesIO()
-                img.save(buffer, format='JPEG', quality=80, optimize=True, progressive=True)
-                buffer.seek(0)
-                
-                # Update the file
-                image.image_file.save(
-                    f"{image.image_file.name.split('.')[0]}_optimized.jpg",
-                    ContentFile(buffer.read()),
-                    save=True
-                )
-                optimized_count += 1
-                print(f"************ Optimized image {image.id}. Name {image.image_file.name}. New size {image.image_file.size} bytes...")
-
-        except Exception as e:
-            print(f"Failed to optimize image {image.id}: {e}")
-            continue
+    print(f"Processing {total_images} images with django-imagekit...")
     
-    return f"Optimized {optimized_count} images"
+    with transaction.atomic():
+        for i, image in enumerate(images.iterator(), 1):
+            print(f"\nProcessing image {i}/{total_images}: {image.caption or image.listing.title}")
+            
+            for spec_name in spec_fields:
+                try:
+                    # Get the ImageSpecField from the model instance
+                    spec = getattr(image, spec_name)
+                    
+                    # Generate the cached file if it doesn't exist
+                    if not spec.file.exists:
+                        spec.file.generate()
+                        print(f"  ✓ Generated {spec_name}: {spec.file.name}")
+                        optimized_count += 1
+                    else:
+                        print(f"  ✓ {spec_name} already exists")
+                        
+                except Exception as e:
+                    error_count += 1
+                    print(f"  ✗ Error generating {spec_name}: {str(e)}")
+    
+    result_msg = f"Generated {optimized_count} cached images, {error_count} errors"
+    print(f"\n{result_msg}")
+    return result_msg
 
 
 @shared_task(bind=True, autoretry_for=(Exception,), retry_backoff=True, retry_kwargs={"max_retries": 3})

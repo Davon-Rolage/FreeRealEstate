@@ -4,16 +4,32 @@ Extends the main settings and overrides for testing.
 """
 from pathlib import Path
 import os
+import multiprocessing
+
+# Set TESTING flag before importing main settings
+os.environ['TESTING'] = 'True'
+
+# Set multiprocessing start method to 'fork' for parallel testing
+try:
+    multiprocessing.set_start_method('fork', force=True)
+except RuntimeError:
+    # Method might already be set
+    pass
 
 # Import the main settings
 from .settings import *
 
 # Override settings for testing
-DEBUG = True
+DEBUG = False  # Django sets this to False for tests anyway
 TESTING = True
 
 # Disable debug toolbar for tests
 DEBUG_TOOLBAR = False
+
+# Disable debug toolbar system check for tests
+DEBUG_TOOLBAR_CONFIG = {
+    'IS_RUNNING_TESTS': False,
+}
 
 # Override MIDDLEWARE to exclude debug toolbar
 MIDDLEWARE = [
@@ -50,6 +66,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'crispy_forms',
     'crispy_bootstrap5',
+    'imagekit',  # Add imagekit for testing
 
     # Local Apps
     'apps.accounts',
@@ -86,11 +103,15 @@ TEMPLATES = [
     },
 ]
 
-# Use file-based SQLite database for parallel testing
+# Use PostgreSQL for parallel testing support
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'test_db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': config('DB_NAME', default='frealestate'),
+        'USER': config('DB_USER', default='postgres'),
+        'PASSWORD': config('DB_PASSWORD', default='postgres'),
+        'HOST': config('DB_HOST', default='db'),
+        'PORT': config('DB_PORT', default='5432'),
     }
 }
 

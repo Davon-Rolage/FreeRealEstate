@@ -2,12 +2,20 @@
 
 All notable changes to the platform `Peeraphat Property 99` will be documented on this page.
 
-## [1.3.3] - 19/12/2025
+## [1.3.3] - 20/12/2025
 
 ### Added
 - Functionality for blocking other users
 - Functionality for saving searches
 - Email alerts for saved searches
+- `django-imagekit` module for image optimization
+
+### Improved
+- Image optimization with celery maintenance command
+- Update parallel test configuration to use spawn method
+
+### Fixed
+- Failing tests run by 'python manage.py run_tests --parallel' command
 
 ## [1.3.2] - 17/12/2025
 

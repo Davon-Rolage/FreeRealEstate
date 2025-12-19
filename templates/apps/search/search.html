@@ -320,9 +320,13 @@
                                     {% for image in listing.images.all %}
                                     <div class="carousel-item {% if forloop.first %}active{% endif %}">
                                         <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
-                                            <img src="{{ image.image_file.url }}" 
-                                                 class="d-block w-100 card-img-top img-cover img-height-200px" 
-                                                 alt="{{ image.caption|default:listing.title }}">
+                                            <picture>
+                                                <source srcset="{{ image.medium_webp.url }}" type="image/webp">
+                                                <img src="{{ image.medium.url }}" 
+                                                     class="d-block w-100 card-img-top img-cover img-height-200px" 
+                                                     alt="{{ image.caption|default:listing.title }}"
+                                                     {% if forloop.first %}fetchpriority="high"{% endif %}>
+                                            </picture>
                                         </a>
                                     </div>
                                     {% endfor %}
@@ -340,15 +344,22 @@
                                 {% for image in listing.images.all %}
                                 <div class="carousel-preview {% if forloop.first %}active{% endif %}"
                                      onclick="goToSlide('carousel-{{ listing.id }}', {{ forloop.counter0 }})">
-                                    <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
+                                    <picture>
+                                        <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
+                                        <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
+                                    </picture>
                                 </div>
                                 {% endfor %}
                             </div>
                             {% else %}
                             <!-- Single image -->
                             <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
-                                <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                     class="card-img-top img-cover img-height-200px" alt="{{ listing.title }}">
+                                <picture>
+                                    <source srcset="{% if listing.images.first %}{{ listing.images.first.medium_webp.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" type="image/webp">
+                                    <img src="{% if listing.images.first %}{{ listing.images.first.medium.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                         class="card-img-top img-cover img-height-200px" alt="{{ listing.title }}"
+                                         fetchpriority="high">
+                                </picture>
                             </a>
                             {% endif %}
                             
@@ -463,9 +474,13 @@
                                                 {% for image in listing.images.all %}
                                                 <div class="carousel-item {% if forloop.first %}active{% endif %}">
                                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
-                                                        <img src="{{ image.image_file.url }}" 
-                                                             class="d-block w-100 img-fluid rounded-start h-100 img-cover min-height-200px" 
-                                                             alt="{{ image.caption|default:listing.title }}">
+                                                        <picture>
+                                                            <source srcset="{{ image.medium_webp.url }}" type="image/webp">
+                                                            <img src="{{ image.medium.url }}" 
+                                                                 class="d-block w-100 img-fluid rounded-start h-100 img-cover min-height-200px" 
+                                                                 alt="{{ image.caption|default:listing.title }}"
+                                                                 {% if forloop.first %}fetchpriority="high"{% endif %}>
+                                                        </picture>
                                                     </a>
                                                 </div>
                                                 {% endfor %}
@@ -483,15 +498,22 @@
                                             {% for image in listing.images.all %}
                                             <div class="carousel-preview {% if forloop.first %}active{% endif %}"
                                                  onclick="goToSlide('listCarousel-{{ listing.id }}', {{ forloop.counter0 }})">
-                                                <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
+                                                <picture>
+                                                    <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
+                                                    <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
+                                                </picture>
                                             </div>
                                             {% endfor %}
                                         </div>
                                         {% else %}
                                         <!-- Single image -->
                                         <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
-                                            <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                                 class="img-fluid rounded-start h-100 img-cover min-height-200px" alt="{{ listing.title }}">
+                                            <picture>
+                                                <source srcset="{% if listing.images.first %}{{ listing.images.first.medium_webp.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" type="image/webp">
+                                                <img src="{% if listing.images.first %}{{ listing.images.first.medium.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                                     class="img-fluid rounded-start h-100 img-cover min-height-200px" alt="{{ listing.title }}"
+                                                     fetchpriority="high">
+                                            </picture>
                                         </a>
                                         {% endif %}
                                     </div>
@@ -633,9 +655,13 @@
                                             {% for image in listing.images.all %}
                                             <div class="carousel-item {% if forloop.first %}active{% endif %}">
                                                 <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
-                                                    <img src="{{ image.image_file.url }}" 
-                                                         class="d-block w-100 card-img-top img-cover img-height-150px" 
-                                                         alt="{{ image.caption|default:listing.title }}">
+                                                    <picture>
+                                                        <source srcset="{{ image.medium_webp.url }}" type="image/webp">
+                                                        <img src="{{ image.medium.url }}" 
+                                                             class="d-block w-100 card-img-top img-cover img-height-150px" 
+                                                             alt="{{ image.caption|default:listing.title }}"
+                                                             {% if forloop.first %}fetchpriority="high"{% endif %}>
+                                                    </picture>
                                                 </a>
                                             </div>
                                             {% endfor %}
@@ -653,15 +679,22 @@
                                         {% for image in listing.images.all %}
                                         <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
                                              onclick="goToSlide('gridCarousel-{{ listing.id }}', {{ forloop.counter0 }})">
-                                            <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
+                                            <picture>
+                                                <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
+                                                <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
+                                            </picture>
                                         </div>
                                         {% endfor %}
                                     </div>
                                     {% else %}
                                     <!-- Single image -->
                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none">
-                                        <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                             class="card-img-top img-cover img-height-150px" alt="{{ listing.title }}">
+                                        <picture>
+                                            <source srcset="{% if listing.images.first %}{{ listing.images.first.medium_webp.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" type="image/webp">
+                                            <img src="{% if listing.images.first %}{{ listing.images.first.medium.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                                 class="card-img-top img-cover img-height-150px" alt="{{ listing.title }}"
+                                                 fetchpriority="high">
+                                        </picture>
                                     </a>
                                     {% endif %}
                                     
@@ -755,8 +788,12 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <img src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                                                 class="me-3 img-cover img-height-60px img-width-60px border-radius-0375rem" alt="{{ listing.title }}">
+                                            <picture>
+                                                <source srcset="{% if listing.images.first %}{{ listing.images.first.thumbnail_webp.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" type="image/webp">
+                                                <img src="{% if listing.images.first %}{{ listing.images.first.thumbnail.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                                     class="me-3 img-cover img-height-60px img-width-60px border-radius-0375rem" alt="{{ listing.title }}"
+                                                     fetchpriority="high">
+                                            </picture>
                                             <div>
                                                 <h6 class="mb-0">
                                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title|truncatechars:40 }}</a>
