@@ -1,17 +1,15 @@
 from django.db import models
-from django.contrib.auth import get_user_model
+from django.conf import settings
 from django.utils import timezone
 from django.db.models import Q
-
-User = get_user_model()
 
 
 class Thread(models.Model):
     """
     A conversation thread between two users
     """
-    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sent_threads')
-    recipient = models.ForeignKey(User, on_delete=models.CASCADE, related_name='received_threads')
+    sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='sent_threads')
+    recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='received_threads')
     subject = models.CharField(max_length=255, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -77,7 +75,7 @@ class Message(models.Model):
     An individual message within a thread
     """
     thread = models.ForeignKey(Thread, on_delete=models.CASCADE, related_name='messages')
-    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sent_messages')
+    sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='sent_messages')
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     is_read = models.BooleanField(default=False)

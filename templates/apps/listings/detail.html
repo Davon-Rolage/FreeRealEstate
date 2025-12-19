@@ -7,6 +7,9 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/detail.css' %}">
+{% if listing.images.first %}
+<link rel="preload" as="image" href="{{ listing.images.first.large_webp.url }}">
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -36,11 +39,14 @@
                             {% for image in listing.images.all %}
                             <div class="carousel-item {% if forloop.first %}active{% endif %}" style="cursor: pointer;">
                                 <div class="position-relative">
-                                    <img src="{{ image.image_file.url }}" 
-                                         class="d-block w-100 main-image" 
-                                         alt="{{ image.caption|default:listing.title }}"
-                                         loading="lazy"
-                                         onclick="openFullscreen({{ forloop.counter0 }})">
+                                    <picture>
+                                        <source srcset="{{ image.large_webp.url }}" type="image/webp">
+                                        <img src="{{ image.large.url }}" 
+                                             class="d-block w-100 main-image" 
+                                             alt="{{ image.caption|default:listing.title }}"
+                                             {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                                             onclick="openFullscreen({{ forloop.counter0 }})">
+                                    </picture>
                                     
                                     {% if listing.is_featured %}
                                     <span class="badge badge-featured position-absolute top-0 start-0 m-3 fs-6">
@@ -69,7 +75,10 @@
                         {% for image in listing.images.all %}
                         <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
                              onclick="goToSlide('detailCarousel', {{ forloop.counter0 }})">
-                            <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
+                            <picture>
+                                <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
+                                <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
+                            </picture>
                         </div>
                         {% endfor %}
                     </div>
@@ -77,10 +86,14 @@
                     {% else %}
                     <!-- Single image -->
                     <div class="position-relative">
-                        <img id="mainImage" src="{% if listing.images.first %}{{ listing.images.first.image_file.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
-                             class="main-image" alt="{{ listing.title }}"
-                             style="cursor: pointer;"
-                             onclick="openFullscreen({% if listing.images.count > 1 %}0{% else %}-1{% endif %})">
+                        <picture>
+                            <source srcset="{% if listing.images.first %}{{ listing.images.first.large_webp.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" type="image/webp">
+                            <img id="mainImage" src="{% if listing.images.first %}{{ listing.images.first.large.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
+                                 class="main-image" alt="{{ listing.title }}"
+                                 style="cursor: pointer;"
+                                 fetchpriority="high"
+                                 onclick="openFullscreen({% if listing.images.count > 1 %}0{% else %}-1{% endif %})">
+                        </picture>
                         
                         {% if listing.is_featured %}
                         <span class="badge badge-featured position-absolute top-0 start-0 m-3 fs-6">
@@ -492,7 +505,10 @@
             {% for image in listing.images.all %}
             <div class="fullscreen-preview {% if forloop.first %}active{% endif %}" 
                  onclick="goToFullscreenImage({{ forloop.counter0 }})">
-                <img src="{{ image.image_file.url }}" alt="{{ image.caption|default:listing.title }}">
+                <picture>
+                    <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
+                    <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
+                </picture>
             </div>
             {% endfor %}
         </div>
@@ -544,7 +560,8 @@ function openFullscreen(index = 0) {
     galleryImages = [];
     {% for image in listing.images.all %}
     galleryImages.push({
-        url: '{{ image.image_file.url }}',
+        url: '{{ image.large.url }}',
+        webpUrl: '{{ image.large_webp.url }}',
         caption: '{{ image.caption|default:listing.title|escapejs }}'
     });
     {% endfor %}

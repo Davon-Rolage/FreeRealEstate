@@ -3,6 +3,8 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.conf import settings
 from django.urls import reverse
+from imagekit.models import ImageSpecField
+from imagekit.processors import ResizeToFit, ResizeToFill, SmartResize
 
 
 class PropertyType(models.Model):
@@ -137,6 +139,50 @@ class ListingImage(models.Model):
     is_primary = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)
     uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    # ImageKit specs for different sizes
+    thumbnail = ImageSpecField(
+        source='image_file',
+        processors=[ResizeToFill(300, 225)],
+        format='JPEG',
+        options={'quality': 85}
+    )
+    
+    medium = ImageSpecField(
+        source='image_file',
+        processors=[ResizeToFit(800, 600)],
+        format='JPEG',
+        options={'quality': 85}
+    )
+    
+    large = ImageSpecField(
+        source='image_file',
+        processors=[ResizeToFit(1600, 1200)],
+        format='JPEG',
+        options={'quality': 85}
+    )
+    
+    # WebP variants
+    thumbnail_webp = ImageSpecField(
+        source='image_file',
+        processors=[ResizeToFill(300, 225)],
+        format='WEBP',
+        options={'quality': 85}
+    )
+    
+    medium_webp = ImageSpecField(
+        source='image_file',
+        processors=[ResizeToFit(800, 600)],
+        format='WEBP',
+        options={'quality': 85}
+    )
+    
+    large_webp = ImageSpecField(
+        source='image_file',
+        processors=[ResizeToFit(1600, 1200)],
+        format='WEBP',
+        options={'quality': 85}
+    )
 
     class Meta:
         verbose_name = _('Listing Image')

@@ -1,7 +1,17 @@
 import os
 import sys
+import multiprocessing
+
+# Force set multiprocessing start method BEFORE Django imports
+try:
+    multiprocessing.set_start_method('spawn', force=True)
+except RuntimeError:
+    # Method already set, can't change it now
+    pass
+
+import django
 from django.conf import settings
-from django.test.utils import get_runner
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
 
@@ -40,42 +50,27 @@ class Command(BaseCommand):
         # Set test settings
         os.environ['DJANGO_SETTINGS_MODULE'] = 'FreeRealEstate.test_settings'
         
-        # Import Django after setting the environment
-        import django
-        django.setup()
-        
-        # Get the test runner
-        TestRunner = get_runner(settings=settings)
-        
-        # Prepare test runner kwargs
-        test_runner_kwargs = {}
-        if options['keepdb']:
-            test_runner_kwargs['keepdb'] = True
-        if options['reverse']:
-            test_runner_kwargs['reverse'] = True
-        if options['parallel']:
-            test_runner_kwargs['parallel'] = options['parallel']
-        
-        # Create test runner instance
-        test_runner = TestRunner(**test_runner_kwargs)
-        
         # Get test labels (default to 'tests' if none provided)
         test_labels = options['test_labels'] or ['tests']
         
-        # Run tests
-        self.stdout.write(f"Running tests with labels: {', '.join(test_labels)}")
-        failures = test_runner.run_tests(test_labels)
+        # Prepare command arguments
+        test_command_args = []
         
-        if failures:
-            try:
-                self.stdout.write(self.style.ERROR(f"Tests failed: {failures} failures"))
-            except ValueError:
-                # Handle buffer detachment on Windows
-                print(f"Tests failed: {failures} failures", file=sys.stderr)
-            raise CommandError("Test failures detected")
-        else:
-            try:
-                self.stdout.write(self.style.SUCCESS("All tests passed successfully!"))
-            except ValueError:
-                # Handle buffer detachment on Windows
-                print("All tests passed successfully!")
+        if options['keepdb']:
+            test_command_args.append('--keepdb')
+        if options['reverse']:
+            test_command_args.append('--reverse')
+        if options['parallel']:
+            test_command_args.extend(['--parallel', str(options['parallel'])])
+        
+        # Run tests using Django's built-in test command
+        self.stdout.write(f"Running tests with labels: {', '.join(test_labels)}")
+        
+        try:
+            call_command('test', *test_labels, *test_command_args, verbosity=1)
+            self.stdout.write(self.style.SUCCESS("All tests passed successfully!"))
+        except SystemExit as e:
+            if e.code != 0:
+                raise CommandError("Test failures detected")
+        except Exception as e:
+            raise CommandError(f"Error running tests: {str(e)}")

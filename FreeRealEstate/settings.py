@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'hijack.contrib.admin',
     'django_extensions',
     'debug_toolbar',
+    'imagekit',
     
     # Local Apps
     'apps.accounts',
@@ -69,7 +70,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-if DEBUG and not TESTING:
+if DEBUG and not os.environ.get('TESTING'):
     INSTALLED_APPS = ['daphne', *INSTALLED_APPS]
     MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 else:
@@ -297,6 +298,10 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'apps.core.tasks.send_saved_search_alerts',
         'schedule': crontab(hour=9, minute=0),  # Daily at 9 AM
     },
+    'optimize-images': {
+        'task': 'apps.notifications.tasks.optimize_property_images',
+        'schedule': crontab(hour=2, minute=0, day_of_week=0),  # Sunday 2 AM
+    },
 }
 
 if config('CELERY_TEST_TASKS', default=False, cast=bool):
@@ -312,4 +317,10 @@ HIJACK_PERMISSION_CHECK = 'apps.accounts.hijack_permissions.hijack_permission_ch
 HIJACK_LOGOUT_ON_ACCESS_DENIED = True
 HIJACK_ALLOW_GET_REQUESTS = False
 HIJACK_NOTIFY_ADMIN = False
+
+# Django ImageKit Configuration
+IMAGEKIT_DEFAULT_CACHEFILE_STRATEGY = 'imagekit.cachefiles.strategies.Optimistic'
+IMAGEKIT_USE_MEMCACHED_SAFE_CACHE_KEY = True
+IMAGEKIT_CACHE_TIMEOUT = 31536000  # 1 year
+IMAGEKIT_DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
 HIJACK_DISPLAY_WARNING = False
