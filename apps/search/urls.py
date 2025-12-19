@@ -10,7 +10,6 @@ urlpatterns = [
     # Saved searches
     path('saved/', views.SavedSearchListView.as_view(), name='saved_searches'),
     path('saved/create/', views.SavedSearchCreateView.as_view(), name='save_search'),
-    path('saved/<int:pk>/edit/', views.SavedSearchUpdateView.as_view(), name='edit_search'),
     path('saved/<int:pk>/delete/', views.SavedSearchDeleteView.as_view(), name='delete_search'),
     
     # Search history

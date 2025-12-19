@@ -313,25 +313,11 @@ class SavedSearchCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class SavedSearchUpdateView(LoginRequiredMixin, UpdateView):
-    """Update a saved search"""
-    model = SavedSearch
-    template_name = 'apps/search/edit_search.html'
-    fields = ['name', 'email_alerts']
-    success_url = reverse_lazy('search:saved_searches')
-    
-    def get_queryset(self):
-        return SavedSearch.objects.filter(user=self.request.user)
-    
-    def form_valid(self, form):
-        messages.success(self.request, 'Search updated successfully!')
-        return super().form_valid(form)
 
 
 class SavedSearchDeleteView(LoginRequiredMixin, DeleteView):
     """Delete a saved search"""
     model = SavedSearch
-    template_name = 'apps/search/delete_search.html'
     success_url = reverse_lazy('search:saved_searches')
     
     def get_queryset(self):

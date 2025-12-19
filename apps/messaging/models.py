@@ -18,6 +18,8 @@ class Thread(models.Model):
     is_active = models.BooleanField(default=True)
     is_pinned_by_sender = models.BooleanField(default=False)
     is_pinned_by_recipient = models.BooleanField(default=False)
+    deleted_by_sender = models.BooleanField(default=False, help_text="Thread deleted by sender")
+    deleted_by_recipient = models.BooleanField(default=False, help_text="Thread deleted by recipient")
     
     class Meta:
         ordering = ['-updated_at']
@@ -25,6 +27,8 @@ class Thread(models.Model):
             models.Index(fields=['sender', 'recipient']),
             models.Index(fields=['updated_at']),
             models.Index(fields=['created_at']),
+            models.Index(fields=['deleted_by_sender']),
+            models.Index(fields=['deleted_by_recipient']),
         ]
     
     def __str__(self):

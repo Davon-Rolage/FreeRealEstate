@@ -37,6 +37,8 @@ urlpatterns = [
     path('change-password/', views.change_password, name='change_password'),
     path('deactivate/', views.deactivate_account, name='deactivate'),
     path('delete/', views.delete_account, name='delete'),
+    path('block-user/<int:user_id>/', views.block_user, name='block_user'),
+    path('check-block-status/<int:user_id>/', views.check_block_status, name='check_block_status'),
     
     # Help
     path('help/', TemplateView.as_view(template_name='apps/accounts/help.html'), name='help'),

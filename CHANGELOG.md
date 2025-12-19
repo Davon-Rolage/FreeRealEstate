@@ -2,9 +2,17 @@
 
 All notable changes to the platform `Peeraphat Property 99` will be documented on this page.
 
+## [1.3.3] - 19/12/2025
+
+### Added
+- Functionality for blocking other users
+- Functionality for saving searches
+- Email alerts for saved searches
+
 ## [1.3.2] - 17/12/2025
 
 ### Added
+- Unittests for Agent Verification
 - Agent profile creation and verification workflow
 - Image upload error in production (slow upload with error but saves successfully)
 - Minimum lease search field not working in search page
@@ -12,9 +20,9 @@ All notable changes to the platform `Peeraphat Property 99` will be documented o
 - Mobile layout issues on listings and favorites pages
 - Image optimization with celery maintenance command
 - Minimum lease months field display on listing detail page
-- Minimum lease months data generation for rental properties in fake data command
 
 ### Fixed
+- Failing tests run by 'python manage.py run_tests --parallel' command
 - Celery beat task for cleanup of expired tokens
 - Daily database backup celery task
 

@@ -106,9 +106,20 @@
                         {% endif %}
 
                         {% if user.is_authenticated and user != profile_user %}
+                        {% if not is_blocked and not is_blocked_by %}
                         <a href="{% url 'messaging:compose' %}?recipient={{ profile_user.id }}" class="btn btn-outline-success btn-sm">
                             <i class="bi bi-envelope"></i> {% trans "Message" %}
                         </a>
+                        {% endif %}
+                        {% if is_blocked %}
+                        <button type="button" class="btn btn-outline-warning btn-sm" onclick="toggleBlockUser({{ profile_user.id }}, false)">
+                            <i class="bi bi-user-check"></i> {% trans "Unblock User" %}
+                        </button>
+                        {% elif not is_blocked_by %}
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="toggleBlockUser({{ profile_user.id }}, true)">
+                            <i class="bi bi-user-slash"></i> {% trans "Block User" %}
+                        </button>
+                        {% endif %}
                         {% endif %}
                         {% if user == profile_user %}
                         <button type="button" class="btn btn-outline-primary btn-sm" id="editProfileBtn" onclick="toggleEditMode()">
@@ -375,6 +386,25 @@
                 </div>
             </div>
         {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Block User Modal -->
+<div class="modal fade" id="blockUserModal" tabindex="-1" aria-labelledby="blockUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="blockUserModalLabel">{% trans "Block User" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="blockUserMessage">{% trans "Are you sure you want to block this user?" %}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="button" class="btn btn-danger" id="confirmBlockUserBtn">{% trans "Block" %}</button>
+            </div>
         </div>
     </div>
 </div>
@@ -987,6 +1017,69 @@ function updatePasswordStrength(strength) {
             container.innerHTML = '';
         }
     }
+}
+
+// Toggle block/unblock user
+function toggleBlockUser(userId, shouldBlock) {
+    const modal = document.getElementById('blockUserModal');
+    const modalLabel = document.getElementById('blockUserModalLabel');
+    const modalMessage = document.getElementById('blockUserMessage');
+    const confirmBtn = document.getElementById('confirmBlockUserBtn');
+    
+    if (shouldBlock) {
+        modalLabel.textContent = '{% trans "Block User" %}';
+        modalMessage.textContent = '{% trans "Are you sure you want to block this user?" %}';
+        confirmBtn.textContent = '{% trans "Block" %}';
+        confirmBtn.className = 'btn btn-danger';
+    } else {
+        modalLabel.textContent = '{% trans "Unblock User" %}';
+        modalMessage.textContent = '{% trans "Are you sure you want to unblock this user?" %}';
+        confirmBtn.textContent = '{% trans "Unblock" %}';
+        confirmBtn.className = 'btn btn-warning';
+    }
+    
+    // Set up confirm button click handler
+    confirmBtn.onclick = function() {
+        fetch(`/accounts/block-user/${userId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.message || '{% trans "Error updating block status" %}');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('{% trans "Error updating block status" %}');
+        });
+    };
+    
+    // Show modal
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+}
+
+// Get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
 }
 
 // Sync notification toggles with hidden form fields

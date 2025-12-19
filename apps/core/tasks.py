@@ -7,6 +7,8 @@ import logging
 
 from django.conf import settings
 from django.utils import timezone
+from django.core.mail import send_mail
+from django.template.loader import render_to_string
 
 logger = logging.getLogger(__name__)
 
@@ -164,7 +166,113 @@ def cleanup_expired_tokens():
         # If you're using a custom token model, add cleanup logic here
         
         return f"Cleaned up {count} expired accounts"
-        
+
     except Exception as e:
         logger.error(f"Error cleaning up expired tokens: {str(e)}")
         raise
+
+
+@shared_task
+def send_saved_search_alerts():
+    """
+    Send email alerts for new listings matching saved searches.
+    Runs daily to check for new listings since last alert.
+    """
+    from apps.search.models import SavedSearch
+    from apps.core.models import Listing
+    from django.db.models import Q
+    
+    logger.info("Starting saved search alerts task")
+    
+    # Get all saved searches with email alerts enabled
+    saved_searches = SavedSearch.objects.filter(email_alerts=True)
+    
+    alerts_sent = 0
+    for search in saved_searches:
+        try:
+            # Get search parameters from the saved search
+            search_params = search.search_params.get('search_params', {}) if isinstance(search.search_params, dict) else search.search_params
+            
+            # Build query for matching listings
+            queryset = Listing.objects.filter(is_active=True, is_public=True)
+            
+            # Filter by creation date - only new listings since last alert
+            if search.last_alert_sent:
+                queryset = queryset.filter(created_at__gt=search.last_alert_sent)
+            
+            # Apply search filters
+            if search_params:
+                # Location filter
+                location = search_params.get('search') or search_params.get('location') or search_params.get('keywords')
+                if location:
+                    if isinstance(location, list):
+                        queryset = queryset.filter(Q(city__in=location) | Q(state__in=location))
+                    else:
+                        queryset = queryset.filter(Q(city__icontains=location) | Q(state__icontains=location))
+                
+                # Property type filter
+                property_types = search_params.get('property_type')
+                if property_types:
+                    if isinstance(property_types, list):
+                        queryset = queryset.filter(property_type__id__in=property_types)
+                    else:
+                        queryset = queryset.filter(property_type__id=property_types)
+                
+                # Price filter
+                min_price = search_params.get('min_sale_price') or search_params.get('min_price')
+                max_price = search_params.get('max_sale_price') or search_params.get('max_price')
+                if min_price:
+                    queryset = queryset.filter(sale_price__gte=min_price)
+                if max_price:
+                    queryset = queryset.filter(sale_price__lte=max_price)
+                
+                # Bedrooms filter
+                bedrooms = search_params.get('bedrooms')
+                if bedrooms:
+                    queryset = queryset.filter(bedrooms__gte=bedrooms)
+                
+                # Availability filter
+                availability = search_params.get('availability')
+                if availability:
+                    if isinstance(availability, list):
+                        queryset = queryset.filter(availability__id__in=availability)
+                    else:
+                        queryset = queryset.filter(availability__id=availability)
+            
+            # Get matching listings
+            listings = queryset.order_by('-created_at')[:10]  # Limit to 10 newest listings
+            
+            if listings:
+                # Send email
+                context = {
+                    'user': search.user,
+                    'search': search,
+                    'listings': listings,
+                    'site_url': settings.SITE_URL if hasattr(settings, 'SITE_URL') else 'http://127.0.0.1:8000'
+                }
+                
+                html_message = render_to_string('email/saved_search_alert.html', context)
+                text_message = render_to_string('email/saved_search_alert.txt', context)
+                
+                send_mail(
+                    subject=f'New Property Listings: {search.name}',
+                    message=text_message,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[search.user.email],
+                    html_message=html_message,
+                    fail_silently=False
+                )
+                
+                # Update last_alert_sent timestamp
+                search.last_alert_sent = timezone.now()
+                search.save()
+                
+                alerts_sent += 1
+                logger.info(f"Sent alert for search '{search.name}' to {search.user.email}")
+            
+        except Exception as e:
+            logger.error(f"Error sending alert for search {search.id}: {str(e)}")
+            continue
+    
+    logger.info(f"Completed saved search alerts task. Sent {alerts_sent} alerts.")
+    return f"Sent {alerts_sent} saved search alerts"

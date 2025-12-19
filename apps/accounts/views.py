@@ -349,6 +349,21 @@ class ProfileView(LoginRequiredMixin, DetailView):
         context['profile'] = profile
         context['is_own_profile'] = self.request.user == profile_user
         
+        # Check block status between current user and profile user
+        if self.request.user != profile_user:
+            from .models import BlockedUser
+            context['is_blocked'] = BlockedUser.objects.filter(
+                blocker=self.request.user,
+                blocked=profile_user
+            ).exists()
+            context['is_blocked_by'] = BlockedUser.objects.filter(
+                blocker=profile_user,
+                blocked=self.request.user
+            ).exists()
+        else:
+            context['is_blocked'] = False
+            context['is_blocked_by'] = False
+        
         # Add context for agent-specific data (for the profile being viewed)
         if profile_user.is_agent:
             # Check if agent_profile exists before accessing to avoid duplicate queries
@@ -499,19 +514,98 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             })
         else:
             from apps.favorites.models import Favorite
-            from apps.search.models import SavedSearch
+            from apps.search.models import SavedSearch, SearchHistory
             
             # Optimize favorites and searches queries
             favorites_query = Favorite.objects.filter(user=user).select_related('listing', 'listing__property_type')
+            
+            # Get recent searches with deduplication
+            recent_searches = SearchHistory.objects.filter(user=user).order_by('-created_at')[:10]
+            
+            # Get recommended properties based on user's favorites and search history
+            recommended_properties = self.get_recommended_properties(user)
             
             context.update({
                 'total_favorites': favorites_query.count(),
                 'saved_searches': SavedSearch.objects.filter(user=user).count(),
                 'recent_favorites': favorites_query.order_by('-created_at')[:3],
-                'recent_searches': SavedSearch.objects.filter(user=user).order_by('-created_at')[:5],
+                'recent_searches': recent_searches,
+                'recommended_properties': recommended_properties,
             })
         
         return context
+
+    def get_recommended_properties(self, user):
+        """
+        Get recommended properties based on user's favorites and search history
+        """
+        from apps.core.models import Listing
+        from apps.favorites.models import Favorite
+        from django.db.models import Q, Count, Avg
+        from collections import defaultdict
+        import random
+        
+        # Get user's favorite properties
+        favorites = Favorite.objects.filter(user=user).select_related(
+            'listing', 'listing__property_type', 'listing__user'
+        )
+        
+        if not favorites:
+            # No favorites, return empty list
+            return []
+        
+        # Analyze user's preferences from favorites
+        preferred_cities = defaultdict(int)
+        preferred_types = defaultdict(int)
+        avg_price = 0
+        price_count = 0
+        
+        for fav in favorites:
+            listing = fav.listing
+            if listing.city:
+                preferred_cities[listing.city] += 1
+            if listing.property_type:
+                preferred_types[listing.property_type.name] += 1
+            if listing.sale_price:
+                avg_price += listing.sale_price
+                price_count += 1
+        
+        # Calculate average price
+        if price_count > 0:
+            avg_price = avg_price / price_count
+        
+        # Get top preferences
+        top_cities = [city for city, _ in sorted(preferred_cities.items(), key=lambda x: x[1], reverse=True)[:3]]
+        top_types = list(preferred_types.keys())[:2]
+        
+        # Build query for recommendations
+        queryset = Listing.objects.filter(
+            is_active=True,
+            is_public=True
+        ).exclude(
+            # Exclude user's own listings and already favorited
+            Q(user=user) | Q(id__in=favorites.values('listing_id'))
+        ).select_related('property_type', 'user').prefetch_related('images')
+        
+        # Apply preference filters
+        if top_cities:
+            queryset = queryset.filter(city__in=top_cities)
+        
+        if top_types:
+            queryset = queryset.filter(property_type__name__in=top_types)
+        
+        # Price range filter (within 50% of average price)
+        if avg_price > 0:
+            min_price = avg_price * 0.5
+            max_price = avg_price * 1.5
+            queryset = queryset.filter(sale_price__gte=min_price, sale_price__lte=max_price)
+        
+        # Get recommended properties with some randomness
+        recommended = list(queryset.order_by('-created_at')[:20])
+        
+        # Shuffle and return top 5
+        random.shuffle(recommended)
+        return recommended[:5]
 
 
 class CustomPasswordResetView(PasswordResetView):
@@ -828,3 +922,83 @@ class ImpersonateUserSelectView(SuperuserRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
         context['query'] = self.request.GET.get('q', '')
         return context
+
+
+@login_required
+@require_POST
+def block_user(request, user_id):
+    """Block or unblock a user"""
+    try:
+        from django.http import JsonResponse
+        from .models import BlockedUser
+        
+        user_to_block = get_object_or_404(User, id=user_id)
+        
+        # Prevent blocking self
+        if user_to_block == request.user:
+            return JsonResponse({
+                'success': False,
+                'message': 'You cannot block yourself'
+            }, status=400)
+        
+        # Check if already blocked
+        blocked_user = BlockedUser.objects.filter(
+            blocker=request.user,
+            blocked=user_to_block
+        ).first()
+        
+        if blocked_user:
+            # Unblock the user
+            blocked_user.delete()
+            return JsonResponse({
+                'success': True,
+                'message': 'User unblocked successfully',
+                'is_blocked': False
+            })
+        else:
+            # Block the user
+            BlockedUser.objects.create(
+                blocker=request.user,
+                blocked=user_to_block
+            )
+            return JsonResponse({
+                'success': True,
+                'message': 'User blocked successfully',
+                'is_blocked': True
+            })
+            
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=500)
+
+
+@login_required
+def check_block_status(request, user_id):
+    """Check if a user is blocked or has blocked the current user"""
+    try:
+        from django.http import JsonResponse
+        from .models import BlockedUser
+        
+        user_to_check = get_object_or_404(User, id=user_id)
+        
+        # Check block status
+        is_blocked = BlockedUser.objects.filter(
+            blocker=request.user,
+            blocked=user_to_check
+        ).exists()
+        is_blocked_by = BlockedUser.objects.filter(
+            blocker=user_to_check,
+            blocked=request.user
+        ).exists()
+        
+        return JsonResponse({
+            'is_blocked': is_blocked,
+            'is_blocked_by': is_blocked_by
+        })
+        
+    except Exception as e:
+        return JsonResponse({
+            'error': str(e)
+        }, status=500)

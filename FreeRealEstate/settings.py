@@ -2,6 +2,7 @@ from pathlib import Path
 import os
 from decouple import config
 from django.contrib.messages import constants as messages
+from celery.schedules import crontab
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -291,6 +292,10 @@ CELERY_BEAT_SCHEDULE = {
     'generate-sitemap': {
         'task': 'apps.notifications.tasks.generate_sitemap',
         'schedule': 86400.0,  # Daily
+    },
+    'send-saved-search-alerts': {
+        'task': 'apps.core.tasks.send_saved_search_alerts',
+        'schedule': crontab(hour=9, minute=0),  # Daily at 9 AM
     },
 }
 

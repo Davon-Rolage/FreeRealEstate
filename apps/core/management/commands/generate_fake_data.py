@@ -177,8 +177,97 @@ SPECIALTIES = [
 
 LANGUAGES = [
     'English', 'Spanish', 'French', 'German', 'Mandarin', 
-    'Japanese', 'Korean', 'Arabic', 'Portuguese', 'Russian'
+    'Japanese', 'Korean', 'Arabic', 'Portuguese', 'Russian',
+    'Thai', 'Vietnamese', 'Malay', 'Indonesian', 'Hindi'
 ]
+
+# Thailand locations
+THAILAND_CITIES = [
+    'Bangkok', 'Chiang Mai', 'Phuket', 'Pattaya', 'Krabi',
+    'Hua Hin', 'Koh Samui', 'Chiang Rai', 'Ayutthaya', 'Phang Nga',
+    'Khon Kaen', 'Surat Thani', 'Nonthaburi', 'Pak Kret', 'Hat Yai',
+    'Udon Thani', 'Nakhon Ratchasima', 'Chonburi', 'Rayong', 'Phitsanulok'
+]
+
+THAILAND_PROVINCES = [
+    'Bangkok', 'Samut Prakan', 'Nonthaburi', 'Pathum Thani', 'Phra Nakhon Si Ayutthaya',
+    'Chonburi', 'Chachoengsao', 'Rayong', 'Chanthaburi', 'Trat',
+    'Chiang Mai', 'Lamphun', 'Lampang', 'Phayao', 'Chiang Rai',
+    'Mae Hong Son', 'Nan', 'Phrae', 'Uttaradit', 'Sukhothai',
+    'Phitsanulok', 'Phichit', 'Kamphaeng Phet', 'Tak', 'Nakhon Sawan',
+    'Uthai Thani', 'Lopburi', 'Sing Buri', 'Chainat', 'Nakhon Nayok',
+    'Saraburi', 'Nakhon Pathom', 'Suphanburi', 'Kanchanaburi', 'Ratchaburi',
+    'Phetchaburi', 'Prachuap Khiri Khan', 'Nakhon Si Thammarat', 'Krabi',
+    'Phang Nga', 'Surat Thani', 'Phuket', 'Ranong', 'Chumphon',
+    'Songkhla', 'Satun', 'Trang', 'Phatthalung', 'Pattani', 'Yala',
+    'Narathiwat', 'Ubon Ratchathani', 'Sisaket', 'Yasothon', 'Chaiyaphum',
+    'Amnat Charoen', 'Nong Khai', 'Loei', 'Udon Thani', 'Nong Bua Lamphu',
+    'Sakon Nakhon', 'Nakhon Phanom', 'Mukdahan', 'Kalasin', 'Maha Sarakham',
+    'Roi Et', 'Khon Kaen', 'Chaiyaphum', 'Nakhon Ratchasima', 'Buriram',
+    'Surin'
+]
+
+# Additional Thai-specific listing titles
+THAI_LISTING_TITLES = {
+    'Condo': [
+        'Luxury Sukhumvit Condo with BTS Access',
+        'Riverside Condo with Chao Phraya Views',
+        'Phuket Beachfront Condo with Ocean Views',
+        'Chiang Mai Condo Near Night Bazaar',
+        'Pattaya Condo with Sea Views',
+        'Modern Asoke Condo with Facilities',
+        'Thonglor Luxury Condo',
+        'Sukhumvit Park View Condo',
+        'Silom Business District Condo',
+        'Phuket Patong Condo Near Beach'
+    ],
+    'House': [
+        'Bangkok Villa with Private Pool',
+        'Chiang Mai Traditional Thai House',
+        'Phuket Pool Villa with Garden',
+        'Hua Hin Beach House',
+        'Pattaya Modern House',
+        'Bangkok Townhouse in Prime Location',
+        'Chiang Rai Mountain View House',
+        'Koh Samui Beach House',
+        'Krabi Pool Villa',
+        'Ayutthaya Historic House'
+    ],
+    'Apartment': [
+        'Sukhumvit Modern Apartment',
+        'Chiang Mai City Center Apartment',
+        'Phuket Patong Beach Apartment',
+        'Bangkok Riverside Apartment',
+        'Silom Business Apartment',
+        'Asoke Luxury Apartment',
+        'Thonglor Designer Apartment',
+        'Chiang Mai Nimman Apartment',
+        'Pattaya Sea View Apartment',
+        'Bangkok Sathorn Apartment'
+    ],
+    'Villa': [
+        'Phuket Luxury Pool Villa',
+        'Koh Samui Beachfront Villa',
+        'Krabi Sea View Villa',
+        'Hua Hin Private Pool Villa',
+        'Chiang Mai Mountain Villa',
+        'Pattaya Luxury Villa',
+        'Bangkok Suburban Villa',
+        'Phang Nga Bay Villa',
+        'Koh Phangan Beach Villa',
+        'Koh Tao Hillside Villa'
+    ],
+    'Townhouse': [
+        'Bangkok Modern Townhouse',
+        'Chiang Mai City Townhouse',
+        'Phuket Townhouse Near Beach',
+        'Pattaya Townhouse with Garden',
+        'Hua Hin Beach Townhouse',
+        'Sukhumvit Townhouse',
+        'Chiang Rai Townhouse',
+        'Khon Kaen Modern Townhouse'
+    ]
+}
 
 PROPERTY_FEATURES = [
     'Air Conditioning', 'Heating', 'Central Air', 'Hardwood Floors',
@@ -519,6 +608,13 @@ class Command(BaseCommand):
 
     def get_realistic_title(self, property_type):
         """Get a realistic title based on property type"""
+        # 50% chance to use Thai-specific titles
+        if fake.boolean(chance_of_getting_true=50):
+            thai_titles = THAI_LISTING_TITLES.get(property_type, [])
+            if thai_titles:
+                return random.choice(thai_titles)
+        
+        # Otherwise use default titles
         titles = LISTING_TITLES.get(property_type, DEFAULT_LISTING_TITLES)
         return random.choice(titles)
 
@@ -546,12 +642,13 @@ class Command(BaseCommand):
                 bathrooms=random.randint(1, 5),
                 square_meters=Decimal(str(round(random.uniform(50, 500), 2))),
                 address=fake.street_address(),
-                city=fake.city(),
-                state=fake.state(),
+                city=random.choice(THAILAND_CITIES),
+                state=random.choice(THAILAND_PROVINCES),
                 postal_code=fake.postcode(),
-                country=random.choice(['Thailand', 'United States', 'Canada', 'UK', 'Australia']),
-                latitude=Decimal(str(round(random.uniform(-90, 90), 6))),
-                longitude=Decimal(str(round(random.uniform(-180, 180), 6))),
+                country='Thailand',
+                # Thailand coordinates (approximate bounds)
+                latitude=Decimal(str(round(random.uniform(5.61, 20.46), 6))),  # Thailand lat bounds
+                longitude=Decimal(str(round(random.uniform(97.34, 105.64), 6))),  # Thailand lng bounds,
                 is_public=fake.boolean(chance_of_getting_true=80),
                 is_featured=fake.boolean(chance_of_getting_true=20),
                 is_active=fake.boolean(chance_of_getting_true=90),

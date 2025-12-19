@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Property Listings - {{ search.name }}</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: #4a90e2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .content {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+        }
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .property-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .property-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+            color: #2c3e50;
+        }
+        .property-price {
+            font-size: 20px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .property-details {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4a90e2;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background: #357abd;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>New Property Listings</h1>
+        <p>Based on your saved search: "{{ search.name }}"</p>
+    </div>
+    
+    <div class="content">
+        <p>Hi {{ user.get_full_name|default:user.username }},</p>
+        <p>We found {{ listings|length }} new propert{{ listings|length|pluralize:"y,ies" }} that match your search criteria:</p>
+        
+        {% for property in listings %}
+        <div class="property-card">
+            {% if property.images.first %}
+            <img src="{{ property.images.first.image_file.url }}" alt="{{ property.title }}" class="property-image">
+            {% endif %}
+            <div class="property-title">{{ property.title }}</div>
+            <div class="property-price">
+                {% if property.sale_price %}฿{{ property.sale_price|intcomma }}{% endif %}
+                {% if property.rent_price %} / ฿{{ property.rent_price|intcomma }}/mo{% endif %}
+            </div>
+            <div class="property-details">
+                {{ property.bedrooms }} bed{{ property.bedrooms|pluralize }} • 
+                {{ property.bathrooms }} bath{{ property.bathrooms|pluralize }} • 
+                {{ property.square_meters }}m²
+                {% if property.city %} • {{ property.city }}{% endif %}
+            </div>
+            <a href="{{ site_url }}{% url 'listings:detail' property.id %}" class="btn">View Property</a>
+        </div>
+        {% endfor %}
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{{ site_url }}{% url 'search:saved_searches' %}" class="btn">Manage Your Searches</a>
+        </div>
+        
+        <div class="footer">
+            <p>You're receiving this email because you enabled alerts for this saved search.</p>
+            <p><a href="{{ site_url }}{% url 'search:saved_searches' %}}">Unsubscribe from these alerts</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -28,8 +28,18 @@ class InboxView(LoginRequiredMixin, ListView):
     paginate_by = 20
     
     def get_queryset(self):
-        """Get threads where user is either sender or recipient"""
+        """Get threads where user is either sender or recipient, excluding blocked users"""
         user = self.request.user
+        
+        # Get users that the current user has blocked
+        from apps.accounts.models import BlockedUser
+        blocked_users = BlockedUser.objects.filter(blocker=user).values_list('blocked_id', flat=True)
+        
+        # Get users that have blocked the current user
+        users_who_blocked = BlockedUser.objects.filter(blocked=user).values_list('blocker_id', flat=True)
+        
+        # Combine both lists
+        excluded_users = list(blocked_users) + list(users_who_blocked)
         
         # Subquery to get the last message for each thread
         last_message_subquery = Message.objects.filter(
@@ -47,6 +57,9 @@ class InboxView(LoginRequiredMixin, ListView):
         queryset = Thread.objects.filter(
             Q(sender=user) | Q(recipient=user),
             is_active=True
+        ).exclude(
+            # Exclude soft deleted threads only
+            Q(sender=user, deleted_by_sender=True) | Q(recipient=user, deleted_by_recipient=True)
         ).select_related(
             'sender', 'recipient',
             'sender__profile', 'recipient__profile'
@@ -82,6 +95,27 @@ class InboxView(LoginRequiredMixin, ListView):
         )
         context['total_threads_count'] = context['threads'].paginator.count if hasattr(context['threads'], 'paginator') else len(context['threads'])
         
+        # Add block status to each thread
+        from apps.accounts.models import BlockedUser
+        for thread in context['threads']:
+            if thread.sender == user:
+                other_user = thread.recipient
+            else:
+                other_user = thread.sender
+            
+            if other_user and other_user != user:
+                thread.is_blocked = BlockedUser.objects.filter(
+                    blocker=user,
+                    blocked=other_user
+                ).exists()
+                thread.is_blocked_by = BlockedUser.objects.filter(
+                    blocker=other_user,
+                    blocked=user
+                ).exists()
+            else:
+                thread.is_blocked = False
+                thread.is_blocked_by = False
+        
         return context
 
 
@@ -100,15 +134,30 @@ class ThreadView(LoginRequiredMixin, DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         thread = context['thread']
-        
-        # Mark messages as read
-        thread.mark_as_read(self.request.user)
+        user = self.request.user
         
         # Get the other participant
-        if thread.sender == self.request.user:
-            context['other_user'] = thread.recipient
+        if thread.sender == user:
+            other_user = thread.recipient
         else:
-            context['other_user'] = thread.sender
+            other_user = thread.sender
+        context['other_user'] = other_user
+        
+        # Check block status
+        from apps.accounts.models import BlockedUser
+        is_blocked = BlockedUser.objects.filter(
+            blocker=user, blocked=other_user
+        ).exists()
+        is_blocked_by = BlockedUser.objects.filter(
+            blocker=other_user, blocked=user
+        ).exists()
+        
+        # Add block status to context
+        context['is_blocked'] = is_blocked
+        context['is_blocked_by'] = is_blocked_by
+        
+        # Mark messages as read
+        thread.mark_as_read(user)
         
         context['messages'] = [
             msg for msg in thread.messages.all().order_by('created_at')
@@ -150,6 +199,20 @@ class ComposeView(LoginRequiredMixin, CreateView):
                 # Check if this is a "Saved Messages" conversation (messaging yourself)
                 is_saved_messages = recipient.id == request.user.id
                 
+                # Check if users are blocked
+                if not is_saved_messages:
+                    from apps.accounts.models import BlockedUser
+                    is_blocked = BlockedUser.objects.filter(
+                        blocker=request.user, blocked=recipient
+                    ).exists()
+                    is_blocked_by = BlockedUser.objects.filter(
+                        blocker=recipient, blocked=request.user
+                    ).exists()
+                    
+                    if is_blocked or is_blocked_by:
+                        messages.error(request, "You cannot message this user.")
+                        return redirect('messaging:inbox')
+                
                 # Check if thread already exists between these users
                 if is_saved_messages:
                     existing_thread = Thread.objects.filter(
@@ -186,7 +249,19 @@ class ComposeView(LoginRequiredMixin, CreateView):
         recipient_id = self.request.GET.get('recipient')
         if recipient_id:
             try:
-                context['recipient'] = User.objects.get(id=recipient_id)
+                recipient = User.objects.get(id=recipient_id)
+                context['recipient'] = recipient
+                
+                # Check block status
+                from apps.accounts.models import BlockedUser
+                context['is_blocked'] = BlockedUser.objects.filter(
+                    blocker=self.request.user,
+                    blocked=recipient
+                ).exists()
+                context['is_blocked_by'] = BlockedUser.objects.filter(
+                    blocker=recipient,
+                    blocked=self.request.user
+                ).exists()
             except User.DoesNotExist:
                 pass
         
@@ -211,6 +286,24 @@ class ComposeView(LoginRequiredMixin, CreateView):
             recipient = User.objects.get(id=recipient_id, is_active=True)
         except User.DoesNotExist:
             form.add_error(None, 'Invalid recipient')
+            return self.form_invalid(form)
+        
+        # Check block status
+        from apps.accounts.models import BlockedUser
+        is_blocked = BlockedUser.objects.filter(
+            blocker=self.request.user,
+            blocked=recipient
+        ).exists()
+        is_blocked_by = BlockedUser.objects.filter(
+            blocker=recipient,
+            blocked=self.request.user
+        ).exists()
+        
+        if is_blocked:
+            form.add_error(None, 'You blocked this user and cannot send messages to them.')
+            return self.form_invalid(form)
+        elif is_blocked_by:
+            form.add_error(None, 'Cannot write messages to this user.')
             return self.form_invalid(form)
         
         # Check if this is a "Saved Messages" conversation (messaging yourself)
@@ -241,7 +334,7 @@ class ComposeView(LoginRequiredMixin, CreateView):
             ).first()
         
         if existing_thread:
-            # Thread exists, create message and redirect to inbox with thread selected
+            # Thread exists, create message and redirect to thread view
             Message.objects.create(
                 thread=existing_thread,
                 sender=self.request.user,
@@ -254,7 +347,7 @@ class ComposeView(LoginRequiredMixin, CreateView):
                 message_content=message_content,
                 thread=existing_thread,
             )
-            return redirect(f"{reverse_lazy('messaging:inbox')}?thread={existing_thread.pk}")
+            return redirect(reverse_lazy('messaging:inbox'))
         
         # No existing thread, create new one
         form.instance.recipient = recipient
@@ -280,8 +373,8 @@ class ComposeView(LoginRequiredMixin, CreateView):
             thread=self.object,
         )
 
-        # Redirect to inbox with the new thread selected
-        return redirect(f"{reverse_lazy('messaging:inbox')}?thread={self.object.pk}")
+        # Redirect to the new thread directly
+        return redirect(reverse_lazy('messaging:thread', kwargs={'pk': self.object.pk}))
 
     @staticmethod
     def _is_truthy(value):
