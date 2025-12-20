@@ -1,31 +1,34 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.views import LoginView, LogoutView, PasswordResetView, PasswordResetConfirmView
-from django.contrib.auth.forms import AuthenticationForm
-from django.views.generic import CreateView, UpdateView, DetailView, TemplateView, View, ListView
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.contrib.auth import login, logout, authenticate, update_session_auth_hash
-from django.contrib import messages
-from django.urls import reverse_lazy, reverse
-from django.contrib.sites.shortcuts import get_current_site
-from django.template.loader import render_to_string
-from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
-from django.utils.encoding import force_bytes, force_str
-from django.contrib.auth.tokens import default_token_generator
-from django.core.mail import send_mail
-from django.conf import settings
-from django.http import JsonResponse, HttpResponseRedirect, Http404
-from django.views.decorators.csrf import csrf_exempt
-from django.contrib.auth.decorators import login_required, user_passes_test
-from django.views.decorators.http import require_POST
-from django.db import transaction
-from django.db.models import Avg, Sum, Q
 import json
 import logging
 
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import login, update_session_auth_hash
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.tokens import default_token_generator
+from django.contrib.auth.views import LoginView, LogoutView, PasswordResetView, PasswordResetConfirmView
+from django.contrib.sites.shortcuts import get_current_site
+from django.core.mail import send_mail
+from django.db.models import Sum, Q
+from django.http import JsonResponse, HttpResponseRedirect
+from django.shortcuts import redirect, get_object_or_404
+from django.template.loader import render_to_string
+from django.urls import reverse_lazy, reverse
+from django.utils.encoding import force_bytes, force_str
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.views.decorators.http import require_POST
+from django.views.generic import CreateView, UpdateView, DetailView, TemplateView, View, ListView
+from rest_framework import status, permissions
+from rest_framework.authtoken.models import Token
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.response import Response
+
+from .forms import CustomUserCreationForm, UserProfileUpdateForm
 from .models import User, Profile
-from .forms import CustomUserCreationForm, UserUpdateForm, UserProfileUpdateForm
+from .serializers import LoginSerializer, UserProfileSerializer, UserStatsSerializer
 from .utils import record_failed_login, is_login_blocked, clear_failed_login_attempts, get_remaining_attempts
-from utils.helpers import send_email_notification
 
 logger = logging.getLogger(__name__)
 
@@ -541,7 +544,7 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         """
         from apps.core.models import Listing
         from apps.favorites.models import Favorite
-        from django.db.models import Q, Count, Avg
+        from django.db.models import Q
         from collections import defaultdict
         import random
         
@@ -998,8 +1001,97 @@ def check_block_status(request, user_id):
             'is_blocked': is_blocked,
             'is_blocked_by': is_blocked_by
         })
-        
     except Exception as e:
         return JsonResponse({
-            'error': str(e)
+            'success': False,
+            'message': str(e)
         }, status=500)
+
+
+
+# API Views for Mobile App
+@api_view(['POST'])
+@permission_classes([permissions.AllowAny])
+def api_login(request):
+    """API endpoint for user login"""
+    serializer = LoginSerializer(data=request.data, context={'request': request})
+    
+    if serializer.is_valid():
+        user = serializer.validated_data['user']
+        
+        # Get or create token for the user
+        token, created = Token.objects.get_or_create(user=user)
+        
+        # Get user profile data
+        profile_serializer = UserProfileSerializer(user)
+        
+        # Get user stats
+        from apps.core.models import Listing
+        from apps.favorites.models import Favorite
+        
+        properties_count = Listing.objects.filter(user=user).count()
+        favorites_count = Favorite.objects.filter(user=user).count()
+        
+        stats_serializer = UserStatsSerializer({
+            'properties_count': properties_count,
+            'favorites_count': favorites_count,
+            'is_agent': user.is_agent
+        })
+        
+        return Response({
+            'success': True,
+            'token': token.key,
+            'user': profile_serializer.data,
+            'stats': stats_serializer.data
+        }, status=status.HTTP_200_OK)
+    
+    return Response({
+        'success': False,
+        'errors': serializer.errors
+    }, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+@permission_classes([permissions.IsAuthenticated])
+def api_logout(request):
+    """API endpoint for user logout"""
+    try:
+        # Delete the user's token
+        request.user.auth_token.delete()
+        
+        return Response({
+            'success': True,
+            'message': 'Logged out successfully'
+        }, status=status.HTTP_200_OK)
+    except:
+        return Response({
+            'success': False,
+            'message': 'Error logging out'
+        }, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET'])
+@permission_classes([permissions.IsAuthenticated])
+def api_profile(request):
+    """API endpoint to get user profile"""
+    serializer = UserProfileSerializer(request.user)
+    return Response(serializer.data)
+
+
+@api_view(['GET'])
+@permission_classes([permissions.IsAuthenticated])
+def api_user_stats(request):
+    """API endpoint to get user statistics"""
+    from apps.core.models import Listing
+    from apps.favorites.models import Favorite
+    
+    properties_count = Listing.objects.filter(user=request.user).count()
+    favorites_count = Favorite.objects.filter(user=request.user).count()
+    
+    serializer = UserStatsSerializer({
+        'properties_count': properties_count,
+        'favorites_count': favorites_count,
+        'is_agent': request.user.is_agent
+    })
+    
+    return Response(serializer.data)

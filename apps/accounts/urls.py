@@ -1,5 +1,6 @@
-from django.urls import path, include
+from django.urls import path
 from django.views.generic import TemplateView
+
 from . import views
 
 app_name = 'accounts'
@@ -39,6 +40,12 @@ urlpatterns = [
     path('delete/', views.delete_account, name='delete'),
     path('block-user/<int:user_id>/', views.block_user, name='block_user'),
     path('check-block-status/<int:user_id>/', views.check_block_status, name='check_block_status'),
+    
+    # API endpoints for mobile app
+    path('api/login/', views.api_login, name='api_login'),
+    path('api/logout/', views.api_logout, name='api_logout'),
+    path('api/profile/', views.api_profile, name='api_profile'),
+    path('api/stats/', views.api_user_stats, name='api_user_stats'),
     
     # Help
     path('help/', TemplateView.as_view(template_name='apps/accounts/help.html'), name='help'),
