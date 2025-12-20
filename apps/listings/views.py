@@ -1,26 +1,21 @@
-from django.shortcuts import render, get_object_or_404, redirect
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_http_methods
-import json
-from django.urls import reverse_lazy, reverse
-from django.db.models import Q, Avg, Count, Case, When, BooleanField, F
-from django.http import JsonResponse, HttpResponseForbidden, HttpResponseRedirect
-from django.core.exceptions import PermissionDenied
-from django.core.paginator import Paginator
 from django.contrib import messages
-from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
+from django.db.models import Q, Case, When, BooleanField
+from django.http import JsonResponse, HttpResponseRedirect
+from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.csrf import csrf_exempt
-import json
+from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from apps.core.models import Listing, PropertyType, Availability, ListingImage, PropertyFeature
 from apps.listings.forms import ListingForm
-from utils.mixins import AgentRequiredMixin, OwnerRequiredMixin, AjaxFormMixin
-from utils.helpers import get_client_ip, create_thumbnail
+from utils.helpers import create_thumbnail
+from utils.mixins import OwnerRequiredMixin, AjaxFormMixin
 
 
 class IndexView(ListView):
@@ -669,3 +664,22 @@ def custom_500(request):
 
 def custom_403(request, exception):
     return render(request, 'errors/403.html', status=403)
+
+
+@csrf_exempt
+@require_http_methods(["GET"])
+def property_count_api(request):
+    """
+    API endpoint to return the total count of properties
+    Returns JSON with count of all active listings
+    """
+    try:
+        # Count all active properties (public for non-superusers)
+        if request.user.is_authenticated and request.user.is_superuser:
+            count = Listing.objects.filter(is_active=True).count()
+        else:
+            count = Listing.objects.filter(is_active=True, is_public=True).count()
+        
+        return JsonResponse({'count': count})
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)

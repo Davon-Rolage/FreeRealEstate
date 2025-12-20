@@ -1,8 +1,9 @@
-from pathlib import Path
 import os
+from pathlib import Path
+
+from celery.schedules import crontab
 from decouple import config
 from django.contrib.messages import constants as messages
-from celery.schedules import crontab
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -17,10 +18,29 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-4ax&l)%y@&or83)#56xv0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost', cast=lambda v: [s.strip() for s in v.split(',')])
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost,192.168.1.36', cast=lambda v: [s.strip() for s in v.split(',')])
 CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='http://localhost:3000', cast=lambda v: [s.strip() for s in v.split(',')])
 
 SITE_URL = config('SITE_URL', default='http://localhost:8000')
+
+CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:3000,http://127.0.0.1:3000,exp://127.0.0.1:19000,exp://localhost:19000', cast=lambda v: [s.strip() for s in v.split(',')])
+
+# Allow all origins for mobile development (use with caution in production)
+CORS_ALLOW_ALL_ORIGINS = config('CORS_ALLOW_ALL_ORIGINS', default='True', cast=bool)
+
+# Allow ngrok skip browser warning header
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+    'ngrok-skip-browser-warning',
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -36,6 +56,7 @@ INSTALLED_APPS = [
     'channels',
     'rest_framework',
     'corsheaders',
+    'rest_framework.authtoken',
     'crispy_forms',
     'crispy_bootstrap5',
     'hijack',

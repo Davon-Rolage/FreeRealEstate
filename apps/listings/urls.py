@@ -1,4 +1,5 @@
 from django.urls import path
+
 from . import views
 
 app_name = 'listings'
@@ -17,4 +18,7 @@ urlpatterns = [
     path('toggle-favorite/<int:listing_id>/', views.toggle_favorite, name='toggle_favorite'),
     path('upload-images/', views.upload_images, name='upload_images'),
     path('delete-image/<int:image_id>/', views.delete_image, name='delete_image'),
+    
+    # API endpoints
+    path('api/properties/count/', views.property_count_api, name='property_count_api'),
 ]
