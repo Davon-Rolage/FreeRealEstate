@@ -3,12 +3,13 @@ export const API_CONFIG = {
   // Django is running in Docker on port 15051
   // Use your machine's IP address for Android emulator/device
   // Your IP is 192.168.86.1
-  BASE_URL: 'https://7818d1ad0fce.ngrok-free.app',
+  BASE_URL: 'https://8e1da79a9b71.ngrok-free.app',
   
   // API endpoints
   // Note: listings URLs are under 'properties/' prefix in Django URLs
   ENDPOINTS: {
     PROPERTY_COUNT: '/properties/api/properties/count/',
+    PROPERTIES_LIST: '/properties/api/properties/',
   }
 };
 

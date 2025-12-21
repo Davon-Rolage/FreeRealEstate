@@ -3,16 +3,21 @@ import React from 'react';
 
 import {HapticTab} from '@/components/haptic-tab';
 import {IconSymbol} from '@/components/ui/icon-symbol';
-import {Colors} from '@/constants/theme';
+import {useThemeColors} from '@/hooks/useThemeColors';
 import {useColorScheme} from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const colors = useThemeColors();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: colors.tint,
+        tabBarInactiveTintColor: colors.tabBarInactive,
+        tabBarStyle: {
+          backgroundColor: colors.tabBackground,
+        },
         headerShown: false,
         tabBarButton: HapticTab,
       }}>
@@ -24,9 +29,9 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="properties"
         options={{
-          title: 'Explore',
+          title: 'Properties',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
         }}
       />
