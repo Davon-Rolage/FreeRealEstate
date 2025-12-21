@@ -683,3 +683,37 @@ def property_count_api(request):
         return JsonResponse({'count': count})
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
+
+
+def api_properties(request):
+    """API endpoint for properties list (mobile app)"""
+    if request.method == 'GET':
+        # Filter public and active listings
+        listings = Listing.objects.filter(
+            is_public=True,
+            is_active=True
+        ).select_related('user').prefetch_related('images').order_by('-created_at')
+        
+        properties = []
+        for listing in listings:
+            sale_price = float(listing.sale_price) if listing.sale_price else None
+            rental_price = float(listing.rental_price) if listing.rental_price else None
+            
+            # Build images list (full URLs)
+            images = []
+            for img in listing.images.all().order_by('order'):
+                if img.image_file:
+                    images.append(request.build_absolute_uri(img.image_file.url))
+            
+            properties.append({
+                'id': listing.id,
+                'title': listing.title,
+                'sale_price': sale_price,
+                'rental_price': rental_price,
+                'address': listing.address or '',
+                'images': images,
+            })
+        
+        return JsonResponse({'results': properties})
+    
+    return JsonResponse({'error': 'Method not allowed'}, status=405)

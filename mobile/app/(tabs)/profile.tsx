@@ -11,9 +11,13 @@ import {
     View,
 } from 'react-native';
 import {useAuth} from '../../contexts/AuthContext';
+import {useTheme} from '../../contexts/ThemeContext';
+import {useThemeColors} from '../../hooks/useThemeColors';
 
 export default function ProfileScreen() {
   const { user, userStats, isLoading, login, logout } = useAuth();
+  const { theme, colorScheme, setTheme } = useTheme();
+  const colors = useThemeColors();
   const [emailOrUsername, setEmailOrUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLogging, setIsLogging] = useState(false);
@@ -61,8 +65,8 @@ export default function ProfileScreen() {
 
   if (isLoading) {
     return (
-      <View style={styles.container}>
-        <ActivityIndicator size="large" color="#007AFF" />
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
@@ -70,50 +74,120 @@ export default function ProfileScreen() {
   if (user) {
     // User is logged in
     return (
-      <ScrollView style={styles.container}>
-        <View style={styles.profileCard}>
-          <Text style={styles.title}>Profile</Text>
+      <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
+        <View style={[styles.profileCard, { backgroundColor: colors.card }]}>
+          <Text style={[styles.title, { color: colors.text }]}>Profile</Text>
           
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Username:</Text>
-            <Text style={styles.value}>{user.username}</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Username:</Text>
+            <Text style={[styles.value, { color: colors.text }]}>{user.username}</Text>
           </View>
           
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Email:</Text>
-            <Text style={styles.value}>{user.email}</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Email:</Text>
+            <Text style={[styles.value, { color: colors.text }]}>{user.email}</Text>
           </View>
           
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Name:</Text>
-            <Text style={styles.value}>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Name:</Text>
+            <Text style={[styles.value, { color: colors.text }]}>
               {user.first_name} {user.last_name || ''}
             </Text>
           </View>
           
           {user.is_agent && (
-            <View style={styles.agentBadge}>
+            <View style={[styles.agentBadge, { backgroundColor: colors.tint }]}>
               <Text style={styles.agentText}>Agent</Text>
             </View>
           )}
           
           {userStats && (
-            <View style={styles.statsContainer}>
-              <Text style={styles.statsTitle}>Your Statistics</Text>
+            <View style={[styles.statsContainer, { borderTopColor: colors.border }]}>
+              <Text style={[styles.statsTitle, { color: colors.text }]}>Your Statistics</Text>
               <View style={styles.statsRow}>
                 <View style={styles.statItem}>
-                  <Text style={styles.statNumber}>{userStats.properties_count}</Text>
-                  <Text style={styles.statLabel}>Properties</Text>
+                  <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.properties_count}</Text>
+                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Properties</Text>
                 </View>
                 <View style={styles.statItem}>
-                  <Text style={styles.statNumber}>{userStats.favorites_count}</Text>
-                  <Text style={styles.statLabel}>Favorites</Text>
+                  <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.favorites_count}</Text>
+                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Favorites</Text>
                 </View>
               </View>
             </View>
           )}
           
-          <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+          <View style={[styles.themeSection, { borderTopColor: colors.border }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Appearance</Text>
+            <View style={styles.themeButtons}>
+              <TouchableOpacity
+                style={[
+                  styles.themeButton,
+                  { 
+                    borderColor: colors.border,
+                    backgroundColor: theme === 'light' ? colors.tint : colors.inputBackground 
+                  },
+                ]}
+                onPress={() => setTheme('light')}
+              >
+                <Text
+                  style={[
+                    styles.themeButtonText,
+                    { color: theme === 'light' ? '#fff' : colors.text },
+                  ]}
+                >
+                  Light
+                </Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity
+                style={[
+                  styles.themeButton,
+                  { 
+                    borderColor: colors.border,
+                    backgroundColor: theme === 'dark' ? colors.tint : colors.inputBackground 
+                  },
+                ]}
+                onPress={() => setTheme('dark')}
+              >
+                <Text
+                  style={[
+                    styles.themeButtonText,
+                    { color: theme === 'dark' ? '#fff' : colors.text },
+                  ]}
+                >
+                  Dark
+                </Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity
+                style={[
+                  styles.themeButton,
+                  { 
+                    borderColor: colors.border,
+                    backgroundColor: theme === 'system' ? colors.tint : colors.inputBackground 
+                  },
+                ]}
+                onPress={() => setTheme('system')}
+              >
+                <Text
+                  style={[
+                    styles.themeButtonText,
+                    { color: theme === 'system' ? '#fff' : colors.text },
+                  ]}
+                >
+                  System
+                </Text>
+              </TouchableOpacity>
+            </View>
+            {theme === 'system' && (
+              <Text style={[styles.systemNote, { color: colors.textSecondary }]}>
+                Using system setting: {colorScheme === 'dark' ? 'Dark' : 'Light'}
+              </Text>
+            )}
+          </View>
+          
+          <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.error }]} onPress={handleLogout}>
             <Text style={styles.logoutButtonText}>Logout</Text>
           </TouchableOpacity>
         </View>
@@ -123,13 +197,18 @@ export default function ProfileScreen() {
 
   // User is not logged in
   return (
-    <ScrollView style={styles.container}>
-      <View style={styles.loginCard}>
-        <Text style={styles.title}>Login</Text>
+    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={[styles.loginCard, { backgroundColor: colors.card }]}>
+        <Text style={[styles.title, { color: colors.text }]}>Login</Text>
         
         <TextInput
-          style={styles.input}
+          style={[styles.input, { 
+            borderColor: colors.border,
+            backgroundColor: colors.inputBackground,
+            color: colors.text 
+          }]}
           placeholder="Email or Username"
+          placeholderTextColor={colors.textSecondary}
           value={emailOrUsername}
           onChangeText={setEmailOrUsername}
           autoCapitalize="none"
@@ -137,15 +216,20 @@ export default function ProfileScreen() {
         />
         
         <TextInput
-          style={styles.input}
+          style={[styles.input, { 
+            borderColor: colors.border,
+            backgroundColor: colors.inputBackground,
+            color: colors.text 
+          }]}
           placeholder="Password"
+          placeholderTextColor={colors.textSecondary}
           value={password}
           onChangeText={setPassword}
           secureTextEntry
         />
         
         <TouchableOpacity
-          style={[styles.loginButton, isLogging && styles.disabledButton]}
+          style={[styles.loginButton, { backgroundColor: colors.tint }, isLogging && styles.disabledButton]}
           onPress={handleLogin}
           disabled={isLogging}
         >
@@ -156,7 +240,7 @@ export default function ProfileScreen() {
           )}
         </TouchableOpacity>
         
-        <Text style={styles.noteText}>
+        <Text style={[styles.noteText, { color: colors.textSecondary }]}>
           Don't have an account? Registration is not available in the app yet.
         </Text>
       </View>
@@ -167,10 +251,8 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
   },
   profileCard: {
-    backgroundColor: '#fff',
     margin: 20,
     padding: 20,
     borderRadius: 10,
@@ -181,7 +263,6 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   loginCard: {
-    backgroundColor: '#fff',
     margin: 20,
     padding: 20,
     borderRadius: 10,
@@ -199,15 +280,12 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
     borderRadius: 8,
     padding: 15,
     fontSize: 16,
     marginBottom: 15,
-    backgroundColor: '#f9f9f9',
   },
   loginButton: {
-    backgroundColor: '#007AFF',
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
@@ -233,21 +311,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
   },
   label: {
     fontSize: 16,
-    color: '#666',
     fontWeight: '500',
   },
   value: {
     fontSize: 16,
-    color: '#333',
     flex: 1,
     textAlign: 'right',
   },
   agentBadge: {
-    backgroundColor: '#007AFF',
     paddingHorizontal: 15,
     paddingVertical: 5,
     borderRadius: 20,
@@ -263,7 +337,6 @@ const styles = StyleSheet.create({
     marginTop: 20,
     paddingTop: 20,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
   },
   statsTitle: {
     fontSize: 18,
@@ -281,15 +354,12 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#007AFF',
   },
   statLabel: {
     fontSize: 14,
-    color: '#666',
     marginTop: 5,
   },
   logoutButton: {
-    backgroundColor: '#FF3B30',
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
@@ -299,5 +369,45 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  themeSection: {
+    marginTop: 20,
+    paddingTop: 20,
+    borderTopWidth: 1,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  themeButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginBottom: 10,
+  },
+  themeButton: {
+    flex: 1,
+    marginHorizontal: 5,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    alignItems: 'center',
+  },
+  activeThemeButton: {
+  },
+  themeButtonText: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  activeThemeButtonText: {
+    color: '#fff',
+  },
+  systemNote: {
+    textAlign: 'center',
+    fontSize: 12,
+    marginTop: 8,
+    fontStyle: 'italic',
   },
 });

@@ -21,4 +21,5 @@ urlpatterns = [
     
     # API endpoints
     path('api/properties/count/', views.property_count_api, name='property_count_api'),
+    path('api/properties/', views.api_properties, name='api_properties'),
 ]

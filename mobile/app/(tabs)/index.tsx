@@ -1,13 +1,16 @@
 import React, {useEffect, useState} from 'react';
-import {ActivityIndicator, StyleSheet, Text, View} from 'react-native';
+import {ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {API_CONFIG} from '../../config/api';
 import {useAuth} from '../../contexts/AuthContext';
+import {useThemeColors} from '../../hooks/useThemeColors';
 
 export default function HomeScreen() {
   const [numberOfProperties, setNumberOfProperties] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { user, userStats, isLoading: authLoading } = useAuth();
+  const { user, userStats, isLoading: authLoading, updateUserStats } = useAuth();
+  const colors = useThemeColors();
 
   useEffect(() => {
     fetchPropertyCount();
@@ -32,51 +35,69 @@ export default function HomeScreen() {
       setNumberOfProperties(null);
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
+  };
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    // Refresh both property count and user stats
+    await Promise.all([
+      fetchPropertyCount(),
+      user ? updateUserStats() : Promise.resolve()
+    ]);
   };
 
   if (loading || authLoading) {
     return (
-      <View style={styles.container}>
-        <ActivityIndicator size="large" color="#007AFF" />
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={[styles.container, { backgroundColor: colors.background }]}
+      contentContainerStyle={styles.scrollContent}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.tint} />
+      }
+    >
       {user ? (
         <View style={styles.welcomeContainer}>
-          <Text style={styles.welcomeText}>
+          <Text style={[styles.welcomeText, { color: colors.text }]}>
             Hello, {user.first_name || user.username}!
           </Text>
-          <Text style={styles.propertyText}>
+          <Text style={[styles.propertyText, { color: colors.textSecondary }]}>
             We have {numberOfProperties || 'many'} properties.
           </Text>
           {userStats && (
-            <Text style={styles.statsText}>
+            <Text style={[styles.statsText, { color: colors.textSecondary }]}>
               You have {userStats.properties_count} properties and {userStats.favorites_count} favorites.
             </Text>
           )}
         </View>
       ) : (
-        <Text style={styles.text}>
+        <Text style={[styles.text, { color: colors.text }]}>
           Hello! We have {numberOfProperties || 'many'} properties.
         </Text>
       )}
       {error && (
-        <Text style={styles.errorText}>
+        <Text style={[styles.errorText, { color: colors.error }]}>
           Using demo data
         </Text>
       )}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+  },
+  scrollContent: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
@@ -95,7 +116,6 @@ const styles = StyleSheet.create({
   },
   statsText: {
     fontSize: 16,
-    color: '#666',
     textAlign: 'center',
   },
   text: {
@@ -104,7 +124,6 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 12,
-    color: '#FF6B6B',
     marginTop: 8,
   },
 });
