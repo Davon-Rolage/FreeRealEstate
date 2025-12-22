@@ -685,6 +685,69 @@ def property_count_api(request):
         return JsonResponse({'error': str(e)}, status=500)
 
 
+def _build_property_data(listing, request):
+    """Helper function to build property data dictionary for API responses"""
+    sale_price = float(listing.sale_price) if listing.sale_price else None
+    rental_price = float(listing.rental_price) if listing.rental_price else None
+    
+    # Build images list (full URLs)
+    images = []
+    for img in listing.images.all().order_by('order'):
+        if img.image_file:
+            images.append(request.build_absolute_uri(img.image_file.url))
+    
+    return {
+        'id': listing.id,
+        'title': listing.title,
+        'slug': listing.slug,
+        'description': listing.description,
+        'sale_price': sale_price,
+        'rental_price': rental_price,
+        'minimum_lease_months': listing.minimum_lease_months,
+        'address': listing.address or '',
+        'city': listing.city or '',
+        'state': listing.state or '',
+        'postal_code': listing.postal_code or '',
+        'country': listing.country or '',
+        'images': images,
+        'property_type': {
+            'id': listing.property_type.id,
+            'name': listing.property_type.name,
+            'icon': listing.property_type.icon or '',
+        } if listing.property_type else None,
+        'availability': {
+            'id': listing.availability.id,
+            'name': listing.availability.name,
+            'code': listing.availability.code,
+            'color': listing.availability.color,
+        } if listing.availability else None,
+        'bedrooms': listing.bedrooms,
+        'bathrooms': listing.bathrooms,
+        'square_meters': float(listing.square_meters) if listing.square_meters else None,
+        'year_built': listing.year_built,
+        'parking_spaces': listing.parking_spaces,
+        'garage': listing.garage,
+        'pool': listing.pool,
+        'garden': listing.garden,
+        'furnished': listing.furnished,
+        'pet_friendly': listing.pet_friendly,
+        'is_public': listing.is_public,
+        'is_featured': listing.is_featured,
+        'is_active': listing.is_active,
+        'listed_date': listing.listed_date.isoformat(),
+        'view_count': listing.view_count,
+        'user': {
+            'id': listing.user.id,
+            'username': listing.user.username,
+            'first_name': listing.user.first_name or '',
+            'last_name': listing.user.last_name or '',
+            'is_agent': listing.user.is_agent,
+            'is_superuser': listing.user.is_superuser,
+            'is_staff': listing.user.is_staff,
+        }
+    }
+
+
 def api_properties(request):
     """API endpoint for properties list (mobile app)"""
     if request.method == 'GET':
@@ -692,28 +755,58 @@ def api_properties(request):
         listings = Listing.objects.filter(
             is_public=True,
             is_active=True
-        ).select_related('user').prefetch_related('images').order_by('-created_at')
+        ).select_related('user', 'property_type', 'availability').prefetch_related('images').order_by('-created_at')
         
         properties = []
         for listing in listings:
-            sale_price = float(listing.sale_price) if listing.sale_price else None
-            rental_price = float(listing.rental_price) if listing.rental_price else None
-            
-            # Build images list (full URLs)
-            images = []
-            for img in listing.images.all().order_by('order'):
-                if img.image_file:
-                    images.append(request.build_absolute_uri(img.image_file.url))
-            
-            properties.append({
-                'id': listing.id,
-                'title': listing.title,
-                'sale_price': sale_price,
-                'rental_price': rental_price,
-                'address': listing.address or '',
-                'images': images,
-            })
+            properties.append(_build_property_data(listing, request))
         
         return JsonResponse({'results': properties})
+    
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+
+def api_recent_properties(request):
+    """API endpoint for recent properties (efficient version)"""
+    if request.method == 'GET':
+        # Get 5 most recent properties (including featured)
+        listings = Listing.objects.filter(
+            is_public=True,
+            is_active=True,
+            is_featured=False
+        ).select_related('user', 'property_type', 'availability').prefetch_related('images').order_by('-listed_date')[:5]
+        
+        properties = []
+        for listing in listings:
+            properties.append(_build_property_data(listing, request))
+        
+        return JsonResponse({'results': properties})
+    
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+
+def api_property_detail(request, property_id):
+    """API endpoint for single property details (mobile app)"""
+    if request.method == 'GET':
+        try:
+            # Get the property
+            listing = get_object_or_404(
+                Listing.objects.select_related('user', 'property_type', 'availability')
+                .prefetch_related('images'),
+                id=property_id,
+                is_public=True,
+                is_active=True
+            )
+            
+            # Increment view count
+            listing.view_count += 1
+            listing.save(update_fields=['view_count'])
+            
+            property_data = _build_property_data(listing, request)
+            
+            return JsonResponse(property_data)
+            
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
     
     return JsonResponse({'error': 'Method not allowed'}, status=405)

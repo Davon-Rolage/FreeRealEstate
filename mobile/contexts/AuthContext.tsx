@@ -8,12 +8,14 @@ interface User {
   email: string;
   first_name: string;
   last_name: string;
-  is_agent: boolean;
   date_joined: string;
   profile_picture?: string;
   bio?: string;
   phone?: string;
   location?: string;
+  is_agent: boolean;
+  is_staff: boolean;
+  is_superuser: boolean;
 }
 
 interface UserStats {

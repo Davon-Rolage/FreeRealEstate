@@ -1,15 +1,27 @@
+import {Platform} from 'react-native';
+
+// Get API URL from environment or use default
+const getApiBaseUrl = () => {
+  // For web, we can use relative URL or environment variable
+  if (Platform.OS === 'web') {
+    return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
+  }
+  // For mobile, use the ngrok URL from .env
+  // In Expo, environment variables must be prefixed with EXPO_PUBLIC_
+  return process.env.EXPO_PUBLIC_API_URL || 'https://151f82f56d8f.ngrok-free.app';
+};
+
 // API configuration
 export const API_CONFIG = {
-  // Django is running in Docker on port 15051
-  // Use your machine's IP address for Android emulator/device
-  // Your IP is 192.168.86.1
-  BASE_URL: 'https://8e1da79a9b71.ngrok-free.app',
+  BASE_URL: getApiBaseUrl(),
   
   // API endpoints
   // Note: listings URLs are under 'properties/' prefix in Django URLs
   ENDPOINTS: {
     PROPERTY_COUNT: '/properties/api/properties/count/',
     PROPERTIES_LIST: '/properties/api/properties/',
+    RECENT_PROPERTIES: '/properties/api/properties/recent/',
+    PROPERTY_DETAIL: (id: number) => `/properties/api/properties/${id}/`,
   }
 };
 

@@ -39,12 +39,13 @@ class UserProfileSerializer(serializers.ModelSerializer):
     bio = serializers.CharField(source='profile.bio', read_only=True)
     phone = serializers.CharField(source='profile.phone', read_only=True)
     location = serializers.CharField(source='profile.location', read_only=True)
+    date_joined = serializers.DateTimeField(read_only=True)
     
     class Meta:
         model = User
         fields = ['id', 'username', 'email', 'first_name', 'last_name', 
-                 'is_agent', 'date_joined', 'profile_picture', 'bio', 
-                 'phone', 'location']
+                 'is_agent', 'date_joined', 'phone_number',
+                 'profile_picture', 'bio', 'phone', 'location']
         read_only_fields = ['id', 'email', 'is_agent', 'date_joined']
 
 
