@@ -10,6 +10,7 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {useAuth} from '../../contexts/AuthContext';
 import {useTheme} from '../../contexts/ThemeContext';
 import {useThemeColors} from '../../hooks/useThemeColors';
@@ -74,51 +75,78 @@ export default function ProfileScreen() {
   if (user) {
     // User is logged in
     return (
-      <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
-        <View style={[styles.profileCard, { backgroundColor: colors.card }]}>
-          <Text style={[styles.title, { color: colors.text }]}>Profile</Text>
-          
-          <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: colors.textSecondary }]}>Username:</Text>
-            <Text style={[styles.value, { color: colors.text }]}>{user.username}</Text>
-          </View>
-          
-          <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: colors.textSecondary }]}>Email:</Text>
-            <Text style={[styles.value, { color: colors.text }]}>{user.email}</Text>
-          </View>
-          
-          <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: colors.textSecondary }]}>Name:</Text>
-            <Text style={[styles.value, { color: colors.text }]}>
-              {user.first_name} {user.last_name || ''}
-            </Text>
-          </View>
-          
-          {user.is_agent && (
-            <View style={[styles.agentBadge, { backgroundColor: colors.tint }]}>
-              <Text style={styles.agentText}>Agent</Text>
+      <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
+        <ScrollView>
+          <View style={[styles.profileCard, { backgroundColor: colors.card }]}>
+            <Text style={[styles.title, { color: colors.text }]}>Profile</Text>
+            
+            <View style={styles.infoRow}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Username:</Text>
+              <Text style={[styles.value, { color: colors.text }]}>{user.username}</Text>
             </View>
-          )}
-          
-          {userStats && (
-            <View style={[styles.statsContainer, { borderTopColor: colors.border }]}>
-              <Text style={[styles.statsTitle, { color: colors.text }]}>Your Statistics</Text>
-              <View style={styles.statsRow}>
-                <View style={styles.statItem}>
-                  <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.properties_count}</Text>
-                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Properties</Text>
-                </View>
-                <View style={styles.statItem}>
-                  <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.favorites_count}</Text>
-                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Favorites</Text>
-                </View>
+            
+            <View style={styles.infoRow}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Email:</Text>
+              <Text style={[styles.value, { color: colors.text }]}>{user.email}</Text>
+            </View>
+            
+            <View style={styles.infoRow}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Name:</Text>
+              <Text style={[styles.value, { color: colors.text }]}>
+                {user.first_name} {user.last_name || ''}
+              </Text>
+            </View>
+            
+            {user.is_agent && (
+              <View style={[styles.agentBadge, { backgroundColor: colors.tint }]}>
+                <Text style={styles.agentText}>Real Estate Agent</Text>
+              </View>
+            )}
+            
+            {userStats && (
+              <View style={[styles.statsContainer, { borderTopColor: colors.border }]}>
+                <Text style={[styles.statsTitle, { color: colors.text }]}>Your Statistics</Text>
+                <View style={styles.statsRow}>
+                  <View style={styles.statItem}>
+                    <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.properties_count}</Text>
+                    <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Properties</Text>
+                  </View>
+                  <View style={styles.statItem}>
+                    <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.favorites_count}</Text>
+                    <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Favorites</Text>
+                  </View>
               </View>
             </View>
           )}
           
+          <TouchableOpacity 
+            style={[styles.favoriteButton, { backgroundColor: colors.inputBackground, borderColor: colors.border, opacity: 0.5 }]}
+            onPress={() => {}}
+            disabled={true}
+          >
+            <Text style={[styles.favoriteButtonText, { color: colors.textSecondary }]}>
+              Favorite Properties
+            </Text>
+            <Text style={[styles.favoriteButtonSubtext, { color: colors.textSecondary }]}>
+              (Coming soon)
+            </Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={[styles.favoriteButton, { backgroundColor: colors.inputBackground, borderColor: colors.border, opacity: 0.5 }]}
+            onPress={() => {}}
+            disabled={true}
+          >
+            <Text style={[styles.favoriteButtonText, { color: colors.textSecondary }]}>
+              My Properties
+            </Text>
+            <Text style={[styles.favoriteButtonSubtext, { color: colors.textSecondary }]}>
+              (Coming soon)
+            </Text>
+          </TouchableOpacity>
+          
           <View style={[styles.themeSection, { borderTopColor: colors.border }]}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>Appearance</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Color Theme</Text>
             <View style={styles.themeButtons}>
               <TouchableOpacity
                 style={[
@@ -192,13 +220,15 @@ export default function ProfileScreen() {
           </TouchableOpacity>
         </View>
       </ScrollView>
-    );
+    </SafeAreaView>
+  );
   }
 
   // User is not logged in
   return (
-    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={[styles.loginCard, { backgroundColor: colors.card }]}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <View style={[styles.loginCard, { backgroundColor: colors.card }]}>
         <Text style={[styles.title, { color: colors.text }]}>Login</Text>
         
         <TextInput
@@ -226,6 +256,8 @@ export default function ProfileScreen() {
           value={password}
           onChangeText={setPassword}
           secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
         />
         
         <TouchableOpacity
@@ -245,12 +277,17 @@ export default function ProfileScreen() {
         </Text>
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
   },
   profileCard: {
     margin: 20,
@@ -363,7 +400,7 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
-    marginTop: 30,
+    marginTop: 5,
   },
   logoutButtonText: {
     color: '#fff',
@@ -408,6 +445,24 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 12,
     marginTop: 8,
+    fontStyle: 'italic',
+  },
+  favoriteButton: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    marginTop: 5,
+    marginBottom: 5,
+  },
+  favoriteButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  favoriteButtonSubtext: {
+    fontSize: 14,
     fontStyle: 'italic',
   },
 });

@@ -1,11 +1,54 @@
 import React, {useEffect, useState} from 'react';
-import {ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {
+    ActivityIndicator,
+    Dimensions,
+    FlatList,
+    Image,
+    RefreshControl,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import {Ionicons} from '@expo/vector-icons';
+import {router} from 'expo-router';
 import {API_CONFIG} from '../../config/api';
 import {useAuth} from '../../contexts/AuthContext';
 import {useThemeColors} from '../../hooks/useThemeColors';
 
+const { width: screenWidth } = Dimensions.get('window');
+
+interface Property {
+  id: number;
+  title: string;
+  slug: string;
+  sale_price?: number;
+  rental_price?: number;
+  address?: string;
+  city?: string;
+  images: string[];
+  property_type?: {
+    name: string;
+  };
+  bedrooms?: number;
+  bathrooms?: number;
+  square_meters?: number;
+  is_featured: boolean;
+  listed_date: string;
+}
+
+interface StatCard {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  value: string | number;
+  color: string;
+}
+
 export default function HomeScreen() {
   const [numberOfProperties, setNumberOfProperties] = useState<number | null>(null);
+  const [featuredProperties, setFeaturedProperties] = useState<Property[]>([]);
+  const [recentProperties, setRecentProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -13,26 +56,46 @@ export default function HomeScreen() {
   const colors = useThemeColors();
 
   useEffect(() => {
-    fetchPropertyCount();
+    fetchData();
   }, []);
 
-  const fetchPropertyCount = async () => {
+  const fetchData = async () => {
     try {
-      const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROPERTY_COUNT}`, {
-        headers: {
-          'ngrok-skip-browser-warning': 'true',
-        },
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+      // Fetch property count, featured properties, and recent properties
+      const [countResponse, featuredResponse, recentResponse] = await Promise.all([
+        fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROPERTY_COUNT}`, {
+          headers: { 'ngrok-skip-browser-warning': 'true' },
+        }),
+        fetch(`${API_CONFIG.BASE_URL}/properties/api/properties/`, {
+          headers: { 'ngrok-skip-browser-warning': 'true' },
+        }),
+        fetch(`${API_CONFIG.BASE_URL}/properties/api/properties/recent/`, {
+          headers: { 'ngrok-skip-browser-warning': 'true' },
+        }),
+      ]);
+
+      if (countResponse.ok) {
+        const countData = await countResponse.json();
+        setNumberOfProperties(countData.count);
       }
-      const data = await response.json();
-      setNumberOfProperties(data.count);
+
+      if (featuredResponse.ok) {
+        const featuredData = await featuredResponse.json();
+        // Filter for featured properties and limit to 5
+        const featured = featuredData.results
+          .filter((p: Property) => p.is_featured)
+          .slice(0, 5);
+        setFeaturedProperties(featured);
+      }
+
+      if (recentResponse.ok) {
+        const recentData = await recentResponse.json();
+        // Recent properties are already filtered and limited by the API
+        setRecentProperties(recentData.results);
+      }
     } catch (err) {
-      console.error('Error fetching property count:', err);
-      setError('Failed to load property count');
-      // Fallback to hardcoded number for demo
-      setNumberOfProperties(null);
+      console.error('Error fetching data:', err);
+      setError('Failed to load data');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -41,12 +104,98 @@ export default function HomeScreen() {
 
   const onRefresh = async () => {
     setRefreshing(true);
-    // Refresh both property count and user stats
     await Promise.all([
-      fetchPropertyCount(),
+      fetchData(),
       user ? updateUserStats() : Promise.resolve()
     ]);
   };
+
+  const renderFeaturedProperty = ({ item, showAddedDate = false }: { item: Property; showAddedDate?: boolean }) => {
+    const price = item.sale_price || item.rental_price;
+    const priceText = item.sale_price 
+      ? `฿${item.sale_price.toLocaleString()}` 
+      : `฿${item.rental_price?.toLocaleString()}/mo`;
+
+    return (
+      <TouchableOpacity
+        style={[styles.featuredCard, { backgroundColor: colors.card }]}
+        onPress={() => router.push(`/property/${item.id}`)}
+      >
+        <Image source={{ uri: item.images[0] || 'https://via.placeholder.com/300' }} style={styles.featuredImage} />
+        <View style={styles.featuredContent}>
+          <Text style={[styles.featuredTitle, { color: colors.text }]} numberOfLines={1}>
+            {item.title}
+          </Text>
+          <Text style={[styles.featuredPrice, { color: colors.tint }]}>{priceText}</Text>
+          <View style={styles.featuredDetails}>
+            {item.bedrooms && (
+              <Text style={[styles.featuredDetail, { color: colors.textSecondary }]}>
+                {item.bedrooms} bed{item.bedrooms > 1 ? 's' : ''}
+              </Text>
+            )}
+            {item.bathrooms && (
+              <Text style={[styles.featuredDetail, { color: colors.textSecondary }]}>
+                {item.bathrooms} bath{item.bathrooms > 1 ? 's' : ''}
+              </Text>
+            )}
+            {item.square_meters && (
+              <Text style={[styles.featuredDetail, { color: colors.textSecondary }]}>
+                {item.square_meters} m²
+              </Text>
+            )}
+          </View>
+          {showAddedDate && (
+            <Text style={[styles.addedDate, { color: colors.textSecondary }]}>
+              Added on {new Date(item.listed_date).toLocaleDateString('en-GB')}
+            </Text>
+          )}
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  const renderStatCard = ({ item }: { item: StatCard }) => (
+    <View style={[styles.statCard, { backgroundColor: colors.card }]}>
+      <Ionicons name={item.icon} size={24} color={item.color} />
+      <Text style={[styles.statValue, { color: colors.text }]}>{item.value}</Text>
+      <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{item.label}</Text>
+    </View>
+  );
+
+  const statCards: StatCard[] = [
+    {
+      icon: 'home-outline' as keyof typeof Ionicons.glyphMap,
+      label: 'Total Properties',
+      value: numberOfProperties || '---',
+      color: colors.tint,
+    },
+    {
+      icon: 'star-outline' as keyof typeof Ionicons.glyphMap,
+      label: 'Featured',
+      value: featuredProperties.length,
+      color: '#ffc107',
+    },
+    {
+      icon: 'time-outline' as keyof typeof Ionicons.glyphMap,
+      label: 'Recently Added',
+      value: recentProperties.length,
+      color: colors.success,
+    },
+    ...(user ? [
+      {
+        icon: 'business-outline' as keyof typeof Ionicons.glyphMap,
+        label: 'Your Properties',
+        value: userStats?.properties_count || '0',
+        color: colors.success,
+      },
+      {
+        icon: 'heart-outline' as keyof typeof Ionicons.glyphMap,
+        label: 'Favorites',
+        value: userStats?.favorites_count || '0',
+        color: colors.error,
+      },
+    ] : []),
+  ];
 
   if (loading || authLoading) {
     return (
@@ -63,30 +212,101 @@ export default function HomeScreen() {
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.tint} />
       }
+      showsVerticalScrollIndicator={false}
     >
-      {user ? (
-        <View style={styles.welcomeContainer}>
-          <Text style={[styles.welcomeText, { color: colors.text }]}>
-            Hello, {user.first_name || user.username}!
-          </Text>
-          <Text style={[styles.propertyText, { color: colors.textSecondary }]}>
-            We have {numberOfProperties || 'many'} properties.
-          </Text>
-          {userStats && (
-            <Text style={[styles.statsText, { color: colors.textSecondary }]}>
-              You have {userStats.properties_count} properties and {userStats.favorites_count} favorites.
-            </Text>
-          )}
+      {/* Hero Section */}
+      <View style={[styles.heroSection, { backgroundColor: colors.tint }]}>
+        <Text style={styles.heroTitle}>
+          {user ? `Welcome back, ${user.first_name || user.username}!` : 'Find Your Dream Home'}
+        </Text>
+        <Text style={styles.heroSubtitle}>
+          Discover the perfect property from our {numberOfProperties || 'many'} listings
+        </Text>
+        <TouchableOpacity
+          style={[styles.searchButton, { backgroundColor: colors.background }]}
+          onPress={() => router.push('/(tabs)/properties')}
+        >
+          <Ionicons name="search" size={20} color={colors.tint} />
+          <Text style={[styles.searchButtonText, { color: colors.text }]}>Search Properties</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Stats Section */}
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>Overview</Text>
+        <FlatList
+          data={statCards}
+          renderItem={renderStatCard}
+          keyExtractor={(item, index) => index.toString()}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.statsList}
+        />
+      </View>
+
+      {/* Featured Properties Section */}
+      {featuredProperties.length > 0 && (
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Featured Properties</Text>
+            <TouchableOpacity onPress={() => router.push('/(tabs)/properties')}>
+              <Text style={[styles.seeAllText, { color: colors.tint }]}>See all</Text>
+            </TouchableOpacity>
+          </View>
+          <FlatList
+            data={featuredProperties}
+            renderItem={renderFeaturedProperty}
+            keyExtractor={(item) => item.id.toString()}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.featuredList}
+          />
         </View>
-      ) : (
-        <Text style={[styles.text, { color: colors.text }]}>
-          Hello! We have {numberOfProperties || 'many'} properties.
-        </Text>
       )}
-      {error && (
-        <Text style={[styles.errorText, { color: colors.error }]}>
-          Using demo data
-        </Text>
+
+      {/* Recent Properties Section */}
+      {recentProperties.length > 0 && (
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Recently Added</Text>
+            <TouchableOpacity onPress={() => router.push('/(tabs)/properties')}>
+              <Text style={[styles.seeAllText, { color: colors.tint }]}>See all</Text>
+            </TouchableOpacity>
+          </View>
+          <FlatList
+            data={recentProperties}
+            renderItem={({ item }) => renderFeaturedProperty({ item, showAddedDate: true })}
+            keyExtractor={(item) => item.id.toString()}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.featuredList}
+          />
+        </View>
+      )}
+
+      {/* Quick Actions - Only show for logged in users */}
+      {user && (
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Quick Actions</Text>
+          <View style={styles.quickActions}>
+            <TouchableOpacity
+              style={[styles.quickAction, { backgroundColor: colors.card }]}
+              onPress={() => router.push('/(tabs)/properties?filter=favorites')}
+            >
+              <Ionicons name="heart" size={24} color={colors.error} />
+              <Text style={[styles.quickActionText, { color: colors.text }]}>Favorites</Text>
+            </TouchableOpacity>
+            {(user.is_agent || user.is_staff || user.is_superuser) && (
+              <TouchableOpacity
+                style={[styles.quickAction, { backgroundColor: colors.card, opacity: 0.5 }]}
+                disabled={true}
+              >
+                <Ionicons name="business" size={24} color={colors.tint} />
+                <Text style={[styles.quickActionText, { color: colors.text }]}>My Properties</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
       )}
     </ScrollView>
   );
@@ -97,33 +317,145 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    flexGrow: 1,
+    paddingBottom: 20,
+  },
+  heroSection: {
+    paddingTop: 60,
+    paddingBottom: 40,
+    paddingHorizontal: 20,
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+  },
+  heroTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 8,
+  },
+  heroSubtitle: {
+    fontSize: 16,
+    color: 'rgba(255, 255, 255, 0.8)',
+    marginBottom: 24,
+  },
+  searchButton: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 25,
+    alignSelf: 'flex-end',
+    gap: 8,
+  },
+  searchButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  section: {
+    marginTop: 24,
+    paddingHorizontal: 20,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 16,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  seeAllText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  statsList: {
+    paddingRight: 20,
+  },
+  statCard: {
+    alignItems: 'center',
     padding: 20,
+    borderRadius: 16,
+    marginRight: 16,
+    minWidth: 120,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
-  welcomeContainer: {
-    alignItems: 'center',
-  },
-  welcomeText: {
+  statValue: {
     fontSize: 24,
     fontWeight: 'bold',
-    marginBottom: 10,
+    marginTop: 8,
   },
-  propertyText: {
-    fontSize: 18,
-    marginBottom: 10,
-  },
-  statsText: {
-    fontSize: 16,
+  statLabel: {
+    fontSize: 14,
     textAlign: 'center',
+    marginTop: 4,
   },
-  text: {
+  featuredList: {
+    paddingRight: 20,
+  },
+  featuredCard: {
+    width: 280,
+    borderRadius: 16,
+    marginRight: 16,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+  },
+  featuredImage: {
+    width: '100%',
+    height: 160,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+  },
+  featuredContent: {
+    padding: 16,
+  },
+  featuredTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 8,
+  },
+  featuredPrice: {
     fontSize: 18,
     fontWeight: 'bold',
+    marginBottom: 8,
   },
-  errorText: {
+  featuredDetails: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  featuredDetail: {
+    fontSize: 14,
+  },
+  quickActions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  quickAction: {
+    flex: 1,
+    alignItems: 'center',
+    padding: 20,
+    borderRadius: 16,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  quickActionText: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginTop: 8,
+  },
+  addedDate: {
     fontSize: 12,
     marginTop: 8,
+    fontStyle: 'italic',
   },
 });
