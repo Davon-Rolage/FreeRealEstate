@@ -20,7 +20,9 @@ export const API_CONFIG = {
   ENDPOINTS: {
     PROPERTY_COUNT: '/properties/api/properties/count/',
     PROPERTIES_LIST: '/properties/api/properties/',
+    FAVORITE_PROPERTIES: '/properties/api/properties/favorites/',
     RECENT_PROPERTIES: '/properties/api/properties/recent/',
+    MY_PROPERTIES: '/properties/api/properties/my-properties/',
     PROPERTY_DETAIL: (id: number) => `/properties/api/properties/${id}/`,
   }
 };

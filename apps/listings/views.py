@@ -11,11 +11,32 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.views.decorators.http import require_http_methods
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from rest_framework.authtoken.models import Token
 
 from apps.core.models import Listing, PropertyType, Availability, ListingImage, PropertyFeature
+from apps.favorites.models import Favorite
 from apps.listings.forms import ListingForm
 from utils.helpers import create_thumbnail
 from utils.mixins import OwnerRequiredMixin, AjaxFormMixin
+
+
+def token_required(f):
+    """Decorator to require token authentication for API views"""
+    def wrap(request, *args, **kwargs):
+        # Get token from Authorization header
+        auth_header = request.META.get('HTTP_AUTHORIZATION')
+        if not auth_header or not auth_header.startswith('Token '):
+            return JsonResponse({'error': 'Authentication token required'}, status=401)
+        
+        token_key = auth_header.split(' ')[1]
+        try:
+            token = Token.objects.get(key=token_key)
+            request.user = token.user
+        except Token.DoesNotExist:
+            return JsonResponse({'error': 'Invalid token'}, status=401)
+        
+        return f(request, *args, **kwargs)
+    return wrap
 
 
 class IndexView(ListView):
@@ -785,6 +806,34 @@ def api_recent_properties(request):
     return JsonResponse({'error': 'Method not allowed'}, status=405)
 
 
+@token_required
+def api_favorite_properties(request):
+    """API endpoint for favorite properties (mobile app)"""
+    if request.method == 'GET':
+        listings = Favorite.objects.filter(user=request.user)
+        favorite_properties = []
+        for favorite_listing in listings:
+            favorite_properties.append(_build_property_data(favorite_listing.listing, request))
+
+        return JsonResponse({'results': favorite_properties})
+
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+@token_required
+def api_my_properties(request):
+    """API endpoint for my properties (mobile app)"""
+    if request.method == 'GET':
+        listings = Listing.objects.filter(
+            user=request.user
+        )
+        my_properties = []
+        for listing in listings:
+            my_properties.append(_build_property_data(listing, request))
+
+        return JsonResponse({'results': my_properties})
+
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
+
 def api_property_detail(request, property_id):
     """API endpoint for single property details (mobile app)"""
     if request.method == 'GET':
@@ -797,16 +846,16 @@ def api_property_detail(request, property_id):
                 is_public=True,
                 is_active=True
             )
-            
+
             # Increment view count
             listing.view_count += 1
             listing.save(update_fields=['view_count'])
-            
+
             property_data = _build_property_data(listing, request)
-            
+
             return JsonResponse(property_data)
-            
+
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
-    
+
     return JsonResponse({'error': 'Method not allowed'}, status=405)

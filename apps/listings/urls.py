@@ -23,5 +23,7 @@ urlpatterns = [
     path('api/properties/count/', views.property_count_api, name='property_count_api'),
     path('api/properties/', views.api_properties, name='api_properties'),
     path('api/properties/recent/', views.api_recent_properties, name='api_recent_properties'),
+    path('api/properties/favorites/', views.api_favorite_properties, name='api_favorite_properties'),
+    path('api/properties/my-properties/', views.api_my_properties, name='api_my_properties'),
     path('api/properties/<int:property_id>/', views.api_property_detail, name='api_property_detail'),
 ]

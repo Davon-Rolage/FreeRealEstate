@@ -14,6 +14,9 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {useAuth} from '../../contexts/AuthContext';
 import {useTheme} from '../../contexts/ThemeContext';
 import {useThemeColors} from '../../hooks/useThemeColors';
+import {router} from 'expo-router';
+import {Ionicons} from '@expo/vector-icons';
+import {profileButtonStyles} from '../../styles/profileButtons';
 
 export default function ProfileScreen() {
   const { user, userStats, isLoading, login, logout } = useAuth();
@@ -102,48 +105,58 @@ export default function ProfileScreen() {
                 <Text style={styles.agentText}>Real Estate Agent</Text>
               </View>
             )}
-            
-            {userStats && (
-              <View style={[styles.statsContainer, { borderTopColor: colors.border }]}>
-                <Text style={[styles.statsTitle, { color: colors.text }]}>Your Statistics</Text>
-                <View style={styles.statsRow}>
-                  <View style={styles.statItem}>
-                    <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.properties_count}</Text>
-                    <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Properties</Text>
-                  </View>
-                  <View style={styles.statItem}>
-                    <Text style={[styles.statNumber, { color: colors.tint }]}>{userStats.favorites_count}</Text>
-                    <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Favorites</Text>
-                  </View>
-              </View>
+          
+          <TouchableOpacity 
+            style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+            onPress={() => router.push('/profile/favorites')}
+          >
+            <Ionicons name="heart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+            <View style={profileButtonStyles.buttonContent}>
+              <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                Favorite Properties
+              </Text>
+              <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
+                {userStats?.favorites_count || 0} saved
+              </Text>
             </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
+          </TouchableOpacity>
+          
+          {(user.is_agent || user.is_superuser) && (
+            <TouchableOpacity
+              style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+              onPress={() => router.push('/profile/my-properties')}
+            >
+              <Ionicons name="home" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+              <View style={profileButtonStyles.buttonContent}>
+                <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                  My Properties
+                </Text>
+                <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
+                  {userStats?.properties_count || 0} listed
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
+            </TouchableOpacity>
           )}
           
-          <TouchableOpacity 
-            style={[styles.favoriteButton, { backgroundColor: colors.inputBackground, borderColor: colors.border, opacity: 0.5 }]}
-            onPress={() => {}}
-            disabled={true}
-          >
-            <Text style={[styles.favoriteButtonText, { color: colors.textSecondary }]}>
-              Favorite Properties
-            </Text>
-            <Text style={[styles.favoriteButtonSubtext, { color: colors.textSecondary }]}>
-              (Coming soon)
-            </Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={[styles.favoriteButton, { backgroundColor: colors.inputBackground, borderColor: colors.border, opacity: 0.5 }]}
-            onPress={() => {}}
-            disabled={true}
-          >
-            <Text style={[styles.favoriteButtonText, { color: colors.textSecondary }]}>
-              My Properties
-            </Text>
-            <Text style={[styles.favoriteButtonSubtext, { color: colors.textSecondary }]}>
-              (Coming soon)
-            </Text>
-          </TouchableOpacity>
+          {(user.is_agent || user.is_superuser) && (
+            <TouchableOpacity 
+              style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+              onPress={() => router.push('/profile/dashboard')}
+            >
+              <Ionicons name="bar-chart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+              <View style={profileButtonStyles.buttonContent}>
+                <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                  Agent Dashboard
+                </Text>
+                <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
+                  View performance metrics
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
+            </TouchableOpacity>
+          )}
           
           <View style={[styles.themeSection, { borderTopColor: colors.border }]}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>Color Theme</Text>
@@ -456,6 +469,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 5,
     marginBottom: 5,
+  },
+  buttonIcon: {
+    marginRight: 12,
+  },
+  buttonContent: {
+    flex: 1,
+    marginLeft: 12,
   },
   favoriteButtonText: {
     fontSize: 16,
