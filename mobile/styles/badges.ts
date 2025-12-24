@@ -1,7 +1,23 @@
 import {StyleSheet} from 'react-native';
 
 export const badgeStyles = StyleSheet.create({
-  availabilityBadge: {
+  badges: {
+    flexDirection: 'column',
+    gap: 8,
+    alignItems: 'flex-end',
+  },
+    badge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    gap: 6,
+  },
+    badgeText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+    availabilityBadge: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,

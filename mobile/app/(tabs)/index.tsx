@@ -220,7 +220,7 @@ export default function HomeScreen() {
           {user ? `Welcome back, ${user.first_name || user.username}!` : 'Find Your Dream Home'}
         </Text>
         <Text style={styles.heroSubtitle}>
-          Discover the perfect property from our {numberOfProperties || 'many'} listings
+          Explore our collection of {numberOfProperties || 'many'} properties
         </Text>
         <TouchableOpacity
           style={[styles.searchButton, { backgroundColor: colors.background }]}
@@ -291,15 +291,15 @@ export default function HomeScreen() {
           <View style={styles.quickActions}>
             <TouchableOpacity
               style={[styles.quickAction, { backgroundColor: colors.card }]}
-              onPress={() => router.push('/(tabs)/properties?filter=favorites')}
+              onPress={() => router.push('/profile/favorites')}
             >
               <Ionicons name="heart" size={24} color={colors.error} />
               <Text style={[styles.quickActionText, { color: colors.text }]}>Favorites</Text>
             </TouchableOpacity>
-            {(user.is_agent || user.is_staff || user.is_superuser) && (
+            {(user.is_agent || user.is_superuser) && (
               <TouchableOpacity
-                style={[styles.quickAction, { backgroundColor: colors.card, opacity: 0.5 }]}
-                disabled={true}
+                style={[styles.quickAction, { backgroundColor: colors.card}]}
+                onPress={() => router.push('/profile/my-properties')}
               >
                 <Ionicons name="business" size={24} color={colors.tint} />
                 <Text style={[styles.quickActionText, { color: colors.text }]}>My Properties</Text>

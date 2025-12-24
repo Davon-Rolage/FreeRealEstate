@@ -1,9 +1,18 @@
 import React, {useEffect, useState} from 'react';
-import {ActivityIndicator, Dimensions, Image, ScrollView, StyleSheet, Text, View,} from 'react-native';
+import {
+    ActivityIndicator,
+    Dimensions,
+    Image,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
 import {API_CONFIG} from '../../config/api';
 import {useThemeColors} from '../../hooks/useThemeColors';
 import {useAuth} from '../../contexts/AuthContext';
-import {useLocalSearchParams, useNavigation} from 'expo-router';
+import {router, useLocalSearchParams, useNavigation} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
 import {badgeStyles} from '../../styles/badges';
 
@@ -166,7 +175,7 @@ export default function PropertyDetailScreen() {
               </Text>
             )}
           </View>
-          <View style={styles.badges}>
+          <View style={badgeStyles.badges}>
             {property.availability && (
               <View style={[badgeStyles.availabilityBadge, { backgroundColor: property.availability.color }]}>
                 <Text style={badgeStyles.availabilityText}>{property.availability.name}</Text>
@@ -283,7 +292,11 @@ export default function PropertyDetailScreen() {
           </Text>
         </View>
 
-        <View style={styles.ownerSection}>
+        <TouchableOpacity 
+          style={styles.ownerSection}
+          onPress={() => router.push(`/property/agent/${property.user.id}`)}
+          activeOpacity={0.7}
+        >
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Listed by</Text>
           <View style={styles.ownerInfo}>
             <View style={styles.ownerDetails}>
@@ -294,13 +307,9 @@ export default function PropertyDetailScreen() {
                 @{property.user.username}
               </Text>
             </View>
-            {property.year_built && (
-              <Text style={[styles.yearBuilt, { color: colors.textSecondary }]}>
-                Built in {property.year_built}
-              </Text>
-            )}
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </View>
-        </View>
+        </TouchableOpacity>
 
         <View style={styles.stats}>
           <Text style={[styles.statItem, { color: colors.textSecondary }]}>
@@ -394,11 +403,6 @@ const styles = StyleSheet.create({
   propertyType: {
     fontSize: 16,
     fontStyle: 'italic',
-  },
-  badges: {
-    flexDirection: 'column',
-    gap: 8,
-    alignItems: 'flex-end',
   },
   priceSection: {
     marginBottom: 20,

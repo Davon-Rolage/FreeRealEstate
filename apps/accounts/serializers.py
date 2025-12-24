@@ -44,8 +44,8 @@ class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id', 'username', 'email', 'first_name', 'last_name', 
-                 'is_agent', 'date_joined', 'phone_number',
-                 'profile_picture', 'bio', 'phone', 'location']
+                 'is_agent', 'is_staff', 'is_superuser', 'date_joined',
+                 'phone_number', 'profile_picture', 'bio', 'phone', 'location']
         read_only_fields = ['id', 'email', 'is_agent', 'date_joined']
 
 
