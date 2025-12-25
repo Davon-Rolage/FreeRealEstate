@@ -10,7 +10,6 @@ export const profileButtonStyles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     marginTop: 10,
-    marginBottom: 10,
   },
   
   // Icon styling

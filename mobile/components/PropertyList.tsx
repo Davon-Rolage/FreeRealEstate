@@ -9,10 +9,10 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {useThemeColors} from '@/hooks/useThemeColors';
 import {router} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
-import AgentModal from './AgentModal';
 
 export interface Property {
   id: number;
@@ -88,8 +88,6 @@ export default function PropertyList({
   const [loadingMore, setLoadingMore] = useState(false);
   const [next, setNext] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selectedAgent, setSelectedAgent] = useState<any>(null);
-  const [showAgentModal, setShowAgentModal] = useState(false);
   const colors = useThemeColors();
 
   const fetchProperties = useCallback(async (isRefresh = false, isLoadMore = false) => {
@@ -103,7 +101,13 @@ export default function PropertyList({
       
       if (authToken) {
         headers['Authorization'] = `Token ${authToken}`;
+        console.log('Sending token:', authToken.substring(0, 20) + '...');
+      } else {
+        console.log('No authToken available');
       }
+
+      console.log('Fetching from:', url);
+      console.log('Headers:', headers);
 
       const response = await fetch(url, { headers });
       
@@ -150,10 +154,6 @@ export default function PropertyList({
     }
   };
 
-  const handleAgentPress = (agent: any) => {
-    setSelectedAgent(agent);
-    setShowAgentModal(true);
-  };
 
   const formatPrice = (property: Property) => {
     if (property.sale_price) {
@@ -238,16 +238,11 @@ export default function PropertyList({
                 <Text style={[styles.agentLabel, { color: colors.textSecondary }]}>
                   Listed by
                 </Text>
-                <TouchableOpacity
-                  onPress={() => handleAgentPress(item.user)}
-                  style={styles.agentLink}
-                >
-                  <Text style={[styles.agentName, { color: colors.tint }]}>
-                    {item.user.first_name && item.user.last_name
-                      ? `${item.user.first_name} ${item.user.last_name}`
-                      : item.user.username}
-                  </Text>
-                </TouchableOpacity>
+                <Text style={[styles.agentName, { color: colors.text }]}>
+                  {item.user.first_name && item.user.last_name
+                    ? `${item.user.first_name} ${item.user.last_name}`
+                    : item.user.username}
+                </Text>
               </View>
               <Text style={[styles.listedDate, { color: colors.textSecondary }]}>
                 Listed on {new Date(item.listed_date).toLocaleDateString('en-GB')}
@@ -261,15 +256,15 @@ export default function PropertyList({
 
   if (loading) {
     return (
-      <View style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
+      <SafeAreaView style={[styles.container, styles.centered, { backgroundColor: colors.background }]} edges={['top']}>
         <ActivityIndicator size="large" color={colors.tint} />
-      </View>
+      </SafeAreaView>
     );
   }
 
   if (error) {
     return (
-      <View style={[styles.container, styles.centered, { backgroundColor: colors.background }]}>
+      <SafeAreaView style={[styles.container, styles.centered, { backgroundColor: colors.background }]} edges={['top']}>
         <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>
         <TouchableOpacity
           style={[styles.retryButton, { backgroundColor: colors.tint }]}
@@ -281,12 +276,12 @@ export default function PropertyList({
         >
           <Text style={styles.retryButtonText}>Retry</Text>
         </TouchableOpacity>
-      </View>
+      </SafeAreaView>
     );
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       <FlatList
         data={properties}
         renderItem={renderProperty}
@@ -316,14 +311,7 @@ export default function PropertyList({
         }
       />
       
-      {selectedAgent && (
-        <AgentModal
-          visible={showAgentModal}
-          onClose={() => setShowAgentModal(false)}
-          agent={selectedAgent}
-        />
-      )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -436,7 +424,7 @@ const styles = StyleSheet.create({
     left: 16,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 16,
+    borderRadius: 8,
     alignSelf: 'flex-start',
   },
   availabilityText: {

@@ -6,32 +6,37 @@ import {useAuth} from '@/contexts/AuthContext';
 import {API_CONFIG} from '@/config/api';
 import {useThemeColors} from '@/hooks/useThemeColors';
 import {Ionicons} from '@expo/vector-icons';
-import PropertyList from '@/components/PropertyList';
 
 interface AgentProfile {
   id: number;
+  user_id: number;
   username: string;
   email: string;
   first_name: string;
   last_name: string;
-  bio?: string;
-  phone?: string;
-  location?: string;
-  profile_picture?: string;
-  is_agent: boolean;
-  date_joined: string;
-  stats?: {
-    properties_count: number;
-    avg_rating?: number;
-    total_reviews?: number;
-  };
+  bio: string;
+  phone: string;
+  license_number: string;
+  specialties: string;
+  languages: string;
+  service_areas: string[];
+  is_verified: boolean;
+  profile_photo: string | null;
+  agency: {
+    id: number;
+    name: string;
+    logo: string | null;
+  } | null;
+  listings_count: number;
+  properties_sold: number;
+  created_at: string;
 }
 
 export default function AgentProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { user, token } = useAuth();
   const colors = useThemeColors();
-  
+
   const [agent, setAgent] = useState<AgentProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +47,7 @@ export default function AgentProfileScreen() {
 
   const fetchAgentProfile = async () => {
     try {
-      const response = await fetch(`${API_CONFIG.BASE_URL}/accounts/api/users/${id}/`, {
+      const response = await fetch(`${API_CONFIG.BASE_URL}/agents/api/agents/${id}/`, {
         headers: {
           'ngrok-skip-browser-warning': 'true',
         },
@@ -112,32 +117,48 @@ export default function AgentProfileScreen() {
           headerTintColor: colors.text,
         }}
       />
-      
+
       <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
         <ScrollView showsVerticalScrollIndicator={false}>
           {/* Profile Header */}
           <View style={[styles.profileHeader, { backgroundColor: colors.card }]}>
             <View style={styles.avatarContainer}>
-              {agent.profile_picture ? (
-                <Image source={{ uri: agent.profile_picture }} style={styles.avatar} />
+              {agent.profile_photo ? (
+                <Image source={{ uri: agent.profile_photo }} style={styles.avatar} />
               ) : (
                 <View style={[styles.avatarPlaceholder, { backgroundColor: colors.inputBackground }]}>
                   <Ionicons name="person" size={48} color={colors.textSecondary} />
                 </View>
               )}
+              {agent.is_verified && (
+                <View style={[styles.verifiedBadge, { backgroundColor: colors.success }]}>
+                  <Ionicons name="checkmark" size={16} color="#fff" />
+                </View>
+              )}
             </View>
-            
+
             <Text style={[styles.agentName, { color: colors.text }]}>
               {agent.first_name} {agent.last_name}
             </Text>
-            
+
             <View style={[styles.agentBadge, { backgroundColor: colors.tint }]}>
               <Text style={styles.agentText}>Real Estate Agent</Text>
             </View>
-            
-            {agent.bio && (
-              <Text style={[styles.bio, { color: colors.textSecondary }]}>
-                {agent.bio}
+
+            {agent.agency && (
+              <View style={styles.agencyContainer}>
+                {agent.agency.logo ? (
+                  <Image source={{ uri: agent.agency.logo }} style={styles.agencyLogo} />
+                ) : null}
+                <Text style={[styles.agencyName, { color: colors.tint }]}>
+                  {agent.agency.name}
+                </Text>
+              </View>
+            )}
+
+            {agent.license_number && (
+              <Text style={[styles.licenseText, { color: colors.textSecondary }]}>
+                License: {agent.license_number}
               </Text>
             )}
           </View>
@@ -145,28 +166,50 @@ export default function AgentProfileScreen() {
           {/* Contact Information */}
           <View style={[styles.section, { backgroundColor: colors.card }]}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>Contact Information</Text>
-            
+
             {agent.email && (
               <View style={styles.infoRow}>
                 <Ionicons name="mail" size={20} color={colors.textSecondary} />
                 <Text style={[styles.infoText, { color: colors.text }]}>{agent.email}</Text>
               </View>
             )}
-            
+
             {agent.phone && (
               <View style={styles.infoRow}>
                 <Ionicons name="call" size={20} color={colors.textSecondary} />
                 <Text style={[styles.infoText, { color: colors.text }]}>{agent.phone}</Text>
               </View>
             )}
-            
-            {agent.location && (
-              <View style={styles.infoRow}>
-                <Ionicons name="location" size={20} color={colors.textSecondary} />
-                <Text style={[styles.infoText, { color: colors.text }]}>{agent.location}</Text>
+
+            {agent.bio && (
+              <Text style={[styles.bio, { color: colors.textSecondary }]}>
+                {agent.bio}
+              </Text>
+            )}
+
+            {agent.specialties && (
+              <View style={styles.infoSection}>
+                <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>Specialties</Text>
+                <Text style={[styles.infoValue, { color: colors.text }]}>{agent.specialties}</Text>
               </View>
             )}
-            
+
+            {agent.languages && (
+              <View style={styles.infoSection}>
+                <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>Languages</Text>
+                <Text style={[styles.infoValue, { color: colors.text }]}>{agent.languages}</Text>
+              </View>
+            )}
+
+            {agent.service_areas && agent.service_areas.length > 0 && (
+              <View style={styles.infoSection}>
+                <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>Service Areas</Text>
+                <Text style={[styles.infoValue, { color: colors.text }]}>
+                  {agent.service_areas.join(', ')}
+                </Text>
+              </View>
+            )}
+
             <TouchableOpacity
               style={[styles.contactButton, { backgroundColor: colors.tint }]}
               onPress={handleContactAgent}
@@ -177,55 +220,39 @@ export default function AgentProfileScreen() {
           </View>
 
           {/* Statistics */}
-          {agent.stats && (
-            <View style={[styles.section, { backgroundColor: colors.card }]}>
-              <Text style={[styles.sectionTitle, { color: colors.text }]}>Statistics</Text>
-              
-              <View style={styles.statsRow}>
-                <View style={styles.statItem}>
-                  <Text style={[styles.statNumber, { color: colors.tint }]}>
-                    {agent.stats.properties_count}
-                  </Text>
-                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>
-                    Properties Listed
-                  </Text>
-                </View>
-                
-                {agent.stats.avg_rating && (
-                  <View style={styles.statItem}>
-                    <Text style={[styles.statNumber, { color: colors.tint }]}>
-                      {agent.stats.avg_rating.toFixed(1)}
-                    </Text>
-                    <Text style={[styles.statLabel, { color: colors.textSecondary }]}>
-                      Average Rating
-                    </Text>
-                  </View>
-                )}
-                
-                {agent.stats.total_reviews && (
-                  <View style={styles.statItem}>
-                    <Text style={[styles.statNumber, { color: colors.tint }]}>
-                      {agent.stats.total_reviews}
-                    </Text>
-                    <Text style={[styles.statLabel, { color: colors.textSecondary }]}>
-                      Reviews
-                    </Text>
-                  </View>
-                )}
+          <View style={[styles.section, { backgroundColor: colors.card }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Statistics</Text>
+
+            <View style={styles.statsRow}>
+              <View style={styles.statItem}>
+                <Text style={[styles.statNumber, { color: colors.tint }]}>
+                  {agent.listings_count}
+                </Text>
+                <Text style={[styles.statLabel, { color: colors.textSecondary }]}>
+                  Properties Listed
+                </Text>
+              </View>
+
+              <View style={styles.statItem}>
+                <Text style={[styles.statNumber, { color: colors.success }]}>
+                  {agent.properties_sold}
+                </Text>
+                <Text style={[styles.statLabel, { color: colors.textSecondary }]}>
+                  Properties Sold
+                </Text>
               </View>
             </View>
-          )}
+          </View>
 
-          {/* Agent's Properties */}
+          {/* View Properties Button */}
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.text, marginBottom: 16 }]}>
-              Properties by {agent.first_name}
-            </Text>
-            <PropertyList
-              endpoint={`${API_CONFIG.BASE_URL}/properties/api/properties/?user=${id}`}
-              emptyMessage="This agent hasn't listed any properties yet"
-              showAgent={false}
-            />
+            <TouchableOpacity
+              style={[styles.viewPropertiesButton, { backgroundColor: colors.tint }]}
+              onPress={() => router.push(`/(tabs)/properties?agent=${agent.username}`)}
+            >
+              <Ionicons name="home" size={20} color="#fff" />
+              <Text style={styles.viewPropertiesButtonText}>View Properties by {agent.first_name}</Text>
+            </TouchableOpacity>
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -263,6 +290,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  verifiedBadge: {
+    position: 'absolute',
+    bottom: 5,
+    right: 5,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 3,
+    borderColor: '#fff',
+  },
   agentName: {
     fontSize: 24,
     fontWeight: 'bold',
@@ -278,6 +317,38 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 14,
     fontWeight: '600',
+  },
+  agencyContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 8,
+  },
+  agencyLogo: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+  },
+  agencyName: {
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  licenseText: {
+    fontSize: 14,
+    fontStyle: 'italic',
+    marginTop: 4,
+  },
+  infoSection: {
+    marginTop: 16,
+  },
+  infoLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  infoValue: {
+    fontSize: 16,
+    lineHeight: 22,
   },
   bio: {
     fontSize: 16,
@@ -343,6 +414,20 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   retryButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  viewPropertiesButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 24,
+    borderRadius: 12,
+    gap: 8,
+  },
+  viewPropertiesButtonText: {
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',

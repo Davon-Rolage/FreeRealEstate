@@ -2,7 +2,9 @@ import React, {useState} from 'react';
 import {
     ActivityIndicator,
     Alert,
+    Image,
     Platform,
+    RefreshControl,
     ScrollView,
     StyleSheet,
     Text,
@@ -17,14 +19,22 @@ import {useThemeColors} from '../../hooks/useThemeColors';
 import {router} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
 import {profileButtonStyles} from '../../styles/profileButtons';
+import {API_CONFIG} from '../../config/api';
 
 export default function ProfileScreen() {
-  const { user, userStats, isLoading, login, logout } = useAuth();
+  const { user, userStats, isLoading, login, logout, updateUserStats } = useAuth();
   const { theme, colorScheme, setTheme } = useTheme();
   const colors = useThemeColors();
   const [emailOrUsername, setEmailOrUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLogging, setIsLogging] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await updateUserStats();
+    setRefreshing(false);
+  };
 
   const handleLogin = async () => {
     if (!emailOrUsername || !password) {
@@ -79,9 +89,28 @@ export default function ProfileScreen() {
     // User is logged in
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
-        <ScrollView>
+        <ScrollView
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.tint}
+              colors={[colors.tint]}
+            />
+          }
+        >
           <View style={[styles.profileCard, { backgroundColor: colors.card }]}>
-            <Text style={[styles.title, { color: colors.text }]}>Profile</Text>
+            <View style={styles.profileHeader}>
+              <View style={styles.avatarContainer}>
+                {user.profile_picture ? (
+                  <Image source={{ uri: `${API_CONFIG.BASE_URL}${user.profile_picture}` }} style={styles.avatar} />
+                ) : (
+                  <View style={[styles.avatarPlaceholder, { backgroundColor: colors.inputBackground }]}>
+                    <Ionicons name="person" size={48} color={colors.textSecondary} />
+                  </View>
+                )}
+              </View>
+            </View>
             
             <View style={styles.infoRow}>
               <Text style={[styles.label, { color: colors.textSecondary }]}>Username:</Text>
@@ -322,8 +351,26 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
   },
+  profileHeader: {
+    alignItems: 'center',
+  },
+  avatarContainer: {
+    marginBottom: 16,
+  },
+  avatar: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+  },
+  avatarPlaceholder: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 20,
     textAlign: 'center',
@@ -421,7 +468,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   themeSection: {
-    marginTop: 20,
+    marginTop: 10,
     paddingTop: 20,
     borderTopWidth: 1,
   },
@@ -467,8 +514,8 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 8,
     borderWidth: 1,
-    marginTop: 5,
-    marginBottom: 5,
+    // marginTop: 5,
+    // marginBottom: 5,
   },
   buttonIcon: {
     marginRight: 12,

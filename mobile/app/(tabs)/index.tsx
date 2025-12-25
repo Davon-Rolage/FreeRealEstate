@@ -215,19 +215,23 @@ export default function HomeScreen() {
       showsVerticalScrollIndicator={false}
     >
       {/* Hero Section */}
-      <View style={[styles.heroSection, { backgroundColor: colors.tint }]}>
-        <Text style={styles.heroTitle}>
+      <View style={[styles.heroSection, { backgroundColor: colors.background }]}>
+        <View style={[styles.logoContainer, { backgroundColor: colors.card }]}>
+          <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
+        </View>
+        <Text style={[styles.brandName, { color: colors.text }]}>Peeraphat 99</Text>
+        <Text style={[styles.heroTitle, { color: colors.text }]}>
           {user ? `Welcome back, ${user.first_name || user.username}!` : 'Find Your Dream Home'}
         </Text>
-        <Text style={styles.heroSubtitle}>
+        <Text style={[styles.heroSubtitle, { color: colors.textSecondary }]}>
           Explore our collection of {numberOfProperties || 'many'} properties
         </Text>
         <TouchableOpacity
-          style={[styles.searchButton, { backgroundColor: colors.background }]}
+          style={[styles.searchButton, { backgroundColor: colors.tint }]}
           onPress={() => router.push('/(tabs)/properties')}
         >
-          <Ionicons name="search" size={20} color={colors.tint} />
-          <Text style={[styles.searchButtonText, { color: colors.text }]}>Search Properties</Text>
+          <Ionicons name="search" size={20} color="#fff" />
+          <Text style={styles.searchButtonText}>Search Properties</Text>
         </TouchableOpacity>
       </View>
 
@@ -323,32 +327,60 @@ const styles = StyleSheet.create({
     paddingTop: 60,
     paddingBottom: 40,
     paddingHorizontal: 20,
-    borderBottomLeftRadius: 30,
-    borderBottomRightRadius: 30,
+    alignItems: 'center',
+  },
+  logoContainer: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 5,
+  },
+  logo: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+  },
+  brandName: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    marginBottom: 10,
   },
   heroTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 8,
+    fontSize: 24,
+    fontWeight: '600',
+    marginBottom: 6,
+    textAlign: 'center',
   },
   heroSubtitle: {
     fontSize: 16,
-    color: 'rgba(255, 255, 255, 0.8)',
     marginBottom: 24,
+    textAlign: 'center',
   },
   searchButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 25,
     alignSelf: 'flex-end',
     gap: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   searchButtonText: {
     fontSize: 16,
     fontWeight: '600',
+    color: '#fff',
   },
   section: {
     marginTop: 24,

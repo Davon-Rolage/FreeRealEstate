@@ -64,6 +64,8 @@ interface Property {
     first_name?: string;
     last_name?: string;
   };
+  is_favorited?: boolean;
+  favorite_notes?: string;
 }
 
 export default function PropertyDetailScreen() {
@@ -73,15 +75,24 @@ export default function PropertyDetailScreen() {
   const [error, setError] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const colors = useThemeColors();
-  const { user } = useAuth();
+  const { user, token } = useAuth();
   const navigation = useNavigation();
 
   const fetchProperty = async () => {
     try {
+      const headers: { [key: string]: string } = {
+        'ngrok-skip-browser-warning': 'true',
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Token ${token}`;
+        console.log('Sending token for property detail:', token.substring(0, 20) + '...');
+      } else {
+        console.log('No token available for property detail');
+      }
+      
       const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROPERTY_DETAIL(parseInt(id))}`, {
-        headers: {
-          'ngrok-skip-browser-warning': 'true',
-        },
+        headers,
       });
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -102,7 +113,7 @@ export default function PropertyDetailScreen() {
     if (id) {
       fetchProperty();
     }
-  }, [id]);
+  }, [id, token]);
 
   const renderImageIndicator = () => {
     if (!property?.images || property.images.length <= 1) return null;
@@ -330,6 +341,14 @@ export default function PropertyDetailScreen() {
             </Text>
           </View>
         )}
+        {property.is_favorited && property.favorite_notes && (
+          <View style={[styles.notesSection, { backgroundColor: colors.card }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>My Notes</Text>
+            <Text style={[styles.notesText, { color: colors.textSecondary }]}>
+              {property.favorite_notes}
+            </Text>
+          </View>
+        )}
       </View>
     </ScrollView>
   );
@@ -500,6 +519,16 @@ const styles = StyleSheet.create({
   },
   ownerNoteText: {
     fontSize: 14,
+    fontStyle: 'italic',
+  },
+  notesSection: {
+    marginBottom: 16,
+    padding: 20,
+    borderRadius: 12,
+  },
+  notesText: {
+    fontSize: 16,
+    lineHeight: 24,
     fontStyle: 'italic',
   },
   errorText: {

@@ -1,7 +1,7 @@
 import {router, Stack} from 'expo-router';
 import {useAuth} from '@/contexts/AuthContext';
 import {useEffect, useState} from 'react';
-import {ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View,} from 'react-native';
+import {ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View,} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useThemeColors} from '@/hooks/useThemeColors';
 import {Ionicons} from '@expo/vector-icons';
@@ -23,6 +23,7 @@ export default function DashboardScreen() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     if ((user?.is_agent || user?.is_superuser) && token) {
@@ -46,12 +47,19 @@ export default function DashboardScreen() {
 
       const data = await response.json();
       setStats(data);
+      setError(null);
     } catch (err) {
       console.error('Error fetching dashboard stats:', err);
       setError('Failed to load dashboard data');
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
+  };
+
+  const onRefresh = () => {
+    setRefreshing(true);
+    fetchDashboardStats();
   };
 
   // Redirect if not logged in or not an agent
@@ -98,7 +106,17 @@ export default function DashboardScreen() {
       />
       
       <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView 
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.tint}
+              colors={[colors.tint]}
+            />
+          }
+        >
           {error ? (
             <View style={styles.errorContainer}>
               <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>
@@ -223,7 +241,7 @@ export default function DashboardScreen() {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={[styles.actionButton, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+                  style={[styles.actionButton, styles.lastActionButton, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
                   onPress={() => {}}
                 >
                   <Ionicons name="bar-chart" size={20} color={colors.tint} />
@@ -308,6 +326,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     marginBottom: 12,
+  },
+  lastActionButton: {
+    marginBottom: 0,
   },
   actionContent: {
     flex: 1,

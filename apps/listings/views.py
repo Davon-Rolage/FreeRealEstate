@@ -1,3 +1,5 @@
+from functools import wraps
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -22,6 +24,7 @@ from utils.mixins import OwnerRequiredMixin, AjaxFormMixin
 
 def token_required(f):
     """Decorator to require token authentication for API views"""
+    @wraps(f)
     def wrap(request, *args, **kwargs):
         # Get token from Authorization header
         auth_header = request.META.get('HTTP_AUTHORIZATION')
@@ -34,6 +37,24 @@ def token_required(f):
             request.user = token.user
         except Token.DoesNotExist:
             return JsonResponse({'error': 'Invalid token'}, status=401)
+        
+        return f(request, *args, **kwargs)
+    return wrap
+
+
+def optional_token_auth(f):
+    """Decorator to optionally authenticate user via token if provided"""
+    @wraps(f)
+    def wrap(request, *args, **kwargs):
+        # Check for token authentication (optional)
+        auth_header = request.META.get('HTTP_AUTHORIZATION')
+        if auth_header and auth_header.startswith('Token '):
+            token_key = auth_header.split(' ')[1]
+            try:
+                token = Token.objects.get(key=token_key)
+                request.user = token.user
+            except Token.DoesNotExist:
+                pass  # Continue without authentication
         
         return f(request, *args, **kwargs)
     return wrap
@@ -706,7 +727,7 @@ def property_count_api(request):
         return JsonResponse({'error': str(e)}, status=500)
 
 
-def _build_property_data(listing, request):
+def _build_property_data(listing, request, user_favorites=None):
     """Helper function to build property data dictionary for API responses"""
     sale_price = float(listing.sale_price) if listing.sale_price else None
     rental_price = float(listing.rental_price) if listing.rental_price else None
@@ -717,7 +738,21 @@ def _build_property_data(listing, request):
         if img.image_file:
             images.append(request.build_absolute_uri(img.image_file.url))
     
-    return {
+    # Check if property is favorited and get notes (only if authenticated)
+    is_favorited = False
+    favorite_notes = ''
+    if hasattr(request, 'user') and request.user.is_authenticated:
+        if user_favorites is not None and listing.id in user_favorites:
+            # Use pre-fetched favorites to avoid database query
+            is_favorited = True
+            favorite_notes = user_favorites[listing.id] or ''
+        else:
+            # Fallback to database query for single property detail view
+            favorite = Favorite.objects.filter(user=request.user, listing=listing).first()
+            is_favorited = favorite is not None
+            favorite_notes = favorite.notes if favorite else ''
+    
+    data = {
         'id': listing.id,
         'title': listing.title,
         'slug': listing.slug,
@@ -767,11 +802,26 @@ def _build_property_data(listing, request):
             'is_staff': listing.user.is_staff,
         }
     }
+    
+    # Add favorite information if available
+    if hasattr(request, 'user') and request.user.is_authenticated:
+        data['is_favorited'] = is_favorited
+        data['favorite_notes'] = favorite_notes
+    
+    return data
 
 
+@optional_token_auth
 def api_properties(request):
     """API endpoint for properties list (mobile app)"""
     if request.method == 'GET':
+        # Pre-fetch user's favorites to avoid N+1 queries (only if authenticated)
+        user_favorites = {}
+        if hasattr(request, 'user') and request.user.is_authenticated:
+            user_favorites = {
+                fav.listing_id: fav.notes for fav in Favorite.objects.filter(user=request.user)
+            }
+        
         # Filter public and active listings
         listings = Listing.objects.filter(
             is_public=True,
@@ -780,16 +830,24 @@ def api_properties(request):
         
         properties = []
         for listing in listings:
-            properties.append(_build_property_data(listing, request))
+            properties.append(_build_property_data(listing, request, user_favorites))
         
         return JsonResponse({'results': properties})
     
     return JsonResponse({'error': 'Method not allowed'}, status=405)
 
 
+@optional_token_auth
 def api_recent_properties(request):
     """API endpoint for recent properties (efficient version)"""
     if request.method == 'GET':
+        # Pre-fetch user's favorites to avoid N+1 queries (only if authenticated)
+        user_favorites = {}
+        if hasattr(request, 'user') and request.user.is_authenticated:
+            user_favorites = {
+                fav.listing_id: fav.notes for fav in Favorite.objects.filter(user=request.user)
+            }
+        
         # Get 5 most recent properties (including featured)
         listings = Listing.objects.filter(
             is_public=True,
@@ -799,7 +857,7 @@ def api_recent_properties(request):
         
         properties = []
         for listing in listings:
-            properties.append(_build_property_data(listing, request))
+            properties.append(_build_property_data(listing, request, user_favorites))
         
         return JsonResponse({'results': properties})
     
@@ -810,10 +868,14 @@ def api_recent_properties(request):
 def api_favorite_properties(request):
     """API endpoint for favorite properties (mobile app)"""
     if request.method == 'GET':
-        listings = Favorite.objects.filter(user=request.user)
+        listings = Favorite.objects.filter(user=request.user).select_related('listing__user', 'listing__property_type', 'listing__availability').prefetch_related('listing__images')
+        
+        # Pre-fetch favorites to avoid N+1 queries
+        user_favorites = {fav.listing_id: fav.notes for fav in listings}
+        
         favorite_properties = []
         for favorite_listing in listings:
-            favorite_properties.append(_build_property_data(favorite_listing.listing, request))
+            favorite_properties.append(_build_property_data(favorite_listing.listing, request, user_favorites))
 
         return JsonResponse({'results': favorite_properties})
 
@@ -825,18 +887,26 @@ def api_my_properties(request):
     if request.method == 'GET':
         listings = Listing.objects.filter(
             user=request.user
-        )
+        ).select_related('user', 'property_type', 'availability').prefetch_related('images')
+        
+        # Pre-fetch user's favorites to avoid N+1 queries
+        user_favorites = {
+            fav.listing_id: fav.notes for fav in Favorite.objects.filter(user=request.user)
+        }
+        
         my_properties = []
         for listing in listings:
-            my_properties.append(_build_property_data(listing, request))
+            my_properties.append(_build_property_data(listing, request, user_favorites))
 
         return JsonResponse({'results': my_properties})
 
     return JsonResponse({'error': 'Method not allowed'}, status=405)
 
+@optional_token_auth
 def api_property_detail(request, property_id):
     """API endpoint for single property details (mobile app)"""
     if request.method == 'GET':
+        
         try:
             # Get the property
             listing = get_object_or_404(
@@ -851,7 +921,17 @@ def api_property_detail(request, property_id):
             listing.view_count += 1
             listing.save(update_fields=['view_count'])
 
+            # Check if the property is favorited by the user (only if authenticated)
+            is_favorited = False
+            favorite_notes = ''
+            if request.user.is_authenticated:
+                favorite = Favorite.objects.filter(user=request.user, listing=listing).first()
+                is_favorited = favorite is not None
+                favorite_notes = favorite.notes if favorite else ''
+
             property_data = _build_property_data(listing, request)
+            property_data['is_favorited'] = is_favorited
+            property_data['favorite_notes'] = favorite_notes
 
             return JsonResponse(property_data)
 
