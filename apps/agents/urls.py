@@ -1,4 +1,5 @@
 from django.urls import path
+
 from . import views
 from . import views_verification
 
@@ -20,4 +21,8 @@ urlpatterns = [
     # AJAX endpoints
     path('contact/<int:agent_id>/', views.contact_agent, name='contact_agent_from_list'),
     path('rate/<int:agent_id>/', views.rate_agent, name='rate'),
+    
+    # API endpoints
+    path('api/agents/', views.api_agents, name='api_agents'),
+    path('api/agents/<int:agent_id>/', views.api_agent_detail, name='api_agent_detail'),
 ]

@@ -7,7 +7,6 @@
 
 ### Quick Wins & Bug Fixes
 - [ ] On the listing create and edit pages, when uploading images, use celery to upload the image to db and serve to the user an optimized image with `django-imagekit` 
-- [ ] Add ordering to property features
 
 ### Security and Performance
 Block obvious junk at the edge (optional)
@@ -78,6 +77,7 @@ For even better performance, consider:
 - [ ] Add Sentry for Error Tracking (explore the package first)
 
 ### Fixed and Implemented
+- [x] Add ordering to property features
 - [x] Add feature for users to block other users and not receive messages from them
 - [x] Finish internationalization
 - [x] On the create listing page, fix boolean fields not being selected upon clicking

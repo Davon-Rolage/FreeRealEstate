@@ -1,24 +1,22 @@
-from django.shortcuts import render, get_object_or_404, redirect
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, TemplateView
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib import messages
-from django.urls import reverse_lazy, reverse
-from django.db.models import Q, Avg, Count
-from django.http import JsonResponse, HttpResponseForbidden
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
-from django.core.paginator import Paginator
-import json
-
-from .models import Agency, AgentProfile
-from apps.core.models import Listing
-from apps.messaging.models import Thread, Message
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Q, Count
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_POST
+from django.views.generic import ListView, DetailView, CreateView
+
+from apps.core.models import Listing
 from apps.notifications.tasks import (
     notify_agent_of_inquiry_task,
     notify_user_inquiry_receipt_task,
 )
-from utils.mixins import AgentRequiredMixin
+from .models import Agency, AgentProfile
+
+
 # from utils.mixins import VerifiedAgentRequiredMixin
 
 
@@ -307,3 +305,114 @@ def rate_agent(request, agent_id):
 def index(request):
     """Legacy index view - redirect to agent list"""
     return AgentListView.as_view()(request)
+
+
+def _build_agent_data(agent, request):
+    """Helper function to build agent data dictionary for API responses"""
+    profile_photo_url = None
+    if hasattr(agent.user, 'profile') and hasattr(agent.user.profile, 'profile_picture') and agent.user.profile.profile_picture:
+        profile_photo_url = request.build_absolute_uri(agent.user.profile.profile_picture.url)
+    
+    agency_logo_url = None
+    if agent.agency and agent.agency.logo:
+        agency_logo_url = request.build_absolute_uri(agent.agency.logo.url)
+    
+    return {
+        'id': agent.id,
+        'user_id': agent.user.id,
+        'username': agent.user.username,
+        'first_name': agent.user.first_name or '',
+        'last_name': agent.user.last_name or '',
+        'email': agent.user.email,
+        'bio': agent.bio or '',
+        'phone': agent.phone or '',
+        'license_number': agent.license_number or '',
+        'specialties': agent.specialties or '',
+        'languages': agent.languages or '',
+        'service_areas': agent.service_areas or [],
+        'is_verified': agent.is_verified,
+        'profile_photo': profile_photo_url,
+        'agency': {
+            'id': agent.agency.id,
+            'name': agent.agency.name,
+            'logo': agency_logo_url,
+        } if agent.agency else None,
+        'listings_count': agent.get_visible_listings_count(),
+        'properties_sold': agent.properties_sold(),
+        'created_at': agent.created_at.isoformat(),
+    }
+
+
+def api_agents(request):
+    """API endpoint for agents list (mobile app)"""
+    if request.method == 'GET':
+        # Filter verified agents with active accounts
+        agents = AgentProfile.objects.filter(
+            user__is_active=True,
+            user__is_superuser=False,
+            is_verified=True
+        ).select_related('user', 'user__profile', 'agency').order_by('user__first_name', 'user__last_name')
+        
+        agents_list = []
+        for agent in agents:
+            agents_list.append(_build_agent_data(agent, request))
+        
+        return JsonResponse({'results': agents_list})
+    
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+
+def api_agent_detail(request, agent_id):
+    """API endpoint for single agent details (mobile app)"""
+    if request.method == 'GET':
+        try:
+            from django.contrib.auth import get_user_model
+            User = get_user_model()
+            
+            # First try to get AgentProfile
+            try:
+                agent = get_object_or_404(
+                    AgentProfile.objects.select_related('user', 'user__profile', 'agency'),
+                    id=agent_id,
+                    user__is_active=True
+                )
+                return JsonResponse(_build_agent_data(agent, request))
+            except:
+                # If no AgentProfile, check if it's a superuser
+                user = get_object_or_404(
+                    User.objects.select_related('profile'),
+                    id=agent_id,
+                    is_active=True
+                )
+                
+                # Return basic user data for superusers without AgentProfile
+                profile_photo_url = None
+                if hasattr(user, 'profile') and hasattr(user.profile, 'profile_picture') and user.profile.profile_picture:
+                    profile_photo_url = request.build_absolute_uri(user.profile.profile_picture.url)
+                
+                return JsonResponse({
+                    'id': user.id,
+                    'user_id': user.id,
+                    'username': user.username,
+                    'first_name': user.first_name or '',
+                    'last_name': user.last_name or '',
+                    'email': user.email,
+                    'bio': user.profile.bio if hasattr(user, 'profile') and user.profile else '',
+                    'phone': user.profile.phone if hasattr(user, 'profile') and user.profile else '',
+                    'license_number': '',
+                    'specialties': '',
+                    'languages': '',
+                    'service_areas': [],
+                    'is_verified': True,  # Superusers are considered verified
+                    'profile_photo': profile_photo_url,
+                    'agency': None,
+                    'listings_count': 0,
+                    'properties_sold': 0,
+                    'created_at': user.date_joined.isoformat(),
+                })
+        
+        except Exception as e:
+            print("************\n\n", e, "\n\n************")
+            return JsonResponse({'error': str(e)}, status=500)
+    
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
