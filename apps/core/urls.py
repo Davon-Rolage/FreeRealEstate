@@ -11,6 +11,7 @@ urlpatterns = [
     path('faq/', views.FAQView.as_view(), name='faq'),
     path('terms/', views.TermsView.as_view(), name='terms'),
     path('privacy/', views.PrivacyView.as_view(), name='privacy'),
+    path('mobile-app/', views.MobileAppView.as_view(), name='mobile_app'),
     
     # Property types
     path('property-types/', views.PropertyTypesView.as_view(), name='property_types'),

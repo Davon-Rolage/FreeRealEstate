@@ -48,8 +48,12 @@ if settings.DEBUG:
     
     # Django Debug Toolbar (only if not testing)
     if not getattr(settings, 'TESTING', False):
-        import debug_toolbar
-        urlpatterns = [path('__debug__/', include(debug_toolbar.urls))] + urlpatterns
+        try:
+            import debug_toolbar
+            urlpatterns = [path('__debug__/', include(debug_toolbar.urls))] + urlpatterns
+        except ImportError:
+            # debug_toolbar not available, skip it
+            pass
 
 # Custom error handlers
 handler404 = 'apps.listings.views.custom_404'

@@ -45,11 +45,11 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label for="min_sale_price" class="form-label">{% trans "Min Sale Price" %}</label>
-                    <input type="number" class="form-control" id="min_sale_price" name="min_sale_price" placeholder="{% trans 'Min' %}">
+                    <label for="min_sale_price" class="form-label">{% trans "Min Price" %}</label>
+                    <input type="number" class="form-control" id="min_sale_price" name="min_sale_price" placeholder="{% trans 'Min' %}" value="0">
                 </div>
                 <div class="col-md-2">
-                    <label for="max_sale_price" class="form-label">{% trans "Max Sale Price" %}</label>
+                    <label for="max_sale_price" class="form-label">{% trans "Max Price" %}</label>
                     <input type="number" class="form-control" id="max_sale_price" name="max_sale_price" placeholder="{% trans 'Max' %}">
                 </div>
                 <div class="col-md-3">
@@ -127,37 +127,32 @@
                             <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
                         </span>
                         {% endif %}
-                        {% if listing.availability.code == "for_sale" %}
-                        <span class="badge bg-success position-absolute top-0 end-0 m-2">{% trans "For Sale" %}</span>
-                        {% elif listing.availability.code == "for_rent" %}
-                        <span class="badge bg-secondary position-absolute top-0 end-0 m-2">{% trans "For Rent" %}</span>
-                        {% elif listing.availability.code == "for_sale_rent" %}
-                        <span class="badge bg-primary position-absolute top-0 end-0 m-2">{% trans "For Sale/Rent" %}</span>
-                        {% elif listing.availability.code == "pending" %}
-                        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">{% trans "Pending" %}</span>
-                        {% elif listing.availability.code == "sold" %}
-                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">{% trans "Sold" %}</span>
-                        {% elif listing.availability.code == "rented" %}
-                        <span class="badge bg-dark position-absolute top-0 end-0 m-2">{% trans "Rented" %}</span>
-                        {% elif listing.availability.code == "under_contract" %}
-                        <span class="badge bg-info position-absolute top-0 end-0 m-2">{% trans "Under Contract" %}</span>
-                        {% elif listing.availability.code == "coming_soon" %}
-                        <span class="badge bg-outline-primary position-absolute top-0 end-0 m-2" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
-                        {% elif listing.availability.code == "other" %}
-                        <span class="badge bd-outline-secondary position-absolute top-0 end-0 m-2" style="background: transparent !important; border: 2px solid #6c757d; color: #6c757d !important;">{% trans "Other" %}</span>
+
+                        {% if listing.availability %}
+                            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: {{ listing.availability.color }}; color: {% if listing.availability.color == '#000000' or listing.availability.color == '#212529' %}white{% else %}white{% endif %};">
+                                {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
+                                {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                {% elif listing.availability.code == "other" %}{% trans "Other" %}
+                                {% else %}{{ listing.availability.name }}{% endif %}
+                            </span>
                         {% endif %}
+
                     </div>
                     <div class="card-body card-view">
                         <h5 class="card-title">
                             <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                         </h5>
-                        <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices justify-content-between {% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                        <div class="property-price {% if listing.sale_price and listing.rent_price %}both-prices justify-content-between {% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                             {% if listing.sale_price %}
                             <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                             {% endif %}
-                            {% if listing.rental_price %}
+                            {% if listing.rent_price %}
                             <div>
-                                <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                <span class="price-rent">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                 {% if listing.minimum_lease_months %}
                                 <div class="minimum-lease-info">
                                     {% trans "min." %} {{ listing.minimum_lease_months }} {% if listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
@@ -173,7 +168,13 @@
                             {% if listing.pet_friendly %}<span>🐾 {% trans "Pet Friendly" %}</span>{% endif %}
                         </div>
                         <p class="card-text text-muted">
-                            <i class="bi bi-geo-alt"></i> {{ listing.city }}, {{ listing.state }}
+                            {% if listing.address or listing.city or listing.state or listing.postal_code %}
+                                <i class="bi bi-geo-alt"></i> 
+                                {% if listing.address %}{{ listing.address }}{% endif %}{% if listing.address and listing.city %}, {% endif %}
+                                {% if listing.city %}{{ listing.city }}{% endif %}{% if listing.city and listing.state %}, {% endif %}
+                                {% if listing.state %}{{ listing.state }}{% endif %}{% if listing.state and listing.postal_code %} {% endif %}
+                                {% if listing.postal_code %}{{ listing.postal_code }}{% endif %}
+                            {% endif %}
                         </p>
                     </div>
                     <div class="card-footer bg-transparent">

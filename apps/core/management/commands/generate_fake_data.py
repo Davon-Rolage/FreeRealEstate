@@ -37,8 +37,7 @@ NUM_NOTIFICATIONS = 30 # 150
 
 # Sample data
 PROPERTY_TYPES = [
-    'Apartment', 'House', 'Condo', 'Townhouse', 'Villa', 
-    'Studio', 'Penthouse', 'Loft', 'Cottage', 'Mansion', 'Other'
+    'Apartment', 'House', 'Condo', 'Villa', 'Other'
 ]
 
 # Realistic listing titles by property type
@@ -73,16 +72,6 @@ LISTING_TITLES = {
         'Garden-Level Condo with Private Patio',
         'Corner Condo with Extra Windows'
     ],
-    'Townhouse': [
-        'Modern Townhouse in Gated Community',
-        'End Unit Townhouse with Extra Space',
-        'Multi-Level Townhouse with Garage',
-        'Contemporary Townhouse Near Shopping',
-        'Traditional Townhouse with Modern Kitchen',
-        'Luxury Townhouse with Premium Finishes',
-        'Family Townhouse with Backyard',
-        'Townhouse with Rooftop Terrace'
-    ],
     'Villa': [
         'Mediterranean Villa with Ocean Views',
         'Luxury Villa with Private Pool',
@@ -93,56 +82,6 @@ LISTING_TITLES = {
         'Beach Villa with Direct Beach Access',
         'Mountain Villa with Scenic Views'
     ],
-    'Studio': [
-        'Efficient Studio in Prime Location',
-        'Cozy Studio with Great Natural Light',
-        'Modern Studio with Open Layout',
-        'Affordable Studio for Students',
-        'Luxury Studio with City Views',
-        'Renovated Studio with New Appliances',
-        'Studio with Separate Sleeping Area',
-        'Downtown Studio with Walk Score 95'
-    ],
-    'Penthouse': [
-        'Exclusive Penthouse with 360° Views',
-        'Luxury Penthouse with Private Elevator',
-        'Rooftop Penthouse with Terrace',
-        'Modern Penthouse with High Ceilings',
-        'Penthouse Suite with Premium Finishes',
-        'Top Floor Penthouse with City Views',
-        'Spacious Penthouse with Entertainment Space',
-        'Designer Penthouse in Luxury Building'
-    ],
-    'Loft': [
-        'Industrial Loft with Exposed Brick',
-        'Modern Loft with Open Concept',
-        'Artist Loft with Natural Light',
-        'Converted Warehouse Loft',
-        'Luxury Loft with Downtown Views',
-        'Spacious Loft with High Ceilings',
-        'Contemporary Loft in Trendy Neighborhood',
-        'Hardwood Loft with Modern Kitchen'
-    ],
-    'Cottage': [
-        'Charming Cottage with Garden',
-        'Cozy Cottage in Wooded Setting',
-        'Beach Cottage with Ocean Access',
-        'Country Cottage with Modern Updates',
-        'Storybook Cottage with Character',
-        'Renovated Cottage with New Systems',
-        'Lakeside Cottage with Private Dock',
-        'Mountain Cottage with Scenic Views'
-    ],
-    'Mansion': [
-        'Grand Estate with manicured Grounds',
-        'Luxury Mansion with Pool Complex',
-        'Historic Mansion with Modern Amenities',
-        'Modern Mansion with Smart Home Technology',
-        'Estate Mansion with Guest House',
-        'Waterfront Mansion with Private Beach',
-        'Contemporary Mansion with Infinity Pool',
-        'Mansion with Entertainment Wing'
-    ]
 }
 
 # Default titles for any property type
@@ -151,7 +90,7 @@ DEFAULT_LISTING_TITLES = [
     'Beautiful Home with Modern Features',
     'Perfect Property for Your Family',
     'Move-In Ready Home with Updates',
-    ' renovated Property with Great Value',
+    'Renovated Property with Great Value',
     'Charming Property with Character',
     'Modern Property with Premium Finishes',
     'Spacious Property with Great Layout'
@@ -163,7 +102,6 @@ AVAILABILITY_TYPES = [
     ('for_sale_and_rent', 'For Sale/Rent', '#007bff'),
     ('sold', 'Sold', '#6c757d'),
     ('rented', 'Rented', '#ffc107'),
-    ('under_contract', 'Under Contract', '#fd7e14'),
     ('coming_soon', 'Coming Soon', '#6f42c1'),
     ('other', 'Other', '#fd7e14'),
 ]
@@ -257,16 +195,6 @@ THAI_LISTING_TITLES = {
         'Koh Phangan Beach Villa',
         'Koh Tao Hillside Villa'
     ],
-    'Townhouse': [
-        'Bangkok Modern Townhouse',
-        'Chiang Mai City Townhouse',
-        'Phuket Townhouse Near Beach',
-        'Pattaya Townhouse with Garden',
-        'Hua Hin Beach Townhouse',
-        'Sukhumvit Townhouse',
-        'Chiang Rai Townhouse',
-        'Khon Kaen Modern Townhouse'
-    ]
 }
 
 PROPERTY_FEATURES = [
@@ -543,13 +471,7 @@ class Command(BaseCommand):
                 'Apartment': 'apartment,modern',
                 'House': 'house,luxury',
                 'Condo': 'condo,beach',
-                'Townhouse': 'townhouse,modern',
                 'Villa': 'villa,luxury',
-                'Studio': 'studio,modern',
-                'Penthouse': 'penthouse,luxury',
-                'Loft': 'loft,industrial',
-                'Cottage': 'cottage,cozy',
-                'Mansion': 'mansion,estate'
             }
             
             keyword = keywords.get(property_type, 'house,modern')
@@ -634,7 +556,7 @@ class Command(BaseCommand):
                 title=self.get_realistic_title(property_type.name),
                 description=fake.paragraph(nb_sentences=4),
                 sale_price=Decimal(str(round(random.uniform(50000, 2000000), 2))) if is_for_sale else None,
-                rental_price=Decimal(str(round(random.uniform(500, 5000), 2))) if is_for_rent else None,
+                rent_price=Decimal(str(round(random.uniform(500, 5000), 2))) if is_for_rent else None,
                 minimum_lease_months=random.randint(1, 12) if is_for_rent else None,
                 property_type=property_type,
                 availability=random.choice(availabilities),
@@ -652,11 +574,6 @@ class Command(BaseCommand):
                 is_public=fake.boolean(chance_of_getting_true=80),
                 is_featured=fake.boolean(chance_of_getting_true=20),
                 is_active=fake.boolean(chance_of_getting_true=90),
-                year_built=random.randint(1950, 2023),
-                parking_spaces=random.randint(0, 4),
-                garage=fake.boolean(chance_of_getting_true=40),
-                pool=fake.boolean(chance_of_getting_true=30),
-                garden=fake.boolean(chance_of_getting_true=35),
                 furnished=fake.boolean(chance_of_getting_true=25),
                 pet_friendly=fake.boolean(chance_of_getting_true=40),
                 listed_date=timezone.make_aware(fake.date_time_between(start_date='-2y', end_date='now')),

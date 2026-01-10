@@ -204,3 +204,195 @@
 .icon-medium {
     font-size: 2rem;
 }
+
+/* Print Styles */
+@media print {
+    /* Hide unnecessary elements */
+    .breadcrumb,
+    .btn,
+    .carousel-control-prev,
+    .carousel-control-next,
+    .carousel-previews,
+    .fullscreen-previews,
+    .contact-form,
+    .map-section,
+    .similar-properties,
+    .back-to-top,
+    footer,
+    nav,
+    .listing-action-buttons,
+    .badge-featured,
+    .social-share {
+        display: none !important;
+    }
+    
+    /* Reset body and container */
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+        color: black;
+        background: white;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .container {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Layout adjustments */
+    .row {
+        display: block;
+        width: 100%;
+    }
+    
+    .col-lg-8,
+    .col-lg-4 {
+        width: 100%;
+        float: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Image gallery */
+    .listing-gallery {
+        page-break-inside: avoid;
+        margin-bottom: 20pt;
+    }
+    
+    .carousel,
+    .carousel-inner,
+    .carousel-item {
+        position: static !important;
+        height: auto !important;
+    }
+    
+    .main-image {
+        width: 100%;
+        height: auto;
+        max-height: 400pt;
+        object-fit: contain;
+        margin-bottom: 10pt;
+    }
+    
+    /* Text styling */
+    h1 {
+        font-size: 18pt;
+        margin-bottom: 10pt;
+        color: black;
+    }
+    
+    h2 {
+        font-size: 16pt;
+        margin-bottom: 8pt;
+        page-break-after: avoid;
+        color: black;
+    }
+    
+    h3 {
+        font-size: 14pt;
+        margin-bottom: 6pt;
+        page-break-after: avoid;
+        color: black;
+    }
+    
+    p {
+        margin-bottom: 6pt;
+        orphans: 3;
+        widows: 3;
+    }
+    
+    /* Property details */
+    .property-price {
+        font-size: 16pt;
+        font-weight: bold;
+        margin-bottom: 10pt;
+    }
+    
+    .property-meta {
+        margin-bottom: 15pt;
+    }
+    
+    .property-meta span {
+        display: inline-block;
+        margin-right: 15pt;
+        margin-bottom: 5pt;
+    }
+    
+    /* Lists */
+    ul, ol {
+        margin-bottom: 10pt;
+        padding-left: 20pt;
+    }
+    
+    li {
+        margin-bottom: 3pt;
+    }
+    
+    /* Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10pt;
+    }
+    
+    th, td {
+        border: 1pt solid black;
+        padding: 5pt;
+        text-align: left;
+    }
+    
+    th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+    
+    /* Agent information */
+    .agent-card {
+        border: 1pt solid #ccc;
+        padding: 10pt;
+        margin: 20pt 0;
+        page-break-inside: avoid;
+    }
+    
+    /* Ensure images don't break */
+    img {
+        max-width: 100%;
+        height: auto;
+        page-break-inside: avoid;
+    }
+    
+    /* Avoid breaking important sections */
+    .property-details,
+    .property-description,
+    .agent-card {
+        page-break-inside: avoid;
+    }
+    
+    /* Print links as text */
+    a {
+        color: black;
+        text-decoration: none;
+    }
+    
+    a[href]:after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: #666;
+    }
+    
+    a[href^="#"]:after {
+        content: "";
+    }
+    
+    /* Availability badge */
+    .badge {
+        background: white !important;
+        color: black !important;
+        border: 1pt solid black !important;
+        font-weight: normal !important;
+    }
+}

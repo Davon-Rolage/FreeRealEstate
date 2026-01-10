@@ -1,0 +1,278 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Terms of Service" %} - Peeraphat Property 99{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="text-center mb-4">
+                        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+                        {% trans "Terms of Service" %}
+                    </h1>
+                    
+                    <p class="text-muted text-center mb-5">
+                        {% trans "Last updated" %}: {% trans "January 2026" %}
+                    </p>
+
+                    <div class="legal-content">
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-1-circle text-primary me-2"></i>
+                                {% trans "1. Acceptance of Terms" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                By accessing or using Peeraphat Property 99 ("the Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
+                                {% endblocktrans %}
+                            </p>
+                            <p>
+                                {% blocktrans %}
+                                We reserve the right to modify these Terms at any time. Your continued use of the Platform after any changes constitutes acceptance of the new Terms.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-2-circle text-primary me-2"></i>
+                                {% trans "2. Description of Service" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                Peeraphat Property 99 is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:
+                                {% endblocktrans %}
+                            </p>
+                            <ul>
+                                <li>{% trans "Property listing and search functionality" %}</li>
+                                <li>{% trans "Agent profiles and verification" %}</li>
+                                <li>{% trans "Messaging between users" %}</li>
+                                <li>{% trans "Property comparison tools" %}</li>
+                                <li>{% trans "Saved searches and favorites" %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-3-circle text-primary me-2"></i>
+                                {% trans "3. User Accounts" %}
+                            </h2>
+                            <h5>{% trans "Registration" %}</h5>
+                            <p>{% trans "To access certain features, you must create an account. You agree to:" %}</p>
+                            <ul>
+                                <li>{% trans "Provide accurate and complete information" %}</li>
+                                <li>{% trans "Maintain the security of your account credentials" %}</li>
+                                <li>{% trans "Notify us immediately of any unauthorized access" %}</li>
+                                <li>{% trans "Be responsible for all activities under your account" %}</li>
+                            </ul>
+                            
+                            <h5 class="mt-4">{% trans "Account Types" %}</h5>
+                            <ul>
+                                <li><strong>{% trans "Regular Users" %}:</strong> {% trans "Can browse listings, save favorites, and contact agents" %}</li>
+                                <li><strong>{% trans "Agents" %}:</strong> {% trans "Can list properties and must complete verification process" %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-4-circle text-primary me-2"></i>
+                                {% trans "4. Property Listings" %}
+                            </h2>
+                            <h5>{% trans "Listing Requirements" %}</h5>
+                            <p>{% trans "When creating property listings, you agree to:" %}</p>
+                            <ul>
+                                <li>{% trans "Provide accurate and truthful information about the property" %}</li>
+                                <li>{% trans "Only list properties you have the right to sell or rent" %}</li>
+                                <li>{% trans "Keep listing information up-to-date" %}</li>
+                                <li>{% trans "Use appropriate and non-misleading photos" %}</li>
+                                <li>{% trans "Comply with all applicable real estate laws and regulations" %}</li>
+                            </ul>
+                            
+                            <h5 class="mt-4">{% trans "Prohibited Content" %}</h5>
+                            <p>{% trans "Listings must not contain:" %}</p>
+                            <ul>
+                                <li>{% trans "False or misleading information" %}</li>
+                                <li>{% trans "Discriminatory language or practices" %}</li>
+                                <li>{% trans "Illegal properties or activities" %}</li>
+                                <li>{% trans "Spam or duplicate listings" %}</li>
+                                <li>{% trans "Content that violates intellectual property rights" %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-5-circle text-primary me-2"></i>
+                                {% trans "5. Agent Verification" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                Real estate agents must complete our verification process before their listings become publicly visible. This process includes:
+                                {% endblocktrans %}
+                            </p>
+                            <ul>
+                                <li>{% trans "Submission of valid identification documents" %}</li>
+                                <li>{% trans "Proof of real estate license (where applicable)" %}</li>
+                                <li>{% trans "Review by our verification team" %}</li>
+                            </ul>
+                            <p>
+                                {% blocktrans %}
+                                We reserve the right to reject or revoke verification at our discretion.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-6-circle text-primary me-2"></i>
+                                {% trans "6. User Conduct" %}
+                            </h2>
+                            <p>{% trans "You agree not to:" %}</p>
+                            <ul>
+                                <li>{% trans "Violate any applicable laws or regulations" %}</li>
+                                <li>{% trans "Harass, abuse, or harm other users" %}</li>
+                                <li>{% trans "Impersonate any person or entity" %}</li>
+                                <li>{% trans "Use the Platform for fraudulent purposes" %}</li>
+                                <li>{% trans "Attempt to gain unauthorized access to our systems" %}</li>
+                                <li>{% trans "Interfere with the proper functioning of the Platform" %}</li>
+                                <li>{% trans "Scrape or collect user data without permission" %}</li>
+                                <li>{% trans "Send unsolicited communications (spam)" %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-7-circle text-primary me-2"></i>
+                                {% trans "7. Intellectual Property" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                The Platform and its original content, features, and functionality are owned by Peeraphat Property 99 and are protected by international copyright, trademark, and other intellectual property laws.
+                                {% endblocktrans %}
+                            </p>
+                            <p>
+                                {% blocktrans %}
+                                By posting content on the Platform, you grant us a non-exclusive, worldwide, royalty-free license to use, display, and distribute your content in connection with our services.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-8-circle text-primary me-2"></i>
+                                {% trans "8. Disclaimer of Warranties" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                THE PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. WE DO NOT GUARANTEE:
+                                {% endblocktrans %}
+                            </p>
+                            <ul>
+                                <li>{% trans "The accuracy or completeness of property listings" %}</li>
+                                <li>{% trans "The reliability or availability of the Platform" %}</li>
+                                <li>{% trans "That the Platform will meet your requirements" %}</li>
+                                <li>{% trans "That any errors will be corrected" %}</li>
+                            </ul>
+                            <p>
+                                {% blocktrans %}
+                                We are not responsible for verifying the accuracy of property information provided by users.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-9-circle text-primary me-2"></i>
+                                {% trans "9. Limitation of Liability" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEERAPHAT PROPERTY 99 SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM.
+                                {% endblocktrans %}
+                            </p>
+                            <p>
+                                {% blocktrans %}
+                                We are not a party to any real estate transaction and are not responsible for disputes between users.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-shield-exclamation text-primary me-2"></i>
+                                {% trans "10. Indemnification" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                You agree to indemnify and hold harmless Peeraphat Property 99 and its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Platform or violation of these Terms.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-x-circle text-primary me-2"></i>
+                                {% trans "11. Termination" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                We may terminate or suspend your account and access to the Platform at any time, without prior notice, for conduct that we believe violates these Terms or is harmful to other users, us, or third parties.
+                                {% endblocktrans %}
+                            </p>
+                            <p>
+                                {% blocktrans %}
+                                You may deactivate your account at any time through your account settings.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-globe text-primary me-2"></i>
+                                {% trans "12. Governing Law" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                These Terms shall be governed by and construed in accordance with the laws of Thailand, without regard to its conflict of law provisions.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-4">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-envelope text-primary me-2"></i>
+                                {% trans "13. Contact Information" %}
+                            </h2>
+                            <p>{% trans "For questions about these Terms, please contact us at:" %}</p>
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <p class="mb-1"><strong>Peeraphat Property 99</strong></p>
+                                    <p class="mb-1"><i class="bi bi-envelope me-2"></i>legal@peeraphatproperty99.com</p>
+                                    <p class="mb-1"><i class="bi bi-telephone me-2"></i>+66 (0) 76-XXX-XXX</p>
+                                    <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>Phuket, Thailand</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <a href="{% url 'core:privacy' %}" class="btn btn-outline-primary me-2">
+                            <i class="bi bi-shield-lock me-1"></i>
+                            {% trans "Privacy Policy" %}
+                        </a>
+                        <a href="{% url 'core:home' %}" class="btn btn-primary">
+                            <i class="bi bi-house me-1"></i>
+                            {% trans "Back to Home" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

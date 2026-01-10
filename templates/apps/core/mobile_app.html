@@ -1,0 +1,310 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Mobile App" %} - {% trans "Peeraphat Property 99" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+.mobile-app-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.app-feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.app-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.app-screenshot {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    margin: 20px auto;
+    display: block;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin: 10px;
+    min-width: 250px;
+    justify-content: center;
+}
+
+.download-btn-android {
+    background-color: #2fb874;
+    color: white;
+}
+
+.download-btn-android:hover {
+    background-color: #2fb874;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(61, 220, 132, 0.4);
+}
+
+.qr-code {
+    width: 200px;
+    height: 200px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-icon {
+    font-size: 48px;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.os-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.os-badge-android {
+    background-color: #3DDC84;
+    color: white;
+}
+
+.os-badge-ios {
+    background-color: #007AFF;
+    color: white;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="mobile-app-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">{% trans "Real Estate on the Go" %}</h1>
+                <p class="lead mb-4">{% trans "Download our mobile app and browse properties anytime, anywhere. Available now for Android!" %}</p>
+                <div class="d-flex flex-column flex-md-row justify-content-center align-items-center">
+                    <a href="{{ android_apk_url }}" class="download-btn download-btn-android" download>
+                        <i class="bi bi-android2 me-2"></i>
+                        {% trans "Download for Android" %}
+                        <span class="os-badge os-badge-android">APK</span>
+                    </a>
+                </div>
+                <p class="mt-3">
+                    <small>{% trans "Version" %} {{ app_version }} • {% trans "Released" %} {{ release_date }}</small>
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'images/mobile-app-mockup.jpg' %}" alt="{% trans 'Mobile App Screenshot' %}" class="app-screenshot">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "Features" %}</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card app-feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h4>{% trans "Smart Search" %}</h4>
+                        <p class="text-muted">{% trans "Find your perfect property with advanced filters" %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card app-feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <h4>{% trans "See Favorites" %}</h4>
+                        <p class="text-muted">{% trans "Keep track of properties you love with one tap" %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card app-feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <h4>{% trans "Agent Connect" %}</h4>
+                        <p class="text-muted">{% trans "See agent contact info through the app" %}</p>
+                    </div>
+                </div>
+<!--            </div>-->
+<!--            <div class="col-md-4">-->
+<!--                <div class="card app-feature-card h-100">-->
+<!--                    <div class="card-body text-center p-4">-->
+<!--                        <div class="feature-icon">-->
+<!--                            <i class="bi bi-bell"></i>-->
+<!--                        </div>-->
+<!--                        <h4>{% trans "Instant Alerts" %}</h4>-->
+<!--                        <p class="text-muted">{% trans "Get notified when new properties match your criteria" %}</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-4">-->
+<!--                <div class="card app-feature-card h-100">-->
+<!--                    <div class="card-body text-center p-4">-->
+<!--                        <div class="feature-icon">-->
+<!--                            <i class="bi bi-images"></i>-->
+<!--                        </div>-->
+<!--                        <h4>{% trans "HD Galleries" %}</h4>-->
+<!--                        <p class="text-muted">{% trans "View high-quality photos and virtual tours" %}</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-4">-->
+<!--                <div class="card app-feature-card h-100">-->
+<!--                    <div class="card-body text-center p-4">-->
+<!--                        <div class="feature-icon">-->
+<!--                            <i class="bi bi-map"></i>-->
+<!--                        </div>-->
+<!--                        <h4>{% trans "Map View" %}</h4>-->
+<!--                        <p class="text-muted">{% trans "Explore properties on an interactive map" %}</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+        </div>
+    </div>
+</section>
+
+<!-- Download Instructions Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "How to Install" %}</h2>
+            <p class="text-muted">{% trans "Follow these simple steps to get started" %}</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-number mx-auto">1</div>
+                    <h4>{% trans "Download APK" %}</h4>
+                    <p>{% trans "Click the download button above to get the APK file" %}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-number mx-auto">2</div>
+                    <h4>{% trans "Enable Unknown Sources" %}</h4>
+                    <p>{% trans "Go to Settings > Security > Allow installation from unknown sources" %}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-number mx-auto">3</div>
+                    <h4>{% trans "Install & Enjoy" %}</h4>
+                    <p>{% trans "Open the downloaded file and follow the installation prompts" %}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-info mt-5" role="alert">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>{% trans "Note:" %}</strong> {% trans "For your security, we recommend downloading the APK only from our official website. The app is regularly scanned for malware and viruses." %}
+        </div>
+    </div>
+</section>
+
+<!-- Requirements Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">{% trans "System Requirements" %}</h2>
+            <p class="text-muted">{% trans "Make sure your device meets these requirements" %}</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3"><i class="bi bi-android2 text-success me-2"></i> {% trans "Android Requirements" %}</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> {% trans "Android version 6.0 or higher" %}</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> {% trans "Minimum 2GB RAM" %}</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> {% trans "100MB free storage space" %}</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> {% trans "Active internet connection" %}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Track download event
+document.querySelector('.download-btn-android').addEventListener('click', function() {
+    // You can add analytics tracking here
+    console.log('Mobile app download initiated');
+    
+    // Optional: Show a success message after download starts
+    setTimeout(() => {
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3';
+        alert.style.zIndex = '9999';
+        alert.innerHTML = `
+            <i class="bi bi-check-circle me-2"></i>
+            {% trans "Download started! Check your downloads folder." %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.body.appendChild(alert);
+        
+        setTimeout(() => {
+            alert.remove();
+        }, 5000);
+    }, 1000);
+});
+</script>
+{% endblock %}

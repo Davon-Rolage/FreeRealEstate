@@ -1,8 +1,15 @@
 import os
 import sys
+
+# Set environment variables BEFORE importing Django or setting up multiprocessing
+os.environ['TESTING'] = 'True'
+os.environ['DJANGO_SETTINGS_MODULE'] = 'FreeRealEstate.test_settings'
+os.environ['DB_HOST'] = 'postgres'  # Ensure workers use TCP connection
+
 import multiprocessing
 
 # Force set multiprocessing start method BEFORE Django imports
+# On Windows, 'spawn' is the only option
 try:
     multiprocessing.set_start_method('spawn', force=True)
 except RuntimeError:
@@ -49,6 +56,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         # Set test settings
         os.environ['DJANGO_SETTINGS_MODULE'] = 'FreeRealEstate.test_settings'
+        os.environ['TESTING'] = 'True'
         
         # Get test labels (default to 'tests' if none provided)
         test_labels = options['test_labels'] or ['tests']

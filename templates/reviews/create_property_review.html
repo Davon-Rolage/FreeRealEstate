@@ -28,9 +28,9 @@
                                     <i class="bi bi-geo-alt"></i> {{ listing.address }}, {{ listing.city }}
                                 </p>
                                 {% if listing.sale_price %}
-                                <p class="mb-0 fw-bold text-primary">${{ listing.sale_price|floatformat:0|intcomma }}</p>
-                                {% elif listing.rental_price %}
-                                <p class="mb-0 fw-bold color-purple">${{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</p>
+                                <p class="mb-0 fw-bold text-primary">฿{{ listing.sale_price|floatformat:0|intcomma }}</p>
+                                {% elif listing.rent_price %}
+                                <p class="mb-0 fw-bold color-purple">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</p>
                                 {% endif %}
                             </div>
                         </div>

@@ -4,6 +4,7 @@ FROM python:3.14-slim
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+ENV GDAL_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/libgdal.so
 
 # Set work directory
 WORKDIR /app
@@ -13,6 +14,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
         libpq-dev \
+        gdal-bin \
+        libgdal-dev \
+        gettext \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies
