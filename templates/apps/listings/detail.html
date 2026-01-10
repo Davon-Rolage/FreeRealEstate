@@ -53,10 +53,7 @@
                                         <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
                                     </span>
                                     {% endif %}
-                                    
-                                    {% if listing.availability %}
-                                    <span class="badge position-absolute top-0 end-0 m-3 fs-6 text-white" style="background-color: {{ listing.availability.color }};">{{ listing.availability.name }}</span>
-                                    {% endif %}
+
                                 </div>
                             </div>
                             {% endfor %}
@@ -101,22 +98,17 @@
                         </span>
                         {% endif %}
                         
-                        {% if listing.availability.code == "for_sale" %}
-                        <span class="badge bg-success position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale" %}</span>
-                        {% elif listing.availability.code == "for_rent" %}
-                        <span class="badge bg-secondary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Rent" %}</span>
-                        {% elif listing.availability.code == "for_sale_rent" %}
-                        <span class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">{% trans "For Sale/Rent" %}</span>
-                        {% elif listing.availability.code == "sold" %}
-                        <span class="badge bg-danger position-absolute top-0 end-0 m-3 fs-6">{% trans "Sold" %}</span>
-                        {% elif listing.availability.code == "rented" %}
-                        <span class="badge bg-dark position-absolute top-0 end-0 m-3 fs-6">{% trans "Rented" %}</span>
-                        {% elif listing.availability.code == "under_contract" %}
-                        <span class="badge bg-info position-absolute top-0 end-0 m-3 fs-6">{% trans "Under Contract" %}</span>
-                        {% elif listing.availability.code == "coming_soon" %}
-                        <span class="badge bg-outline-primary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #0d6efd; color: #0d6efd !important;">{% trans "Coming Soon" %}</span>
-                        {% elif listing.availability.code == "other" %}
-                        <span class="badge bg-outline-secondary position-absolute top-0 end-0 m-3 fs-6" style="background: transparent !important; border: 2px solid #6c757d; color: #6c757d !important;">{% trans "Other" %}</span>
+                        {% if listing.availability %}
+                            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: {{ listing.availability.color }};">
+                                {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
+                                {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                {% elif listing.availability.code == "other" %}{% trans "Other" %}
+                                {% else %}{{ listing.availability.name }}{% endif %}
+                            </span>
                         {% endif %}
                     </div>
                     {% endif %}
@@ -134,19 +126,19 @@
                     </div>
                     
                     <div class="price-tag mb-3">
-                        {% if listing.sale_price and listing.rental_price %}
+                        {% if listing.sale_price and listing.rent_price %}
                             <div class="d-flex flex-column">
                                 <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
-                                <span class="fs-4 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                <span class="fs-4 fw-bold" style="color: #6f42c1;">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                 {% if listing.minimum_lease_months %}
                                 <small class="text-muted">{% trans "Min lease:" %} {{ listing.minimum_lease_months }} {% trans "months" %}</small>
                                 {% endif %}
                             </div>
                         {% elif listing.sale_price %}
                             <span class="text-success fs-2 fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
-                        {% elif listing.rental_price %}
+                        {% elif listing.rent_price %}
                             <div class="d-flex flex-column">
-                                <span class="fs-2 fw-bold" style="color: #6f42c1;">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                <span class="fs-2 fw-bold" style="color: #6f42c1;">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                 {% if listing.minimum_lease_months %}
                                 <small class="text-muted">{% trans "Min lease:" %} {{ listing.minimum_lease_months }} {% trans "months" %}</small>
                                 {% endif %}
@@ -157,12 +149,15 @@
                     <!-- Location -->
                     <div class="mb-4">
                         <div class="d-flex align-items-center text-muted mb-2">
-                            <i class="bi bi-geo-alt me-2"></i>
-                            {% if user.is_authenticated and user == listing.user %}
-                                <span>{{ listing.address }}, {{ listing.city }}, {{ listing.state }} {{ listing.postal_code }}, {{ listing.country }}</span>
-                            {% else %}
-                                <span>{{ listing.address }}</span>
-                            {% endif %}
+                            <p class="card-text text-muted mb-2">
+                                {% if listing.address or listing.city or listing.state or listing.postal_code %}
+                                    <i class="bi bi-geo-alt"></i>
+                                    {% if listing.address %}{{ listing.address }}{% endif %}{% if listing.address and listing.city %}, {% endif %}
+                                    {% if listing.city %}{{ listing.city }}{% endif %}{% if listing.city and listing.state %}, {% endif %}
+                                    {% if listing.state %}{{ listing.state }}{% endif %}{% if listing.state and listing.postal_code %} {% endif %}
+                                    {% if listing.postal_code %}{{ listing.postal_code }}{% endif %}
+                                {% endif %}
+                            </p>
                         </div>
                     </div>
                     
@@ -179,7 +174,7 @@
                         <h3 class="mb-3">{% trans "Features & Amenities" %}</h3>
                         
                         <!-- Basic Features -->
-                        {% if listing.bedrooms or listing.bathrooms or listing.square_meters or listing.year_built or listing.property_type or listing.listed_date %}
+                        {% if listing.bedrooms or listing.bathrooms or listing.square_meters or listing.property_type or listing.listed_date %}
                         <div class="row mb-4">
                             <div class="col-12">
                                 <h6 class="text-muted mb-3">{% trans "Property Details" %}</h6>
@@ -208,14 +203,6 @@
                                 </div>
                             </div>
                             {% endif %}
-                            {% if listing.year_built %}
-                            <div class="col-md-6 col-lg-4 mb-3">
-                                <div class="d-flex align-items-center">
-                                    <i class="bi bi-calendar text-primary me-2"></i>
-                                    <span>{% trans "Built" %} {{ listing.year_built }}</span>
-                                </div>
-                            </div>
-                            {% endif %}
                             {% if listing.property_type %}
                             <div class="col-md-6 col-lg-4 mb-3">
                                 <div class="d-flex align-items-center">
@@ -236,19 +223,11 @@
                         {% endif %}
                         
                         <!-- Additional Features -->
-                        {% if listing.parking_spaces > 0 or listing.furnished or listing.pet_friendly %}
+                        {% if listing.furnished or listing.pet_friendly %}
                         <div class="row">
                             <div class="col-12">
                                 <h6 class="text-muted mb-3">{% trans "Additional Features" %}</h6>
                             </div>
-                            {% if listing.parking_spaces > 0 %}
-                            <div class="col-md-6 col-lg-4 mb-3">
-                                <div class="d-flex align-items-center">
-                                    <i class="bi bi-car-front text-success me-2"></i>
-                                    <span>{{ listing.parking_spaces }} {% trans "Parking Spaces" %}</span>
-                                </div>
-                            </div>
-                            {% endif %}
                             
                             {% if listing.furnished %}
                             <div class="col-md-6 col-lg-4 mb-3">

@@ -256,6 +256,20 @@ def api_availabilities(request):
     return JsonResponse({'error': 'Method not allowed'}, status=405)
 
 
+class MobileAppView(TemplateView):
+    """Mobile App download page view"""
+    template_name = 'apps/core/mobile_app.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update({
+            'android_apk_url': '/static/mobile/FreeRealEstate-v1.0.0.apk',
+            'app_version': '1.0.0',
+            'release_date': 'January 2026',
+        })
+        return context
+
+
 def switch_language(request):
     """Switch language view"""
     if request.method == 'GET':

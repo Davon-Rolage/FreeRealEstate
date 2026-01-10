@@ -53,9 +53,9 @@ class FavoriteListView(LoginRequiredMixin, ListView):
         elif sort == 'sale_price_high':
             queryset = queryset.filter(listing__sale_price__isnull=False).order_by('-listing__sale_price')
         elif sort == 'rent_price_low':
-            queryset = queryset.filter(listing__rental_price__isnull=False).order_by('listing__rental_price')
+            queryset = queryset.filter(listing__rent_price__isnull=False).order_by('listing__rent_price')
         elif sort == 'rent_price_high':
-            queryset = queryset.filter(listing__rental_price__isnull=False).order_by('-listing__rental_price')
+            queryset = queryset.filter(listing__rent_price__isnull=False).order_by('-listing__rent_price')
         elif sort == 'title_asc':
             queryset = queryset.order_by('listing__title')
         elif sort == 'title_desc':
@@ -66,16 +66,14 @@ class FavoriteListView(LoginRequiredMixin, ListView):
             queryset = queryset.order_by('-listing__bathrooms')
         elif sort == 'square_meters':
             queryset = queryset.order_by('-listing__square_meters')
-        elif sort == 'year_built':
-            queryset = queryset.order_by('-listing__year_built')
         elif sort == 'price_low':
             queryset = queryset.filter(
-                Q(listing__sale_price__isnull=False) | Q(listing__rental_price__isnull=False)
-            ).order_by('listing__sale_price', 'listing__rental_price')
+                Q(listing__sale_price__isnull=False) | Q(listing__rent_price__isnull=False)
+            ).order_by('listing__sale_price', 'listing__rent_price')
         elif sort == 'price_high':
             queryset = queryset.filter(
-                Q(listing__sale_price__isnull=False) | Q(listing__rental_price__isnull=False)
-            ).order_by('-listing__sale_price', '-listing__rental_price')
+                Q(listing__sale_price__isnull=False) | Q(listing__rent_price__isnull=False)
+            ).order_by('-listing__sale_price', '-listing__rent_price')
         elif sort == 'title':
             queryset = queryset.order_by('listing__title')
         else:
@@ -259,7 +257,7 @@ def export_favorites(request):
             writer.writerow([
                 listing.title,
                 listing.sale_price or '',
-                listing.rental_price or '',
+                listing.rent_price or '',
                 listing.bedrooms or '',
                 listing.bathrooms or '',
                 listing.square_meters or '',

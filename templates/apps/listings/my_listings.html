@@ -56,9 +56,9 @@
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <div class="price-tag">
                                         {% if listing.sale_price %}
-                                            <span class="text-primary fw-bold">${{ listing.sale_price|floatformat:0|intcomma }}</span>
-                                        {% elif listing.rental_price %}
-                                            <span class="fw-bold" style="color: #6f42c1;">${{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                            <span class="text-primary fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
+                                        {% elif listing.rent_price %}
+                                            <span class="fw-bold" style="color: #6f42c1;">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                         {% else %}
                                             <span class="text-muted">{% trans "Price not set" %}</span>
                                         {% endif %}

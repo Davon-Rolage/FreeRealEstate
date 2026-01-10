@@ -2,6 +2,43 @@
 
 All notable changes to the platform `FreeRealEstate Property 99` will be documented on this page.
 
+## [1.4.0] - 10/01/2026
+
+### Added
+- **Mobile App v1.0.0**: Released first version of React Native mobile app (.apk available)
+  - Property browsing with filters and search
+  - User authentication and profile management
+  - Favorites and My Properties screens
+  - Agent dashboard for verified agents
+  - Dark/Light theme support with system preference detection
+  - Pull-to-refresh functionality
+  - Property detail pages with image galleries
+- **Legal Documents**: Privacy Policy and Terms of Service
+  - Full legal pages on web with responsive design
+  - Legal screens in mobile app (accessible from Profile)
+  - Links in website footer
+- **Internationalization Improvements**:
+  - Unified translation management script (`scripts/manage_translations.py`)
+  - Completed Russian and Thai translations (removed all fuzzy entries)
+  - Comprehensive i18n documentation (`docs/INTERNATIONALIZATION.md`)
+- **Documentation**:
+  - Legal documents importance guide (`docs/LEGAL_DOCUMENTS_IMPORTANCE.md`)
+  - Internationalization guide with step-by-step instructions
+- **Unit Tests**: Added more comprehensive test coverage across modules
+
+### Improved
+- Footer redesigned with legal links (Privacy Policy, Terms of Service)
+- Social media icons updated (Meta, Instagram, Line, TikTok)
+- Translation workflow simplified with single unified script
+- Mobile app profile screen with legal section
+
+### Fixed
+- Authentication flow issues in mobile app
+- Image optimization and testing improvements
+- Various UI/UX improvements across web and mobile
+
+---
+
 ## [1.3.3] - 20/12/2025
 
 ### Added
@@ -137,15 +174,17 @@ All notable changes to the platform `FreeRealEstate Property 99` will be documen
 ## Planned Features
 
 ### Quick Wins & Bug Fixes
-- 
+- Performance optimizations for property search
+- Additional language support
 
 ### In Development
 - Image upload optimization with Celery
 - Revise user dashboard content
+- Push notifications for mobile app
 
 ### Future Releases
-- Mobile app (React Native)
 - Advanced property analytics dashboard
 - Virtual property tours
 - Mortgage calculator
 - Integrated payment system
+- iOS App Store release

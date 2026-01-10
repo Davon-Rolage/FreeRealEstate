@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -5,6 +6,7 @@ from django.conf import settings
 from django.urls import reverse
 from imagekit.models import ImageSpecField
 from imagekit.processors import ResizeToFit, ResizeToFill, SmartResize
+from .image_processors import AddWatermark
 
 
 class PropertyType(models.Model):
@@ -33,18 +35,25 @@ class Availability(models.Model):
         return self.name
 
 
+class ListingManager(models.Manager):
+    def active(self):
+        """Return active and public listings"""
+        return self.filter(is_active=True, is_public=True)
+    
+    def featured(self):
+        """Return featured listings"""
+        return self.filter(is_featured=True, is_active=True, is_public=True)
+
+
 class Listing(models.Model):
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True, blank=True)
     description = models.TextField(null=True, blank=True)
     sale_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
-    rental_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
-    minimum_lease_months = models.PositiveIntegerField(null=True, blank=True, help_text="Minimum lease months for rental properties")
+    rent_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    minimum_lease_months = models.PositiveIntegerField(null=True, blank=True, help_text=_("Minimum lease months for rental properties"))
     property_type = models.ForeignKey(PropertyType, on_delete=models.SET_NULL, null=True)
     availability = models.ForeignKey(Availability, on_delete=models.SET_NULL, null=True, blank=True, related_name='listings_primary')
-    bedrooms = models.PositiveIntegerField(null=True, blank=True)
-    bathrooms = models.PositiveIntegerField(null=True, blank=True)
-    square_meters = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
     address = models.CharField(max_length=255, null=True, blank=True)
     city = models.CharField(max_length=100, null=True, blank=True)
     state = models.CharField(max_length=100, null=True, blank=True)
@@ -56,11 +65,9 @@ class Listing(models.Model):
     is_featured = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
 
-    year_built = models.PositiveIntegerField(null=True, blank=True)
-    parking_spaces = models.PositiveIntegerField(null=True, blank=True, default=0)
-    garage = models.BooleanField(default=False)
-    pool = models.BooleanField(default=False)
-    garden = models.BooleanField(default=False)
+    square_meters = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    bedrooms = models.PositiveIntegerField(null=True, blank=True)
+    bathrooms = models.PositiveIntegerField(null=True, blank=True)
     furnished = models.BooleanField(default=False)
     pet_friendly = models.BooleanField(default=False)
 
@@ -71,6 +78,8 @@ class Listing(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='listings')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    
+    objects = ListingManager()
 
     class Meta:
         verbose_name = _('Listing')
@@ -82,7 +91,7 @@ class Listing(models.Model):
             models.Index(fields=['is_public', 'is_active']),
             models.Index(fields=['-created_at']),
             models.Index(fields=['sale_price']),
-            models.Index(fields=['rental_price']),
+            models.Index(fields=['rent_price']),
             models.Index(fields=['is_public', 'is_active', '-created_at'], name='listing_public_active_created'),
             models.Index(fields=['city', 'property_type'], name='listing_city_type'),
         ]
@@ -104,7 +113,7 @@ class Listing(models.Model):
             # If slug is provided/edited, ensure it's unique
             original_slug = self.slug
             slug = slugify(original_slug)
-            
+
             # If slugify changed the original, use the slugified version
             if slug != original_slug:
                 self.slug = slug
@@ -125,61 +134,133 @@ class Listing(models.Model):
                 counter += 1
             
             self.slug = unique_slug
-        
+
         # Update search_text field for full-text search
         self.search_text = f"{self.title} {self.description or ''} {self.address or ''} {self.city or ''}"
-        
+
+        if self.sale_price is not None and self.sale_price < 0:
+            raise ValidationError("Sale price cannot be negative")
+        if self.rent_price is not None and self.rent_price < 0:
+            raise ValidationError("Rental price cannot be negative")
+
+        if self.square_meters is not None and self.square_meters < 0:
+            raise ValidationError("Square meters cannot be negative")
+
         super().save(*args, **kwargs)
+    
+    def get_primary_image(self):
+        """Get the primary image for this listing, or first image if no primary"""
+        primary = self.images.filter(is_primary=True).first()
+        if primary:
+            return primary
+        # Return first image if no primary is set
+        return self.images.order_by('order').first()
+    
+    def get_price_display(self):
+        """Return formatted price based on listing type"""
+        from django.contrib.humanize.templatetags.humanize import intcomma
+        
+        if self.sale_price is not None:
+            return f"${intcomma(int(self.sale_price))}"
+        elif self.rent_price is not None:
+            return f"${intcomma(int(self.rent_price))}/month"
+        return "Price on request"
+    
+    def is_favorited_by_user(self, user):
+        """Check if this listing is favorited by the given user"""
+        if not user.is_authenticated:
+            return False
+        return self.favorite_set.filter(user=user).exists()
+
+
+class ListingImageManager(models.Manager):
+    def primary(self):
+        return self.filter(is_primary=True)
 
 
 class ListingImage(models.Model):
+    PROCESSING_PENDING = 'pending'
+    PROCESSING_COMPLETE = 'complete'
+    PROCESSING_ERROR = 'error'
+    
+    PROCESSING_STATUS_CHOICES = [
+        (PROCESSING_PENDING, 'Pending'),
+        (PROCESSING_COMPLETE, 'Complete'),
+        (PROCESSING_ERROR, 'Error'),
+    ]
+    
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='images')
     image_file = models.ImageField(upload_to='listing_images/')
     caption = models.CharField(max_length=255, blank=True)
     is_primary = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)
+    processing_status = models.CharField(
+        max_length=20,
+        choices=PROCESSING_STATUS_CHOICES,
+        default=PROCESSING_PENDING
+    )
     uploaded_at = models.DateTimeField(auto_now_add=True)
+    
+    objects = ListingImageManager()
 
-    # ImageKit specs for different sizes
+    # ImageKit specs for different sizes with watermark
     thumbnail = ImageSpecField(
         source='image_file',
-        processors=[ResizeToFill(300, 225)],
+        processors=[
+            ResizeToFill(300, 225),
+            AddWatermark(text="FreeRealEstate Property 99", opacity=0.7)
+        ],
         format='JPEG',
         options={'quality': 85}
     )
     
     medium = ImageSpecField(
         source='image_file',
-        processors=[ResizeToFit(800, 600)],
+        processors=[
+            ResizeToFit(800, 600),
+            AddWatermark(text="FreeRealEstate Property 99", opacity=0.7)
+        ],
         format='JPEG',
         options={'quality': 85}
     )
     
     large = ImageSpecField(
         source='image_file',
-        processors=[ResizeToFit(1600, 1200)],
+        processors=[
+            ResizeToFit(1600, 1200),
+            AddWatermark(text="FreeRealEstate Property 99", opacity=0.7)
+        ],
         format='JPEG',
         options={'quality': 85}
     )
     
-    # WebP variants
+    # WebP variants with watermark
     thumbnail_webp = ImageSpecField(
         source='image_file',
-        processors=[ResizeToFill(300, 225)],
+        processors=[
+            ResizeToFill(300, 225),
+            AddWatermark(text="FreeRealEstate Property 99", opacity=0.7)
+        ],
         format='WEBP',
         options={'quality': 85}
     )
     
     medium_webp = ImageSpecField(
         source='image_file',
-        processors=[ResizeToFit(800, 600)],
+        processors=[
+            ResizeToFit(800, 600),
+            AddWatermark(text="FreeRealEstate Property 99", opacity=0.7)
+        ],
         format='WEBP',
         options={'quality': 85}
     )
     
     large_webp = ImageSpecField(
         source='image_file',
-        processors=[ResizeToFit(1600, 1200)],
+        processors=[
+            ResizeToFit(1600, 1200),
+            AddWatermark(text="FreeRealEstate Property 99", opacity=0.7)
+        ],
         format='WEBP',
         options={'quality': 85}
     )
@@ -191,6 +272,29 @@ class ListingImage(models.Model):
 
     def __str__(self):
         return f"{self.listing.title} - Listing Image {self.order}"
+    
+    def save(self, *args, **kwargs):
+        # Check if this is an update of processing_status only
+        update_fields = kwargs.get('update_fields')
+        if update_fields and update_fields == ['processing_status']:
+            # Skip triggering processing when only updating status
+            super().save(*args, **kwargs)
+            return
+            
+        # Set status to pending when image is updated
+        if self.pk:
+            old_instance = ListingImage.objects.get(pk=self.pk)
+            if old_instance.image_file != self.image_file:
+                self.processing_status = self.PROCESSING_PENDING
+        else:
+            self.processing_status = self.PROCESSING_PENDING
+        
+        super().save(*args, **kwargs)
+        
+        # Trigger async processing if image exists and not already processing
+        if self.image_file and self.processing_status == self.PROCESSING_PENDING:
+            from .tasks import process_listing_image
+            process_listing_image.delay(self.pk)
 
 
 class PropertyFeature(models.Model):

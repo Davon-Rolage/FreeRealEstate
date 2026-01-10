@@ -321,17 +321,6 @@ msgstr ""
 msgid "Square Meters"
 msgstr ""
 
-#: .\apps\listings\forms.py:89 .\templates\apps\listings\compare.html:145
-#: .\templates\apps\listings\create.html:126
-#: .\templates\apps\search\search.html:167
-msgid "Year Built"
-msgstr ""
-
-#: .\apps\listings\forms.py:90 .\templates\apps\listings\create.html:130
-#: .\templates\apps\listings\detail.html:248
-msgid "Parking Spaces"
-msgstr ""
-
 #: .\apps\listings\forms.py:91 .\templates\apps\listings\create.html:139
 #: .\templates\apps\listings\detail.html:257
 #: .\templates\apps\search\search.html:213
@@ -1285,7 +1274,7 @@ msgid "Delete Account Permanently"
 msgstr ""
 
 #: .\templates\apps\accounts\profile.html:607
-msgid "Photo size must be less than 5MB"
+msgid "Photo size must be less than 6MB"
 msgstr ""
 
 #: .\templates\apps\accounts\profile.html:614
@@ -1896,15 +1885,6 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
-#: .\templates\apps\listings\compare.html:159
-#: .\templates\apps\listings\list.html:229
-msgid "Parking"
-msgstr ""
-
-#: .\templates\apps\listings\compare.html:163
-msgid "space"
-msgstr ""
-
 #: .\templates\apps\listings\compare.html:209
 msgid "No features listed"
 msgstr ""
@@ -2107,7 +2087,7 @@ msgstr ""
 #: .\templates\apps\listings\create.html:221
 msgid ""
 "Upload up to 20 images. First image will be the primary photo. Supported "
-"formats: JPG, PNG, WEBP. Max size: 5MB per image."
+"formats: JPG, PNG, WEBP. Max size: 6MB per image."
 msgstr ""
 
 #: .\templates\apps\listings\create.html:230
@@ -2392,7 +2372,7 @@ msgid "Click to browse or drag and drop images here"
 msgstr ""
 
 #: .\templates\apps\listings\edit.html:291
-msgid "Supported formats: JPG, PNG, GIF. Max size: 5MB per image."
+msgid "Supported formats: JPG, PNG, GIF. Max size: 6MB per image."
 msgstr ""
 
 #: .\templates\apps\listings\edit.html:298
@@ -3081,17 +3061,8 @@ msgstr ""
 msgid "Pool"
 msgstr ""
 
-#: .\templates\apps\search\search.html:241
-#: .\templates\apps\search\search.html:557
-msgid "Garden"
-msgstr ""
-
 #: .\templates\apps\search\search.html:276
 msgid "Showing results for"
-msgstr ""
-
-#: .\templates\apps\search\search.html:537
-msgid "parking"
 msgstr ""
 
 #: .\templates\apps\search\search.html:584
@@ -3400,7 +3371,7 @@ msgid "Longitude must be between -180 and 180."
 msgstr ""
 
 #: .\utils\validators.py:171
-msgid "Image size cannot be larger than 5MB."
+msgid "Image size cannot be larger than 6MB."
 msgstr ""
 
 #: .\utils\validators.py:181

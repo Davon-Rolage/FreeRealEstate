@@ -1,11 +1,12 @@
-import factory
 import io
+
+import factory
 from PIL import Image
 from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
 from django.utils import timezone
-from decimal import Decimal
-from tests.factories import UserFactory, AgentUserFactory
+
+from tests.factories import UserFactory
 
 User = get_user_model()
 
@@ -35,7 +36,7 @@ class ListingFactory(factory.django.DjangoModelFactory):
     title = factory.Faker("sentence", nb_words=6)
     description = factory.Faker("text", max_nb_chars=1000)
     sale_price = factory.Faker("random_int", min=100000, max=1000000)
-    rental_price = factory.Faker("random_int", min=500, max=5000)
+    rent_price = factory.Faker("random_int", min=500, max=5000)
     property_type = factory.SubFactory(PropertyTypeFactory)
     availability = factory.SubFactory(AvailabilityFactory)
     bedrooms = factory.Faker("random_int", min=1, max=6)
@@ -51,11 +52,6 @@ class ListingFactory(factory.django.DjangoModelFactory):
     is_public = True
     is_featured = False
     is_active = True
-    year_built = factory.Faker("random_int", min=1980, max=2023)
-    parking_spaces = factory.Faker("random_int", min=0, max=3)
-    garage = factory.Faker("boolean")
-    pool = factory.Faker("boolean")
-    garden = factory.Faker("boolean")
     furnished = factory.Faker("boolean")
     pet_friendly = factory.Faker("boolean")
     listed_date = factory.LazyFunction(timezone.now)

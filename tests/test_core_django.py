@@ -87,7 +87,7 @@ class TestListingModel(TestCase):
             title='Beautiful Apartment',
             description='A lovely apartment with great views',
             sale_price=Decimal('250000.00'),
-            rental_price=Decimal('1500.00'),
+            rent_price=Decimal('1500.00'),
             property_type=self.property_type,
             availability=self.availability,
             bedrooms=2,
@@ -98,7 +98,6 @@ class TestListingModel(TestCase):
             state='Bangkok',
             postal_code='10110',
             country='Thailand',
-            year_built=2020,
             user=self.user
         )
     
@@ -106,7 +105,7 @@ class TestListingModel(TestCase):
         """Test creating a listing"""
         self.assertEqual(self.listing.title, 'Beautiful Apartment')
         self.assertEqual(self.listing.sale_price, Decimal('250000.00'))
-        self.assertEqual(self.listing.rental_price, Decimal('1500.00'))
+        self.assertEqual(self.listing.rent_price, Decimal('1500.00'))
         self.assertEqual(self.listing.bedrooms, 2)
         self.assertFalse(self.listing.is_public)
         self.assertFalse(self.listing.is_featured)
@@ -193,15 +192,9 @@ class TestListingModel(TestCase):
             title='Fully Equipped House',
             property_type=self.property_type,
             user=self.user,
-            garage=True,
-            pool=True,
-            garden=True,
             furnished=True,
             pet_friendly=True
         )
-        self.assertTrue(listing.garage)
-        self.assertTrue(listing.pool)
-        self.assertTrue(listing.garden)
         self.assertTrue(listing.furnished)
         self.assertTrue(listing.pet_friendly)
 
@@ -393,7 +386,6 @@ class TestCoreViews(TestCase):
             'bedrooms': 3,
             'bathrooms': 2,
             'square_meters': '120.00',
-            'parking_spaces': 3,
             'address': '789 New St',
             'city': 'Chiang Mai',
             'state': 'Chiang Mai',
@@ -419,7 +411,7 @@ class TestCoreViews(TestCase):
         data = {
             'title': 'Minimal Test Property',
             'property_type': self.property_type.pk,
-            'sale_price': '100000.00',  # Either sale_price or rental_price is required
+            'sale_price': '100000.00',  # Either sale_price or rent_price is required
         }
         response = self.client.post(url, data)
         
@@ -430,7 +422,6 @@ class TestCoreViews(TestCase):
         self.assertEqual(new_listing.property_type, self.property_type)
         self.assertEqual(new_listing.sale_price, Decimal('100000.00'))
         # Check defaults are applied correctly
-        self.assertEqual(new_listing.parking_spaces, 0)
         self.assertFalse(new_listing.furnished)
         self.assertFalse(new_listing.pet_friendly)
         self.assertTrue(new_listing.is_active)
