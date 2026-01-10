@@ -33,6 +33,7 @@ export default function TabLayout() {
         options={{
           title: 'Properties',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          headerShown: true,
         }}
       />
       <Tabs.Screen

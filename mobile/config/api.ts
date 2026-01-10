@@ -1,14 +1,11 @@
 import {Platform} from 'react-native';
 
-// Get API URL from environment or use default
+// Get API URL from environment
+// In development, update .env with your ngrok URL
+// In production, this should be set to https://peeraphat-estate.online
 const getApiBaseUrl = () => {
-  // For web, we can use relative URL or environment variable
-  if (Platform.OS === 'web') {
-    return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
-  }
-  // For mobile, use the ngrok URL from .env
-  // In Expo, environment variables must be prefixed with EXPO_PUBLIC_
-  return process.env.EXPO_PUBLIC_API_URL || 'https://151f82f56d8f.ngrok-free.app';
+  // For web and mobile, use the environment variable
+  return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
 };
 
 // API configuration

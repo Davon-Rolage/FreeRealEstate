@@ -5,9 +5,11 @@ from django.db.models import Q, Count
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView, DetailView, CreateView
+from functools import wraps
 
 from apps.core.models import Listing
 from apps.notifications.tasks import (
@@ -15,9 +17,32 @@ from apps.notifications.tasks import (
     notify_user_inquiry_receipt_task,
 )
 from .models import Agency, AgentProfile
+from apps.favorites.models import Favorite
 
 
 # from utils.mixins import VerifiedAgentRequiredMixin
+
+
+def token_required(f):
+    """Decorator to require token authentication for API views"""
+    @wraps(f)
+    def wrap(request, *args, **kwargs):
+        # Get token from Authorization header
+        auth_header = request.META.get('HTTP_AUTHORIZATION')
+        if auth_header and auth_header.startswith('Token '):
+            token = auth_header[6:]  # Remove 'Token ' prefix
+            from django.contrib.auth import get_user_model
+            User = get_user_model()
+            try:
+                from rest_framework.authtoken.models import Token
+                token_obj = Token.objects.get(key=token)
+                request.user = token_obj.user
+                return f(request, *args, **kwargs)
+            except Token.DoesNotExist:
+                return JsonResponse({'error': 'Invalid token'}, status=401)
+        else:
+            return JsonResponse({'error': 'Authentication required'}, status=401)
+    return wrap
 
 
 class AgentListView(ListView):
@@ -414,5 +439,58 @@ def api_agent_detail(request, agent_id):
         except Exception as e:
             print("************\n\n", e, "\n\n************")
             return JsonResponse({'error': str(e)}, status=500)
+    
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+
+@token_required
+def api_agent_dashboard(request):
+    """API endpoint for agent dashboard statistics"""
+    if request.method == 'GET':
+        # Check if user is an agent or superuser
+        try:
+            agent_profile = AgentProfile.objects.get(user=request.user)
+        except AgentProfile.DoesNotExist:
+            if not request.user.is_superuser:
+                return JsonResponse({'error': 'Agent profile not found'}, status=403)
+            agent_profile = None
+        
+        # Calculate stats
+        user_listings = Listing.objects.filter(user=request.user)
+        
+        # Total listings
+        total_listings = user_listings.count()
+        
+        # Active listings
+        active_listings = user_listings.filter(is_active=True, is_public=True).count()
+        
+        # Sold properties
+        sold_properties = user_listings.filter(availability__code='sold').count()
+        
+        # Pending inquiries (mock data for now - would need inquiry model)
+        pending_inquiries = 0
+        
+        # Recent views (mock data - would need view tracking model)
+        recent_views = 0
+        
+        # Favorite count
+        favorite_count = Favorite.objects.filter(listing__user=request.user).count()
+        
+        stats = {
+            'totalListings': total_listings,
+            'activeListings': active_listings,
+            'soldProperties': sold_properties,
+            'pendingInquiries': pending_inquiries,
+            'recentViews': recent_views,
+            'favoriteCount': favorite_count,
+        }
+        
+        # Recent activity (mock data for now)
+        recent_activity = []
+        
+        return JsonResponse({
+            'stats': stats,
+            'recent_activity': recent_activity,
+        })
     
     return JsonResponse({'error': 'Method not allowed'}, status=405)

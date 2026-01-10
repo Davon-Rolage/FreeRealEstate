@@ -207,12 +207,12 @@
                                     </td>
                                     <td>{{ listing.property_type.name }}</td>
                                     <td>
-                                        <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
+                                        <div class="property-price {% if listing.sale_price and listing.rent_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
                                             {% if listing.sale_price %}
                                             <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                             {% endif %}
-                                            {% if listing.rental_price %}
-                                            <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                            {% if listing.rent_price %}
+                                            <span class="price-rent">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                             {% endif %}
                                         </div>
                                     </td>
@@ -298,15 +298,15 @@
                                             <p class="card-text text-muted mb-2">
                                                 <i class="bi bi-geo-alt"></i> {{ favorite.listing.city }}, {{ favorite.listing.state }}
                                             </p>
-                                            <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rental_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %} mb-2">
+                                            <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rent_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %} mb-2">
                                                 {% if favorite.listing.sale_price %}
                                                 <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
                                                 {% endif %}
-                                                {% if favorite.listing.rental_price %}
-                                                <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "month" %}</span>
+                                                {% if favorite.listing.rent_price %}
+                                                <span class="price-rent">฿{{ favorite.listing.rent_price|floatformat:0|intcomma }}/{% trans "month" %}</span>
                                                 {% endif %}
                                             </div>
-                                            {% if favorite.listing.rental_price and favorite.listing.minimum_lease_months %}
+                                            {% if favorite.listing.rent_price and favorite.listing.minimum_lease_months %}
                                             <div class="text-muted small mb-2">
                                                 {% trans "min." %} {{ favorite.listing.minimum_lease_months }} {% if favorite.listing.minimum_lease_months == 1 %}{% trans "month" %}{% else %}{% trans "months" %}{% endif %}
                                             </div>

@@ -257,12 +257,12 @@
                                     {{ listing.title }}
                                 </a>
                             </h5>
-                            <div class="property-price {% if listing.sale_price and listing.rental_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
+                            <div class="property-price {% if listing.sale_price and listing.rent_price %}both-prices{% elif listing.sale_price %}sale-only{% else %}rent-only{% endif %} price-column-layout">
                                 {% if listing.sale_price %}
                                 <span class="price-sale">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                 {% endif %}
-                                {% if listing.rental_price %}
-                                <span class="price-rent">฿{{ listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                {% if listing.rent_price %}
+                                <span class="price-rent">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                 {% endif %}
                             </div>
                             <div class="d-flex gap-3 text-muted small mb-2">

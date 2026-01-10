@@ -131,25 +131,16 @@ CHANNEL_LAYERS = {
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Use SQLite for testing to avoid issues with parallel tests
-if TESTING or os.environ.get('DJANGO_SETTINGS_MODULE') == 'FreeRealEstate.test_settings':
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'test_db.sqlite3',
-        }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('POSTGRES_DB') or 'frealestate',
+        'USER': os.environ.get('POSTGRES_USER') or 'postgres',
+        'HOST': os.environ.get('POSTGRES_HOST') or 'localhost',
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD') or 'postgres',
+        'PORT': os.environ.get('POSTGRES_PORT') or '5432',
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.environ.get('POSTGRES_DB') or 'frealestate',
-            'USER': os.environ.get('POSTGRES_USER') or 'postgres',
-            'HOST': os.environ.get('POSTGRES_HOST') or 'localhost',
-            'PASSWORD': os.environ.get('POSTGRES_PASSWORD') or 'postgres',
-            'PORT': os.environ.get('POSTGRES_PORT') or '5432',
-        }
-    }
+}
 
 
 # Password validation
@@ -253,8 +244,8 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 
 # File Upload Settings
-FILE_UPLOAD_MAX_MEMORY_SIZE = 5242880  # 5MB
-DATA_UPLOAD_MAX_MEMORY_SIZE = 5242880  # 5MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = 6291456  # 6MB
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6291456  # 6MB
 
 # Login/Logout URLs
 LOGIN_URL = 'accounts:login'

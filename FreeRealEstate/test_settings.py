@@ -4,20 +4,12 @@ Extends the main settings and overrides for testing.
 """
 from pathlib import Path
 import os
-import multiprocessing
 
 # Set TESTING flag before importing main settings
 os.environ['TESTING'] = 'True'
 
-# Set multiprocessing start method to 'fork' for parallel testing
-try:
-    multiprocessing.set_start_method('fork', force=True)
-except RuntimeError:
-    # Method might already be set
-    pass
-
-# Import the main settings
-from .settings import *
+# Import the main settings but we'll override DATABASES completely
+from .settings import *  # noqa: F401,F403
 
 # Override settings for testing
 DEBUG = False  # Django sets this to False for tests anyway
@@ -27,8 +19,18 @@ TESTING = True
 DEBUG_TOOLBAR = False
 
 # Disable debug toolbar system check for tests
-DEBUG_TOOLBAR_CONFIG = {
-    'IS_RUNNING_TESTS': False,
+DEBUG_TOOLBAR_CONFIG['IS_RUNNING_TESTS'] = False
+
+# Completely override DATABASES to avoid inheritance issues
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'frealestate',  # Hardcode to avoid env var issues
+        'USER': 'postgres',
+        'PASSWORD': 'postgres',
+        'HOST': 'postgres',  # Use Docker service name directly
+        'PORT': '5432',
+    }
 }
 
 # Override MIDDLEWARE to exclude debug toolbar
@@ -64,6 +66,7 @@ INSTALLED_APPS = [
     'channels',
     'rest_framework',
     'corsheaders',
+    'rest_framework.authtoken',
     'crispy_forms',
     'crispy_bootstrap5',
     'imagekit',  # Add imagekit for testing
@@ -110,8 +113,8 @@ DATABASES = {
         'NAME': config('DB_NAME', default='frealestate'),
         'USER': config('DB_USER', default='postgres'),
         'PASSWORD': config('DB_PASSWORD', default='postgres'),
-        'HOST': config('DB_HOST', default='db'),
-        'PORT': config('DB_PORT', default='5432'),
+        'HOST': 'postgres',  # Use Docker service name directly
+        'PORT': '5432',
     }
 }
 

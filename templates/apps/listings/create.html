@@ -56,12 +56,13 @@
                                            placeholder="{% trans 'e.g., Modern 3-Bedroom House in Downtown' %}">
                                     <div class="form-text">{% trans "Make your title descriptive and appealing" %}</div>
                                 </div>
-                                <div class="col-md-12">
-                                    <label class="form-label">{% trans "URL Slug" %}</label>
-                                    <input type="text" class="form-control" name="slug" 
-                                           placeholder="{% trans 'e.g., modern-3-bedroom-house-downtown' %}">
-                                    <div class="form-text">{% trans "URL-friendly version. Will be auto-generated from title if left blank. Unique suffix will be added if needed." %}</div>
-                                </div>
+<!--                                Commented out slug field-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label">{% trans "URL Slug" %}</label>-->
+<!--                                    <input type="text" class="form-control" name="slug" -->
+<!--                                           placeholder="{% trans 'e.g., modern-3-bedroom-house-downtown' %}">-->
+<!--                                    <div class="form-text">{% trans "URL-friendly version. Will be auto-generated from title if left blank. Unique suffix will be added if needed." %}</div>-->
+<!--                                </div>-->
                                 <div class="col-md-6">
                                     <label class="form-label">{% trans "Property Type" %} *</label>
                                     <select class="form-select" name="property_type" required>
@@ -104,11 +105,11 @@
                                 <div class="col-md-6">
                                     <label class="form-label">{% trans "Rental Price" %} <span class="text-muted">({% trans "or Sale Price required" %})</span></label>
                                     <div class="price-input-group">
-                                        <input type="number" class="form-control" name="rental_price" id="rental_price"
+                                        <input type="number" class="form-control" name="rent_price" id="rent_price"
                                                placeholder="0.00" step="1">
                                     </div>
                                     <div class="form-text">{% trans "Leave blank if for sale only" %}</div>
-                                    <div class="invalid-feedback" id="rental_price_error"></div>
+                                    <div class="invalid-feedback" id="rent_price_error"></div>
                                 </div>
                                 <div class="col-md-3">
                                     <label class="form-label">{% trans "Min. Lease Months" %}</label>
@@ -127,14 +128,6 @@
                                 <div class="col-md-3">
                                     <label class="form-label">{% trans "Square Meters" %}</label>
                                     <input type="number" class="form-control" name="square_meters" min="0" step="1" placeholder="0">
-                                </div>
-                                <div class="col-md-3">
-                                    <label class="form-label">{% trans "Year Built" %}</label>
-                                    <input type="number" class="form-control" name="year_built" min="1800" max="{{ current_year }}" placeholder="{{ current_year }}">
-                                </div>
-                                <div class="col-md-3">
-                                    <label class="form-label">{% trans "Parking Spaces" %}</label>
-                                    <input type="number" class="form-control" name="parking_spaces" min="0" value="0">
                                 </div>
                                 <div class="col-md-9">
                                     <div class="row">
@@ -253,7 +246,7 @@
                                     <button type="button" class="btn btn-outline-primary">{% trans "Choose Files" %}</button>
                                     <input type="file" name="images" multiple accept="image/*" id="imageInput" style="display: none;">
                                     <div class="form-text mt-3">
-                                        {% trans "Upload up to 10 images. First image will be the primary photo. Supported formats: JPG, PNG, WEBP. Max size: 5MB per image." %}
+                                        {% trans "Upload up to 10 images. First image will be the primary photo. Supported formats: JPG, PNG, WEBP. Max size: 6MB per image." %}
                                     </div>
                                 </div>
                                 <div class="alert alert-warning mt-3" id="imageLimitWarning" style="display: none;">
@@ -407,13 +400,13 @@ function validateCurrentStep() {
     // Special validation for price fields (Step 2)
     if (currentStep === 2) {
         const salePrice = document.getElementById('sale_price').value;
-        const rentalPrice = document.getElementById('rental_price').value;
+        const rentalPrice = document.getElementById('rent_price').value;
         
         // Clear previous errors
         document.getElementById('sale_price').classList.remove('is-invalid');
-        document.getElementById('rental_price').classList.remove('is-invalid');
+        document.getElementById('rent_price').classList.remove('is-invalid');
         document.getElementById('sale_price_error').textContent = '';
-        document.getElementById('rental_price_error').textContent = '';
+        document.getElementById('rent_price_error').textContent = '';
         
         // Check if both prices are empty
         if (!salePrice && !rentalPrice) {
@@ -421,9 +414,9 @@ function validateCurrentStep() {
             
             // Highlight both fields as invalid
             document.getElementById('sale_price').classList.add('is-invalid');
-            document.getElementById('rental_price').classList.add('is-invalid');
+            document.getElementById('rent_price').classList.add('is-invalid');
             document.getElementById('sale_price_error').textContent = 'Please enter a sale price or rental price';
-            document.getElementById('rental_price_error').textContent = 'Please enter a rental price or sale price';
+            document.getElementById('rent_price_error').textContent = 'Please enter a rental price or sale price';
             
         }
     }
@@ -441,7 +434,7 @@ function generateReview() {
     
     // Pricing
     const salePrice = formData.get('sale_price');
-    const rentalPrice = formData.get('rental_price');
+    const rentalPrice = formData.get('rent_price');
     let priceInfo = '';
     if (salePrice) priceInfo += '$' + parseFloat(salePrice).toLocaleString();
     if (rentalPrice) priceInfo += (priceInfo ? ' / ' : '') + '$' + parseFloat(rentalPrice).toLocaleString() + '/mo';
@@ -451,24 +444,36 @@ function generateReview() {
     const bedrooms = formData.get('bedrooms');
     const bathrooms = formData.get('bathrooms');
     const squareMeters = formData.get('square_meters');
-    let detailsInfo = '';
-    if (bedrooms) detailsInfo += bedrooms + ' {% trans "beds" %}';
-    if (bathrooms) detailsInfo += (detailsInfo ? ', ' : '') + bathrooms + ' {% trans "baths" %}';
-    if (squareMeters) detailsInfo += (detailsInfo ? ', ' : '') + squareMeters + ' m²';
-    reviewHTML += '<div class="col-md-6 mb-3"><h6>{% trans "Property Details" %}</h6><p>' + (detailsInfo || '{% trans "Not provided" %}') + '</p></div>';
+    let detailsInfo = [];
+    if (bedrooms) detailsInfo.push(bedrooms + ' {% trans "beds" %}');
+    if (bathrooms) detailsInfo.push(bathrooms + ' {% trans "baths" %}');
+    if (squareMeters) detailsInfo.push(squareMeters + ' m²');
+    reviewHTML += '<div class="col-md-6 mb-3"><h6>{% trans "Property Details" %}</h6><p>' + (detailsInfo.length > 0 ? detailsInfo.join(', ') : '{% trans "Not provided" %}') + '</p></div>';
     
     // Location
-    reviewHTML += '<div class="col-12 mb-3"><h6>{% trans "Address" %}</h6><p>' + 
-        (formData.get('address') || '') + ', ' + 
-        (formData.get('city') || '') + ', ' + 
-        (formData.get('state') || '') + ' ' + 
-        (formData.get('postal_code') || '') + '</p></div>';
+    const address = formData.get('address');
+    const city = formData.get('city');
+    const state = formData.get('state');
+    const postalCode = formData.get('postal_code');
+    let addressParts = [];
+    if (address) addressParts.push(address);
+    if (city) addressParts.push(city);
+    if (state) addressParts.push(state);
+    if (postalCode) addressParts.push(postalCode);
+    reviewHTML += '<div class="col-12 mb-3"><h6>{% trans "Address" %}</h6><p>' + (addressParts.length > 0 ? addressParts.join(', ') : '{% trans "Not provided" %}') + '</p></div>';
     
     // Features
     let features = [];
     if (formData.get('furnished')) features.push('Furnished');
     if (formData.get('pet_friendly')) features.push('Pet Friendly');
     if (formData.get('is_featured')) features.push('Featured');
+    
+    // Add custom features
+    const customFeatures = formData.getAll('features');
+    if (customFeatures && customFeatures.length > 0) {
+        features = features.concat(customFeatures.filter(f => f.trim() !== ''));
+    }
+    
     if (features.length > 0) {
         reviewHTML += '<div class="col-12 mb-3"><h6>{% trans "Features" %}</h6><p>' + features.join(', ') + '</p></div>';
     }

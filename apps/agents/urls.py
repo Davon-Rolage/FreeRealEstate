@@ -25,4 +25,5 @@ urlpatterns = [
     # API endpoints
     path('api/agents/', views.api_agents, name='api_agents'),
     path('api/agents/<int:agent_id>/', views.api_agent_detail, name='api_agent_detail'),
+    path('api/dashboard/', views.api_agent_dashboard, name='api_agent_dashboard'),
 ]

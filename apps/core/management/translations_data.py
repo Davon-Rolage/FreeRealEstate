@@ -1,25 +1,11 @@
-"""
-Translation data for the FreeRealEstate project.
-Contains all translation dictionaries merged from various scripts.
-"""
-import os
-import sys
-
-# Import Django settings to get BASE_DIR
-import django
-from django.conf import settings
-
-# Setup Django if not already configured
-if not settings.configured:
-    django.setup()
-
-# Use Django's BASE_DIR for reliable path resolution
-project_root = settings.BASE_DIR
-sys.path.insert(0, project_root)
-
-# Complete translations for Thai
 TRANSLATIONS_TH = {
-    # From add_new_translations.py
+    "For Sale": "ขาย",
+    "For Rent": "เช่า",
+    "For Sale/Rent": "ขาย/เช่า",
+    "Sold": "ขายแล้ว",
+    "Rented": "เช่าแล้ว",
+    "Coming Soon": "กำลังจะเปิด",
+    "Other": "อื่นๆ",
     "Sort by:": "เรียงตาม:",
     "Highest Rated": "คะแนนสูงสุด",
     "Residential": "ที่อยู่อาศัย",
@@ -65,8 +51,7 @@ TRANSLATIONS_TH = {
     "Browse All Properties": "เรียกดูอสังหาริมทรัพย์ทั้งหมด",
     "Sale Price Range": "ช่วงราคาขาย",
     "Quick Search": "ค้นหาด่วน",
-    
-    # From complete_translations.py
+
     "Date of Birth": "วันเกิด",
     "A user with this email already exists.": "มีผู้ใช้ที่ใช้อีเมลนี้อยู่แล้ว",
     "Optional for agents": "ไม่บังคับสำหรับนายหน้า",
@@ -158,16 +143,10 @@ TRANSLATIONS_TH = {
     "Phuket": "ภูเก็ต",
     "80000": "80000",
     "Thailand": "ประเทศไทย",
-    "Upload up to 20 images. First image will be the primary photo. Supported formats: JPG, PNG, WEBP. Max size: 5MB per image.": "อัปโหลดได้สูงสุด 20 รูป รูปแรกจะเป็นรูปหลัก รูปแบบที่รองรับ: JPG, PNG, WEBP ขนาดสูงสุด: 5MB ต่อรูป",
+    "Upload up to 20 images. First image will be the primary photo. Supported formats: JPG, PNG, WEBP. Max size: 6MB per image.": "อัปโหลดได้สูงสุด 20 รูป รูปแรกจะเป็นรูปหลัก รูปแบบที่รองรับ: JPG, PNG, WEBP ขนาดสูงสุด: 6MB ต่อรูป",
     "Please review all information before submitting. You can edit your listing after submission.": "กรุณาตรวจสอบข้อมูลทั้งหมดก่อนส่ง คุณสามารถแก้ไขประกาศของคุณหลังจากส่งแล้ว",
     "I agree to the": "ฉันยอมรับ",
     "and confirm that all information provided is accurate.": "และยืนยันว่าข้อมูลทั้งหมดที่ให้มาถูกต้อง",
-    "Pending": "รอดำเนินการ",
-    "Sold": "ขายแล้ว",
-    "Rented": "ให้เช่าแล้ว",
-    "Off Market": "ออกจากตลาด",
-    "Coming Soon": "เร็วๆ นี้",
-    "Price Reduced": "ลดราคา",
     "Additional Features": "คุณสมบัติเพิ่มเติม",
     "Private notes only visible to you": "บันทึกส่วนตัวที่มองเห็นได้เฉพาะคุณ",
     "Keep track of your thoughts about this property": "ติดตามความคิดของคุณเกี่ยวกับอสังหาริมทรัพย์นี้",
@@ -218,14 +197,10 @@ TRANSLATIONS_TH = {
     "Rent Price Range": "ช่วงราคาเช่า",
     "Min Size (m²)": "ขนาดต่ำสุด (ตร.ม.)",
     "Year": "ปี",
-    "Garage": "โรงรถ",
-    "Pool": "สระว่ายน้ำ",
-    "Garden": "สวน",
     "Showing results for": "แสดงผลลัพธ์สำหรับ",
     "Beds": "ห้องนอน",
     "Start by entering a location or using the filters to find properties.": "เริ่มต้นโดยป้อนตำแหน่งที่ตั้งหรือใช้ตัวกรองเพื่อค้นหาอสังหาริมทรัพย์",
-    
-    # From fill_translations.py
+
     "Optional": "ไม่บังคับ",
     "Tell potential clients about yourself, your experience, and what makes you stand out...": "บอกลูกค้าที่มีศักยภาพเกี่ยวกับตัวคุณ ประสบการณ์ของคุณ และสิ่งที่ทำให้คุณโดดเด่น...",
     "Business Phone": "โทรศัพท์ธุรกิจ",
@@ -259,8 +234,7 @@ TRANSLATIONS_TH = {
     "Only review properties you have personally visited or experienced": "รีวิวเฉพาะอสังหาริมทรัพย์ที่คุณเคยเยี่ยมชมหรือมีประสบการณ์ด้วยตนเอง",
     "Title": "หัวข้อ",
     "Comment": "ความคิดเห็น",
-    
-    # From update_translations.py
+
     "Listing": "ประกาศ",
     "Image": "รูปภาพ",
     "Images": "รูปภาพ",
@@ -325,7 +299,6 @@ TRANSLATIONS_TH = {
     "Bedrooms": "ห้องนอน",
     "Bathrooms": "ห้องน้ำ",
     "Square Meters": "ตารางเมตร",
-    "Parking Spaces": "ที่จอดรถ",
     "Furnished": "ตกแต่งพร้อมอยู่",
     "Pet Friendly": "อนุญาตให้เลี้ยงสัตว์",
     "Featured Listing": "ประกาศแนะนำ",
@@ -366,6 +339,36 @@ TRANSLATIONS_TH = {
     "Max Price": "ราคาสูงสุด",
     "Search Properties": "ค้นหาอสังหาริมทรัพย์",
     "Featured Properties": "อสังหาริมทรัพย์แนะนำ",
+    "Real Estate on the Go": "อสังหาริมทรัพย์พร้อมใช้งานทุกที่",
+    "Download our mobile app and browse properties anytime, anywhere. Available now for Android!": "ดาวน์โหลดแอปมือถือของเราและค้นหาอสังหาฯ ได้ทุกที่ทุกเวลา พร้อมให้บริการแล้วบน Android!",
+    "Download for Android": "ดาวน์โหลดสำหรับ Android",
+    "Version": "เวอร์ชัน",
+    "Released": "เผยแพร่",
+    "Mobile App Screenshot": "ภาพหน้าจอแอปมือถือ",
+    "Smart Search": "ค้นหาอัจฉริยะ",
+    "Find your perfect property with advanced filters": "ค้นหาอสังหาริมทรัพย์ที่ใช่ด้วยตัวกรองขั้นสูง",
+    "See Favorites": "ดูรายการโปรด",
+    "Keep track of properties you love with one tap": "ติดตามอสังหาฯ ที่คุณชื่นชอบเพียงแตะเดียว",
+    "Agent Connect": "เชื่อมต่อเอเจนต์",
+    "See agent contact info through the app": "ดูข้อมูลติดต่อเอเจนต์ผ่านแอป",
+    "How to Install": "วิธีติดตั้ง",
+    "Follow these simple steps to get started": "ทำตามขั้นตอนง่าย ๆ เหล่านี้เพื่อเริ่มต้น",
+    "Download APK": "ดาวน์โหลด APK",
+    "Click the download button above to get the APK file": "คลิกปุ่มดาวน์โหลดด้านบนเพื่อรับไฟล์ APK",
+    "Enable Unknown Sources": "เปิดใช้งานแหล่งที่ไม่รู้จัก",
+    "Go to Settings > Security > Allow installation from unknown sources": "ไปที่ การตั้งค่า > ความปลอดภัย > อนุญาตการติดตั้งจากแหล่งที่ไม่รู้จัก",
+    "Install & Enjoy": "ติดตั้งและใช้งาน",
+    "Open the downloaded file and follow the installation prompts": "เปิดไฟล์ที่ดาวน์โหลดและทำตามขั้นตอนการติดตั้ง",
+    "Note:": "หมายเหตุ:",
+    "For your security, we recommend downloading the APK only from our official website. The app is regularly scanned for malware and viruses.": "เพื่อความปลอดภัย โปรดดาวน์โหลด APK จากเว็บไซต์ทางการของเราเท่านั้น แอปได้รับการสแกนหาไวรัสและมัลแวร์อย่างสม่ำเสมอ",
+    "System Requirements": "ความต้องการของระบบ",
+    "Make sure your device meets these requirements": "ตรวจสอบให้อุปกรณ์ของคุณตรงตามข้อกำหนดเหล่านี้",
+    "Android Requirements": "ข้อกำหนดสำหรับ Android",
+    "Android version 6.0 or higher": "Android เวอร์ชัน 6.0 ขึ้นไป",
+    "Minimum 2GB RAM": "RAM ขั้นต่ำ 2GB",
+    "100MB free storage space": "พื้นที่ว่างอย่างน้อย 100MB",
+    "Active internet connection": "ต้องมีการเชื่อมต่ออินเทอร์เน็ต",
+    "Download started! Check your downloads folder.": "เริ่มดาวน์โหลดแล้ว! ตรวจสอบโฟลเดอร์ดาวน์โหลดของคุณ",
     "Hand-picked properties that might interest you": "อสังหาริมทรัพย์ที่คัดสรรมาซึ่งอาจสนใจคุณ",
     "No featured properties available": "ไม่มีอสังหาริมทรัพย์แนะนำ",
     "Check back later for new listings!": "กลับมาตรวจสอบภายหลังสำหรับประกาศใหม่!",
@@ -425,11 +428,49 @@ TRANSLATIONS_TH = {
     "My Properties": "อสังหาริมทรัพย์ของฉัน",
     "properties": "อสังหาริมทรัพย์",
     "Clear filter": "ล้างตัวกรอง",
+    "Send me email alerts for new matching properties": "",
+
 }
 
-# Complete translations for Russian
 TRANSLATIONS_RU = {
-    # From add_new_translations.py
+    "For Sale": "Продажа",
+    "For Rent": "Аренда",
+    "For Sale/Rent": "Продажа/Аренда",
+    "Sold": "Продано",
+    "Rented": "Сдано в аренду",
+    "Coming Soon": "Скоро",
+    "Other": "Прочее",
+    "Real Estate on the Go": "Недвижимость всегда с собой",
+    "Download our mobile app and browse properties anytime, anywhere. Available now for Android!": "Скачайте наше мобильное приложение и просматривайте объекты в любое время и в любом месте. Уже доступно для Android!",
+    "Download for Android": "Скачать для Android",
+    "Version": "Версия",
+    "Released": "Выпущено",
+    "Mobile App Screenshot": "Скриншот мобильного приложения",
+    "Features": "Возможности",
+    "Smart Search": "Умный поиск",
+    "Find your perfect property with advanced filters": "Найдите идеальную недвижимость с помощью расширенных фильтров",
+    "See Favorites": "Смотрите избранное",
+    "Keep track of properties you love with one tap": "Следите за избранными объектами в один клик",
+    "Agent Connect": "Связь с агентом",
+    "See agent contact info through the app": "Получайте контактные данные агента прямо в приложении",
+    "How to Install": "Как установить",
+    "Follow these simple steps to get started": "Следуйте этим простым шагам, чтобы начать",
+    "Download APK": "Скачайте APK",
+    "Click the download button above to get the APK file": "Нажмите кнопку скачивания выше, чтобы получить файл APK",
+    "Enable Unknown Sources": "Разрешите неизвестные источники",
+    "Go to Settings > Security > Allow installation from unknown sources": "Перейдите в Настройки > Безопасность > Разрешить установку из неизвестных источников",
+    "Install & Enjoy": "Установите и наслаждайтесь",
+    "Open the downloaded file and follow the installation prompts": "Откройте загруженный файл и следуйте инструкциям установки",
+    "Note:": "Примечание:",
+    "For your security, we recommend downloading the APK only from our official website. The app is regularly scanned for malware and viruses.": "Для вашей безопасности рекомендуем скачивать APK только с нашего официального сайта. Приложение регулярно проверяется на вирусы и вредоносное ПО.",
+    "System Requirements": "Системные требования",
+    "Make sure your device meets these requirements": "Убедитесь, что ваше устройство соответствует требованиям",
+    "Android Requirements": "Требования для Android",
+    "Android version 6.0 or higher": "Android версии 6.0 или выше",
+    "Minimum 2GB RAM": "Минимум 2 ГБ ОЗУ",
+    "100MB free storage space": "100 МБ свободного места",
+    "Active internet connection": "Активное подключение к интернету",
+    "Download started! Check your downloads folder.": "Загрузка началась! Проверьте папку загрузок.",
     "Sort by:": "Сортировка:",
     "Highest Rated": "Наивысший рейтинг",
     "Residential": "Жилая",
@@ -475,9 +516,10 @@ TRANSLATIONS_RU = {
     "Browse All Properties": "Просмотреть всю недвижимость",
     "Sale Price Range": "Диапазон цен продажи",
     "Quick Search": "Быстрый поиск",
-    
-    # From complete_translations.py (partial - will be merged below)
-    # From fill_translations.py
+    "Saved Search": "Сохраненный поиск",
+    "Save Search": "Сохранить поиск",
+    "Search Name": "Название",
+
     "Optional": "Необязательно",
     "Tell potential clients about yourself, your experience, and what makes you stand out...": "Расскажите потенциальным клиентам о себе, своем опыте и о том, что выделяет вас...",
     "Business Phone": "Рабочий телефон",
@@ -511,13 +553,50 @@ TRANSLATIONS_RU = {
     "Only review properties you have personally visited or experienced": "Оставляйте отзывы только о недвижимости, которую вы лично посетили",
     "Title": "Заголовок",
     "Comment": "Комментарий",
-    
-    # From update_translations.py (partial - will be merged below)
+    "Send me email alerts for new matching properties": "Получать уведомления по электронной почте о новых объектах недвижимости, подходящих под данные критерии."
 }
 
 # Complete translations for Chinese (Simplified)
 TRANSLATIONS_ZH = {
-    # From add_new_translations.py
+    "For Sale": "",
+    "For Rent": "",
+    "For Sale/Rent": "",
+    "Sold": "",
+    "Rented": "",
+    "Coming Soon": "",
+    "Other": "",
+
+    "Real Estate on the Go": "随时随地的房产体验",
+    "Download our mobile app and browse properties anytime, anywhere. Available now for Android!": "下载我们的手机应用，随时随地浏览房源。现已支持 Android！",
+    "Download for Android": "下载 Android 版本",
+    "Version": "版本",
+    "Released": "发布日期",
+    "Mobile App Screenshot": "移动应用截图",
+    "Features": "功能",
+    "Smart Search": "智能搜索",
+    "Find your perfect property with advanced filters": "通过高级筛选找到理想房源",
+    "See Favorites": "查看收藏",
+    "Keep track of properties you love with one tap": "一键掌握心仪房源",
+    "Agent Connect": "联系经纪人",
+    "See agent contact info through the app": "在应用中查看经纪人联系方式",
+    "How to Install": "如何安装",
+    "Follow these simple steps to get started": "按照以下简单步骤开始使用",
+    "Download APK": "下载 APK",
+    "Click the download button above to get the APK file": "点击上方下载按钮获取 APK 文件",
+    "Enable Unknown Sources": "启用未知来源",
+    "Go to Settings > Security > Allow installation from unknown sources": "前往 设置 > 安全 > 允许来自未知来源的安装",
+    "Install & Enjoy": "安装并开始使用",
+    "Open the downloaded file and follow the installation prompts": "打开已下载的文件并按照安装提示操作",
+    "Note:": "注意：",
+    "For your security, we recommend downloading the APK only from our official website. The app is regularly scanned for malware and viruses.": "为确保安全，请仅从我们的官方网站下载 APK。应用会定期进行恶意软件与病毒扫描。",
+    "System Requirements": "系统要求",
+    "Make sure your device meets these requirements": "请确认您的设备符合以下要求",
+    "Android Requirements": "Android 要求",
+    "Android version 6.0 or higher": "Android 6.0 或更高版本",
+    "Minimum 2GB RAM": "至少 2GB 内存",
+    "100MB free storage space": "100MB 可用存储空间",
+    "Active internet connection": "可用的网络连接",
+    "Download started! Check your downloads folder.": "已开始下载！请检查下载文件夹。",
     "Sort by:": "排序：",
     "Highest Rated": "评分最高",
     "Residential": "住宅",
@@ -564,7 +643,6 @@ TRANSLATIONS_ZH = {
     "Sale Price Range": "售价范围",
     "Quick Search": "快速搜索",
     
-    # From fill_translations.py
     "Optional": "可选",
     "Tell potential clients about yourself, your experience, and what makes you stand out...": "向潜在客户介绍您自己、您的经验以及您的独特之处...",
     "Business Phone": "商务电话",
@@ -598,6 +676,8 @@ TRANSLATIONS_ZH = {
     "Only review properties you have personally visited or experienced": "仅评论您亲自参观或体验过的房产",
     "Title": "标题",
     "Comment": "评论",
+    "Send me email alerts for new matching properties": "",
+
 }
 
 # Main dictionary containing all translations

@@ -22,16 +22,24 @@
                 <p><i class="bi bi-envelope"></i> info@realestate.com</p>
                 <p><i class="bi bi-phone"></i> +1 (555) 123-4567</p>
                 <div class="mt-3">
-                    <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
-                    <a href="#" class="text-light me-3"><i class="bi bi-twitter"></i></a>
-                    <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="text-light"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-light me-3" title="Meta"><i class="bi bi-meta"></i></a>
+                    <a href="#" class="text-light me-3" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-light me-3" title="Line"><i class="bi bi-line"></i></a>
+                    <a href="#" class="text-light" title="TikTok"><i class="bi bi-tiktok"></i></a>
                 </div>
             </div>
         </div>
         <hr class="bg-light">
-        <div class="text-center">
-            <p>&copy; {% now "Y" %} {% trans "Peeraphat Property 99 Platform. All rights reserved." %}</p>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-2 mb-md-0">&copy; {% now "Y" %} {% trans "Peeraphat Property 99 Platform. All rights reserved." %}</p>
+            <div class="footer-legal-links">
+                <a href="{% url 'core:privacy' %}" class="text-light text-decoration-none me-3">
+                    <i class="bi bi-shield-lock me-1"></i>{% trans "Privacy Policy" %}
+                </a>
+                <a href="{% url 'core:terms' %}" class="text-light text-decoration-none">
+                    <i class="bi bi-file-text me-1"></i>{% trans "Terms of Service" %}
+                </a>
+            </div>
         </div>
     </div>
 </footer>

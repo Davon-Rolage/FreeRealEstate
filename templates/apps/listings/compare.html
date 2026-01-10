@@ -68,7 +68,16 @@
                         {% for listing in listings %}
                         <td class="text-center">
                             {% if listing.availability %}
-                                <span class="badge availability-pill">{{ listing.availability.name }}</span>
+                                <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">
+                                    {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                    {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                    {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
+                                    {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
+                                    {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
+                                    {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                    {% elif listing.availability.code == "other" %}{% trans "Other" %}
+                                    {% else %}{{ listing.availability.name }}{% endif %}
+                                </span>
                             {% else %}
                                 <span class="text-muted">{% trans "Not specified" %}</span>
                             {% endif %}
@@ -101,9 +110,9 @@
                         <td class="fw-bold">{% trans "Rent Price" %}</td>
                         {% for listing in listings %}
                         <td class="text-center">
-                            {% if listing.rental_price %}
+                            {% if listing.rent_price %}
                                 <span class="price-value price-rent">
-                                    ฿{{ listing.rental_price|intcomma }}
+                                    ฿{{ listing.rent_price|intcomma }}
                                     <small>/{% trans "mo" %}</small>
                                 </span>
                             {% else %}
@@ -191,61 +200,7 @@
                         {% endfor %}
                     </tr>
 
-                    <!-- Year Built -->
-                    <tr>
-                        <td class="fw-bold">{% trans "Year Built" %}</td>
-                        {% for listing in listings %}
-                        <td class="text-center">
-                            {% if listing.year_built %}
-                                {{ listing.year_built }}
-                            {% else %}
-                                <span class="text-muted">{% trans "N/A" %}</span>
-                            {% endif %}
-                        </td>
-                        {% endfor %}
-                    </tr>
-
-                    <!-- Parking -->
-                    <tr>
-                        <td class="fw-bold">{% trans "Parking" %}</td>
-                        {% for listing in listings %}
-                        <td class="text-center">
-                            {% if listing.parking_spaces %}
-                                {{ listing.parking_spaces }} {% trans "space" %}{{ listing.parking_spaces|pluralize }}
-                            {% else %}
-                                <span class="text-muted">{% trans "N/A" %}</span>
-                            {% endif %}
-                        </td>
-                        {% endfor %}
-                    </tr>
-
                     <!-- Amenities -->
-                    <tr>
-                        <td class="fw-bold">{% trans "Pool" %}</td>
-                        {% for listing in listings %}
-                        <td class="text-center">
-                            {% if listing.pool %}
-                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
-                            {% else %}
-                                <span class="text-muted">{% trans "No" %}</span>
-                            {% endif %}
-                        </td>
-                        {% endfor %}
-                    </tr>
-
-                    <tr>
-                        <td class="fw-bold">{% trans "Garden" %}</td>
-                        {% for listing in listings %}
-                        <td class="text-center">
-                            {% if listing.garden %}
-                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
-                            {% else %}
-                                <span class="text-muted">{% trans "No" %}</span>
-                            {% endif %}
-                        </td>
-                        {% endfor %}
-                    </tr>
-
                     <tr>
                         <td class="fw-bold">{% trans "Furnished" %}</td>
                         {% for listing in listings %}
@@ -264,19 +219,6 @@
                         {% for listing in listings %}
                         <td class="text-center">
                             {% if listing.pet_friendly %}
-                                <span class="text-success fw-semibold">{% trans "Yes" %}</span>
-                            {% else %}
-                                <span class="text-muted">{% trans "No" %}</span>
-                            {% endif %}
-                        </td>
-                        {% endfor %}
-                    </tr>
-
-                    <tr>
-                        <td class="fw-bold">{% trans "Garage" %}</td>
-                        {% for listing in listings %}
-                        <td class="text-center">
-                            {% if listing.garage %}
                                 <span class="text-success fw-semibold">{% trans "Yes" %}</span>
                             {% else %}
                                 <span class="text-muted">{% trans "No" %}</span>

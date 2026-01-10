@@ -1,6 +1,6 @@
 import {router, Stack, useLocalSearchParams} from 'expo-router';
 import {useEffect, useState} from 'react';
-import {ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View,} from 'react-native';
+import {ActivityIndicator, Alert, Image, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View,} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useAuth} from '@/contexts/AuthContext';
 import {API_CONFIG} from '@/config/api';
@@ -40,6 +40,7 @@ export default function AgentProfileScreen() {
   const [agent, setAgent] = useState<AgentProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showContactModal, setShowContactModal] = useState(false);
 
   useEffect(() => {
     fetchAgentProfile();
@@ -70,12 +71,11 @@ export default function AgentProfileScreen() {
   const handleContactAgent = () => {
     if (!token) {
       Alert.alert('Login Required', 'Please log in to contact this agent');
-      router.push('/profile');
+      router.push('/user-profile');
       return;
     }
 
-    // TODO: Implement contact functionality
-    Alert.alert('Contact Agent', 'Contact functionality will be implemented soon');
+    setShowContactModal(true);
   };
 
   if (loading) {
@@ -145,6 +145,14 @@ export default function AgentProfileScreen() {
               <Text style={styles.agentText}>Real Estate Agent</Text>
             </View>
 
+            <TouchableOpacity
+              style={[styles.contactButton, { backgroundColor: colors.tint }]}
+              onPress={handleContactAgent}
+            >
+              <Ionicons name="mail" size={20} color="#fff" />
+              <Text style={styles.contactButtonText}>Contact Agent</Text>
+            </TouchableOpacity>
+
             {agent.agency && (
               <View style={styles.agencyContainer}>
                 {agent.agency.logo ? (
@@ -163,29 +171,19 @@ export default function AgentProfileScreen() {
             )}
           </View>
 
-          {/* Contact Information */}
-          <View style={[styles.section, { backgroundColor: colors.card }]}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>Contact Information</Text>
-
-            {agent.email && (
-              <View style={styles.infoRow}>
-                <Ionicons name="mail" size={20} color={colors.textSecondary} />
-                <Text style={[styles.infoText, { color: colors.text }]}>{agent.email}</Text>
-              </View>
-            )}
-
-            {agent.phone && (
-              <View style={styles.infoRow}>
-                <Ionicons name="call" size={20} color={colors.textSecondary} />
-                <Text style={[styles.infoText, { color: colors.text }]}>{agent.phone}</Text>
-              </View>
-            )}
-
-            {agent.bio && (
+          {/* Bio Section */}
+          {agent.bio && (
+            <View style={[styles.section, { backgroundColor: colors.card }]}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>About</Text>
               <Text style={[styles.bio, { color: colors.textSecondary }]}>
                 {agent.bio}
               </Text>
-            )}
+            </View>
+          )}
+
+          {/* Professional Information */}
+          <View style={[styles.section, { backgroundColor: colors.card }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Professional Information</Text>
 
             {agent.specialties && (
               <View style={styles.infoSection}>
@@ -209,14 +207,6 @@ export default function AgentProfileScreen() {
                 </Text>
               </View>
             )}
-
-            <TouchableOpacity
-              style={[styles.contactButton, { backgroundColor: colors.tint }]}
-              onPress={handleContactAgent}
-            >
-              <Ionicons name="mail" size={20} color="#fff" />
-              <Text style={styles.contactButtonText}>Contact Agent</Text>
-            </TouchableOpacity>
           </View>
 
           {/* Statistics */}
@@ -256,6 +246,68 @@ export default function AgentProfileScreen() {
           </View>
         </ScrollView>
       </SafeAreaView>
+
+      {/* Contact Modal */}
+      <Modal
+        visible={showContactModal}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setShowContactModal(false)}
+      >
+        <SafeAreaView style={[styles.modalContainer, { backgroundColor: colors.background }]} edges={['top']}>
+          <View style={[styles.modalHeader, { borderBottomColor: colors.border }]}>
+            <TouchableOpacity onPress={() => setShowContactModal(false)}>
+              <Text style={[styles.modalCloseText, { color: colors.textSecondary }]}>Close</Text>
+            </TouchableOpacity>
+            <Text style={[styles.modalTitle, { color: colors.text }]}>Contact Information</Text>
+            <View style={styles.placeholder} />
+          </View>
+
+          <ScrollView style={styles.modalContent} showsVerticalScrollIndicator={false}>
+            <View style={[styles.contactSection, { backgroundColor: colors.card }]}>
+              {agent.email && (
+                <View style={styles.contactRow}>
+                  <Ionicons name="mail" size={20} color={colors.textSecondary} />
+                  <View style={styles.contactInfo}>
+                    <Text style={[styles.contactLabel, { color: colors.textSecondary }]}>Email</Text>
+                    <Text style={[styles.contactValue, { color: colors.text }]}>{agent.email}</Text>
+                  </View>
+                </View>
+              )}
+
+              {agent.phone && (
+                <View style={styles.contactRow}>
+                  <Ionicons name="call" size={20} color={colors.textSecondary} />
+                  <View style={styles.contactInfo}>
+                    <Text style={[styles.contactLabel, { color: colors.textSecondary }]}>Phone</Text>
+                    <Text style={[styles.contactValue, { color: colors.text }]}>{agent.phone}</Text>
+                  </View>
+                </View>
+              )}
+
+              {agent.agency && (
+                <View style={styles.contactRow}>
+                  <Ionicons name="business" size={20} color={colors.textSecondary} />
+                  <View style={styles.contactInfo}>
+                    <Text style={[styles.contactLabel, { color: colors.textSecondary }]}>Agency</Text>
+                    <Text style={[styles.contactValue, { color: colors.text }]}>{agent.agency.name}</Text>
+                  </View>
+                </View>
+              )}
+
+              {agent.license_number && (
+                <View style={styles.contactRow}>
+                  <Ionicons name="card" size={20} color={colors.textSecondary} />
+                  <View style={styles.contactInfo}>
+                    <Text style={[styles.contactLabel, { color: colors.textSecondary }]}>License</Text>
+                    <Text style={[styles.contactValue, { color: colors.text }]}>{agent.license_number}</Text>
+                  </View>
+                </View>
+              )}
+            </View>
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
     </>
   );
 }
@@ -383,6 +435,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 8,
     marginTop: 16,
+    marginBottom: 16,
   },
   contactButtonText: {
     color: '#fff',
@@ -431,5 +484,52 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',
+  },
+  // Modal styles
+  modalContainer: {
+    flex: 1,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+  },
+  modalCloseText: {
+    fontSize: 16,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  placeholder: {
+    width: 50,
+  },
+  modalContent: {
+    flex: 1,
+    padding: 16,
+  },
+  contactSection: {
+    padding: 20,
+    borderRadius: 12,
+  },
+  contactRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    marginBottom: 20,
+  },
+  contactInfo: {
+    flex: 1,
+  },
+  contactLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  contactValue: {
+    fontSize: 16,
   },
 });

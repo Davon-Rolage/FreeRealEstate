@@ -7,8 +7,8 @@ export function useThemeColors() {
     light: {
       background: '#f5f5f5',
       card: '#ffffff',
-      text: '#333333',
-      textSecondary: '#666666',
+      text: '#000000',
+      textSecondary: '#555555',
       border: '#dddddd',
       tint: '#007AFF',
       tabBackground: '#ffffff',

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Peeraphat 99 (dev)",
+    "name": "Peeraphat Property 99",
     "slug": "peeraphat99",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -44,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d749379c-7793-428a-8b44-c5b9d24e33e1"
+      }
     }
   }
 }

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Popular Searches" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>{% trans "Popular Searches" %}</h1>
+    <p class="text-muted">{% trans "Trending property searches in the last 30 days" %}</p>
+    
+    {% if popular_searches %}
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{% trans "Top Searches" %}</h5>
+                        <ul class="list-group list-group-flush">
+                            {% for search in popular_searches %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        {% for key, value in search.search_params.items %}
+                                            {% if value %}
+                                                <span class="badge bg-secondary me-1">{{ key }}: {{ value }}</span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">{{ search.search_count }} {% trans "searches" %}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{% trans "Search Tips" %}</h5>
+                        <p class="card-text">{% trans "Try these popular searches to find properties that match what others are looking for." %}</p>
+                        <a href="{% url 'search:search' %}" class="btn btn-primary">{% trans "Start Searching" %}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            {% trans "No popular searches found in the last 30 days." %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -130,26 +130,24 @@ class SearchView(ListView):
             
         # Apply rent price filters
         if min_rent_price:
-            queryset = queryset.filter(rental_price__gte=min_rent_price)
+            queryset = queryset.filter(rent_price__gte=min_rent_price)
         if max_rent_price:
-            queryset = queryset.filter(rental_price__lte=max_rent_price)
+            queryset = queryset.filter(rent_price__lte=max_rent_price)
             
         # Legacy price range (applies to both if new ranges not used)
         if min_price and not min_sale_price and not min_rent_price:
             queryset = queryset.filter(
-                Q(sale_price__gte=min_price) | Q(rental_price__gte=min_price)
+                Q(sale_price__gte=min_price) | Q(rent_price__gte=min_price)
             )
         if max_price and not max_sale_price and not max_rent_price:
             queryset = queryset.filter(
-                Q(sale_price__lte=max_price) | Q(rental_price__lte=max_price)
+                Q(sale_price__lte=max_price) | Q(rent_price__lte=max_price)
             )
         
         # Property details
         bedrooms = self.request.GET.get('bedrooms')
         bathrooms = self.request.GET.get('bathrooms')
         square_meters = self.request.GET.get('square_meters')
-        year_built = self.request.GET.get('year_built')
-        parking_spaces = self.request.GET.get('parking_spaces')
         minimum_lease_months = self.request.GET.get('minimum_lease_months')
         
         if bedrooms:
@@ -158,15 +156,11 @@ class SearchView(ListView):
             queryset = queryset.filter(bathrooms__gte=bathrooms)
         if square_meters:
             queryset = queryset.filter(square_meters__gte=square_meters)
-        if year_built:
-            queryset = queryset.filter(year_built__gte=year_built)
-        if parking_spaces:
-            queryset = queryset.filter(parking_spaces__gte=parking_spaces)
         if minimum_lease_months:
             # When minimum_lease_months is specified, ONLY show rental properties
             # Exclude all sale-only properties
             queryset = queryset.filter(
-                rental_price__isnull=False  # Must be a rental property
+                rent_price__isnull=False  # Must be a rental property
             ).filter(
                 Q(minimum_lease_months__lte=minimum_lease_months) |  # Rentals with acceptable lease
                 Q(
@@ -182,21 +176,12 @@ class SearchView(ListView):
         
         furnished = self.request.GET.get('furnished')
         pet_friendly = self.request.GET.get('pet_friendly')
-        garage = self.request.GET.get('garage')
-        pool = self.request.GET.get('pool')
-        garden = self.request.GET.get('garden')
         is_featured = self.request.GET.get('is_featured')
         
         if furnished:
             queryset = queryset.filter(furnished=True)
         if pet_friendly:
             queryset = queryset.filter(pet_friendly=True)
-        if garage:
-            queryset = queryset.filter(garage=True)
-        if pool:
-            queryset = queryset.filter(pool=True)
-        if garden:
-            queryset = queryset.filter(garden=True)
         if is_featured:
             queryset = queryset.filter(is_featured=True)
         
@@ -211,25 +196,23 @@ class SearchView(ListView):
         elif sort == 'sale_price_high':
             queryset = queryset.filter(sale_price__isnull=False).order_by('-sale_price')
         elif sort == 'rent_price_low':
-            queryset = queryset.filter(rental_price__isnull=False).order_by('rental_price')
+            queryset = queryset.filter(rent_price__isnull=False).order_by('rent_price')
         elif sort == 'rent_price_high':
-            queryset = queryset.filter(rental_price__isnull=False).order_by('-rental_price')
+            queryset = queryset.filter(rent_price__isnull=False).order_by('-rent_price')
         elif sort == 'price_low':
             queryset = queryset.filter(
-                Q(sale_price__isnull=False) | Q(rental_price__isnull=False)
-            ).order_by('sale_price', 'rental_price')
+                Q(sale_price__isnull=False) | Q(rent_price__isnull=False)
+            ).order_by('sale_price', 'rent_price')
         elif sort == 'price_high':
             queryset = queryset.filter(
-                Q(sale_price__isnull=False) | Q(rental_price__isnull=False)
-            ).order_by('-sale_price', '-rental_price')
+                Q(sale_price__isnull=False) | Q(rent_price__isnull=False)
+            ).order_by('-sale_price', '-rent_price')
         elif sort == 'bedrooms':
             queryset = queryset.order_by('-bedrooms')
         elif sort == 'bathrooms':
             queryset = queryset.order_by('-bathrooms')
         elif sort == 'square_meters':
             queryset = queryset.order_by('-square_meters')
-        elif sort == 'year_built':
-            queryset = queryset.order_by('-year_built')
         elif sort == 'title_asc':
             queryset = queryset.order_by('title')
         elif sort == 'title_desc':

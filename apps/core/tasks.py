@@ -276,3 +276,73 @@ def send_saved_search_alerts():
     
     logger.info(f"Completed saved search alerts task. Sent {alerts_sent} alerts.")
     return f"Sent {alerts_sent} saved search alerts"
+
+
+@shared_task(bind=True, max_retries=3)
+def process_listing_image(self, image_id):
+    """
+    Process a listing image asynchronously by generating all ImageSpecField caches.
+    """
+    try:
+        from apps.core.models import ListingImage
+        
+        # Get the image instance
+        image = ListingImage.objects.get(pk=image_id)
+        
+        # Update status to processing
+        image.processing_status = ListingImage.PROCESSING_PENDING
+        image.save(update_fields=['processing_status'])
+        
+        # Generate all image specs to cache them
+        specs_to_generate = [
+            'thumbnail', 'medium', 'large',
+            'thumbnail_webp', 'medium_webp', 'large_webp'
+        ]
+        
+        for spec_name in specs_to_generate:
+            spec = getattr(image, spec_name)
+            # Access the spec to trigger its generation
+            _ = spec.url
+        
+        # Update status to complete
+        image.processing_status = ListingImage.PROCESSING_COMPLETE
+        image.save(update_fields=['processing_status'])
+        
+        logger.info(f"Successfully processed image {image_id}")
+        return f"Image {image_id} processed successfully"
+        
+    except ListingImage.DoesNotExist:
+        logger.error(f"Image {image_id} does not exist")
+        return f"Image {image_id} does not exist"
+        
+    except Exception as exc:
+        logger.error(f"Error processing image {image_id}: {str(exc)}")
+        
+        # Update status to error if we can get the instance
+        try:
+            image = ListingImage.objects.get(pk=image_id)
+            image.processing_status = ListingImage.PROCESSING_ERROR
+            image.save(update_fields=['processing_status'])
+        except:
+            pass
+        
+        # Retry with exponential backoff
+        if self.request.retries < self.max_retries:
+            countdown = 2 ** self.request.retries
+            raise self.retry(exc=exc, countdown=countdown)
+        
+        return f"Failed to process image {image_id}: {str(exc)}"
+
+
+@shared_task
+def process_batch_listing_images(image_ids):
+    """
+    Process multiple listing images in parallel using Celery group.
+    """
+    from celery import group
+    
+    # Create a group of tasks to run in parallel
+    job = group(process_listing_image.s(image_id) for image_id in image_ids)
+    result = job.apply_async()
+    
+    return f"Started batch processing for {len(image_ids)} images"

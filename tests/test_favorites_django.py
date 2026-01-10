@@ -133,7 +133,7 @@ class TestFavoriteViews(TestCase):
         self.listing2 = Listing.objects.create(
             title='Test Property 2',
             description='Another test property',
-            rental_price=Decimal('1500.00'),
+            rent_price=Decimal('1500.00'),
             property_type=self.property_type2,
             availability=self.availability2,
             user=self.user2,
@@ -235,7 +235,7 @@ class TestFavoriteViews(TestCase):
         # Sort by rent price
         response = self.client.get(reverse('favorites:list'), {'sort': 'rent_price_low'})
         favorites = list(response.context['favorites'])
-        self.assertEqual(favorites[0].listing.rental_price, Decimal('1500.00'))
+        self.assertEqual(favorites[0].listing.rent_price, Decimal('1500.00'))
         self.assertEqual(len(favorites), 1)  # Only one has rent price
     
     def test_favorite_detail_view(self):

@@ -203,8 +203,8 @@ msgstr "Широта должна быть между -90 и 90."
 msgid "Longitude must be between -180 and 180."
 msgstr "Долгота должна быть между -180 и 180."
 
-msgid "Image size cannot be larger than 5MB."
-msgstr "Размер изображения не может превышать 5MB."
+msgid "Image size cannot be larger than 6MB."
+msgstr "Размер изображения не может превышать 6MB."
 
 msgid "Image must be in JPEG, PNG, or WEBP format."
 msgstr "Изображение должно быть в формате JPEG, PNG или WEBP."

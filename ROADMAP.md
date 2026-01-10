@@ -1,17 +1,17 @@
 # Free Real Estate - Project Roadmap
 
 ### Project-specific tasks
-- [ ] Add watermark to uploaded listing images
 - [ ] Add functionality for recommended listings
-- [ ] Mobile app development (React Native)
+- [ ] Add footer icons for facebook, instagram, line, tiktok
+- [ ] Test mobile app in production
+- [ ] Implement n8n in docker
+- [ ] Uncomment rate limiting in nginx config file
 
 ### Quick Wins & Bug Fixes
-- [ ] On the listing create and edit pages, when uploading images, use celery to upload the image to db and serve to the user an optimized image with `django-imagekit` 
 
 ### Security and Performance
-Block obvious junk at the edge (optional)
-If you use Nginx / Cloudflare / similar:
-- [ ] Block requests containing certain keywords
+Block obvious junk at the edge (optional), Nginx:
+- [x] Block requests containing certain keywords
 - [ ] Rate-limit unknown paths
 
 ### Image Optimization
@@ -28,9 +28,9 @@ For even better performance, consider:
 - [ ] Real time features: live notifications, online status, view counters, message queues
 - [ ] Form submission limits
 - [ ] Search throttling
-- [ ] Login attempt tracking
+- [x] Login attempt tracking
 - [ ] cAPI rate limiting
-- [ ] Mobile app development (React Native)
+- [x] Mobile app development (React Native)
 - [ ] Appointment scheduling system
 - [ ] Optimize database queries for large datasets
 - [ ] Implement Redis caching
@@ -77,6 +77,10 @@ For even better performance, consider:
 - [ ] Add Sentry for Error Tracking (explore the package first)
 
 ### Fixed and Implemented
+- [x] Fix bug with slug. Now, if a created property has a space in the slug, the listing won't create
+- [x] On the listing create and edit pages, when uploading images, use celery to upload the image to db and serve to the user an optimized image with `django-imagekit` 
+- [x] Add watermark to uploaded listing images
+- [x] Mobile app development (React Native)
 - [x] Add ordering to property features
 - [x] Add feature for users to block other users and not receive messages from them
 - [x] Finish internationalization

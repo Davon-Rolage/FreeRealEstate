@@ -199,11 +199,6 @@ class AccountsViewsTests(TestCase):
             content_type='application/json'
         )
         
-        # Debug: print response content if it fails
-        if response.status_code != 200:
-            print(f"Response status: {response.status_code}")
-            print(f"Response content: {response.content}")
-        
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertTrue(data['success'])
