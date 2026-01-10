@@ -24,7 +24,7 @@ interface Property {
   title: string;
   slug: string;
   sale_price?: number;
-  rental_price?: number;
+  rent_price?: number;
   address?: string;
   city?: string;
   images: string[];
@@ -111,10 +111,10 @@ export default function HomeScreen() {
   };
 
   const renderFeaturedProperty = ({ item, showAddedDate = false }: { item: Property; showAddedDate?: boolean }) => {
-    const price = item.sale_price || item.rental_price;
+    const price = item.sale_price || item.rent_price;
     const priceText = item.sale_price 
       ? `฿${item.sale_price.toLocaleString()}` 
-      : `฿${item.rental_price?.toLocaleString()}/mo`;
+      : `฿${item.rent_price?.toLocaleString()}/mo`;
 
     return (
       <TouchableOpacity
@@ -295,7 +295,7 @@ export default function HomeScreen() {
           <View style={styles.quickActions}>
             <TouchableOpacity
               style={[styles.quickAction, { backgroundColor: colors.card }]}
-              onPress={() => router.push('/profile/favorites')}
+              onPress={() => router.push('/user-profile/favorites')}
             >
               <Ionicons name="heart" size={24} color={colors.error} />
               <Text style={[styles.quickActionText, { color: colors.text }]}>Favorites</Text>
@@ -303,7 +303,7 @@ export default function HomeScreen() {
             {(user.is_agent || user.is_superuser) && (
               <TouchableOpacity
                 style={[styles.quickAction, { backgroundColor: colors.card}]}
-                onPress={() => router.push('/profile/my-properties')}
+                onPress={() => router.push('/user-profile/my-properties')}
               >
                 <Ionicons name="business" size={24} color={colors.tint} />
                 <Text style={[styles.quickActionText, { color: colors.text }]}>My Properties</Text>

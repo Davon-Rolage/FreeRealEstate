@@ -760,11 +760,11 @@ def change_profile_photo(request):
         
         profile_picture = request.FILES['profile_picture']
         
-        # Validate file size (5MB max)
-        if profile_picture.size > 5 * 1024 * 1024:
+        # Validate file size (6MB max)
+        if profile_picture.size > 6 * 1024 * 1024:
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({'error': 'Photo size must be less than 5MB'}, status=400)
-            messages.error(request, 'Photo size must be less than 5MB')
+                return JsonResponse({'error': 'Photo size must be less than 6MB'}, status=400)
+            messages.error(request, 'Photo size must be less than 6MB')
             return redirect('accounts:profile')
         
         # Validate file type

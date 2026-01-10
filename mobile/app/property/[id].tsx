@@ -24,7 +24,7 @@ interface Property {
   slug: string;
   description?: string;
   sale_price?: number;
-  rental_price?: number;
+  rent_price?: number;
   minimum_lease_months?: number;
   address?: string;
   city?: string;
@@ -46,11 +46,6 @@ interface Property {
   bedrooms?: number;
   bathrooms?: number;
   square_meters?: number;
-  year_built?: number;
-  parking_spaces?: number;
-  garage: boolean;
-  pool: boolean;
-  garden: boolean;
   furnished: boolean;
   pet_friendly: boolean;
   is_public: boolean;
@@ -63,6 +58,7 @@ interface Property {
     username: string;
     first_name?: string;
     last_name?: string;
+    agent_profile_id?: number;
   };
   is_favorited?: boolean;
   favorite_notes?: string;
@@ -207,15 +203,15 @@ export default function PropertyDetailScreen() {
               ฿{property.sale_price.toLocaleString()}
             </Text>
           )}
-          {property.rental_price && (
+          {property.rent_price && (
             <Text style={[styles.price, { color: colors.tint }]}>
-              ฿{property.rental_price.toLocaleString()}/mo{property.minimum_lease_months ? ` (min ${property.minimum_lease_months} months)` : ''}
+              ฿{property.rent_price.toLocaleString()}/mo{property.minimum_lease_months ? ` (min ${property.minimum_lease_months} months)` : ''}
             </Text>
           )}
         </View>
 
         <View style={styles.detailsGrid}>
-          {property.bedrooms && (
+          {property.bedrooms !== undefined && property.bedrooms !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="bed" size={20} color={colors.textSecondary} />
               <Text style={[styles.detailText, { color: colors.text }]}>
@@ -223,7 +219,7 @@ export default function PropertyDetailScreen() {
               </Text>
             </View>
           )}
-          {property.bathrooms && (
+          {property.bathrooms !== undefined && property.bathrooms !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="water" size={20} color={colors.textSecondary} />
               <Text style={[styles.detailText, { color: colors.text }]}>
@@ -231,19 +227,11 @@ export default function PropertyDetailScreen() {
               </Text>
             </View>
           )}
-          {property.square_meters && (
+          {property.square_meters !== undefined && property.square_meters !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="square" size={20} color={colors.textSecondary} />
               <Text style={[styles.detailText, { color: colors.text }]}>
                 {property.square_meters} m²
-              </Text>
-            </View>
-          )}
-          {property.parking_spaces && (
-            <View style={styles.detailItem}>
-              <Ionicons name="car" size={20} color={colors.textSecondary} />
-              <Text style={[styles.detailText, { color: colors.text }]}>
-                {property.parking_spaces} {property.parking_spaces === 1 ? 'Parking' : 'Parkings'}
               </Text>
             </View>
           )}
@@ -252,24 +240,6 @@ export default function PropertyDetailScreen() {
         <View style={styles.amenities}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Amenities</Text>
           <View style={styles.amenitiesGrid}>
-            {property.garage && (
-              <View style={styles.amenity}>
-                <Ionicons name="home" size={20} color={colors.tint} />
-                <Text style={[styles.amenityText, { color: colors.text }]}>Garage</Text>
-              </View>
-            )}
-            {property.pool && (
-              <View style={styles.amenity}>
-                <Ionicons name="water" size={20} color={colors.tint} />
-                <Text style={[styles.amenityText, { color: colors.text }]}>Pool</Text>
-              </View>
-            )}
-            {property.garden && (
-              <View style={styles.amenity}>
-                <Ionicons name="leaf" size={20} color={colors.tint} />
-                <Text style={[styles.amenityText, { color: colors.text }]}>Garden</Text>
-              </View>
-            )}
             {property.furnished && (
               <View style={styles.amenity}>
                 <Ionicons name="cube" size={20} color={colors.tint} />
@@ -305,7 +275,7 @@ export default function PropertyDetailScreen() {
 
         <TouchableOpacity 
           style={styles.ownerSection}
-          onPress={() => router.push(`/property/agent/${property.user.id}`)}
+          onPress={() => router.push(`/property/agent/${property.user.agent_profile_id}`)}
           activeOpacity={0.7}
         >
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Listed by</Text>

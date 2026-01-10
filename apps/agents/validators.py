@@ -67,7 +67,7 @@ def validate_image_file(value):
         except:
             raise ValidationError(_('Uploaded file is not a valid image'))
         
-        # Additional image size check (max 5MB for images)
-        if value.size > 5 * 1024 * 1024:  # 5MB
-            raise ValidationError(_('Image size must be less than 5MB. Current size: %(size)s MB') % 
+        # Additional image size check (max 6MB for images)
+        if value.size > 6 * 1024 * 1024:  # 6MB
+            raise ValidationError(_('Image size must be less than 6MB. Current size: %(size)s MB') %
                                 {'size': round(value.size / (1024 * 1024), 2)})

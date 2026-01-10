@@ -27,8 +27,17 @@
                     <a class="nav-link" href="{% url 'search:search' %}">{% trans "Search" %}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'agents:list' %}">{% trans "Agents" %}</a>
+                    <a class="nav-link" href="{% url 'agents:list' %}">{% trans "Contact us" %}</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'core:mobile_app' %}">{% trans "Mobile App" %}</a>
+                </li>
+
+                {% if request.user.is_staff %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'listings:create' %}">{% trans "Add Property" %}</a>
+                </li>
+                {% endif %}
             </ul>
 
         <!-- Language Selector -->

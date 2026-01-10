@@ -15,7 +15,6 @@
     <option value="bedrooms" {% if request.GET.sort == 'bedrooms' %}selected{% endif %}>{% trans "Most Bedrooms" %}</option>
     <option value="bathrooms" {% if request.GET.sort == 'bathrooms' %}selected{% endif %}>{% trans "Most Bathrooms" %}</option>
     <option value="square_meters" {% if request.GET.sort == 'square_meters' %}selected{% endif %}>{% trans "Largest Size" %}</option>
-    <option value="year_built" {% if request.GET.sort == 'year_built' %}selected{% endif %}>{% trans "Newest Built" %}</option>
     {% endif %}
     {% if include_size_sort %}
     <option value="-square_meters" {% if request.GET.sort == '-square_meters' %}selected{% endif %}>{% trans "Size: Large to Small" %}</option>

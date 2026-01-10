@@ -1,5 +1,6 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
+
 from apps.core.models import Listing, PropertyType, Availability, PropertyFeature
 
 
@@ -25,9 +26,8 @@ class ListingForm(forms.ModelForm):
         model = Listing
         fields = [
             'title', 'slug', 'description', 'property_type', 'availability',
-            'sale_price', 'rental_price', 'minimum_lease_months', 'bedrooms', 'bathrooms',
-            'square_meters', 'year_built', 'parking_spaces',
-            'furnished', 'pet_friendly', 'is_featured', 'is_public',
+            'sale_price', 'rent_price', 'minimum_lease_months', 'bedrooms', 'bathrooms',
+            'square_meters', 'furnished', 'pet_friendly', 'is_featured', 'is_public',
             'address', 'city', 'state', 'postal_code', 'country'
         ]
         widgets = {
@@ -49,7 +49,7 @@ class ListingForm(forms.ModelForm):
                 'step': '0.01',
                 'class': 'form-control'
             }),
-            'rental_price': forms.NumberInput(attrs={
+            'rent_price': forms.NumberInput(attrs={
                 'placeholder': '0.00',
                 'step': '0.01',
                 'class': 'form-control'
@@ -73,17 +73,6 @@ class ListingForm(forms.ModelForm):
             'square_meters': forms.NumberInput(attrs={
                 'step': '0.01',
                 'placeholder': '0.00',
-                'class': 'form-control'
-            }),
-            'year_built': forms.NumberInput(attrs={
-                'min': '1800',
-                'max': '2030',
-                'placeholder': '2025',
-                'class': 'form-control'
-            }),
-            'parking_spaces': forms.NumberInput(attrs={
-                'min': '0',
-                'placeholder': '0',
                 'class': 'form-control'
             }),
             'address': forms.TextInput(attrs={
@@ -123,13 +112,11 @@ class ListingForm(forms.ModelForm):
         self.fields['property_type'].label = _('Property Type')
         self.fields['availability'].label = _('Availability')
         self.fields['sale_price'].label = _('Sale Price (฿)')
-        self.fields['rental_price'].label = _('Monthly Rent (฿)')
+        self.fields['rent_price'].label = _('Monthly Rent (฿)')
         self.fields['minimum_lease_months'].label = _('Minimum Lease Months')
         self.fields['bedrooms'].label = _('Bedrooms')
         self.fields['bathrooms'].label = _('Bathrooms')
         self.fields['square_meters'].label = _('Square Meters')
-        self.fields['year_built'].label = _('Year Built')
-        self.fields['parking_spaces'].label = _('Parking Spaces')
         self.fields['furnished'].label = _('Furnished')
         self.fields['pet_friendly'].label = _('Pet Friendly')
         self.fields['is_featured'].label = _('Featured Listing')
@@ -142,16 +129,14 @@ class ListingForm(forms.ModelForm):
         
         # Make price fields optional
         self.fields['sale_price'].required = False
-        self.fields['rental_price'].required = False
+        self.fields['rent_price'].required = False
         self.fields['bedrooms'].required = False
         self.fields['bathrooms'].required = False
         self.fields['square_meters'].required = False
-        self.fields['year_built'].required = False
-        
+
         # Add help text
         self.fields['sale_price'].help_text = _('Leave blank if for rent only')
-        self.fields['rental_price'].help_text = _('Leave blank if for sale only')
-        self.fields['year_built'].help_text = _('Year the property was built')
+        self.fields['rent_price'].help_text = _('Leave blank if for sale only')
         self.fields['is_public'].help_text = _('Visible to others on the website')
         self.fields['slug'].help_text = _('URL-friendly version. Will be auto-generated from title if left blank. Unique suffix will be added if needed.')
         
@@ -162,10 +147,10 @@ class ListingForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         sale_price = cleaned_data.get('sale_price')
-        rental_price = cleaned_data.get('rental_price')
+        rent_price = cleaned_data.get('rent_price')
         
         # At least one price should be set
-        if not sale_price and not rental_price:
+        if not sale_price and not rent_price:
             raise forms.ValidationError(
                 _('Please set either a sale price or rental price.')
             )
@@ -178,11 +163,11 @@ class ListingForm(forms.ModelForm):
             raise forms.ValidationError(_('Sale price must be greater than 0.'))
         return sale_price
     
-    def clean_rental_price(self):
-        rental_price = self.cleaned_data.get('rental_price')
-        if rental_price and rental_price <= 0:
+    def clean_rent_price(self):
+        rent_price = self.cleaned_data.get('rent_price')
+        if rent_price and rent_price <= 0:
             raise forms.ValidationError(_('Rental price must be greater than 0.'))
-        return rental_price
+        return rent_price
     
     def clean_slug(self):
         slug = self.cleaned_data.get('slug')

@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from django.db.models import Count
+
 from .models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
 
 
@@ -46,13 +46,13 @@ class PropertyFeatureInline(admin.TabularInline):
 class ListingAdmin(admin.ModelAdmin):
     list_display = [
         'title', 'property_type', 'availability', 'city', 'state', 
-        'sale_price', 'rental_price', 'bedrooms', 'bathrooms', 
+        'sale_price', 'rent_price', 'bedrooms', 'bathrooms', 
         'is_public', 'is_featured', 'is_active', 'created_at'
     ]
     list_filter = [
         'property_type', 'availability', 'is_public', 'is_featured', 
         'is_active', 'city', 'state', 'bedrooms', 'bathrooms',
-        'garage', 'pool', 'garden', 'furnished', 'pet_friendly'
+        'furnished', 'pet_friendly'
     ]
     search_fields = ['title', 'description', 'address', 'city', 'state']
     list_editable = ['is_public', 'is_featured', 'is_active']
@@ -63,13 +63,13 @@ class ListingAdmin(admin.ModelAdmin):
             'fields': ('title', 'slug', 'description', 'user', 'property_type', 'availability')
         }),
         ('Pricing', {
-            'fields': ('sale_price', 'rental_price')
+            'fields': ('sale_price', 'rent_price')
         }),
         ('Property Details', {
-            'fields': ('bedrooms', 'bathrooms', 'square_meters', 'year_built', 'parking_spaces')
+            'fields': ('bedrooms', 'bathrooms', 'square_meters')
         }),
         ('Features', {
-            'fields': ('garage', 'pool', 'garden', 'furnished', 'pet_friendly')
+            'fields': ('furnished', 'pet_friendly')
         }),
         ('Location', {
             'fields': ('address', 'city', 'state', 'postal_code', 'country', 'latitude', 'longitude')

@@ -278,8 +278,8 @@
                                     <p class="card-text">
                                         {% if listing.sale_price %}
                                             <strong>฿{{ listing.sale_price|floatformat:0|intcomma }}</strong>
-                                        {% elif listing.rental_price %}
-                                            <strong>฿{{ listing.rental_price|floatformat:0|intcomma }}/mo</strong>
+                                        {% elif listing.rent_price %}
+                                            <strong>฿{{ listing.rent_price|floatformat:0|intcomma }}/mo</strong>
                                         {% endif %}
                                     </p>
                                     <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-sm btn-outline-primary">View Details</a>
@@ -799,9 +799,9 @@ function cancelEdit() {
 
 // Avatar Upload Function
 function uploadAvatar(file) {
-    // Validate file size (5MB max)
-    if (file.size > 5 * 1024 * 1024) {
-        document.getElementById('errorMessage').textContent = '{% trans "Photo size must be less than 5MB" %}';
+    // Validate file size (6MB max)
+    if (file.size > 6 * 1024 * 1024) {
+        document.getElementById('errorMessage').textContent = '{% trans "Photo size must be less than 6MB" %}';
         const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
         errorModal.show();
         return;

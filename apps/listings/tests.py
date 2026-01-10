@@ -73,11 +73,6 @@ class ListingPermissionsTestCase(TestCase):
             'is_featured': True
         })
         
-        # Debug form errors if not redirecting
-        if response.status_code != 302:
-            print("Form errors:", response.context['form'].errors)
-            print("Form data:", response.context['form'].data)
-        
         # Should redirect to detail page on success
         self.assertEqual(response.status_code, 302)
         self.assertTrue(Listing.objects.filter(title='Admin Property').exists())

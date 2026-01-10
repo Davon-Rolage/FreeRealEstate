@@ -21,16 +21,6 @@ def validate_postal_code(value):
     return value
 
 
-def validate_year_built(value):
-    """Validate year built is not in future"""
-    current_year = datetime.now().year
-    if value > current_year:
-        raise ValidationError(_('Year built cannot be in the future.'))
-    if value < 1800:
-        raise ValidationError(_('Year built seems too old.'))
-    return value
-
-
 def validate_square_meters(value):
     """Validate square meters is reasonable"""
     if value <= 0:
@@ -165,10 +155,10 @@ def validate_coordinates(value):
 
 def validate_image_size(value):
     """Validate image file size"""
-    max_size = 5 * 1024 * 1024  # 5MB
+    max_size = 6 * 1024 * 1024  # 6MB
     
     if value.size > max_size:
-        raise ValidationError(_('Image size cannot be larger than 5MB.'))
+        raise ValidationError(_('Image size cannot be larger than 6MB.'))
     
     return value
 

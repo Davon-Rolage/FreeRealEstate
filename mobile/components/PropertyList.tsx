@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState, useRef, memo} from 'react';
 import {
     ActivityIndicator,
     FlatList,
@@ -8,6 +8,7 @@ import {
     Text,
     TouchableOpacity,
     View,
+    Animated,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useThemeColors} from '@/hooks/useThemeColors';
@@ -20,7 +21,7 @@ export interface Property {
   slug: string;
   description?: string;
   sale_price?: number;
-  rental_price?: number;
+  rent_price?: number;
   minimum_lease_months?: number;
   address?: string;
   city?: string;
@@ -42,11 +43,6 @@ export interface Property {
   bedrooms?: number;
   bathrooms?: number;
   square_meters?: number;
-  year_built?: number;
-  parking_spaces?: number;
-  garage: boolean;
-  pool: boolean;
-  garden: boolean;
   furnished: boolean;
   pet_friendly: boolean;
   is_public: boolean;
@@ -88,7 +84,12 @@ export default function PropertyList({
   const [loadingMore, setLoadingMore] = useState(false);
   const [next, setNext] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [backToTopOpacity] = useState(new Animated.Value(0));
+  const [backToTopTranslateY] = useState(new Animated.Value(100));
   const colors = useThemeColors();
+  const flatListRef = useRef<FlatList>(null);
+  const backToTopTimeoutRef = useRef<number | null>(null);
 
   const fetchProperties = useCallback(async (isRefresh = false, isLoadMore = false) => {
     try {
@@ -154,24 +155,89 @@ export default function PropertyList({
     }
   };
 
+  const handleScroll = (event: any) => {
+    const offsetY = event.nativeEvent.contentOffset.y;
+    
+    // Show back to top button when scrolled down
+    if (offsetY > 300) {
+      if (!showBackToTop) {
+        setShowBackToTop(true);
+        // Animate in
+        Animated.parallel([
+          Animated.timing(backToTopOpacity, {
+            toValue: 1,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+          Animated.timing(backToTopTranslateY, {
+            toValue: 0,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+        ]).start();
+      }
+      
+      // Clear existing timeout
+      if (backToTopTimeoutRef.current) {
+        clearTimeout(backToTopTimeoutRef.current);
+      }
+      
+      // Hide button after 2 seconds
+      backToTopTimeoutRef.current = setTimeout(() => {
+        // Animate out
+        Animated.parallel([
+          Animated.timing(backToTopOpacity, {
+            toValue: 0,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+          Animated.timing(backToTopTranslateY, {
+            toValue: 100,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+        ]).start(() => {
+          setShowBackToTop(false);
+        });
+      }, 2000);
+    }
+  };
+
+  const scrollToTop = () => {
+    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+  };
+
+  useEffect(() => {
+    return () => {
+      // Clear timeout on unmount
+      if (backToTopTimeoutRef.current) {
+        clearTimeout(backToTopTimeoutRef.current);
+      }
+    };
+  }, []);
+
 
   const formatPrice = (property: Property) => {
     if (property.sale_price) {
-      return `$${property.sale_price.toLocaleString()}`;
-    } else if (property.rental_price) {
-      return `$${property.rental_price.toLocaleString()}/mo`;
+      return `฿${property.sale_price.toLocaleString()}`;
+    } else if (property.rent_price) {
+      return `฿${property.rent_price.toLocaleString()}/mo`;
     }
     return 'Price not available';
   };
 
-  const renderProperty = ({ item }: { item: Property }) => (
+  // Memoize the property item renderer for better performance
+  const PropertyItem = memo(({ item }: { item: Property }) => (
     <TouchableOpacity
       style={[styles.propertyCard, { backgroundColor: colors.card }]}
       onPress={() => router.push(`/property/${item.id}`)}
     >
       {item.images.length > 0 && (
         <View style={styles.imageContainer}>
-          <Image source={{ uri: item.images[0] }} style={styles.propertyImage} />
+          <Image 
+            source={{ uri: item.images[0] }} 
+            style={styles.listingImage}
+          />
           {item.availability && (
             <View style={[styles.availabilityBadge, { backgroundColor: item.availability.color }]}>
               <Text style={styles.availabilityText}>{item.availability.name}</Text>
@@ -203,25 +269,25 @@ export default function PropertyList({
         )}
         
         <View style={styles.propertyDetails}>
-          {item.bedrooms && (
+          {item.bedrooms !== undefined && item.bedrooms !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="bed" size={16} color={colors.textSecondary} />
               <Text style={[styles.detailText, { color: colors.textSecondary }]}>
-                {item.bedrooms} bd
+                {item.bedrooms} bed{item.bedrooms > 1 ? 's' : ''}
               </Text>
             </View>
           )}
           
-          {item.bathrooms && (
+          {item.bathrooms !== undefined && item.bathrooms !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="water" size={16} color={colors.textSecondary} />
               <Text style={[styles.detailText, { color: colors.textSecondary }]}>
-                {item.bathrooms} ba
+                {item.bathrooms} bath{item.bathrooms > 1 ? 's' : ''}
               </Text>
             </View>
           )}
           
-          {item.square_meters && (
+          {item.square_meters !== undefined && item.square_meters !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="square" size={16} color={colors.textSecondary} />
               <Text style={[styles.detailText, { color: colors.textSecondary }]}>
@@ -252,7 +318,12 @@ export default function PropertyList({
         )}
       </View>
     </TouchableOpacity>
-  );
+  ));
+
+  // Use the memoized component
+  const renderProperty = useCallback(({ item }: { item: Property }) => (
+    <PropertyItem item={item} />
+  ), [colors, showAgent]);
 
   if (loading) {
     return (
@@ -281,8 +352,9 @@ export default function PropertyList({
   }
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={[]}>
       <FlatList
+        ref={flatListRef}
         data={properties}
         renderItem={renderProperty}
         keyExtractor={(item) => item.id.toString()}
@@ -293,6 +365,8 @@ export default function PropertyList({
         }
         onEndReached={onEndReached}
         onEndReachedThreshold={0.5}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
         ListFooterComponent={
           loadingMore ? (
             <View style={styles.footerLoader}>
@@ -311,6 +385,24 @@ export default function PropertyList({
         }
       />
       
+      {/* Back to Top Button */}
+      <Animated.View
+        style={[
+          styles.backToTopButtonContainer,
+          {
+            opacity: backToTopOpacity,
+            transform: [{ translateY: backToTopTranslateY }],
+          }
+        ]}
+      >
+        <TouchableOpacity
+          style={[styles.backToTopButton, { backgroundColor: colors.tint }]}
+          onPress={scrollToTop}
+          activeOpacity={0.8}
+        >
+          <Ionicons name="chevron-up" size={24} color="#fff" />
+        </TouchableOpacity>
+      </Animated.View>
     </SafeAreaView>
   );
 }
@@ -339,7 +431,7 @@ const styles = StyleSheet.create({
   imageContainer: {
     position: 'relative',
   },
-  propertyImage: {
+  listingImage: {
     width: '100%',
     height: 200,
   },
@@ -458,5 +550,22 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',
+  },
+  backToTopButton: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+  },
+  backToTopButtonContainer: {
+    position: 'absolute',
+    bottom: 30,
+    right: 20,
   },
 });

@@ -3,6 +3,7 @@ import {
     ActivityIndicator,
     Alert,
     Image,
+    Modal,
     Platform,
     RefreshControl,
     ScrollView,
@@ -29,6 +30,7 @@ export default function ProfileScreen() {
   const [password, setPassword] = useState('');
   const [isLogging, setIsLogging] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -61,20 +63,14 @@ export default function ProfileScreen() {
         logout();
       }
     } else {
-      // Use Alert on mobile
-      Alert.alert(
-        'Logout',
-        'Are you sure you want to logout?',
-        [
-          { text: 'Cancel', style: 'cancel' },
-          {
-            text: 'Logout',
-            style: 'destructive',
-            onPress: () => logout(),
-          },
-        ]
-      );
+      // Show modal on mobile
+      setShowLogoutModal(true);
     }
+  };
+
+  const confirmLogout = () => {
+    setShowLogoutModal(false);
+    logout();
   };
 
   if (isLoading) {
@@ -137,7 +133,7 @@ export default function ProfileScreen() {
           
           <TouchableOpacity 
             style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-            onPress={() => router.push('/profile/favorites')}
+            onPress={() => router.push('/user-profile/favorites')}
           >
             <Ionicons name="heart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
             <View style={profileButtonStyles.buttonContent}>
@@ -154,7 +150,7 @@ export default function ProfileScreen() {
           {(user.is_agent || user.is_superuser) && (
             <TouchableOpacity
               style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-              onPress={() => router.push('/profile/my-properties')}
+              onPress={() => router.push('/user-profile/my-properties')}
             >
               <Ionicons name="home" size={20} color={colors.tint} style={profileButtonStyles.icon} />
               <View style={profileButtonStyles.buttonContent}>
@@ -172,7 +168,7 @@ export default function ProfileScreen() {
           {(user.is_agent || user.is_superuser) && (
             <TouchableOpacity 
               style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-              onPress={() => router.push('/profile/dashboard')}
+              onPress={() => router.push('/dashboard/agent')}
             >
               <Ionicons name="bar-chart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
               <View style={profileButtonStyles.buttonContent}>
@@ -186,6 +182,36 @@ export default function ProfileScreen() {
               <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
             </TouchableOpacity>
           )}
+          
+          {/* Legal Links Section */}
+          <View style={[styles.legalSection, { borderTopColor: colors.border }]}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Legal</Text>
+            <TouchableOpacity 
+              style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+              onPress={() => router.push('/legal/privacy')}
+            >
+              <Ionicons name="shield-checkmark" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+              <View style={profileButtonStyles.buttonContent}>
+                <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                  Privacy Policy
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+              onPress={() => router.push('/legal/terms')}
+            >
+              <Ionicons name="document-text" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+              <View style={profileButtonStyles.buttonContent}>
+                <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                  Terms of Service
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
+            </TouchableOpacity>
+          </View>
           
           <View style={[styles.themeSection, { borderTopColor: colors.border }]}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>Color Theme</Text>
@@ -262,6 +288,37 @@ export default function ProfileScreen() {
           </TouchableOpacity>
         </View>
       </ScrollView>
+      
+      {/* Logout Modal */}
+      <Modal
+        visible={showLogoutModal}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShowLogoutModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { backgroundColor: colors.card }]}>
+            <Text style={[styles.modalTitle, { color: colors.text }]}>Logout</Text>
+            <Text style={[styles.modalMessage, { color: colors.textSecondary }]}>
+              Are you sure you want to logout?
+            </Text>
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={[styles.modalButton, styles.cancelButton, { borderColor: colors.border }]}
+                onPress={() => setShowLogoutModal(false)}
+              >
+                <Text style={[styles.cancelButtonText, { color: colors.text }]}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.modalButton, styles.logoutConfirmButton, { backgroundColor: colors.error }]}
+                onPress={confirmLogout}
+              >
+                <Text style={styles.logoutConfirmButtonText}>Logout</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
   }
@@ -467,6 +524,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
   },
+  legalSection: {
+    marginTop: 10,
+    paddingTop: 20,
+    borderTopWidth: 1,
+  },
   themeSection: {
     marginTop: 10,
     paddingTop: 20,
@@ -531,5 +593,55 @@ const styles = StyleSheet.create({
   favoriteButtonSubtext: {
     fontSize: 14,
     fontStyle: 'italic',
+  },
+  // Modal styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    padding: 24,
+    borderRadius: 12,
+    width: '80%',
+    maxWidth: 300,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+  modalMessage: {
+    fontSize: 16,
+    marginBottom: 24,
+    textAlign: 'center',
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  modalButton: {
+    flex: 1,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  cancelButton: {
+    borderWidth: 1,
+  },
+  cancelButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  logoutConfirmButton: {
+    backgroundColor: '#FF3B30',
+  },
+  logoutConfirmButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

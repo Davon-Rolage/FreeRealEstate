@@ -210,7 +210,7 @@ export default function DashboardScreen() {
                 
                 <TouchableOpacity
                   style={[styles.actionButton, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-                  onPress={() => router.push('/profile/my-properties')}
+                  onPress={() => router.push('/user-profile/my-properties')}
                 >
                   <Ionicons name="list" size={20} color={colors.tint} />
                   <View style={styles.actionContent}>

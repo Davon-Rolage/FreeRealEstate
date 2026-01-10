@@ -92,19 +92,17 @@
                             </span>
                             {% endif %}
 
-                            {% if listing.availability %}
-                            <span class="badge" style="background-color: {{ listing.availability.color }}; color: white; font-size: 0.7rem;">
-                                {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
-                                {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
-                                {% elif listing.availability.code == "for_sale_rent" %}{% trans "For Sale/Rent" %}
-                                {% elif listing.availability.code == "pending" %}{% trans "Pending" %}
-                                {% elif listing.availability.code == "sold" %}{% trans "Sold" %}
-                                {% elif listing.availability.code == "rented" %}{% trans "Rented" %}
-                                {% elif listing.availability.code == "under_contract" %}{% trans "Under Contract" %}
-                                {% elif listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
-                                {% elif listing.availability.code == "other" %}{% trans "Other" %}
-                                {% else %}{{ listing.availability.name }}{% endif %}
-                            </span>
+                            {% if favorite.listing.availability %}
+                                <span class="badge position-absolute top-0 end-0 m-2" style="background-color: {{ favorite.listing.availability.color }}; color: white;">
+                                    {% if favorite.listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                    {% elif favorite.listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                    {% elif favorite.listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
+                                    {% elif favorite.listing.availability.code == "sold" %}{% trans "Sold" %}
+                                    {% elif favorite.listing.availability.code == "rented" %}{% trans "Rented" %}
+                                    {% elif favorite.listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                    {% elif favorite.listing.availability.code == "other" %}{% trans "Other" %}
+                                    {% else %}{{ favorite.listing.availability.name }}{% endif %}
+                                </span>
                             {% endif %}
                             
                             <!-- Quick Actions -->
@@ -131,16 +129,13 @@
                             <h6 class="card-title small mb-1">
                                 <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none text-dark font-size-09rem">{{ favorite.listing.title|truncatechars:30 }}</a>
                             </h6>
-                            {% if favorite.listing.availability %}
-                            <span class="badge mb-1" style="background-color: {{ favorite.listing.availability.color }}; color: white; font-size: 0.7rem;">{{ favorite.listing.availability.name }}</span>
-                            {% endif %}
                             
-                            <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rental_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
+                            <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rent_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %}">
                                 {% if favorite.listing.sale_price %}
                                 <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
                                 {% endif %}
-                                {% if favorite.listing.rental_price %}
-                                <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                {% if favorite.listing.rent_price %}
+                                <span class="price-rent">฿{{ favorite.listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                 {% endif %}
                             </div>
                             <p class="card-text small text-muted mb-1">
@@ -180,15 +175,15 @@
                                     <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none text-dark">{{ favorite.listing.title }}</a>
                                 </h5>
                                 <p class="text-primary fw-bold mb-2">
-                                    {% if favorite.listing.sale_price and favorite.listing.rental_price %}
+                                    {% if favorite.listing.sale_price and favorite.listing.rent_price %}
                                         <div class="property-price both-prices justify-content-between" style="flex-direction: column; align-items: flex-start;">
                                             <span class="price-sale fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
-                                            <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                            <span class="price-rent fs-4">฿{{ favorite.listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                         </div>
                                     {% elif favorite.listing.sale_price %}
                                         <span class="price-sale fs-4">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
-                                    {% elif favorite.listing.rental_price %}
-                                        <span class="price-rent fs-4">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                    {% elif favorite.listing.rent_price %}
+                                        <span class="price-rent fs-4">฿{{ favorite.listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                     {% endif %}
                                 </p>
                                 <div class="d-flex gap-3 text-muted small mb-2">
@@ -279,16 +274,25 @@
                                         <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none text-dark">{{ favorite.listing.title|truncatechars:50 }}</a>
                                     </h5>
                                     {% if favorite.listing.availability %}
-                                    <span class="badge" style="background-color: {{ favorite.listing.availability.color }}; color: white;">{{ favorite.listing.availability.name }}</span>
+                                        <span class="badge" style="background-color: {{ favorite.listing.availability.color }}; color: white;">
+                                            {% if favorite.listing.availability.code == "for_sale" %}{% trans "For Sale" %}
+                                            {% elif favorite.listing.availability.code == "for_rent" %}{% trans "For Rent" %}
+                                            {% elif favorite.listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
+                                            {% elif favorite.listing.availability.code == "sold" %}{% trans "Sold" %}
+                                            {% elif favorite.listing.availability.code == "rented" %}{% trans "Rented" %}
+                                            {% elif favorite.listing.availability.code == "coming_soon" %}{% trans "Coming Soon" %}
+                                            {% elif favorite.listing.availability.code == "other" %}{% trans "Other" %}
+                                            {% else %}{{ favorite.listing.availability.name }}{% endif %}
+                                        </span>
                                     {% endif %}
                                 </div>
                                 
-                                <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rental_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %} mb-3">
+                                <div class="property-price {% if favorite.listing.sale_price and favorite.listing.rent_price %}both-prices{% elif favorite.listing.sale_price %}sale-only{% else %}rent-only{% endif %} mb-3">
                                     {% if favorite.listing.sale_price %}
                                         <span class="price-sale">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</span>
                                     {% endif %}
-                                    {% if favorite.listing.rental_price %}
-                                        <span class="price-rent">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                    {% if favorite.listing.rent_price %}
+                                        <span class="price-rent">฿{{ favorite.listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                     {% endif %}
                                 </div>
                                 
@@ -366,8 +370,8 @@
                                     {% if favorite.listing.sale_price %}
                                     <div class="fw-bold text-success">฿{{ favorite.listing.sale_price|floatformat:0|intcomma }}</div>
                                     {% endif %}
-                                    {% if favorite.listing.rental_price %}
-                                    <div class="fw-bold color-purple">฿{{ favorite.listing.rental_price|floatformat:0|intcomma }}/{% trans "mo" %}</div>
+                                    {% if favorite.listing.rent_price %}
+                                    <div class="fw-bold color-purple">฿{{ favorite.listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</div>
                                     {% endif %}
                                 </td>
                                 <td>

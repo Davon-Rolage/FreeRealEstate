@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "FreeRealEstate 99 (dev)",
+    "name": "FreeRealEstate Property 99",
     "slug": "freerealestate99",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -44,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d749379c-7793-428a-8b44-c5b9d24e33e1"
+      }
     }
   }
 }

@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Privacy Policy" %} - FreeRealEstate Property 99{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="text-center mb-4">
+                        <i class="bi bi-shield-lock text-primary me-2"></i>
+                        {% trans "Privacy Policy" %}
+                    </h1>
+                    
+                    <p class="text-muted text-center mb-5">
+                        {% trans "Last updated" %}: {% trans "January 2026" %}
+                    </p>
+
+                    <div class="legal-content">
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-info-circle text-primary me-2"></i>
+                                {% trans "1. Introduction" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                Welcome to FreeRealEstate Property 99 ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
+                                {% endblocktrans %}
+                            </p>
+                            <p>
+                                {% blocktrans %}
+                                Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the site.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-collection text-primary me-2"></i>
+                                {% trans "2. Information We Collect" %}
+                            </h2>
+                            <h5>{% trans "Personal Information" %}</h5>
+                            <p>{% trans "We may collect personal information that you voluntarily provide to us when you:" %}</p>
+                            <ul>
+                                <li>{% trans "Register for an account" %}</li>
+                                <li>{% trans "List a property" %}</li>
+                                <li>{% trans "Contact us or other users" %}</li>
+                                <li>{% trans "Subscribe to our newsletter" %}</li>
+                                <li>{% trans "Participate in surveys or promotions" %}</li>
+                            </ul>
+                            <p>{% trans "This information may include:" %}</p>
+                            <ul>
+                                <li>{% trans "Name and contact information (email, phone number, address)" %}</li>
+                                <li>{% trans "Account credentials (username, password)" %}</li>
+                                <li>{% trans "Profile information (photo, bio, preferences)" %}</li>
+                                <li>{% trans "Property listing details" %}</li>
+                                <li>{% trans "Payment information (processed securely through third-party providers)" %}</li>
+                            </ul>
+                            
+                            <h5 class="mt-4">{% trans "Automatically Collected Information" %}</h5>
+                            <p>{% trans "When you visit our website, we automatically collect certain information, including:" %}</p>
+                            <ul>
+                                <li>{% trans "Device information (browser type, operating system)" %}</li>
+                                <li>{% trans "IP address and location data" %}</li>
+                                <li>{% trans "Pages visited and time spent on pages" %}</li>
+                                <li>{% trans "Referring website addresses" %}</li>
+                                <li>{% trans "Search queries and property views" %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-gear text-primary me-2"></i>
+                                {% trans "3. How We Use Your Information" %}
+                            </h2>
+                            <p>{% trans "We use the information we collect to:" %}</p>
+                            <ul>
+                                <li>{% trans "Provide, operate, and maintain our services" %}</li>
+                                <li>{% trans "Process and manage your account registration" %}</li>
+                                <li>{% trans "Facilitate property listings and searches" %}</li>
+                                <li>{% trans "Enable communication between users" %}</li>
+                                <li>{% trans "Send administrative information and updates" %}</li>
+                                <li>{% trans "Respond to inquiries and provide customer support" %}</li>
+                                <li>{% trans "Personalize your experience and deliver relevant content" %}</li>
+                                <li>{% trans "Analyze usage patterns to improve our services" %}</li>
+                                <li>{% trans "Detect and prevent fraud and security threats" %}</li>
+                                <li>{% trans "Comply with legal obligations" %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-share text-primary me-2"></i>
+                                {% trans "4. Information Sharing" %}
+                            </h2>
+                            <p>{% trans "We may share your information in the following situations:" %}</p>
+                            <ul>
+                                <li><strong>{% trans "With Other Users" %}:</strong> {% trans "Property listings and agent profiles are visible to other users of the platform." %}</li>
+                                <li><strong>{% trans "Service Providers" %}:</strong> {% trans "We may share information with third-party vendors who perform services on our behalf." %}</li>
+                                <li><strong>{% trans "Legal Requirements" %}:</strong> {% trans "We may disclose information if required by law or to protect our rights." %}</li>
+                                <li><strong>{% trans "Business Transfers" %}:</strong> {% trans "In connection with a merger, acquisition, or sale of assets." %}</li>
+                                <li><strong>{% trans "With Your Consent" %}:</strong> {% trans "We may share information for any other purpose with your consent." %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-cookie text-primary me-2"></i>
+                                {% trans "5. Cookies and Tracking" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                We use cookies and similar tracking technologies to collect and store information about your preferences and activity on our website. You can control cookies through your browser settings.
+                                {% endblocktrans %}
+                            </p>
+                            <p>{% trans "Types of cookies we use:" %}</p>
+                            <ul>
+                                <li><strong>{% trans "Essential Cookies" %}:</strong> {% trans "Required for the website to function properly" %}</li>
+                                <li><strong>{% trans "Analytics Cookies" %}:</strong> {% trans "Help us understand how visitors use our website" %}</li>
+                                <li><strong>{% trans "Preference Cookies" %}:</strong> {% trans "Remember your settings and preferences (e.g., language)" %}</li>
+                            </ul>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-lock text-primary me-2"></i>
+                                {% trans "6. Data Security" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                We implement appropriate technical and organizational security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-person-check text-primary me-2"></i>
+                                {% trans "7. Your Rights" %}
+                            </h2>
+                            <p>{% trans "Depending on your location, you may have the following rights:" %}</p>
+                            <ul>
+                                <li>{% trans "Access and receive a copy of your personal data" %}</li>
+                                <li>{% trans "Rectify inaccurate personal data" %}</li>
+                                <li>{% trans "Request deletion of your personal data" %}</li>
+                                <li>{% trans "Object to or restrict processing of your data" %}</li>
+                                <li>{% trans "Data portability" %}</li>
+                                <li>{% trans "Withdraw consent at any time" %}</li>
+                            </ul>
+                            <p>
+                                {% blocktrans %}
+                                To exercise these rights, please contact us using the information provided below.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-clock-history text-primary me-2"></i>
+                                {% trans "8. Data Retention" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                We retain your personal information for as long as necessary to fulfill the purposes outlined in this privacy policy, unless a longer retention period is required or permitted by law.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-people text-primary me-2"></i>
+                                {% trans "9. Children's Privacy" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from children. If you believe we have collected information from a child, please contact us immediately.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-pencil-square text-primary me-2"></i>
+                                {% trans "10. Changes to This Policy" %}
+                            </h2>
+                            <p>
+                                {% blocktrans %}
+                                We may update this privacy policy from time to time. The updated version will be indicated by an updated "Last updated" date. We encourage you to review this privacy policy periodically.
+                                {% endblocktrans %}
+                            </p>
+                        </section>
+
+                        <section class="mb-4">
+                            <h2 class="h4 mb-3">
+                                <i class="bi bi-envelope text-primary me-2"></i>
+                                {% trans "11. Contact Us" %}
+                            </h2>
+                            <p>{% trans "If you have questions or concerns about this privacy policy, please contact us at:" %}</p>
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <p class="mb-1"><strong>FreeRealEstate Property 99</strong></p>
+                                    <p class="mb-1"><i class="bi bi-envelope me-2"></i>privacy@freerealestate.com</p>
+                                    <p class="mb-1"><i class="bi bi-telephone me-2"></i>+66 (0) 76-XXX-XXX</p>
+                                    <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>Phuket, Thailand</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <a href="{% url 'core:terms' %}" class="btn btn-outline-primary me-2">
+                            <i class="bi bi-file-text me-1"></i>
+                            {% trans "Terms of Service" %}
+                        </a>
+                        <a href="{% url 'core:home' %}" class="btn btn-primary">
+                            <i class="bi bi-house me-1"></i>
+                            {% trans "Back to Home" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

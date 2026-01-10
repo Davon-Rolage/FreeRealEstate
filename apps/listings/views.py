@@ -192,17 +192,17 @@ class ListingListView(ListView):
         elif sort == 'sale_price_high':
             queryset = queryset.filter(sale_price__isnull=False).order_by('-sale_price')
         elif sort == 'rent_price_low':
-            queryset = queryset.filter(rental_price__isnull=False).order_by('rental_price')
+            queryset = queryset.filter(rent_price__isnull=False).order_by('rent_price')
         elif sort == 'rent_price_high':
-            queryset = queryset.filter(rental_price__isnull=False).order_by('-rental_price')
+            queryset = queryset.filter(rent_price__isnull=False).order_by('-rent_price')
         elif sort == 'price_low':
             queryset = queryset.filter(
-                Q(sale_price__isnull=False) | Q(rental_price__isnull=False)
-            ).order_by('sale_price', 'rental_price')
+                Q(sale_price__isnull=False) | Q(rent_price__isnull=False)
+            ).order_by('sale_price', 'rent_price')
         elif sort == 'price_high':
             queryset = queryset.filter(
-                Q(sale_price__isnull=False) | Q(rental_price__isnull=False)
-            ).order_by('-sale_price', '-rental_price')
+                Q(sale_price__isnull=False) | Q(rent_price__isnull=False)
+            ).order_by('-sale_price', '-rent_price')
         elif sort == 'title':
             queryset = queryset.order_by('title')
         else:
@@ -316,7 +316,7 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
         context.update({
             'property_types': PropertyType.objects.all(),
             'availabilities': Availability.objects.all(),
-            'current_year': 2025,  # Or use current year dynamically
+            'current_year': 2026,  # Or use current year dynamically
         })
         return context
     
@@ -407,8 +407,6 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
             'availabilities': Availability.objects.all(),
             'current_year': 2025,
         })
-        print(f"DEBUG: Context listing = {context['listing']}")
-        print(f"DEBUG: Context form = {context.get('form', 'No form')}")
         return context
     
     def form_valid(self, form):
@@ -559,7 +557,7 @@ class CompareListingsView(ListView):
         context = super().get_context_data(**kwargs)
         listings = context.get('listings', [])
         context['has_sale_price'] = any(listing.sale_price for listing in listings)
-        context['has_rent_price'] = any(listing.rental_price for listing in listings)
+        context['has_rent_price'] = any(listing.rent_price for listing in listings)
         context['has_min_lease'] = any(listing.minimum_lease_months for listing in listings)
         context['has_availability'] = any(listing.availability for listing in listings)
         return context
@@ -730,7 +728,7 @@ def property_count_api(request):
 def _build_property_data(listing, request, user_favorites=None):
     """Helper function to build property data dictionary for API responses"""
     sale_price = float(listing.sale_price) if listing.sale_price else None
-    rental_price = float(listing.rental_price) if listing.rental_price else None
+    rent_price = float(listing.rent_price) if listing.rent_price else None
     
     # Build images list (full URLs)
     images = []
@@ -758,7 +756,7 @@ def _build_property_data(listing, request, user_favorites=None):
         'slug': listing.slug,
         'description': listing.description,
         'sale_price': sale_price,
-        'rental_price': rental_price,
+        'rent_price': rent_price,
         'minimum_lease_months': listing.minimum_lease_months,
         'address': listing.address or '',
         'city': listing.city or '',
@@ -780,11 +778,6 @@ def _build_property_data(listing, request, user_favorites=None):
         'bedrooms': listing.bedrooms,
         'bathrooms': listing.bathrooms,
         'square_meters': float(listing.square_meters) if listing.square_meters else None,
-        'year_built': listing.year_built,
-        'parking_spaces': listing.parking_spaces,
-        'garage': listing.garage,
-        'pool': listing.pool,
-        'garden': listing.garden,
         'furnished': listing.furnished,
         'pet_friendly': listing.pet_friendly,
         'is_public': listing.is_public,
@@ -800,6 +793,7 @@ def _build_property_data(listing, request, user_favorites=None):
             'is_agent': listing.user.is_agent,
             'is_superuser': listing.user.is_superuser,
             'is_staff': listing.user.is_staff,
+            'agent_profile_id': getattr(listing.user.agent_profile, 'id', None) if hasattr(listing.user, 'agent_profile') else None,
         }
     }
     
@@ -822,17 +816,181 @@ def api_properties(request):
                 fav.listing_id: fav.notes for fav in Favorite.objects.filter(user=request.user)
             }
         
-        # Filter public and active listings
+        # Base queryset - only public and active listings
         listings = Listing.objects.filter(
             is_public=True,
             is_active=True
-        ).select_related('user', 'property_type', 'availability').prefetch_related('images').order_by('-created_at')
+        )
+        
+        # Apply filters (same logic as SearchView.get_queryset)
+        # User/Agent filter - for showing listings by specific agent
+        username = request.GET.get('user')
+        if username:
+            listings = listings.filter(user__username=username)
+        
+        # Keywords search
+        keywords = request.GET.get('keywords')
+        if keywords:
+            listings = listings.filter(
+                Q(title__icontains=keywords) |
+                Q(description__icontains=keywords) |
+                Q(address__icontains=keywords) |
+                Q(city__icontains=keywords) |
+                Q(state__icontains=keywords) |
+                Q(postal_code__icontains=keywords)
+            )
+        
+        # Property type
+        property_types = request.GET.getlist('property_types')
+        if property_types:
+            try:
+                type_ids = [int(pt) for pt in property_types if pt.strip()]
+                if type_ids:
+                    listings = listings.filter(property_type_id__in=type_ids)
+            except ValueError:
+                pass
+        
+        # Availability
+        availabilities = request.GET.getlist('availabilities')
+        if availabilities:
+            try:
+                availability_ids = [int(av) for av in availabilities if av.strip()]
+                if availability_ids:
+                    listings = listings.filter(availability_id__in=availability_ids)
+            except ValueError:
+                pass
+        
+        # Price ranges
+        min_sale_price = request.GET.get('min_sale_price')
+        max_sale_price = request.GET.get('max_sale_price')
+        min_rent_price = request.GET.get('min_rent_price')
+        max_rent_price = request.GET.get('max_rent_price')
+        
+        if min_sale_price:
+            listings = listings.filter(sale_price__gte=min_sale_price)
+        if max_sale_price:
+            listings = listings.filter(sale_price__lte=max_sale_price)
+        if min_rent_price:
+            listings = listings.filter(rent_price__gte=min_rent_price)
+        if max_rent_price:
+            listings = listings.filter(rent_price__lte=max_rent_price)
+        
+        # Property details
+        bedrooms = request.GET.get('bedrooms')
+        bathrooms = request.GET.get('bathrooms')
+        square_meters = request.GET.get('square_meters')
+        minimum_lease_months = request.GET.get('minimum_lease_months')
+        
+        if bedrooms:
+            listings = listings.filter(bedrooms__gte=bedrooms)
+        if bathrooms:
+            listings = listings.filter(bathrooms__gte=bathrooms)
+        if square_meters:
+            listings = listings.filter(square_meters__gte=square_meters)
+        if minimum_lease_months:
+            listings = listings.filter(
+                rent_price__isnull=False
+            ).filter(
+                Q(minimum_lease_months__lte=minimum_lease_months) |
+                Q(minimum_lease_months__isnull=True) |
+                Q(minimum_lease_months=0)
+            )
+        
+        # Boolean features
+        furnished = request.GET.get('furnished')
+        pet_friendly = request.GET.get('pet_friendly')
+        is_featured = request.GET.get('is_featured')
+        
+        if furnished == 'true':
+            listings = listings.filter(furnished=True)
+        if pet_friendly == 'true':
+            listings = listings.filter(pet_friendly=True)
+        if is_featured == 'true':
+            listings = listings.filter(is_featured=True)
+        
+        # Sorting
+        sort = request.GET.get('sort', '-created_at')
+        if sort == 'newest' or sort == '-created_at':
+            listings = listings.order_by('-created_at')
+        elif sort == 'oldest' or sort == 'created_at':
+            listings = listings.order_by('created_at')
+        elif sort == 'sale_price_low':
+            listings = listings.filter(sale_price__isnull=False).order_by('sale_price')
+        elif sort == 'sale_price_high':
+            listings = listings.filter(sale_price__isnull=False).order_by('-sale_price')
+        elif sort == 'rent_price_low':
+            listings = listings.filter(rent_price__isnull=False).order_by('rent_price')
+        elif sort == 'rent_price_high':
+            listings = listings.filter(rent_price__isnull=False).order_by('-rent_price')
+        elif sort == 'bedrooms':
+            listings = listings.order_by('-bedrooms')
+        elif sort == 'bathrooms':
+            listings = listings.order_by('-bathrooms')
+        elif sort == 'square_meters':
+            listings = listings.order_by('-square_meters')
+        else:
+            listings = listings.order_by('-created_at')
+        
+        # Pagination
+        page = int(request.GET.get('page', 1))
+        page_size = int(request.GET.get('page_size', 20))
+        start = (page - 1) * page_size
+        end = start + page_size
+        
+        # Get total count
+        total_count = listings.count()
+        
+        # Execute query with optimizations and pagination
+        listings = listings.select_related('user', 'property_type', 'availability').prefetch_related('images')[start:end]
         
         properties = []
         for listing in listings:
             properties.append(_build_property_data(listing, request, user_favorites))
         
-        return JsonResponse({'results': properties})
+        # Build pagination info
+        next_page = page + 1 if end < total_count else None
+        previous_page = page - 1 if page > 1 else None
+        
+        # Create query dict without page parameter to avoid duplication
+        query_dict = request.GET.copy()
+        query_dict.pop('page', None)
+        query_string = query_dict.urlencode()
+        
+        # Build pagination URLs
+        base_url = request.build_absolute_uri().split('?')[0]
+        next_url = f"{base_url}?{query_string}&page={next_page}" if next_page else None
+        previous_url = f"{base_url}?{query_string}&page={previous_page}" if previous_page else None
+        
+        return JsonResponse({
+            'count': total_count,
+            'next': next_url,
+            'previous': previous_url,
+            'results': properties
+        })
+    
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+
+@optional_token_auth
+def api_filter_options(request):
+    """API endpoint for filter options (property types and availabilities)"""
+    if request.method == 'GET':
+        from apps.core.models import PropertyType, Availability
+        
+        property_types = [
+            {'id': pt.id, 'name': pt.name}
+            for pt in PropertyType.objects.all()
+        ]
+        
+        availabilities = [
+            {'id': av.id, 'name': av.name, 'code': av.code}
+            for av in Availability.objects.all()
+        ]
+        
+        return JsonResponse({
+            'property_types': property_types,
+            'availabilities': availabilities,
+        })
     
     return JsonResponse({'error': 'Method not allowed'}, status=405)
 
@@ -868,8 +1026,13 @@ def api_recent_properties(request):
 def api_favorite_properties(request):
     """API endpoint for favorite properties (mobile app)"""
     if request.method == 'GET':
-        listings = Favorite.objects.filter(user=request.user).select_related('listing__user', 'listing__property_type', 'listing__availability').prefetch_related('listing__images')
-        
+        listings = Favorite.objects.filter(user=request.user).select_related(
+            'listing__user',
+            'listing__property_type',
+            'listing__availability',
+        ).prefetch_related('listing__images').order_by('-created_at')
+
+
         # Pre-fetch favorites to avoid N+1 queries
         user_favorites = {fav.listing_id: fav.notes for fav in listings}
         
@@ -903,7 +1066,7 @@ def api_my_properties(request):
     return JsonResponse({'error': 'Method not allowed'}, status=405)
 
 @optional_token_auth
-def api_property_detail(request, property_id):
+def api_listing_detail(request, property_id):
     """API endpoint for single property details (mobile app)"""
     if request.method == 'GET':
         
