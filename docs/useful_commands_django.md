@@ -5,6 +5,12 @@ docker-compose exec web python -m coverage run --source='.' manage.py run_tests 
 docker-compose exec web python -m coverage html
 ```
 
+### To run tests in parallel
+
+```
+docker-compose exec web python manage.py run_tests --parallel 4 --keepdb
+```
+
 ### To optimize images
 
 ```

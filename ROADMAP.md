@@ -8,6 +8,7 @@
 - [ ] Uncomment rate limiting in nginx config file
 
 ### Quick Wins & Bug Fixes
+- [ ] Add a relevant icon to the mobile app
 
 ### Security and Performance
 Block obvious junk at the edge (optional), Nginx:
@@ -77,6 +78,8 @@ For even better performance, consider:
 - [ ] Add Sentry for Error Tracking (explore the package first)
 
 ### Fixed and Implemented
+- [x] Fix buggy navbar on the mobile view version of the website
+- [x] Fix mobile app fetching data from ngrok url
 - [x] Fix bug with slug. Now, if a created property has a space in the slug, the listing won't create
 - [x] On the listing create and edit pages, when uploading images, use celery to upload the image to db and serve to the user an optimized image with `django-imagekit` 
 - [x] Add watermark to uploaded listing images
