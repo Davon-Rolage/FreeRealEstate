@@ -136,10 +136,17 @@ export default function AgentProfileScreen() {
                 </View>
               )}
             </View>
+            {agent.username && (
+              <Text style={[styles.agentName, { color: colors.text }]}>
+                {agent.username}
+              </Text>
+            )}
 
-            <Text style={[styles.agentName, { color: colors.text }]}>
-              {agent.first_name} {agent.last_name}
-            </Text>
+            {agent.first_name && agent.last_name && (
+              <Text style={[styles.agentName, { color: colors.textSecondary }]}>
+                {agent.first_name} {agent.last_name}
+              </Text>
+            )}
 
             <View style={[styles.agentBadge, { backgroundColor: colors.tint }]}>
               <Text style={styles.agentText}>Real Estate Agent</Text>
@@ -223,14 +230,6 @@ export default function AgentProfileScreen() {
                 </Text>
               </View>
 
-              <View style={styles.statItem}>
-                <Text style={[styles.statNumber, { color: colors.success }]}>
-                  {agent.properties_sold}
-                </Text>
-                <Text style={[styles.statLabel, { color: colors.textSecondary }]}>
-                  Properties Sold
-                </Text>
-              </View>
             </View>
           </View>
 
@@ -241,7 +240,7 @@ export default function AgentProfileScreen() {
               onPress={() => router.push(`/(tabs)/properties?agent=${agent.username}`)}
             >
               <Ionicons name="home" size={20} color="#fff" />
-              <Text style={styles.viewPropertiesButtonText}>View Properties by {agent.first_name}</Text>
+              <Text style={styles.viewPropertiesButtonText}>View Properties by {agent.username}</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

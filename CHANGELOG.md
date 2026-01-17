@@ -2,6 +2,21 @@
 
 All notable changes to the platform `FreeRealEstate Property 99` will be documented on this page.
 
+## [1.4.1] - 17/01/2026
+
+### Fixed
+- **Mobile Connectivity**: Fixed mobile app fetching data from the wrong URL by updating API configuration
+- **Mobile Navbar**: Resolved buggy navbar behavior on mobile view and improved dropdown visibility
+- **Privacy Logic**: Updated favorites visibility logic to show private listings only to owners
+
+### Added
+- **Mobile Build**: Included latest mobile application build (v1.0.0 apk)
+
+### Improved
+- **Performance**: Implemented cache-busting for static assets in base template
+
+---
+
 ## [1.4.0] - 10/01/2026
 
 ### Added
@@ -174,8 +189,7 @@ All notable changes to the platform `FreeRealEstate Property 99` will be documen
 ## Planned Features
 
 ### Quick Wins & Bug Fixes
-- Performance optimizations for property search
-- Additional language support
+- Add a relevant icon to the mobile app
 
 ### In Development
 - Image upload optimization with Celery

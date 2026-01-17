@@ -34,7 +34,8 @@ class TestFavoriteModel(TestCase):
             sale_price=Decimal('200000.00'),
             property_type=self.property_type,
             availability=self.availability,
-            user=self.user2
+            user=self.user2,
+            is_public=True
         )
     
     def test_favorite_creation(self):
@@ -128,7 +129,8 @@ class TestFavoriteViews(TestCase):
             property_type=self.property_type,
             availability=self.availability,
             user=self.user2,
-            is_active=True
+            is_active=True,
+            is_public=True
         )
         self.listing2 = Listing.objects.create(
             title='Test Property 2',
@@ -137,7 +139,8 @@ class TestFavoriteViews(TestCase):
             property_type=self.property_type2,
             availability=self.availability2,
             user=self.user2,
-            is_active=True
+            is_active=True,
+            is_public=True
         )
         # Create inactive listing
         self.inactive_listing = Listing.objects.create(
@@ -147,7 +150,8 @@ class TestFavoriteViews(TestCase):
             property_type=self.property_type,
             availability=self.availability,
             user=self.user2,
-            is_active=False
+            is_active=False,
+            is_public=True
         )
     
     def test_favorite_list_view(self):

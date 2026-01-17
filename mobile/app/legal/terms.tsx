@@ -158,7 +158,8 @@ export default function TermsOfServiceScreen() {
           </ThemedText>
         </Section>
 
-        <Section title="12. Contact Information" colors={colors}>
+        {/* TODO: Add contact us */}
+        {/* <Section title="12. Contact Information" colors={colors}>
           <ThemedText style={styles.paragraph}>
             For questions about these Terms, please contact us at:
           </ThemedText>
@@ -171,7 +172,8 @@ export default function TermsOfServiceScreen() {
               Phuket, Thailand
             </ThemedText>
           </View>
-        </Section>
+        </Section> */}
+
       </ScrollView>
     </SafeAreaView>
   );
