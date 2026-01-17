@@ -25,6 +25,7 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot"
 ```commandline
 npx eas build --platform android --profile production
 ```
+
 ### To run logs from mobile app (first connect your device to pc and enable debugging)
 
 ```

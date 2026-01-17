@@ -24,7 +24,9 @@ class FavoriteListView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         queryset = Favorite.objects.filter(
             user=self.request.user
-        ).select_related('listing', 'listing__user', 'listing__property_type').prefetch_related('listing__images')
+        ).select_related('listing', 'listing__user', 'listing__property_type').prefetch_related('listing__images').filter(
+            Q(listing__is_public=True) | Q(listing__user=self.request.user)
+        )
         
         # Search functionality
         search = self.request.GET.get('search')

@@ -16,12 +16,17 @@ function initializeNavbar() {
     // Auto-hide navbar on scroll
     let lastScrollTop = 0;
     const navbar = document.querySelector('.navbar');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
     
     if (navbar) {
         window.addEventListener('scroll', function() {
             let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
             
-            if (scrollTop > lastScrollTop && scrollTop > 100) {
+            // Check if mobile menu is open
+            const isMenuOpen = navbarCollapse && navbarCollapse.classList.contains('show');
+            
+            // Only hide if scrolling down AND menu is NOT open
+            if (scrollTop > lastScrollTop && scrollTop > 100 && !isMenuOpen) {
                 navbar.style.transform = 'translateY(-100%)';
             } else {
                 navbar.style.transform = 'translateY(0)';
@@ -31,19 +36,26 @@ function initializeNavbar() {
         });
     }
     
-    // Mobile menu toggle
-    const navbarToggler = document.querySelector('.navbar-toggler');
-    const navbarCollapse = document.querySelector('.navbar-collapse');
+    // Mobile menu toggle logic
+    // Note: The toggle button itself is handled by Bootstrap's data-bs-toggle attribute.
+    // We only need to handle closing when clicking outside.
     
-    if (navbarToggler && navbarCollapse) {
-        navbarToggler.addEventListener('click', function() {
-            navbarCollapse.classList.toggle('show');
-        });
-        
+    if (navbarCollapse) {
         // Close mobile menu when clicking outside
         document.addEventListener('click', function(event) {
-            if (!navbar.contains(event.target)) {
-                navbarCollapse.classList.remove('show');
+            // Check if the click is outside the navbar and the menu is open
+            if (!navbar.contains(event.target) && navbarCollapse.classList.contains('show')) {
+                // Create a new Bootstrap instance to toggle it properly if needed,
+                // or just remove the class if that's how it's being handled.
+                // Since we rely on Bootstrap 5, typically we should use the API, 
+                // but removing the class 'show' often works for simple cases.
+                // However, to be cleaner with Bootstrap 5, let's try to get the instance.
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if (bsCollapse) {
+                    bsCollapse.hide();
+                } else {
+                   navbarCollapse.classList.remove('show');
+                }
             }
         });
     }

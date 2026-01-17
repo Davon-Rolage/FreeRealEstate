@@ -1,4 +1,4 @@
-import {Platform} from 'react-native';
+import { Platform } from 'react-native';
 
 // Get API URL from environment
 // In development, update .env with your ngrok URL
@@ -11,7 +11,7 @@ const getApiBaseUrl = () => {
 // API configuration
 export const API_CONFIG = {
   BASE_URL: getApiBaseUrl(),
-  
+
   // API endpoints
   // Note: listings URLs are under 'properties/' prefix in Django URLs
   ENDPOINTS: {
