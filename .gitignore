@@ -206,3 +206,5 @@ mobile/*.tsbuildinfo
 mobile/app-example
 mobile/ios/
 mobile/android/
+.idea/workspace.xml
+.idea/FreeRealEstate.iml

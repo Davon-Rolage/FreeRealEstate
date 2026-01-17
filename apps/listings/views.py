@@ -816,11 +816,15 @@ def api_properties(request):
                 fav.listing_id: fav.notes for fav in Favorite.objects.filter(user=request.user)
             }
         
-        # Base queryset - only public and active listings
-        listings = Listing.objects.filter(
-            is_public=True,
-            is_active=True
-        )
+        # Base queryset - active listings
+        if request.user.is_authenticated:
+            # For authenticated users, show public listings or their own private listings
+            listings = Listing.objects.filter(is_active=True).filter(
+                Q(is_public=True) | Q(user=request.user)
+            )
+        else:
+            # For anonymous users, only show public listings
+            listings = Listing.objects.filter(is_public=True, is_active=True)
         
         # Apply filters (same logic as SearchView.get_queryset)
         # User/Agent filter - for showing listings by specific agent
@@ -1030,7 +1034,9 @@ def api_favorite_properties(request):
             'listing__user',
             'listing__property_type',
             'listing__availability',
-        ).prefetch_related('listing__images').order_by('-created_at')
+        ).prefetch_related('listing__images').filter(
+            Q(listing__is_public=True) | Q(listing__user=request.user)
+        ).order_by('-created_at')
 
 
         # Pre-fetch favorites to avoid N+1 queries
@@ -1076,9 +1082,13 @@ def api_listing_detail(request, property_id):
                 Listing.objects.select_related('user', 'property_type', 'availability')
                 .prefetch_related('images'),
                 id=property_id,
-                is_public=True,
                 is_active=True
             )
+
+            # Check visibility: public OR (authenticated AND (owner OR superuser))
+            if not listing.is_public:
+                if not request.user.is_authenticated or (listing.user != request.user and not request.user.is_superuser):
+                    return JsonResponse({'error': 'Property not found or access denied'}, status=404)
 
             # Increment view count
             listing.view_count += 1

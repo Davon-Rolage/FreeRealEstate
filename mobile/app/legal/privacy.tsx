@@ -123,7 +123,8 @@ export default function PrivacyPolicyScreen() {
           </ThemedText>
         </Section>
 
-        <Section title="9. Contact Us" colors={colors}>
+        {/* TODO: Add contact us */}
+        {/* <Section title="9. Contact Us" colors={colors}>
           <ThemedText style={styles.paragraph}>
             If you have questions or concerns about this privacy policy, please contact us at:
           </ThemedText>
@@ -136,7 +137,8 @@ export default function PrivacyPolicyScreen() {
               Phuket, Thailand
             </ThemedText>
           </View>
-        </Section>
+        </Section> */}
+
       </ScrollView>
     </SafeAreaView>
   );

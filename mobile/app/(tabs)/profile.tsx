@@ -371,9 +371,10 @@ export default function ProfileScreen() {
           )}
         </TouchableOpacity>
         
-        <Text style={[styles.noteText, { color: colors.textSecondary }]}>
+        {/* TODO: Add registration */}
+        {/* <Text style={[styles.noteText, { color: colors.textSecondary }]}>
           Don't have an account? Registration is not available in the app yet.
-        </Text>
+        </Text> */}
       </View>
     </ScrollView>
     </SafeAreaView>
