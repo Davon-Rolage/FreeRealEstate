@@ -34,6 +34,7 @@ urlpatterns = [
     path('notifications/', include('apps.notifications.urls')),
     path('hijack/', include('hijack.urls', namespace='hijack')),
     path('i18n/', include('django.conf.urls.i18n')),
+    # Note: n8n is handled directly by nginx, not Django
 ]
 
 # Static and media files in development

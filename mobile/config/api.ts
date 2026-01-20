@@ -4,7 +4,6 @@ import { Platform } from 'react-native';
 // In development, update .env with your ngrok URL
 // In production, this should be set to https://freerealestate-estate.online
 const getApiBaseUrl = () => {
-  // For web and mobile, use the environment variable
   return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
 };
 
@@ -22,6 +21,18 @@ export const API_CONFIG = {
     MY_PROPERTIES: '/properties/api/properties/my-properties/',
     PROPERTY_DETAIL: (id: number) => `/properties/api/properties/${id}/`,
   }
+};
+
+/**
+ * Ensures that a URL uses HTTPS protocol.
+ * Android blocks cleartext (HTTP) traffic by default in production.
+ */
+export const ensureHttps = (url: string | undefined): string => {
+  if (!url) return '';
+  if (url.startsWith('http://')) {
+    return url.replace('http://', 'https://');
+  }
+  return url;
 };
 
 // Docker & Ngrok Explanation:

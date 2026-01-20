@@ -1,21 +1,21 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Dimensions,
-    FlatList,
-    Image,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Dimensions,
+  FlatList,
+  Image,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import {Ionicons} from '@expo/vector-icons';
-import {router} from 'expo-router';
-import {API_CONFIG} from '../../config/api';
-import {useAuth} from '../../contexts/AuthContext';
-import {useThemeColors} from '../../hooks/useThemeColors';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { API_CONFIG, ensureHttps } from '../../config/api';
+import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../hooks/useThemeColors';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -112,8 +112,8 @@ export default function HomeScreen() {
 
   const renderFeaturedProperty = ({ item, showAddedDate = false }: { item: Property; showAddedDate?: boolean }) => {
     const price = item.sale_price || item.rent_price;
-    const priceText = item.sale_price 
-      ? `฿${item.sale_price.toLocaleString()}` 
+    const priceText = item.sale_price
+      ? `฿${item.sale_price.toLocaleString()}`
       : `฿${item.rent_price?.toLocaleString()}/mo`;
 
     return (
@@ -121,7 +121,7 @@ export default function HomeScreen() {
         style={[styles.featuredCard, { backgroundColor: colors.card }]}
         onPress={() => router.push(`/property/${item.id}`)}
       >
-        <Image source={{ uri: item.images[0] || 'https://via.placeholder.com/300' }} style={styles.featuredImage} />
+        <Image source={{ uri: ensureHttps(item.images[0] || 'https://via.placeholder.com/300') }} style={styles.featuredImage} />
         <View style={styles.featuredContent}>
           <Text style={[styles.featuredTitle, { color: colors.text }]} numberOfLines={1}>
             {item.title}
@@ -302,7 +302,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
             {(user.is_agent || user.is_superuser) && (
               <TouchableOpacity
-                style={[styles.quickAction, { backgroundColor: colors.card}]}
+                style={[styles.quickAction, { backgroundColor: colors.card }]}
                 onPress={() => router.push('/user-profile/my-properties')}
               >
                 <Ionicons name="business" size={24} color={colors.tint} />

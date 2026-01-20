@@ -1,26 +1,26 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    Image,
-    Modal,
-    Platform,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  Image,
+  Modal,
+  Platform,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {useAuth} from '../../contexts/AuthContext';
-import {useTheme} from '../../contexts/ThemeContext';
-import {useThemeColors} from '../../hooks/useThemeColors';
-import {router} from 'expo-router';
-import {Ionicons} from '@expo/vector-icons';
-import {profileButtonStyles} from '../../styles/profileButtons';
-import {API_CONFIG} from '../../config/api';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAuth } from '../../contexts/AuthContext';
+import { useTheme } from '../../contexts/ThemeContext';
+import { useThemeColors } from '../../hooks/useThemeColors';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { profileButtonStyles } from '../../styles/profileButtons';
+import { API_CONFIG, ensureHttps } from '../../config/api';
 
 export default function ProfileScreen() {
   const { user, userStats, isLoading, login, logout, updateUserStats } = useAuth();
@@ -99,7 +99,7 @@ export default function ProfileScreen() {
             <View style={styles.profileHeader}>
               <View style={styles.avatarContainer}>
                 {user.profile_picture ? (
-                  <Image source={{ uri: `${API_CONFIG.BASE_URL}${user.profile_picture}` }} style={styles.avatar} />
+                  <Image source={{ uri: ensureHttps(`${API_CONFIG.BASE_URL}${user.profile_picture}`) }} style={styles.avatar} />
                 ) : (
                   <View style={[styles.avatarPlaceholder, { backgroundColor: colors.inputBackground }]}>
                     <Ionicons name="person" size={48} color={colors.textSecondary} />
@@ -107,220 +107,220 @@ export default function ProfileScreen() {
                 )}
               </View>
             </View>
-            
+
             <View style={styles.infoRow}>
               <Text style={[styles.label, { color: colors.textSecondary }]}>Username:</Text>
               <Text style={[styles.value, { color: colors.text }]}>{user.username}</Text>
             </View>
-            
+
             <View style={styles.infoRow}>
               <Text style={[styles.label, { color: colors.textSecondary }]}>Email:</Text>
               <Text style={[styles.value, { color: colors.text }]}>{user.email}</Text>
             </View>
-            
+
             <View style={styles.infoRow}>
               <Text style={[styles.label, { color: colors.textSecondary }]}>Name:</Text>
               <Text style={[styles.value, { color: colors.text }]}>
                 {user.first_name} {user.last_name || ''}
               </Text>
             </View>
-            
+
             {user.is_agent && (
               <View style={[styles.agentBadge, { backgroundColor: colors.tint }]}>
                 <Text style={styles.agentText}>Real Estate Agent</Text>
               </View>
             )}
-          
-          <TouchableOpacity 
-            style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-            onPress={() => router.push('/user-profile/favorites')}
-          >
-            <Ionicons name="heart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
-            <View style={profileButtonStyles.buttonContent}>
-              <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
-                Favorite Properties
-              </Text>
-              <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
-                {userStats?.favorites_count || 0} saved
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
-          </TouchableOpacity>
-          
-          {(user.is_agent || user.is_superuser) && (
+
             <TouchableOpacity
               style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-              onPress={() => router.push('/user-profile/my-properties')}
+              onPress={() => router.push('/user-profile/favorites')}
             >
-              <Ionicons name="home" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+              <Ionicons name="heart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
               <View style={profileButtonStyles.buttonContent}>
                 <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
-                  My Properties
+                  Favorite Properties
                 </Text>
                 <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
-                  {userStats?.properties_count || 0} listed
+                  {userStats?.favorites_count || 0} saved
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
             </TouchableOpacity>
-          )}
-          
-          {(user.is_agent || user.is_superuser) && (
-            <TouchableOpacity 
-              style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-              onPress={() => router.push('/dashboard/agent')}
-            >
-              <Ionicons name="bar-chart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
-              <View style={profileButtonStyles.buttonContent}>
-                <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
-                  Agent Dashboard
-                </Text>
-                <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
-                  View performance metrics
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
-            </TouchableOpacity>
-          )}
-          
-          {/* Legal Links Section */}
-          <View style={[styles.legalSection, { borderTopColor: colors.border }]}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>Legal</Text>
-            <TouchableOpacity 
-              style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-              onPress={() => router.push('/legal/privacy')}
-            >
-              <Ionicons name="shield-checkmark" size={20} color={colors.tint} style={profileButtonStyles.icon} />
-              <View style={profileButtonStyles.buttonContent}>
-                <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
-                  Privacy Policy
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
-              onPress={() => router.push('/legal/terms')}
-            >
-              <Ionicons name="document-text" size={20} color={colors.tint} style={profileButtonStyles.icon} />
-              <View style={profileButtonStyles.buttonContent}>
-                <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
-                  Terms of Service
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
-            </TouchableOpacity>
-          </View>
-          
-          <View style={[styles.themeSection, { borderTopColor: colors.border }]}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>Color Theme</Text>
-            <View style={styles.themeButtons}>
+
+            {(user.is_agent || user.is_superuser) && (
               <TouchableOpacity
-                style={[
-                  styles.themeButton,
-                  { 
-                    borderColor: colors.border,
-                    backgroundColor: theme === 'light' ? colors.tint : colors.inputBackground 
-                  },
-                ]}
-                onPress={() => setTheme('light')}
+                style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+                onPress={() => router.push('/user-profile/my-properties')}
               >
-                <Text
-                  style={[
-                    styles.themeButtonText,
-                    { color: theme === 'light' ? '#fff' : colors.text },
-                  ]}
-                >
-                  Light
-                </Text>
+                <Ionicons name="home" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+                <View style={profileButtonStyles.buttonContent}>
+                  <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                    My Properties
+                  </Text>
+                  <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
+                    {userStats?.properties_count || 0} listed
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
               </TouchableOpacity>
-              
-              <TouchableOpacity
-                style={[
-                  styles.themeButton,
-                  { 
-                    borderColor: colors.border,
-                    backgroundColor: theme === 'dark' ? colors.tint : colors.inputBackground 
-                  },
-                ]}
-                onPress={() => setTheme('dark')}
-              >
-                <Text
-                  style={[
-                    styles.themeButtonText,
-                    { color: theme === 'dark' ? '#fff' : colors.text },
-                  ]}
-                >
-                  Dark
-                </Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity
-                style={[
-                  styles.themeButton,
-                  { 
-                    borderColor: colors.border,
-                    backgroundColor: theme === 'system' ? colors.tint : colors.inputBackground 
-                  },
-                ]}
-                onPress={() => setTheme('system')}
-              >
-                <Text
-                  style={[
-                    styles.themeButtonText,
-                    { color: theme === 'system' ? '#fff' : colors.text },
-                  ]}
-                >
-                  System
-                </Text>
-              </TouchableOpacity>
-            </View>
-            {theme === 'system' && (
-              <Text style={[styles.systemNote, { color: colors.textSecondary }]}>
-                Using system setting: {colorScheme === 'dark' ? 'Dark' : 'Light'}
-              </Text>
             )}
-          </View>
-          
-          <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.error }]} onPress={handleLogout}>
-            <Text style={styles.logoutButtonText}>Logout</Text>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
-      
-      {/* Logout Modal */}
-      <Modal
-        visible={showLogoutModal}
-        transparent={true}
-        animationType="fade"
-        onRequestClose={() => setShowLogoutModal(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, { backgroundColor: colors.card }]}>
-            <Text style={[styles.modalTitle, { color: colors.text }]}>Logout</Text>
-            <Text style={[styles.modalMessage, { color: colors.textSecondary }]}>
-              Are you sure you want to logout?
-            </Text>
-            <View style={styles.modalButtons}>
+
+            {(user.is_agent || user.is_superuser) && (
               <TouchableOpacity
-                style={[styles.modalButton, styles.cancelButton, { borderColor: colors.border }]}
-                onPress={() => setShowLogoutModal(false)}
+                style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+                onPress={() => router.push('/dashboard/agent')}
               >
-                <Text style={[styles.cancelButtonText, { color: colors.text }]}>Cancel</Text>
+                <Ionicons name="bar-chart" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+                <View style={profileButtonStyles.buttonContent}>
+                  <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                    Agent Dashboard
+                  </Text>
+                  <Text style={[profileButtonStyles.buttonSubtext, { color: colors.textSecondary }]}>
+                    View performance metrics
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
               </TouchableOpacity>
+            )}
+
+            {/* Legal Links Section */}
+            <View style={[styles.legalSection, { borderTopColor: colors.border }]}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Legal</Text>
               <TouchableOpacity
-                style={[styles.modalButton, styles.logoutConfirmButton, { backgroundColor: colors.error }]}
-                onPress={confirmLogout}
+                style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+                onPress={() => router.push('/legal/privacy')}
               >
-                <Text style={styles.logoutConfirmButtonText}>Logout</Text>
+                <Ionicons name="shield-checkmark" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+                <View style={profileButtonStyles.buttonContent}>
+                  <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                    Privacy Policy
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[profileButtonStyles.button, { backgroundColor: colors.inputBackground, borderColor: colors.border }]}
+                onPress={() => router.push('/legal/terms')}
+              >
+                <Ionicons name="document-text" size={20} color={colors.tint} style={profileButtonStyles.icon} />
+                <View style={profileButtonStyles.buttonContent}>
+                  <Text style={[profileButtonStyles.buttonText, { color: colors.text }]}>
+                    Terms of Service
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} style={profileButtonStyles.chevron} />
               </TouchableOpacity>
             </View>
+
+            <View style={[styles.themeSection, { borderTopColor: colors.border }]}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Color Theme</Text>
+              <View style={styles.themeButtons}>
+                <TouchableOpacity
+                  style={[
+                    styles.themeButton,
+                    {
+                      borderColor: colors.border,
+                      backgroundColor: theme === 'light' ? colors.tint : colors.inputBackground
+                    },
+                  ]}
+                  onPress={() => setTheme('light')}
+                >
+                  <Text
+                    style={[
+                      styles.themeButtonText,
+                      { color: theme === 'light' ? '#fff' : colors.text },
+                    ]}
+                  >
+                    Light
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={[
+                    styles.themeButton,
+                    {
+                      borderColor: colors.border,
+                      backgroundColor: theme === 'dark' ? colors.tint : colors.inputBackground
+                    },
+                  ]}
+                  onPress={() => setTheme('dark')}
+                >
+                  <Text
+                    style={[
+                      styles.themeButtonText,
+                      { color: theme === 'dark' ? '#fff' : colors.text },
+                    ]}
+                  >
+                    Dark
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={[
+                    styles.themeButton,
+                    {
+                      borderColor: colors.border,
+                      backgroundColor: theme === 'system' ? colors.tint : colors.inputBackground
+                    },
+                  ]}
+                  onPress={() => setTheme('system')}
+                >
+                  <Text
+                    style={[
+                      styles.themeButtonText,
+                      { color: theme === 'system' ? '#fff' : colors.text },
+                    ]}
+                  >
+                    System
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              {theme === 'system' && (
+                <Text style={[styles.systemNote, { color: colors.textSecondary }]}>
+                  Using system setting: {colorScheme === 'dark' ? 'Dark' : 'Light'}
+                </Text>
+              )}
+            </View>
+
+            <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.error }]} onPress={handleLogout}>
+              <Text style={styles.logoutButtonText}>Logout</Text>
+            </TouchableOpacity>
           </View>
-        </View>
-      </Modal>
-    </SafeAreaView>
-  );
+        </ScrollView>
+
+        {/* Logout Modal */}
+        <Modal
+          visible={showLogoutModal}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={() => setShowLogoutModal(false)}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={[styles.modalContent, { backgroundColor: colors.card }]}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>Logout</Text>
+              <Text style={[styles.modalMessage, { color: colors.textSecondary }]}>
+                Are you sure you want to logout?
+              </Text>
+              <View style={styles.modalButtons}>
+                <TouchableOpacity
+                  style={[styles.modalButton, styles.cancelButton, { borderColor: colors.border }]}
+                  onPress={() => setShowLogoutModal(false)}
+                >
+                  <Text style={[styles.cancelButtonText, { color: colors.text }]}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.modalButton, styles.logoutConfirmButton, { backgroundColor: colors.error }]}
+                  onPress={confirmLogout}
+                >
+                  <Text style={styles.logoutConfirmButtonText}>Logout</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
+      </SafeAreaView>
+    );
   }
 
   // User is not logged in
@@ -328,55 +328,55 @@ export default function ProfileScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={[styles.loginCard, { backgroundColor: colors.card }]}>
-        <Text style={[styles.title, { color: colors.text }]}>Login</Text>
-        
-        <TextInput
-          style={[styles.input, { 
-            borderColor: colors.border,
-            backgroundColor: colors.inputBackground,
-            color: colors.text 
-          }]}
-          placeholder="Email or Username"
-          placeholderTextColor={colors.textSecondary}
-          value={emailOrUsername}
-          onChangeText={setEmailOrUsername}
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-        
-        <TextInput
-          style={[styles.input, { 
-            borderColor: colors.border,
-            backgroundColor: colors.inputBackground,
-            color: colors.text 
-          }]}
-          placeholder="Password"
-          placeholderTextColor={colors.textSecondary}
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-        
-        <TouchableOpacity
-          style={[styles.loginButton, { backgroundColor: colors.tint }, isLogging && styles.disabledButton]}
-          onPress={handleLogin}
-          disabled={isLogging}
-        >
-          {isLogging ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.loginButtonText}>Login</Text>
-          )}
-        </TouchableOpacity>
-        
-        {/* TODO: Add registration */}
-        {/* <Text style={[styles.noteText, { color: colors.textSecondary }]}>
+          <Text style={[styles.title, { color: colors.text }]}>Login</Text>
+
+          <TextInput
+            style={[styles.input, {
+              borderColor: colors.border,
+              backgroundColor: colors.inputBackground,
+              color: colors.text
+            }]}
+            placeholder="Email or Username"
+            placeholderTextColor={colors.textSecondary}
+            value={emailOrUsername}
+            onChangeText={setEmailOrUsername}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+
+          <TextInput
+            style={[styles.input, {
+              borderColor: colors.border,
+              backgroundColor: colors.inputBackground,
+              color: colors.text
+            }]}
+            placeholder="Password"
+            placeholderTextColor={colors.textSecondary}
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+
+          <TouchableOpacity
+            style={[styles.loginButton, { backgroundColor: colors.tint }, isLogging && styles.disabledButton]}
+            onPress={handleLogin}
+            disabled={isLogging}
+          >
+            {isLogging ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.loginButtonText}>Login</Text>
+            )}
+          </TouchableOpacity>
+
+          {/* TODO: Add registration */}
+          {/* <Text style={[styles.noteText, { color: colors.textSecondary }]}>
           Don't have an account? Registration is not available in the app yet.
         </Text> */}
-      </View>
-    </ScrollView>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }

@@ -3,6 +3,13 @@
 - [ ] Prepare for production
 - [ ] Update the splash screen
 
+### Quick Wins & Bug Fixes
+- [ ] On property list page, if property has both sale and rent price, show both prices (now it only shows one price)
+- [ ] If the property is hidden, show a "Hidden" badge on top right corner
+- [ ] Make logo quality proper
+- [ ] For logged-out user, the card style on the bottom is cropped
+- [ ] Fix filtering by rental price (now it thinks empty rental price is 0, so properties without rental price are shown first)
+
 - [x] Fix Agent Dashboard
 - [x] Add filter button
 - [x] On the agent detail page, when clicking on "View listings of this agent", apply the filter
@@ -16,11 +23,6 @@
 - [x] Add profile photo
 - [x] Add My Properties page
 - [x] Add favorites properties page
-
-### Quick Wins & Bug Fixes
-- [ ] Make logo quality proper
-- [ ] For logged-out user, the card style on the bottom is cropped
-- [ ] Fix filtering by rental price (now it thinks empty rental price is 0, so properties without rental price are shown first)
 
 - [x] Check why images are not served on the web version of the mobile app
 - [x] Fix profile buttons margin not consistent on top and bottom

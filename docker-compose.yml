@@ -7,6 +7,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
+    networks:
+      - FREE_network
 
   redis:
     image: redis:7-alpine
@@ -15,6 +17,8 @@ services:
     volumes:
       - redis_data:/data
     restart: unless-stopped
+    networks:
+      - FREE_network
 
   web:
     build: .
@@ -50,6 +54,8 @@ services:
       - DJANGO_TEST_PROCESSES_START_METHOD=spawn
       - DB_HOST=postgres  # Force TCP connection for parallel tests
     restart: unless-stopped
+    networks:
+      - FREE_network
 
   celery-worker:
     build:
@@ -63,6 +69,8 @@ services:
       - postgres
       - redis
     restart: unless-stopped
+    networks:
+      - FREE_network
 
   celery-beat:
     build:
@@ -76,6 +84,13 @@ services:
       - postgres
       - redis
     restart: unless-stopped
+    networks:
+      - FREE_network
+
+networks:
+  FREE_network:
+    name: FREE_network
+    driver: bridge
 
 volumes:
   postgres_data:
