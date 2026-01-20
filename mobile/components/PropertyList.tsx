@@ -1,19 +1,20 @@
-import React, {useCallback, useEffect, useState, useRef, memo} from 'react';
+import React, { useCallback, useEffect, useState, useRef, memo } from 'react';
 import {
-    ActivityIndicator,
-    FlatList,
-    Image,
-    RefreshControl,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-    Animated,
+  ActivityIndicator,
+  FlatList,
+  Image,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Animated,
 } from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {useThemeColors} from '@/hooks/useThemeColors';
-import {router} from 'expo-router';
-import {Ionicons} from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useThemeColors } from '@/hooks/useThemeColors';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { ensureHttps } from '@/config/api';
 
 export interface Property {
   id: number;
@@ -72,11 +73,11 @@ interface PropertyListProps {
   showAgent?: boolean;
 }
 
-export default function PropertyList({ 
-  endpoint, 
-  authToken, 
+export default function PropertyList({
+  endpoint,
+  authToken,
   emptyMessage = "No properties found",
-  showAgent = true 
+  showAgent = true
 }: PropertyListProps) {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
@@ -89,17 +90,17 @@ export default function PropertyList({
   const [backToTopTranslateY] = useState(new Animated.Value(100));
   const colors = useThemeColors();
   const flatListRef = useRef<FlatList>(null);
-  const backToTopTimeoutRef = useRef<number | null>(null);
+  const backToTopTimeoutRef = useRef<any>(null);
 
   const fetchProperties = useCallback(async (isRefresh = false, isLoadMore = false) => {
     try {
       if (isLoadMore && !next) return;
-      
+
       const url = isLoadMore && next ? next : endpoint;
       const headers: { [key: string]: string } = {
         'ngrok-skip-browser-warning': 'true',
       };
-      
+
       if (authToken) {
         headers['Authorization'] = `Token ${authToken}`;
         console.log('Sending token:', authToken.substring(0, 20) + '...');
@@ -111,19 +112,19 @@ export default function PropertyList({
       console.log('Headers:', headers);
 
       const response = await fetch(url, { headers });
-      
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
+
       const data: PaginatedResponse = await response.json();
-      
+
       if (isRefresh || !isLoadMore) {
         setProperties(data.results || []);
       } else {
         setProperties(prev => [...prev, ...(data.results || [])]);
       }
-      
+
       setNext(data.next);
     } catch (err) {
       console.error('Error fetching properties:', err);
@@ -157,7 +158,7 @@ export default function PropertyList({
 
   const handleScroll = (event: any) => {
     const offsetY = event.nativeEvent.contentOffset.y;
-    
+
     // Show back to top button when scrolled down
     if (offsetY > 300) {
       if (!showBackToTop) {
@@ -176,12 +177,12 @@ export default function PropertyList({
           }),
         ]).start();
       }
-      
+
       // Clear existing timeout
       if (backToTopTimeoutRef.current) {
         clearTimeout(backToTopTimeoutRef.current);
       }
-      
+
       // Hide button after 2 seconds
       backToTopTimeoutRef.current = setTimeout(() => {
         // Animate out
@@ -234,8 +235,8 @@ export default function PropertyList({
     >
       {item.images.length > 0 && (
         <View style={styles.imageContainer}>
-          <Image 
-            source={{ uri: item.images[0] }} 
+          <Image
+            source={{ uri: ensureHttps(item.images[0]) }}
             style={styles.listingImage}
           />
           {item.availability && (
@@ -243,7 +244,7 @@ export default function PropertyList({
               <Text style={styles.availabilityText}>{item.availability.name}</Text>
             </View>
           )}
-          
+
           {item.is_featured && (
             <View style={[styles.featuredBadge]}>
               <Ionicons name="star" size={12} color="#000" />
@@ -252,22 +253,22 @@ export default function PropertyList({
           )}
         </View>
       )}
-      
+
       <View style={styles.propertyInfo}>
         <Text style={[styles.propertyTitle, { color: colors.text }]} numberOfLines={2}>
           {item.title}
         </Text>
-        
+
         <Text style={[styles.propertyPrice, { color: colors.tint }]}>
           {formatPrice(item)}
         </Text>
-        
+
         {item.address && (
           <Text style={[styles.propertyAddress, { color: colors.textSecondary }]} numberOfLines={1}>
             {item.address}, {item.city}
           </Text>
         )}
-        
+
         <View style={styles.propertyDetails}>
           {item.bedrooms !== undefined && item.bedrooms !== null && (
             <View style={styles.detailItem}>
@@ -277,7 +278,7 @@ export default function PropertyList({
               </Text>
             </View>
           )}
-          
+
           {item.bathrooms !== undefined && item.bathrooms !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="water" size={16} color={colors.textSecondary} />
@@ -286,7 +287,7 @@ export default function PropertyList({
               </Text>
             </View>
           )}
-          
+
           {item.square_meters !== undefined && item.square_meters !== null && (
             <View style={styles.detailItem}>
               <Ionicons name="square" size={16} color={colors.textSecondary} />
@@ -296,7 +297,7 @@ export default function PropertyList({
             </View>
           )}
         </View>
-        
+
         {showAgent && (
           <View style={[styles.agentSection, { borderTopColor: colors.border }]}>
             <View style={styles.agentRow}>
@@ -384,7 +385,7 @@ export default function PropertyList({
           ) : null
         }
       />
-      
+
       {/* Back to Top Button */}
       <Animated.View
         style={[

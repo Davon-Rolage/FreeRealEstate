@@ -1,20 +1,20 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Dimensions,
-    Image,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Dimensions,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import {API_CONFIG} from '../../config/api';
-import {useThemeColors} from '../../hooks/useThemeColors';
-import {useAuth} from '../../contexts/AuthContext';
-import {router, useLocalSearchParams, useNavigation} from 'expo-router';
-import {Ionicons} from '@expo/vector-icons';
-import {badgeStyles} from '../../styles/badges';
+import { API_CONFIG, ensureHttps } from '../../config/api';
+import { useThemeColors } from '../../hooks/useThemeColors';
+import { useAuth } from '../../contexts/AuthContext';
+import { router, useLocalSearchParams, useNavigation } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { badgeStyles } from '../../styles/badges';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -79,14 +79,14 @@ export default function PropertyDetailScreen() {
       const headers: { [key: string]: string } = {
         'ngrok-skip-browser-warning': 'true',
       };
-      
+
       if (token) {
         headers['Authorization'] = `Token ${token}`;
         console.log('Sending token for property detail:', token.substring(0, 20) + '...');
       } else {
         console.log('No token available for property detail');
       }
-      
+
       const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROPERTY_DETAIL(parseInt(id))}`, {
         headers,
       });
@@ -113,7 +113,7 @@ export default function PropertyDetailScreen() {
 
   const renderImageIndicator = () => {
     if (!property?.images || property.images.length <= 1) return null;
-    
+
     return (
       <View style={styles.imageIndicatorContainer}>
         {property.images.map((_, index) => (
@@ -161,7 +161,7 @@ export default function PropertyDetailScreen() {
         >
           {property.images && property.images.length > 0 ? (
             property.images.map((image, index) => (
-              <Image key={index} source={{ uri: image }} style={styles.mainImage} resizeMode="cover" />
+              <Image key={index} source={{ uri: ensureHttps(image) }} style={styles.mainImage} resizeMode="cover" />
             ))
           ) : (
             <View style={[styles.mainImage, styles.noImage, { backgroundColor: colors.inputBackground }]}>
@@ -273,7 +273,7 @@ export default function PropertyDetailScreen() {
           </Text>
         </View>
 
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.ownerSection}
           onPress={() => router.push(`/property/agent/${property.user.agent_profile_id}`)}
           activeOpacity={0.7}
