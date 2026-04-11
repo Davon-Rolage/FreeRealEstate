@@ -28,7 +28,8 @@ COPY . /app/
 
 # Create and switch to non-root user
 RUN adduser --disabled-password --gecos '' appuser
-RUN chown -R appuser:appuser /app
+RUN mkdir -p /app/staticfiles /app/media \
+    && chown -R appuser:appuser /app
 USER appuser
 
 # Default command (will be overridden by docker-compose)
