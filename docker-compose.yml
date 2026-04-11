@@ -28,8 +28,6 @@ services:
     command: daphne -b 0.0.0.0 -p 8000 FreeRealEstate.asgi:application
     volumes:
       - .:/app
-    ports:
-      - "15051:8000"
     depends_on:
       - postgres
       - redis
@@ -56,6 +54,7 @@ services:
     restart: unless-stopped
     networks:
       - FREE_network
+      - nebularium_proxy
 
   celery-worker:
     build:
@@ -91,6 +90,9 @@ networks:
   FREE_network:
     name: FREE_network
     driver: bridge
+
+  nebularium_proxy:
+    external: true
 
 volumes:
   postgres_data:
