@@ -6,6 +6,7 @@ import {useThemeColors} from '@/hooks/useThemeColors';
 import {ThemedText} from '@/components/themed-text';
 import {useTheme} from '@/contexts/ThemeContext';
 import {useEffect, useState} from 'react';
+import {BRAND_NAME} from '@/config/constants';
 
 export default function TermsOfServiceScreen() {
   const colors = useThemeColors();
@@ -38,7 +39,7 @@ export default function TermsOfServiceScreen() {
 
         <Section title="1. Acceptance of Terms" colors={colors}>
           <ThemedText style={styles.paragraph}>
-            By accessing or using Peeraphat Property 99 ("the Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
+            By accessing or using {BRAND_NAME} ("the Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
           </ThemedText>
           <ThemedText style={styles.paragraph}>
             We reserve the right to modify these Terms at any time. Your continued use of the Platform after any changes constitutes acceptance of the new Terms.
@@ -47,7 +48,7 @@ export default function TermsOfServiceScreen() {
 
         <Section title="2. Description of Service" colors={colors}>
           <ThemedText style={styles.paragraph}>
-            Peeraphat Property 99 is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:
+            {BRAND_NAME} is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:
           </ThemedText>
           <BulletList items={[
             'Property listing and search functionality',
@@ -125,7 +126,7 @@ export default function TermsOfServiceScreen() {
 
         <Section title="7. Intellectual Property" colors={colors}>
           <ThemedText style={styles.paragraph}>
-            The Platform and its original content, features, and functionality are owned by Peeraphat Property 99 and are protected by international copyright, trademark, and other intellectual property laws.
+            The Platform and its original content, features, and functionality are owned by {BRAND_NAME} and are protected by international copyright, trademark, and other intellectual property laws.
           </ThemedText>
         </Section>
 
@@ -142,7 +143,7 @@ export default function TermsOfServiceScreen() {
 
         <Section title="9. Limitation of Liability" colors={colors}>
           <ThemedText style={styles.paragraph}>
-            TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEERAPHAT PROPERTY 99 SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM.
+            TO THE MAXIMUM EXTENT PERMITTED BY LAW, {BRAND_NAME.toUpperCase()} SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM.
           </ThemedText>
         </Section>
 
@@ -164,7 +165,7 @@ export default function TermsOfServiceScreen() {
             For questions about these Terms, please contact us at:
           </ThemedText>
           <View style={[styles.contactCard, {backgroundColor: colors.card, borderColor: colors.border}]}>
-            <ThemedText style={styles.contactText}>Peeraphat Property 99</ThemedText>
+            <ThemedText style={styles.contactText}>{BRAND_NAME}</ThemedText>
             <ThemedText style={[styles.contactText, {color: colors.textSecondary}]}>
               legal@peeraphatproperty99.com
             </ThemedText>

@@ -208,3 +208,4 @@ mobile/ios/
 mobile/android/
 .idea/workspace.xml
 .idea/FreeRealEstate.iml
+.claude/settings.local.json

@@ -2,7 +2,7 @@
 {% load i18n %}
 {% load static %}
 
-{% block title %}{% trans "Terms of Service" %} - Peeraphat Property 99{% endblock %}
+{% block title %}{% trans "Terms of Service" %} - {{ BRAND_NAME }}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -26,8 +26,8 @@
                                 {% trans "1. Acceptance of Terms" %}
                             </h2>
                             <p>
-                                {% blocktrans %}
-                                By accessing or using Peeraphat Property 99 ("the Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
+                                {% blocktrans with brand_name=BRAND_NAME %}
+                                By accessing or using {{ brand_name }} ("the Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
                                 {% endblocktrans %}
                             </p>
                             <p>
@@ -43,8 +43,8 @@
                                 {% trans "2. Description of Service" %}
                             </h2>
                             <p>
-                                {% blocktrans %}
-                                Peeraphat Property 99 is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:
+                                {% blocktrans with brand_name=BRAND_NAME %}
+                                {{ brand_name }} is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:
                                 {% endblocktrans %}
                             </p>
                             <ul>
@@ -149,8 +149,8 @@
                                 {% trans "7. Intellectual Property" %}
                             </h2>
                             <p>
-                                {% blocktrans %}
-                                The Platform and its original content, features, and functionality are owned by Peeraphat Property 99 and are protected by international copyright, trademark, and other intellectual property laws.
+                                {% blocktrans with brand_name=BRAND_NAME %}
+                                The Platform and its original content, features, and functionality are owned by {{ brand_name }} and are protected by international copyright, trademark, and other intellectual property laws.
                                 {% endblocktrans %}
                             </p>
                             <p>
@@ -189,8 +189,8 @@
                                 {% trans "9. Limitation of Liability" %}
                             </h2>
                             <p>
-                                {% blocktrans %}
-                                TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEERAPHAT PROPERTY 99 SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM.
+                                {% blocktrans with brand_name=BRAND_NAME %}
+                                TO THE MAXIMUM EXTENT PERMITTED BY LAW, {{ brand_name }} SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM.
                                 {% endblocktrans %}
                             </p>
                             <p>
@@ -206,8 +206,8 @@
                                 {% trans "10. Indemnification" %}
                             </h2>
                             <p>
-                                {% blocktrans %}
-                                You agree to indemnify and hold harmless Peeraphat Property 99 and its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Platform or violation of these Terms.
+                                {% blocktrans with brand_name=BRAND_NAME %}
+                                You agree to indemnify and hold harmless {{ brand_name }} and its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Platform or violation of these Terms.
                                 {% endblocktrans %}
                             </p>
                         </section>
@@ -249,7 +249,7 @@
                             <p>{% trans "For questions about these Terms, please contact us at:" %}</p>
                             <div class="card bg-light">
                                 <div class="card-body">
-                                    <p class="mb-1"><strong>Peeraphat Property 99</strong></p>
+                                    <p class="mb-1"><strong>{{ BRAND_NAME }}</strong></p>
                                     <p class="mb-1"><i class="bi bi-envelope me-2"></i>legal@peeraphatproperty99.com</p>
                                     <p class="mb-1"><i class="bi bi-telephone me-2"></i>+66 (0) 76-XXX-XXX</p>
                                     <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>Phuket, Thailand</p>

@@ -6,6 +6,7 @@ import {useThemeColors} from '@/hooks/useThemeColors';
 import {ThemedText} from '@/components/themed-text';
 import {useTheme} from '@/contexts/ThemeContext';
 import {useEffect, useState} from 'react';
+import {BRAND_NAME} from '@/config/constants';
 
 export default function PrivacyPolicyScreen() {
   const colors = useThemeColors();
@@ -38,7 +39,7 @@ export default function PrivacyPolicyScreen() {
 
         <Section title="1. Introduction" colors={colors}>
           <ThemedText style={styles.paragraph}>
-            Welcome to Peeraphat Property 99 ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application and services.
+            Welcome to {BRAND_NAME} ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application and services.
           </ThemedText>
         </Section>
 
@@ -129,7 +130,7 @@ export default function PrivacyPolicyScreen() {
             If you have questions or concerns about this privacy policy, please contact us at:
           </ThemedText>
           <View style={[styles.contactCard, {backgroundColor: colors.card, borderColor: colors.border}]}>
-            <ThemedText style={styles.contactText}>Peeraphat Property 99</ThemedText>
+            <ThemedText style={styles.contactText}>{BRAND_NAME}</ThemedText>
             <ThemedText style={[styles.contactText, {color: colors.textSecondary}]}>
               privacy@peeraphatproperty99.com
             </ThemedText>

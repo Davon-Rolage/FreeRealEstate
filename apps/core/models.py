@@ -208,7 +208,7 @@ class ListingImage(models.Model):
         source='image_file',
         processors=[
             ResizeToFill(300, 225),
-            AddWatermark(text="Peeraphat Property 99", opacity=0.7)
+            AddWatermark(opacity=0.7)
         ],
         format='JPEG',
         options={'quality': 85}
@@ -218,7 +218,7 @@ class ListingImage(models.Model):
         source='image_file',
         processors=[
             ResizeToFit(800, 600),
-            AddWatermark(text="Peeraphat Property 99", opacity=0.7)
+            AddWatermark(opacity=0.7)
         ],
         format='JPEG',
         options={'quality': 85}
@@ -228,7 +228,7 @@ class ListingImage(models.Model):
         source='image_file',
         processors=[
             ResizeToFit(1600, 1200),
-            AddWatermark(text="Peeraphat Property 99", opacity=0.7)
+            AddWatermark(opacity=0.7)
         ],
         format='JPEG',
         options={'quality': 85}
@@ -239,7 +239,7 @@ class ListingImage(models.Model):
         source='image_file',
         processors=[
             ResizeToFill(300, 225),
-            AddWatermark(text="Peeraphat Property 99", opacity=0.7)
+            AddWatermark(opacity=0.7)
         ],
         format='WEBP',
         options={'quality': 85}
@@ -249,7 +249,7 @@ class ListingImage(models.Model):
         source='image_file',
         processors=[
             ResizeToFit(800, 600),
-            AddWatermark(text="Peeraphat Property 99", opacity=0.7)
+            AddWatermark(opacity=0.7)
         ],
         format='WEBP',
         options={'quality': 85}
@@ -259,7 +259,7 @@ class ListingImage(models.Model):
         source='image_file',
         processors=[
             ResizeToFit(1600, 1200),
-            AddWatermark(text="Peeraphat Property 99", opacity=0.7)
+            AddWatermark(opacity=0.7)
         ],
         format='WEBP',
         options={'quality': 85}

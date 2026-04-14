@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 // Get API URL from environment
 // In development, update .env with your ngrok URL
-// In production, this should be set to https://peeraphat-estate.online
+// In production, this should be set to https://silalingo.nebularium.space
 const getApiBaseUrl = () => {
   return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
 };
