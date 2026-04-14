@@ -8,7 +8,7 @@
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="{% url 'listings:index' %}">
             <img src="{% static 'images/logo.png' %}" alt="RealEstate Logo" class="me-2" style="height: 32px; width: auto;">
-            <span>FreeRealEstate Property 99</span>
+            <span>{{ BRAND_NAME }}</span>
         </a>
         
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -30,7 +30,7 @@
                     <a class="nav-link" href="{% url 'agents:list' %}">{% trans "Contact us" %}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'core:mobile_app' %}">{% trans "Mobile App" %}</a>
+                    <a class="nav-link" href="{% url 'core:mobile_app' %}" hidden>{% trans "Mobile App" %}</a>
                 </li>
 
                 {% if request.user.is_staff %}

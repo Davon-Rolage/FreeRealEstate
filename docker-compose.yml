@@ -27,7 +27,9 @@ services:
       - .env
     command: daphne -b 0.0.0.0 -p 8000 FreeRealEstate.asgi:application
     volumes:
-      - .:/app
+      - freerealestate_staticfiles:/app/staticfiles
+      - freerealestate_mediafiles:/app/media
+      - .:/app # keep for dev
     depends_on:
       - postgres
       - redis
@@ -90,10 +92,13 @@ networks:
   FREE_network:
     name: FREE_network
     driver: bridge
-
   nebularium_proxy:
     external: true
 
 volumes:
+  freerealestate_staticfiles:
+    name: freerealestate_staticfiles
+  freerealestate_mediafiles:
+    name: freerealestate_mediafiles
   postgres_data:
   redis_data:

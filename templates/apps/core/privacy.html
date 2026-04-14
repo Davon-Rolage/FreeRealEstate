@@ -2,7 +2,7 @@
 {% load i18n %}
 {% load static %}
 
-{% block title %}{% trans "Privacy Policy" %} - FreeRealEstate Property 99{% endblock %}
+{% block title %}{% trans "Privacy Policy" %} - {{ BRAND_NAME }}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -26,8 +26,8 @@
                                 {% trans "1. Introduction" %}
                             </h2>
                             <p>
-                                {% blocktrans %}
-                                Welcome to FreeRealEstate Property 99 ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
+                                {% blocktrans with brand_name=BRAND_NAME %}
+                                Welcome to {{ brand_name }} ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
                                 {% endblocktrans %}
                             </p>
                             <p>
@@ -201,7 +201,7 @@
                             <p>{% trans "If you have questions or concerns about this privacy policy, please contact us at:" %}</p>
                             <div class="card bg-light">
                                 <div class="card-body">
-                                    <p class="mb-1"><strong>FreeRealEstate Property 99</strong></p>
+                                    <p class="mb-1"><strong>{{ BRAND_NAME }}</strong></p>
                                     <p class="mb-1"><i class="bi bi-envelope me-2"></i>privacy@freerealestate.com</p>
                                     <p class="mb-1"><i class="bi bi-telephone me-2"></i>+66 (0) 76-XXX-XXX</p>
                                     <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>Phuket, Thailand</p>

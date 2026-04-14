@@ -23,6 +23,8 @@ CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='http://localhost:
 
 SITE_URL = config('SITE_URL', default='http://localhost:8000')
 
+BRAND_NAME = config('BRAND_NAME', default='FreeRealEstate Property 99')
+
 CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:3000,http://127.0.0.1:3000,exp://127.0.0.1:19000,exp://localhost:19000', cast=lambda v: [s.strip() for s in v.split(',')])
 
 # Allow all origins for mobile development (use with caution in production)
@@ -112,6 +114,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.i18n',
                 'apps.messaging.context_processors.unread_messages_count',
+                'apps.core.context_processors.brand_name',
             ],
         },
     },

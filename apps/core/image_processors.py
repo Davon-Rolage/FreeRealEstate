@@ -8,7 +8,9 @@ class AddWatermark:
     Adds a watermark with logo and text to an image.
     """
     
-    def __init__(self, text="FreeRealEstate Property 99", position=(10, 10), opacity=0.7):
+    def __init__(self, text=None, position=(10, 10), opacity=0.7):
+        if text is None:
+            text = settings.BRAND_NAME
         self.text = text
         self.position = position
         self.opacity = opacity
