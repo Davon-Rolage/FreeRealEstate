@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 class Favorite(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    listing = models.ForeignKey('core.Listing', on_delete=models.CASCADE)
+    listing = models.ForeignKey('listings.Listing', on_delete=models.CASCADE)
     notes = models.TextField(blank=True)
     price_changed = models.BooleanField(default=False)
     alert_settings = models.JSONField(default=dict, blank=True)

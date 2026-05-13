@@ -1,7 +1,9 @@
 from django.contrib.auth.models import AbstractUser, UserManager
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from utils.validators import validate_image_size, validate_image_format
 
 
 class User(AbstractUser):
@@ -13,6 +15,7 @@ class User(AbstractUser):
     is_agent = models.BooleanField(default=False)
     is_verified = models.BooleanField(default=False)
     date_of_birth = models.DateField(null=True, blank=True)
+    password_updated_at = models.DateTimeField(_('password updated at'), null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -27,42 +30,29 @@ class User(AbstractUser):
     def __str__(self):
         return self.email
 
+    def set_password(self, raw_password):
+        super().set_password(raw_password)
+        self.password_updated_at = timezone.now()
+
 
 class Profile(models.Model):
-    """Unified profile model for all users (regular users and agents)"""
+    """User profile for personal info and preferences. Agent data lives in AgentProfile."""
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
-    
-    # Basic Profile Fields (All Users)
-    profile_picture = models.ImageField(upload_to='profile_pics/', blank=True)
+
+    # Basic Profile Fields
+    profile_picture = models.ImageField(
+        upload_to='profile_pics/',
+        blank=True,
+        validators=[
+            validate_image_size,
+            validate_image_format,
+        ],
+    )
     bio = models.TextField(max_length=500, blank=True)
     phone = models.CharField(max_length=20, blank=True)
     location = models.CharField(max_length=100, blank=True)
     website = models.URLField(blank=True)
     social_links = models.JSONField(default=dict, blank=True)
-    
-    # Agent-Specific Fields (Optional - only used when user.is_agent = True)
-    license_number = models.CharField(max_length=50, blank=True, 
-                                   help_text=_("Required for agents"))
-    agency = models.ForeignKey('agents.Agency', on_delete=models.SET_NULL, 
-                              null=True, blank=True,
-                              related_name='agents',
-                              help_text=_("Optional for agents"))
-    specialties = models.CharField(max_length=255, blank=True,
-                                 help_text=_("Comma-separated specialties"))
-    languages = models.CharField(max_length=255, blank=True,
-                               help_text=_("Comma-separated languages"))
-    service_areas = models.JSONField(default=list, blank=True,
-                                   help_text=_("List of service areas/regions"))
-    commission_rate = models.DecimalField(max_digits=5, decimal_places=2, 
-                                        null=True, blank=True,
-                                        validators=[MinValueValidator(0), MaxValueValidator(100)],
-                                        help_text=_("Commission rate percentage (0-100)"))
-    
-    # Verification and Performance Fields
-    is_verified_agent = models.BooleanField(default=False,
-                                          help_text=_("Whether this agent is verified"))
-    verification_documents = models.JSONField(default=list, blank=True,
-                                             help_text=_("Uploaded verification documents"))
 
     # User Preferences
     preferred_language = models.CharField(max_length=10, default='en',
@@ -75,7 +65,7 @@ class Profile(models.Model):
                                                      help_text=_("Show popup notifications for new messages"))
     saved_searches = models.JSONField(default=list, blank=True,
                                     help_text=_("Saved property searches"))
-    
+
     # Metadata
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -101,23 +91,13 @@ class Profile(models.Model):
 
     @property
     def has_complete_agent_profile(self):
-        """Check if agent has completed all required fields"""
+        """Check if agent has completed all required fields via AgentProfile"""
         if not self.is_agent_profile:
             return False
-        required_fields = ['license_number', 'phone', 'bio']
-        return all(getattr(self, field) for field in required_fields)
-
-    def get_specialties_list(self):
-        """Return specialties as a list"""
-        if self.specialties:
-            return [s.strip() for s in self.specialties.split(',') if s.strip()]
-        return []
-
-    def get_languages_list(self):
-        """Return languages as a list"""
-        if self.languages:
-            return [l.strip() for l in self.languages.split(',') if l.strip()]
-        return []
+        if not hasattr(self.user, 'agent_profile'):
+            return False
+        agent_profile = self.user.agent_profile
+        return bool(agent_profile.license_number and agent_profile.phone and agent_profile.bio)
 
 
 class BlockedUser(models.Model):

@@ -6,6 +6,78 @@
     z-index: 1030;
 }
 
+.navbar-logo {
+    height: 32px;
+    width: auto;
+}
+
+.navbar-user-avatar {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.navbar-user-avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.navbar-language-form {
+    display: inline;
+}
+
+.navbar-language-btn {
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: center;
+    padding: 0.25rem 1rem;
+    cursor: pointer;
+    color: #212529;
+}
+
+.navbar-language-btn.active {
+    background-color: #e9ecef;
+}
+
+.navbar-logout-form {
+    display: inline;
+}
+
+/* Navbar auto-hide (CSP-compliant, no inline styles) */
+.navbar {
+    transition: transform 0.3s ease;
+}
+
+.navbar-hidden {
+    transform: translateY(-100%);
+}
+
+.navbar-visible {
+    transform: translateY(0);
+}
+}
+
+.navbar-logout-btn {
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: center;
+    padding: 0.25rem 1rem;
+    cursor: pointer;
+}
+
+.navbar-coming-soon {
+    padding: 0.25rem 1rem;
+    cursor: default;
+}
+
 .navbar-brand {
     font-weight: 700;
     font-size: 1.5rem;

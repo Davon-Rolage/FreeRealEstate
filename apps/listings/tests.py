@@ -1,7 +1,7 @@
 from django.test import TestCase, Client
 from django.contrib.auth import get_user_model
 from django.urls import reverse
-from apps.core.models import Listing, PropertyType, Availability
+from apps.listings.models import Listing, PropertyType, Availability
 
 User = get_user_model()
 

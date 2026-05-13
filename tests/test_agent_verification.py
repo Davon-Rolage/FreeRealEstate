@@ -46,6 +46,10 @@ class TestAgentVerificationModel(TestCase):
             agency=self.agency,
             license_number='AG123456'
         )
+        self.verification_request = AgentVerificationRequest.objects.create(
+            agent_profile=self.agent_profile,
+            status=AgentVerificationRequest.Status.PENDING
+        )
         self.moderator = User.objects.create_user(
             email='moderator@example.com',
             username='moderator',
@@ -53,8 +57,8 @@ class TestAgentVerificationModel(TestCase):
             is_staff=True
         )
     
-    def test_verification_request_auto_creation(self):
-        """Test that verification request is auto-created with agent profile"""
+    def test_verification_request_not_auto_created(self):
+        """Test that verification request is NOT auto-created with agent profile"""
         new_user = User.objects.create_user(
             email='newagent@example.com',
             username='newagent',
@@ -63,19 +67,17 @@ class TestAgentVerificationModel(TestCase):
         )
         new_profile = AgentProfile.objects.create(user=new_user)
         
-        # Verification request should be auto-created
-        self.assertTrue(
+        # Verification request should NOT be auto-created
+        self.assertFalse(
             AgentVerificationRequest.objects.filter(
-                agent_profile=new_profile,
-                status=AgentVerificationRequest.Status.PENDING
+                agent_profile=new_profile
             ).exists()
         )
     
     def test_verification_request_str(self):
         """Test string representation"""
-        request = AgentVerificationRequest.objects.get(agent_profile=self.agent_profile)
         expected = f"Verification request for Agent User"
-        self.assertEqual(str(request), expected)
+        self.assertEqual(str(self.verification_request), expected)
     
     def test_verification_request_str_no_full_name(self):
         """Test string representation when user has no full name"""
@@ -83,25 +85,23 @@ class TestAgentVerificationModel(TestCase):
         self.user.last_name = ''
         self.user.save()
         
-        request = AgentVerificationRequest.objects.get(agent_profile=self.agent_profile)
+        self.verification_request.refresh_from_db()
         expected = f"Verification request for agent@example.com"
-        self.assertEqual(str(request), expected)
+        self.assertEqual(str(self.verification_request), expected)
     
     def test_approve_verification(self):
         """Test approving a verification request"""
-        request = AgentVerificationRequest.objects.get(agent_profile=self.agent_profile)
-        
         # Initially not verified
         self.assertFalse(self.agent_profile.is_verified)
-        self.assertEqual(request.status, AgentVerificationRequest.Status.PENDING)
+        self.assertEqual(self.verification_request.status, AgentVerificationRequest.Status.PENDING)
         
         # Approve the request
-        request.approve(self.moderator)
+        self.verification_request.approve(self.moderator)
         
         # Check updated state
-        self.assertEqual(request.status, AgentVerificationRequest.Status.APPROVED)
-        self.assertEqual(request.reviewed_by, self.moderator)
-        self.assertIsNotNone(request.reviewed_at)
+        self.assertEqual(self.verification_request.status, AgentVerificationRequest.Status.APPROVED)
+        self.assertEqual(self.verification_request.reviewed_by, self.moderator)
+        self.assertIsNotNone(self.verification_request.reviewed_at)
         
         # Agent profile should be verified
         self.agent_profile.refresh_from_db()
@@ -109,17 +109,16 @@ class TestAgentVerificationModel(TestCase):
     
     def test_reject_verification(self):
         """Test rejecting a verification request"""
-        request = AgentVerificationRequest.objects.get(agent_profile=self.agent_profile)
         reason = "Invalid license number"
         
         # Reject the request
-        request.reject(self.moderator, reason)
+        self.verification_request.reject(self.moderator, reason)
         
         # Check updated state
-        self.assertEqual(request.status, AgentVerificationRequest.Status.REJECTED)
-        self.assertEqual(request.reviewed_by, self.moderator)
-        self.assertEqual(request.rejection_reason, reason)
-        self.assertIsNotNone(request.reviewed_at)
+        self.assertEqual(self.verification_request.status, AgentVerificationRequest.Status.REJECTED)
+        self.assertEqual(self.verification_request.reviewed_by, self.moderator)
+        self.assertEqual(self.verification_request.rejection_reason, reason)
+        self.assertIsNotNone(self.verification_request.reviewed_at)
         
         # Agent profile should not be verified
         self.agent_profile.refresh_from_db()
@@ -127,27 +126,25 @@ class TestAgentVerificationModel(TestCase):
     
     def test_resubmit_verification(self):
         """Test resubmitting a rejected verification request"""
-        request = AgentVerificationRequest.objects.get(agent_profile=self.agent_profile)
-        
         # First reject it
-        request.reject(self.moderator, "Invalid documents")
-        self.assertEqual(request.status, AgentVerificationRequest.Status.REJECTED)
+        self.verification_request.reject(self.moderator, "Invalid documents")
+        self.assertEqual(self.verification_request.status, AgentVerificationRequest.Status.REJECTED)
         
         # Now resubmit
         notes = "Updated documents with valid license"
-        request.resubmit(notes)
+        self.verification_request.resubmit(notes)
         
         # Check updated state
-        self.assertEqual(request.status, AgentVerificationRequest.Status.RESUBMITTED)
-        self.assertEqual(request.notes, notes)
-        self.assertIsNotNone(request.resubmitted_at)
-        self.assertIsNone(request.reviewed_at)
-        self.assertIsNone(request.reviewed_by)
-        self.assertEqual(request.rejection_reason, '')
+        self.assertEqual(self.verification_request.status, AgentVerificationRequest.Status.RESUBMITTED)
+        self.assertEqual(self.verification_request.notes, notes)
+        self.assertIsNotNone(self.verification_request.resubmitted_at)
+        self.assertIsNone(self.verification_request.reviewed_at)
+        self.assertIsNone(self.verification_request.reviewed_by)
+        self.assertEqual(self.verification_request.rejection_reason, '')
     
     def test_verification_request_ordering(self):
         """Test that verification requests are ordered by submitted_at desc"""
-        # Create multiple agents
+        # Create multiple agents with verification requests
         for i in range(3):
             user = User.objects.create_user(
                 email=f'agent{i}@example.com',
@@ -155,7 +152,11 @@ class TestAgentVerificationModel(TestCase):
                 password='testpass123',
                 is_agent=True
             )
-            AgentProfile.objects.create(user=user)
+            profile = AgentProfile.objects.create(user=user)
+            AgentVerificationRequest.objects.create(
+                agent_profile=profile,
+                status=AgentVerificationRequest.Status.PENDING
+            )
         
         requests = list(AgentVerificationRequest.objects.all())
         
@@ -179,8 +180,9 @@ class TestVerificationDocument(TestCase):
             is_agent=True
         )
         self.agent_profile = AgentProfile.objects.create(user=self.user)
-        self.verification_request = AgentVerificationRequest.objects.get(
-            agent_profile=self.agent_profile
+        self.verification_request = AgentVerificationRequest.objects.create(
+            agent_profile=self.agent_profile,
+            status=AgentVerificationRequest.Status.PENDING
         )
     
     def test_document_creation(self):
@@ -260,12 +262,10 @@ class TestVerificationViews(TestCase):
             is_agent=True
         )
         self.agent_profile = AgentProfile.objects.create(user=self.agent_user)
-        self.verification_request = AgentVerificationRequest.objects.get(
-            agent_profile=self.agent_profile
+        self.verification_request = AgentVerificationRequest.objects.create(
+            agent_profile=self.agent_profile,
+            status=AgentVerificationRequest.Status.CANCELLED
         )
-        # Change status to allow resubmission
-        self.verification_request.status = AgentVerificationRequest.Status.CANCELLED
-        self.verification_request.save()
         
         # Create moderator
         self.moderator_user = User.objects.create_user(
@@ -276,7 +276,7 @@ class TestVerificationViews(TestCase):
         )
         
         # Create moderator group and permissions
-        self.moderator_group = Group.objects.create(name='moderators')
+        self.moderator_group = Group.objects.create(name='agency_moderators')
         
         # Add verification permissions
         view_perm = Permission.objects.get(
@@ -323,7 +323,10 @@ class TestVerificationViews(TestCase):
             is_agent=True
         )
         new_profile = AgentProfile.objects.create(user=new_user)
-        new_request = AgentVerificationRequest.objects.get(agent_profile=new_profile)
+        new_request = AgentVerificationRequest.objects.create(
+            agent_profile=new_profile,
+            status=AgentVerificationRequest.Status.PENDING
+        )
         
         # Test status filter
         url = reverse('agents:verification_list')
@@ -411,6 +414,8 @@ class TestVerificationViews(TestCase):
         
         url = reverse('agents:submit_verification')
         data = {
+            'agency_name': 'Test Agency',
+            'confirm_new_agency': 'true',
             'license_number': 'AG123456',
             'bio': 'Experienced agent',
             'phone': '123-456-7890',
@@ -454,6 +459,8 @@ class TestVerificationViews(TestCase):
         
         url = reverse('agents:verification_resubmit')
         data = {
+            'agency_name': 'Test Agency',
+            'confirm_new_agency': 'true',
             'license_number': 'AG999999',
             'bio': 'Updated bio',
             'phone': '123-456-7890',
@@ -556,8 +563,9 @@ class TestVerificationWorkflow(TestCase):
             user=self.agent_user,
             license_number='AG123456'
         )
-        self.verification_request = AgentVerificationRequest.objects.get(
-            agent_profile=self.agent_profile
+        self.verification_request = AgentVerificationRequest.objects.create(
+            agent_profile=self.agent_profile,
+            status=AgentVerificationRequest.Status.PENDING
         )
         
         # Create moderator
@@ -569,7 +577,7 @@ class TestVerificationWorkflow(TestCase):
         )
         
         # Set up moderator group and permissions
-        self.moderator_group = Group.objects.create(name='moderators')
+        self.moderator_group = Group.objects.create(name='agency_moderators')
         view_perm = Permission.objects.get(
             codename='view_agentverificationrequest',
             content_type__app_label='agents'
@@ -591,6 +599,8 @@ class TestVerificationWorkflow(TestCase):
         
         url = reverse('agents:submit_verification')
         data = {
+            'agency_name': 'Test Agency',
+            'confirm_new_agency': 'true',
             'license_number': 'AG123456',
             'bio': 'Experienced agent with 5 years',
             'phone': '123-456-7890',
@@ -646,6 +656,8 @@ class TestVerificationWorkflow(TestCase):
         
         resubmit_url = reverse('agents:verification_resubmit')
         resubmit_data = {
+            'agency_name': 'Test Agency',
+            'confirm_new_agency': 'true',
             'license_number': 'AG999999',  # Updated license
             'bio': 'Updated bio',
             'phone': '123-456-7890',

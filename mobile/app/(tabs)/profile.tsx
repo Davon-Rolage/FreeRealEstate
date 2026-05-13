@@ -17,6 +17,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useThemeColors } from '../../hooks/useThemeColors';
+import { useGoogleAuth } from '../../hooks/useGoogleAuth';
+import { GoogleSignInButton } from '../../components/GoogleSignInButton';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { profileButtonStyles } from '../../styles/profileButtons';
@@ -26,10 +28,12 @@ export default function ProfileScreen() {
   const { user, userStats, isLoading, login, logout, updateUserStats } = useAuth();
   const { theme, colorScheme, setTheme } = useTheme();
   const colors = useThemeColors();
+  const {request: googleRequest, promptAsync: googlePrompt, loading: googleLoading, error: googleError} = useGoogleAuth();
   const [emailOrUsername, setEmailOrUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLogging, setIsLogging] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const onRefresh = async () => {
@@ -344,20 +348,32 @@ export default function ProfileScreen() {
             autoCorrect={false}
           />
 
-          <TextInput
-            style={[styles.input, {
-              borderColor: colors.border,
-              backgroundColor: colors.inputBackground,
-              color: colors.text
-            }]}
-            placeholder="Password"
-            placeholderTextColor={colors.textSecondary}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
+          <View style={styles.passwordContainer}>
+            <TextInput
+              style={[styles.input, styles.passwordInput, {
+                borderColor: colors.border,
+                backgroundColor: colors.inputBackground,
+                color: colors.text
+              }]}
+              placeholder="Password"
+              placeholderTextColor={colors.textSecondary}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry={!showPassword}
+              autoCapitalize="none"
+              autoCorrect={false}
+            />
+            <TouchableOpacity
+              style={styles.eyeButton}
+              onPress={() => setShowPassword(!showPassword)}
+            >
+              <Ionicons
+                name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+                size={22}
+                color={colors.textSecondary}
+              />
+            </TouchableOpacity>
+          </View>
 
           <TouchableOpacity
             style={[styles.loginButton, { backgroundColor: colors.tint }, isLogging && styles.disabledButton]}
@@ -371,10 +387,33 @@ export default function ProfileScreen() {
             )}
           </TouchableOpacity>
 
-          {/* TODO: Add registration */}
-          {/* <Text style={[styles.noteText, { color: colors.textSecondary }]}>
-          Don't have an account? Registration is not available in the app yet.
-        </Text> */}
+          {/* Google Sign-In */}
+          {googleRequest && (
+            <>
+              <View style={styles.separatorContainer}>
+                <View style={[styles.separatorLine, { backgroundColor: colors.border }]} />
+                <Text style={[styles.separatorText, { color: colors.textSecondary }]}>OR</Text>
+                <View style={[styles.separatorLine, { backgroundColor: colors.border }]} />
+              </View>
+
+              {googleError && (
+                <Text style={[styles.errorText, { color: colors.error }]}>{googleError}</Text>
+              )}
+
+              <GoogleSignInButton onPress={() => googlePrompt()} loading={googleLoading} />
+            </>
+          )}
+
+          <View style={styles.registerContainer}>
+            <Text style={[styles.registerText, { color: colors.textSecondary }]}>
+              Don't have an account?
+            </Text>
+            <TouchableOpacity onPress={() => router.push('/register')}>
+              <Text style={[styles.registerLink, { color: colors.tint }]}>
+                Create Account
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -459,6 +498,56 @@ const styles = StyleSheet.create({
     color: '#666',
     fontSize: 12,
     marginTop: 20,
+  },
+  passwordContainer: {
+    position: 'relative',
+    marginBottom: 15,
+  },
+  passwordInput: {
+    marginBottom: 0,
+    paddingRight: 48,
+  },
+  eyeButton: {
+    position: 'absolute',
+    right: 12,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 40,
+  },
+  registerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 20,
+    gap: 6,
+  },
+  registerText: {
+    fontSize: 14,
+  },
+  registerLink: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  separatorContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 20,
+  },
+  separatorLine: {
+    flex: 1,
+    height: 1,
+  },
+  separatorText: {
+    marginHorizontal: 12,
+    fontSize: 12,
+    fontWeight: '500',
+  },
+  errorText: {
+    textAlign: 'center',
+    fontSize: 12,
+    marginBottom: 12,
   },
   infoRow: {
     flexDirection: 'row',

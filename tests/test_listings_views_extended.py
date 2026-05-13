@@ -13,7 +13,7 @@ from rest_framework.authtoken.models import Token
 from apps.listings.views import (
     token_required, optional_token_auth, IndexView
 )
-from apps.core.models import Listing, PropertyType, Availability, ListingImage
+from apps.listings.models import Listing, PropertyType, Availability, ListingImage
 from tests.factories import UserFactory, AgentUserFactory, SuperUserFactory
 
 User = get_user_model()

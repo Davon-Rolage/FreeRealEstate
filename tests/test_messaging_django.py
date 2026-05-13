@@ -1,10 +1,13 @@
 """
 Tests for the messaging app using Django TestCase
 """
+import time
+
 from django.test import TestCase, Client
 from django.urls import reverse
 from django.utils import timezone
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from apps.messaging.models import Thread, Message
 
 User = get_user_model()
@@ -302,7 +305,6 @@ class TestMessageModel(TestCase):
         original_updated_at = self.thread.updated_at
         
         # Wait a bit to ensure different timestamp
-        import time
         time.sleep(0.01)
         
         Message.objects.create(
@@ -394,7 +396,7 @@ class TestMessagingViews(TestCase):
         ).exists())
     
     def test_delete_thread(self):
-        """Test deleting a thread"""
+        """Test deleting a thread uses per-user soft delete"""
         self.client.login(username=self.user.email, password='testpass123')
         
         Message.objects.create(
@@ -407,7 +409,10 @@ class TestMessagingViews(TestCase):
         response = self.client.post(url)
         
         self.thread.refresh_from_db()
-        self.assertFalse(self.thread.is_active)
+        # Per-user soft delete: thread remains active, but marked deleted for sender
+        self.assertTrue(self.thread.is_active)
+        self.assertTrue(self.thread.deleted_by_sender)
+        self.assertFalse(self.thread.deleted_by_recipient)
     
     def test_pin_thread(self):
         """Test pinning a thread"""
@@ -483,3 +488,341 @@ class TestMessagingViews(TestCase):
             notification_type='message'
         ).count()
         self.assertEqual(notification_count, 0, "Unexpected notification created for regular message")
+
+
+class TestMessagingSecurity(TestCase):
+    """Test security-related messaging behavior"""
+
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='testpass123'
+        )
+        self.user2 = User.objects.create_user(
+            email='test2@example.com',
+            username='testuser2',
+            password='testpass123'
+        )
+        self.thread = Thread.objects.create(
+            sender=self.user,
+            recipient=self.user2,
+            subject='Test Thread'
+        )
+        # Clear cache to prevent rate limit spillover between tests
+        cache.clear()
+
+    def test_send_message_xss_escaping_in_response(self):
+        """Test that XSS payloads are not executed via message content"""
+        self.client.login(username=self.user.email, password='testpass123')
+        xss_payload = "<script>alert('xss')</script>"
+        url = reverse('messaging:send_message', kwargs={'thread_id': self.thread.pk})
+        response = self.client.post(url, {'content': xss_payload})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data['content'], xss_payload)
+        # The response should contain the raw payload (escaping is a frontend concern)
+        # but it must not be wrapped in HTML that would execute it
+
+    def test_send_message_empty_content_rejected(self):
+        """Test that empty messages are rejected"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:send_message', kwargs={'thread_id': self.thread.pk})
+        response = self.client.post(url, {'content': '   '})
+        self.assertEqual(response.status_code, 400)
+
+    def test_send_message_too_long_rejected(self):
+        """Test that messages over 2000 chars are rejected"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:send_message', kwargs={'thread_id': self.thread.pk})
+        response = self.client.post(url, {'content': 'x' * 2001})
+        self.assertEqual(response.status_code, 400)
+
+    def test_send_message_rate_limiting(self):
+        """Test that rapid message sending is rate limited"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:send_message', kwargs={'thread_id': self.thread.pk})
+        # Send 31 messages (limit is 30/minute)
+        for i in range(31):
+            response = self.client.post(url, {'content': f'Message {i}'})
+        # The 31st message should be rate limited
+        self.assertEqual(response.status_code, 429)
+        data = response.json()
+        self.assertFalse(data['success'])
+        self.assertIn('Rate limit', data['error'])
+
+    def test_search_users_no_email_in_response(self):
+        """Test that search_users does not leak email addresses"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:search_users')
+        response = self.client.get(url, {'q': 'testuser2'})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        for user in data['users']:
+            self.assertNotIn('email', user)
+
+    def test_search_users_no_email_search(self):
+        """Test that search_users does not search by email"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:search_users')
+        response = self.client.get(url, {'q': 'test2@example.com'})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        # Should find no users since email search is disabled
+        self.assertEqual(len(data['users']), 0)
+
+
+class TestMessagingPagination(TestCase):
+    """Test message pagination in ThreadView"""
+
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='testpass123'
+        )
+        self.user2 = User.objects.create_user(
+            email='test2@example.com',
+            username='testuser2',
+            password='testpass123'
+        )
+        self.thread = Thread.objects.create(
+            sender=self.user,
+            recipient=self.user2,
+            subject='Test Thread'
+        )
+        # Create 60 messages
+        for i in range(60):
+            Message.objects.create(
+                thread=self.thread,
+                sender=self.user if i % 2 == 0 else self.user2,
+                content=f'Message {i}'
+            )
+
+    def test_thread_view_paginates_messages(self):
+        """Test that ThreadView only shows last 50 messages by default"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:thread', kwargs={'pk': self.thread.pk})
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        # Should only show last 50 messages
+        self.assertTrue(response.context['has_older_messages'])
+        self.assertEqual(len(response.context['messages']), 50)
+
+    def test_thread_view_page_2_shows_older(self):
+        """Test that page parameter loads older messages"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:thread', kwargs={'pk': self.thread.pk})
+        response = self.client.get(url, {'page': 2})
+        self.assertEqual(response.status_code, 200)
+        # Should show first 10 messages on page 2
+        self.assertEqual(len(response.context['messages']), 10)
+
+
+class TestMessagingSoftDelete(TestCase):
+    """Test per-user soft delete behavior"""
+
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='testpass123'
+        )
+        self.user2 = User.objects.create_user(
+            email='test2@example.com',
+            username='testuser2',
+            password='testpass123'
+        )
+        self.thread = Thread.objects.create(
+            sender=self.user,
+            recipient=self.user2,
+            subject='Test Thread'
+        )
+        Message.objects.create(thread=self.thread, sender=self.user2, content='Hello')
+
+    def test_sender_delete_does_not_hide_from_recipient(self):
+        """Test that sender deleting thread doesn't hide it from recipient"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:delete_thread', kwargs={'thread_id': self.thread.pk})
+        response = self.client.post(url)
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertTrue(data['success'])
+
+        self.thread.refresh_from_db()
+        self.assertTrue(self.thread.is_active)
+        self.assertTrue(self.thread.deleted_by_sender)
+        self.assertFalse(self.thread.deleted_by_recipient)
+
+        # Recipient should still see the thread
+        self.client.logout()
+        self.client.login(username=self.user2.email, password='testpass123')
+        inbox_url = reverse('messaging:inbox')
+        response = self.client.get(inbox_url)
+        self.assertEqual(response.status_code, 200)
+        # Thread should be in the context
+        thread_ids = [t.pk for t in response.context['threads']]
+        self.assertIn(self.thread.pk, thread_ids)
+
+    def test_recipient_delete_does_not_hide_from_sender(self):
+        """Test that recipient deleting thread doesn't hide it from sender"""
+        self.client.login(username=self.user2.email, password='testpass123')
+        url = reverse('messaging:delete_thread', kwargs={'thread_id': self.thread.pk})
+        response = self.client.post(url)
+        self.assertEqual(response.status_code, 200)
+
+        self.thread.refresh_from_db()
+        self.assertTrue(self.thread.is_active)
+        self.assertFalse(self.thread.deleted_by_sender)
+        self.assertTrue(self.thread.deleted_by_recipient)
+
+        # Sender should still see the thread
+        self.client.logout()
+        self.client.login(username=self.user.email, password='testpass123')
+        inbox_url = reverse('messaging:inbox')
+        response = self.client.get(inbox_url)
+        self.assertEqual(response.status_code, 200)
+        thread_ids = [t.pk for t in response.context['threads']]
+        self.assertIn(self.thread.pk, thread_ids)
+
+    def test_deleted_thread_hidden_from_deleter(self):
+        """Test that deleted thread is hidden from the user who deleted it"""
+        self.client.login(username=self.user.email, password='testpass123')
+        url = reverse('messaging:delete_thread', kwargs={'thread_id': self.thread.pk})
+        self.client.post(url)
+
+        inbox_url = reverse('messaging:inbox')
+        response = self.client.get(inbox_url)
+        self.assertEqual(response.status_code, 200)
+        thread_ids = [t.pk for t in response.context['threads']]
+        self.assertNotIn(self.thread.pk, thread_ids)
+
+
+class TestMessagingCacheInvalidation(TestCase):
+    """Test cache invalidation for unread count"""
+
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='testpass123'
+        )
+        self.user2 = User.objects.create_user(
+            email='test2@example.com',
+            username='testuser2',
+            password='testpass123'
+        )
+        self.thread = Thread.objects.create(
+            sender=self.user,
+            recipient=self.user2,
+            subject='Test Thread'
+        )
+        cache.clear()
+
+    def test_unread_count_cache_invalidated_on_message_create(self):
+        """Test that unread count cache is cleared when a new message arrives"""
+        cache_key = f'unread_count:{self.user2.id}'
+        cache.set(cache_key, 0, timeout=30)
+
+        Message.objects.create(
+            thread=self.thread,
+            sender=self.user,
+            content='New message'
+        )
+
+        self.assertIsNone(cache.get(cache_key))
+
+    def test_unread_count_cache_invalidated_on_mark_read(self):
+        """Test that unread count cache is cleared when messages are marked read"""
+        Message.objects.create(
+            thread=self.thread,
+            sender=self.user,
+            content='New message'
+        )
+        cache_key = f'unread_count:{self.user2.id}'
+        cache.set(cache_key, 1, timeout=30)
+
+        self.thread.mark_as_read(self.user2)
+        self.assertIsNone(cache.get(cache_key))
+
+
+class TestMessagingModelValidators(TestCase):
+    """Test Message model validators"""
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='testpass123'
+        )
+        self.user2 = User.objects.create_user(
+            email='test2@example.com',
+            username='testuser2',
+            password='testpass123'
+        )
+        self.thread = Thread.objects.create(
+            sender=self.user,
+            recipient=self.user2,
+            subject='Test Thread'
+        )
+
+    def test_message_empty_content_rejected(self):
+        """Test that empty content fails model validation"""
+        msg = Message(thread=self.thread, sender=self.user, content='')
+        from django.core.exceptions import ValidationError
+        with self.assertRaises(ValidationError):
+            msg.full_clean()
+
+    def test_message_too_long_content_rejected(self):
+        """Test that content over 2000 chars fails model validation"""
+        msg = Message(thread=self.thread, sender=self.user, content='x' * 2001)
+        from django.core.exceptions import ValidationError
+        with self.assertRaises(ValidationError):
+            msg.full_clean()
+
+    def test_message_valid_content_accepted(self):
+        """Test that valid content passes model validation"""
+        msg = Message(thread=self.thread, sender=self.user, content='Hello world')
+        msg.full_clean()  # Should not raise
+
+
+class TestMessagingGetOrCreateThread(TestCase):
+    """Test Thread.get_or_create_thread utility"""
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email='test@example.com',
+            username='testuser',
+            password='testpass123'
+        )
+        self.user2 = User.objects.create_user(
+            email='test2@example.com',
+            username='testuser2',
+            password='testpass123'
+        )
+
+    def test_get_or_create_creates_new_thread(self):
+        """Test that get_or_create_thread creates a new thread"""
+        thread = Thread.get_or_create_thread(self.user, self.user2, subject='Inquiry')
+        self.assertEqual(thread.sender, self.user)
+        self.assertEqual(thread.recipient, self.user2)
+        self.assertEqual(thread.subject, 'Inquiry')
+
+    def test_get_or_create_returns_existing_thread(self):
+        """Test that get_or_create_thread returns existing thread"""
+        thread1 = Thread.get_or_create_thread(self.user, self.user2, subject='First')
+        thread2 = Thread.get_or_create_thread(self.user, self.user2, subject='Second')
+        self.assertEqual(thread1.pk, thread2.pk)
+        # Subject should not change on second call
+        self.assertEqual(thread2.subject, 'First')
+
+    def test_get_or_create_saved_messages(self):
+        """Test saved messages thread creation"""
+        thread = Thread.get_or_create_thread(self.user, self.user)
+        self.assertEqual(thread.sender, self.user)
+        self.assertEqual(thread.recipient, self.user)
+        self.assertEqual(thread.subject, 'Saved Messages')

@@ -14,26 +14,61 @@ from django.urls import reverse
 import markdown
 import json
 
-from .models import PropertyType, Availability, Listing, PropertyFeature
+from django.core.cache import cache
+from django.core.management import call_command
+from io import StringIO
+from apps.listings.models import PropertyType, Availability, Listing, PropertyFeature
 from apps.accounts.models import User
 from utils.helpers import get_client_ip, send_email_notification
+from utils.cache_utils import (
+    home_stats_cache_key,
+    home_featured_cache_key,
+    property_types_cache_key,
+    CACHE_TTL_MEDIUM,
+    CACHE_TTL_LONG,
+)
 
 
 class HomeView(TemplateView):
-    """Home page view"""
+    """Home page view with Redis-cached statistics"""
     template_name = 'apps/listings/index.html'
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         
-        # Get statistics
+        # Try to get cached stats (expensive aggregate queries)
+        stats = cache.get(home_stats_cache_key())
+        if stats is None:
+            stats = {
+                'total_listings': Listing.objects.filter(is_active=True).count(),
+                'total_agents': User.objects.filter(is_agent=True, is_active=True).count(),
+            }
+            cache.set(home_stats_cache_key(), stats, CACHE_TTL_MEDIUM)
+        
+        # Featured listings are fast (LIMIT 6 + indexed), but still cacheable
+        featured = cache.get(home_featured_cache_key())
+        if featured is None:
+            featured = list(
+                Listing.objects.filter(is_active=True, is_featured=True)
+                .select_related('user', 'property_type', 'availability')
+                .prefetch_related('images')[:6]
+            )
+            cache.set(home_featured_cache_key(), featured, CACHE_TTL_MEDIUM)
+        
+        # Property types with counts (annotation is expensive)
+        property_types = cache.get(property_types_cache_key())
+        if property_types is None:
+            property_types = list(
+                PropertyType.objects.annotate(
+                    listing_count=Count('listing', filter=Q(listing__is_active=True))
+                )
+            )
+            cache.set(property_types_cache_key(), property_types, CACHE_TTL_LONG)
+        
         context.update({
-            'total_listings': Listing.objects.filter(is_active=True).count(),
-            'featured_listings': Listing.objects.filter(is_active=True, is_featured=True)[:6],
-            'property_types': PropertyType.objects.annotate(
-                listing_count=Count('listing', filter=Q(listing__is_active=True))
-            ),
-            'total_agents': User.objects.filter(is_agent=True, is_active=True).count(),
+            **stats,
+            'featured_listings': featured,
+            'property_types': property_types,
         })
         
         return context
@@ -298,3 +333,116 @@ def switch_language(request):
             return response
     
     return redirect('/')
+
+
+# Admin Tools (superuser only)
+class SuperuserRequiredMixin(UserPassesTestMixin):
+    """Mixin to ensure only superusers can access the view"""
+    def test_func(self):
+        return self.request.user.is_superuser
+
+    def handle_no_permission(self):
+        if self.request.user.is_authenticated:
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        return super().handle_no_permission()
+
+
+class AdminToolsView(SuperuserRequiredMixin, TemplateView):
+    """Admin web tools for running management commands"""
+    template_name = 'apps/core/admin_tools.html'
+
+    TOOLS = [
+        {
+            'id': 'collectstatic',
+            'name': 'Collect Static Files',
+            'description': 'Run collectstatic to gather static files into STATIC_ROOT. Fixes missing JS/CSS in production.',
+            'command': 'collectstatic',
+            'args': ['--noinput', '--clear'],
+            'dangerous': False,
+        },
+        {
+            'id': 'flush_redis_cache',
+            'name': 'Flush Redis Cache',
+            'description': 'Clear Django cache and optionally all Redis keys. Use when stale cache causes issues.',
+            'command': 'flush_redis_cache',
+            'args': [],
+            'dangerous': True,
+        },
+        {
+            'id': 'generate_cached_images',
+            'name': 'Generate Cached Images',
+            'description': 'Generate imagekit cached thumbnails and webp variants for all listing images.',
+            'command': 'generate_cached_images',
+            'args': [],
+            'dangerous': False,
+        },
+        {
+            'id': 'run_maintenance',
+            'name': 'Run Maintenance Tasks',
+            'description': 'Schedule Celery maintenance tasks: image optimization, index update, cleanup, backup, sitemap.',
+            'command': 'run_maintenance',
+            'args': ['--task=all'],
+            'dangerous': False,
+        },
+        {
+            'id': 'migrate',
+            'name': 'Run Migrations',
+            'description': 'Apply pending database migrations.',
+            'command': 'migrate',
+            'args': [],
+            'dangerous': False,
+        },
+        {
+            'id': 'clear_sessions',
+            'name': 'Clear Expired Sessions',
+            'description': 'Remove expired sessions from the database.',
+            'command': 'clearsessions',
+            'args': [],
+            'dangerous': False,
+        },
+    ]
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['tools'] = self.TOOLS
+        return context
+
+    def post(self, request, *args, **kwargs):
+        import json
+        tool_id = request.POST.get('tool_id')
+        if not tool_id:
+            return JsonResponse({'success': False, 'error': 'No tool specified'}, status=400)
+
+        tool = None
+        for t in self.TOOLS:
+            if t['id'] == tool_id:
+                tool = t
+                break
+
+        if not tool:
+            return JsonResponse({'success': False, 'error': 'Unknown tool'}, status=400)
+
+        out = StringIO()
+        err = StringIO()
+        try:
+            call_command(
+                tool['command'],
+                *tool['args'],
+                stdout=out,
+                stderr=err,
+            )
+            output = out.getvalue()
+            error_output = err.getvalue()
+            return JsonResponse({
+                'success': True,
+                'output': output,
+                'errors': error_output,
+            })
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'error': str(e),
+                'output': out.getvalue(),
+                'errors': err.getvalue(),
+            }, status=500)

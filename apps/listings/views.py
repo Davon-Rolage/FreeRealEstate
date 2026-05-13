@@ -15,11 +15,22 @@ from django.views.decorators.http import require_http_methods
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from rest_framework.authtoken.models import Token
 
-from apps.core.models import Listing, PropertyType, Availability, ListingImage, PropertyFeature
+from django.core.cache import cache
+from apps.listings.models import Listing, PropertyType, Availability, ListingImage, PropertyFeature
 from apps.favorites.models import Favorite
 from apps.listings.forms import ListingForm
 from utils.helpers import create_thumbnail
+from utils.validators import validate_image_upload
 from utils.mixins import OwnerRequiredMixin, AjaxFormMixin
+from utils.cache_utils import (
+    listing_detail_cache_key,
+    listing_filters_cache_key,
+    property_types_cache_key,
+    availabilities_cache_key,
+    CACHE_TTL_SHORT,
+    CACHE_TTL_MEDIUM,
+    CACHE_TTL_LONG,
+)
 
 
 def token_required(f):
@@ -83,21 +94,37 @@ class IndexView(ListView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Update context to only count public listings for regular users
-        if self.request.user.is_superuser:
-            context.update({
-                'total_listings': Listing.objects.filter(is_active=True).count(),
-                'total_agents': Listing.objects.filter(is_active=True).values('user').distinct().count(),
-                'total_cities': Listing.objects.filter(is_active=True).values('city').distinct().count(),
-                'property_types': PropertyType.objects.all(),
-            })
-        else:
-            context.update({
-                'total_listings': Listing.objects.filter(is_active=True, is_public=True).count(),
-                'total_agents': Listing.objects.filter(is_active=True, is_public=True).values('user').distinct().count(),
-                'total_cities': Listing.objects.filter(is_active=True, is_public=True).values('city').distinct().count(),
-                'property_types': PropertyType.objects.all(),
-            })
+        
+        # Build cache key based on user type (public vs all)
+        cache_prefix = 'superuser' if self.request.user.is_superuser else 'public'
+        cache_key = f"index_stats:{cache_prefix}"
+        
+        stats = cache.get(cache_key)
+        if stats is None:
+            if self.request.user.is_superuser:
+                stats = {
+                    'total_listings': Listing.objects.filter(is_active=True).count(),
+                    'total_agents': Listing.objects.filter(is_active=True).values('user').distinct().count(),
+                    'total_cities': Listing.objects.filter(is_active=True).values('city').distinct().count(),
+                }
+            else:
+                stats = {
+                    'total_listings': Listing.objects.filter(is_active=True, is_public=True).count(),
+                    'total_agents': Listing.objects.filter(is_active=True, is_public=True).values('user').distinct().count(),
+                    'total_cities': Listing.objects.filter(is_active=True, is_public=True).values('city').distinct().count(),
+                }
+            cache.set(cache_key, stats, CACHE_TTL_MEDIUM)
+        
+        # Property types rarely change — cache them
+        property_types = cache.get(property_types_cache_key())
+        if property_types is None:
+            property_types = list(PropertyType.objects.all())
+            cache.set(property_types_cache_key(), property_types, CACHE_TTL_LONG)
+        
+        context.update({
+            **stats,
+            'property_types': property_types,
+        })
         return context
 
 
@@ -228,7 +255,7 @@ class ListingListView(ListView):
         context = super().get_context_data(**kwargs)
         context.update({
             'property_types': PropertyType.objects.all(),
-            'availabilities': Availability.objects.all(),
+            'availabilities': Availability.objects.all().order_by('id'),
         })
         
         # Add agent filter info to context
@@ -264,7 +291,7 @@ class ListingDetailView(DetailView):
         # If listing is not public, check if user has access
         if not obj.is_public:
             if not request.user.is_authenticated:
-                login_url = reverse('accounts:login')
+                login_url = reverse('account_login')
                 next_url = request.path
                 return redirect(f'{login_url}?next={next_url}')
             if not (request.user.is_superuser or request.user == obj.user):
@@ -315,7 +342,7 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
         context = super().get_context_data(**kwargs)
         context.update({
             'property_types': PropertyType.objects.all(),
-            'availabilities': Availability.objects.all(),
+            'availabilities': Availability.objects.all().order_by('id'),
             'current_year': 2026,  # Or use current year dynamically
         })
         return context
@@ -362,8 +389,17 @@ class ListingCreateView(LoginRequiredMixin, AjaxFormMixin, CreateView):
             images = self.request.FILES.getlist('images')
             
             if images:
-                from apps.core.models import ListingImage
+                from apps.listings.models import ListingImage
                 for i, image in enumerate(images):
+                    try:
+                        validate_image_upload(image)
+                    except Exception as e:
+                        messages.warning(
+                            self.request,
+                            _('Skipped invalid image: %(error)s') % {'error': str(e)}
+                        )
+                        continue
+
                     try:
                         # Create image instance
                         img_instance = ListingImage.objects.create(
@@ -404,7 +440,7 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
         context.update({
             'listing': self.object,  # Explicitly add the listing object
             'property_types': PropertyType.objects.all(),
-            'availabilities': Availability.objects.all(),
+            'availabilities': Availability.objects.all().order_by('id'),
             'current_year': 2025,
         })
         return context
@@ -450,7 +486,7 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
         # Handle images marked for deletion
         images_to_delete = self.request.POST.getlist('images_to_delete')
         if images_to_delete:
-            from apps.core.models import ListingImage
+            from apps.listings.models import ListingImage
             for image_id in images_to_delete:
                 try:
                     image = ListingImage.objects.get(id=image_id, listing=self.object)
@@ -462,7 +498,7 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
         # Handle image ordering
         image_order = self.request.POST.get('image_order', '')
         if image_order:
-            from apps.core.models import ListingImage
+            from apps.listings.models import ListingImage
             image_ids = image_order.split(',')
             for index, image_id in enumerate(image_ids):
                 try:
@@ -475,7 +511,7 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
         # Handle new image uploads
         images = self.request.FILES.getlist('images')
         if images:
-            from apps.core.models import ListingImage
+            from apps.listings.models import ListingImage
             # Check image limit
             current_count = self.object.images.count()
             max_images = 10
@@ -489,6 +525,15 @@ class ListingUpdateView(OwnerRequiredMixin, AjaxFormMixin, UpdateView):
             max_order = self.object.images.aggregate(Max('order'))['order__max'] or 0
             
             for i, image in enumerate(images):
+                try:
+                    validate_image_upload(image)
+                except Exception as e:
+                    messages.warning(
+                        self.request,
+                        _('Skipped invalid image: %(error)s') % {'error': str(e)}
+                    )
+                    continue
+
                 try:
                     # Create image instance
                     img_instance = ListingImage.objects.create(
@@ -620,6 +665,14 @@ def upload_images(request):
             max_order = listing.images.aggregate(Max('order'))['order__max'] or 0
             
             for i, image_file in enumerate(uploaded_files):
+                try:
+                    validate_image_upload(image_file)
+                except Exception as e:
+                    return JsonResponse({
+                        'success': False,
+                        'message': str(e)
+                    }, status=400)
+
                 # Create thumbnail
                 thumbnail_path = create_thumbnail(image_file)
                 
@@ -979,22 +1032,28 @@ def api_properties(request):
 def api_filter_options(request):
     """API endpoint for filter options (property types and availabilities)"""
     if request.method == 'GET':
-        from apps.core.models import PropertyType, Availability
+        # These rarely change — ideal for caching
+        data = cache.get(listing_filters_cache_key())
+        if data is None:
+            from apps.listings.models import PropertyType, Availability
+            
+            property_types = [
+                {'id': pt.id, 'name': pt.name}
+                for pt in PropertyType.objects.all()
+            ]
+            
+            availabilities = [
+                {'id': av.id, 'name': av.name, 'code': av.code}
+                for av in Availability.objects.all().order_by('id')
+            ]
+            
+            data = {
+                'property_types': property_types,
+                'availabilities': availabilities,
+            }
+            cache.set(listing_filters_cache_key(), data, CACHE_TTL_LONG)
         
-        property_types = [
-            {'id': pt.id, 'name': pt.name}
-            for pt in PropertyType.objects.all()
-        ]
-        
-        availabilities = [
-            {'id': av.id, 'name': av.name, 'code': av.code}
-            for av in Availability.objects.all()
-        ]
-        
-        return JsonResponse({
-            'property_types': property_types,
-            'availabilities': availabilities,
-        })
+        return JsonResponse(data)
     
     return JsonResponse({'error': 'Method not allowed'}, status=405)
 
@@ -1003,23 +1062,22 @@ def api_filter_options(request):
 def api_recent_properties(request):
     """API endpoint for recent properties (efficient version)"""
     if request.method == 'GET':
-        # Pre-fetch user's favorites to avoid N+1 queries (only if authenticated)
-        user_favorites = {}
-        if hasattr(request, 'user') and request.user.is_authenticated:
-            user_favorites = {
-                fav.listing_id: fav.notes for fav in Favorite.objects.filter(user=request.user)
-            }
+        # Base recent listings are the same for everyone — cache them
+        cache_key = 'api:recent_properties'
+        properties = cache.get(cache_key)
         
-        # Get 5 most recent properties (including featured)
-        listings = Listing.objects.filter(
-            is_public=True,
-            is_active=True,
-            is_featured=False
-        ).select_related('user', 'property_type', 'availability').prefetch_related('images').order_by('-listed_date')[:5]
-        
-        properties = []
-        for listing in listings:
-            properties.append(_build_property_data(listing, request, user_favorites))
+        if properties is None:
+            listings = Listing.objects.filter(
+                is_public=True,
+                is_active=True,
+                is_featured=False
+            ).select_related('user', 'property_type', 'availability').prefetch_related('images').order_by('-listed_date')[:5]
+            
+            properties = []
+            for listing in listings:
+                properties.append(_build_property_data(listing, request, {}))
+            
+            cache.set(cache_key, properties, CACHE_TTL_SHORT)
         
         return JsonResponse({'results': properties})
     
@@ -1077,32 +1135,48 @@ def api_listing_detail(request, property_id):
     if request.method == 'GET':
         
         try:
-            # Get the property
-            listing = get_object_or_404(
-                Listing.objects.select_related('user', 'property_type', 'availability')
-                .prefetch_related('images'),
-                id=property_id,
-                is_active=True
-            )
+            # For anonymous users, cache the base property data
+            cache_key = listing_detail_cache_key(property_id)
+            property_data = None
+            
+            if not request.user.is_authenticated:
+                property_data = cache.get(cache_key)
+            
+            if property_data is None:
+                # Get the property
+                listing = get_object_or_404(
+                    Listing.objects.select_related('user', 'property_type', 'availability')
+                    .prefetch_related('images'),
+                    id=property_id,
+                    is_active=True
+                )
 
-            # Check visibility: public OR (authenticated AND (owner OR superuser))
-            if not listing.is_public:
-                if not request.user.is_authenticated or (listing.user != request.user and not request.user.is_superuser):
-                    return JsonResponse({'error': 'Property not found or access denied'}, status=404)
+                # Check visibility: public OR (authenticated AND (owner OR superuser))
+                if not listing.is_public:
+                    if not request.user.is_authenticated or (listing.user != request.user and not request.user.is_superuser):
+                        return JsonResponse({'error': 'Property not found or access denied'}, status=404)
 
-            # Increment view count
-            listing.view_count += 1
-            listing.save(update_fields=['view_count'])
+                # Increment view count
+                listing.view_count += 1
+                listing.save(update_fields=['view_count'])
+
+                property_data = _build_property_data(listing, request)
+                
+                # Cache for anonymous users only (no user-specific favorite data)
+                if not request.user.is_authenticated and listing.is_public:
+                    cache.set(cache_key, property_data, CACHE_TTL_MEDIUM)
 
             # Check if the property is favorited by the user (only if authenticated)
             is_favorited = False
             favorite_notes = ''
             if request.user.is_authenticated:
-                favorite = Favorite.objects.filter(user=request.user, listing=listing).first()
-                is_favorited = favorite is not None
-                favorite_notes = favorite.notes if favorite else ''
+                # Need the actual listing object for favorite check
+                listing = Listing.objects.filter(id=property_id, is_active=True).first()
+                if listing:
+                    favorite = Favorite.objects.filter(user=request.user, listing=listing).first()
+                    is_favorited = favorite is not None
+                    favorite_notes = favorite.notes if favorite else ''
 
-            property_data = _build_property_data(listing, request)
             property_data['is_favorited'] = is_favorited
             property_data['favorite_notes'] = favorite_notes
 

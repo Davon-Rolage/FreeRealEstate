@@ -1,0 +1,17 @@
+/* Hijack Notification Banner Styles */
+
+.reincarnation-banner {
+    border-radius: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffc107;
+    color: #000;
+    border-color: #ffc107;
+}
+
+.hijack-return-btn {
+    background-color: #000;
+    color: #ffc107;
+    border-color: #000;
+}

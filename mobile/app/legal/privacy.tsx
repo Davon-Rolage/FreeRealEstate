@@ -132,7 +132,7 @@ export default function PrivacyPolicyScreen() {
           <View style={[styles.contactCard, {backgroundColor: colors.card, borderColor: colors.border}]}>
             <ThemedText style={styles.contactText}>{BRAND_NAME}</ThemedText>
             <ThemedText style={[styles.contactText, {color: colors.textSecondary}]}>
-              privacy@freerealestate.com
+              support@freerealestate.com
             </ThemedText>
             <ThemedText style={[styles.contactText, {color: colors.textSecondary}]}>
               Phuket, Thailand

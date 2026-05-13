@@ -1,0 +1,14 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Agent Verification Update{% endblock %}
+{% block content %}
+  <p>Hi {{ agent_name }},</p>
+  <p>We have reviewed your agent verification request, and unfortunately it has been <strong style="color:#dc3545;">rejected</strong>.</p>
+  {% if rejection_reason %}
+  <h3>Reason for Rejection</h3>
+  <div style="background:#f8f9fa;padding:16px;border-radius:4px;border-left:4px solid #dc3545;">
+    <p style="margin:0;">{{ rejection_reason }}</p>
+  </div>
+  {% endif %}
+  <p>You can update your information and <a href="{{ resubmit_url }}">resubmit your request</a> at any time.</p>
+  <p>If you have any questions, please contact our support team.</p>
+{% endblock %}

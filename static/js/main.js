@@ -9,7 +9,16 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeTooltips();
     initializeModals();
     initializeCarousels();
+    initializeDataBgColors();
 });
+
+// Apply dynamic background colors from data attributes (CSP-compliant)
+function initializeDataBgColors() {
+    document.querySelectorAll('[data-bg-color]').forEach(function(el) {
+        el.classList.add('bg-dynamic');
+        el.style.setProperty('--bg-color', el.dataset.bgColor);
+    });
+}
 
 // Navbar functionality
 function initializeNavbar() {
@@ -27,9 +36,11 @@ function initializeNavbar() {
             
             // Only hide if scrolling down AND menu is NOT open
             if (scrollTop > lastScrollTop && scrollTop > 100 && !isMenuOpen) {
-                navbar.style.transform = 'translateY(-100%)';
+                navbar.classList.add('navbar-hidden');
+                navbar.classList.remove('navbar-visible');
             } else {
-                navbar.style.transform = 'translateY(0)';
+                navbar.classList.remove('navbar-hidden');
+                navbar.classList.add('navbar-visible');
             }
             
             lastScrollTop = scrollTop;
@@ -295,8 +306,7 @@ function initializeModals() {
 // Notification system
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
-    notification.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
-    notification.style.zIndex = '9999';
+    notification.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3 z-index-9999`;
     notification.innerHTML = `
         ${message}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>

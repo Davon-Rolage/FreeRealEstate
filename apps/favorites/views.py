@@ -11,7 +11,7 @@ from django.conf import settings
 import json
 
 from .models import Favorite
-from apps.core.models import Listing
+from apps.listings.models import Listing
 
 
 class FavoriteListView(LoginRequiredMixin, ListView):
@@ -150,7 +150,7 @@ def update_notes_by_listing(request):
             }, status=400)
         
         # Get or create the favorite
-        from apps.core.models import Listing
+        from apps.listings.models import Listing
         listing = get_object_or_404(Listing, id=listing_id, is_active=True)
         
         favorite, created = Favorite.objects.get_or_create(

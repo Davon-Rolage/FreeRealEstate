@@ -4,6 +4,7 @@ import {StatusBar} from 'expo-status-bar';
 import 'react-native-reanimated';
 
 import {AuthProvider} from '../contexts/AuthContext';
+import {GoogleAuthProvider} from '../contexts/GoogleAuthContext';
 import {ThemeProvider, useTheme} from '../contexts/ThemeContext';
 
 export const unstable_settings = {
@@ -13,9 +14,11 @@ export const unstable_settings = {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <ThemeProvider>
-        <RootLayoutNav />
-      </ThemeProvider>
+      <GoogleAuthProvider>
+        <ThemeProvider>
+          <RootLayoutNav />
+        </ThemeProvider>
+      </GoogleAuthProvider>
     </AuthProvider>
   );
 }

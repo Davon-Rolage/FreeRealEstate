@@ -13,22 +13,25 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY', default='django-insecure-4ax&l)%y@&or83)#56xv0#dclcevg+u&%_m_ka!olib7$u$=zv')
+SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost,192.168.1.36', cast=lambda v: [s.strip() for s in v.split(',')])
-CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='http://localhost:3000', cast=lambda v: [s.strip() for s in v.split(',')])
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=lambda v: [s.strip() for s in v.split(',')])
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', cast=lambda v: [s.strip() for s in v.split(',')])
 
-SITE_URL = config('SITE_URL', default='http://localhost:8000')
+SITE_URL = config('SITE_URL')
 
-BRAND_NAME = config('BRAND_NAME', default='FreeRealEstate Property 99')
+# Redis configuration (used for cache, Channels, and Celery)
+REDIS_URL = config('REDIS_URL')
 
-CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:3000,http://127.0.0.1:3000,exp://127.0.0.1:19000,exp://localhost:19000', cast=lambda v: [s.strip() for s in v.split(',')])
+BRAND_NAME = config('BRAND_NAME')
 
-# Allow all origins for mobile development (use with caution in production)
-CORS_ALLOW_ALL_ORIGINS = config('CORS_ALLOW_ALL_ORIGINS', default='True', cast=bool)
+CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', cast=lambda v: [s.strip() for s in v.split(',')])
+
+# Default False for security; set CORS_ALLOW_ALL_ORIGINS=True in .env only for local dev
+CORS_ALLOW_ALL_ORIGINS = config('CORS_ALLOW_ALL_ORIGINS', default=False, cast=bool)
 
 # Allow ngrok skip browser warning header
 CORS_ALLOW_HEADERS = [
@@ -66,6 +69,11 @@ INSTALLED_APPS = [
     'django_extensions',
     'debug_toolbar',
     'imagekit',
+    'csp',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
     
     # Local Apps
     'apps.accounts',
@@ -81,6 +89,7 @@ INSTALLED_APPS = [
 TESTING = config('TESTING', default=False, cast=bool)
 
 MIDDLEWARE = [
+    'csp.middleware.CSPMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -91,6 +100,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'hijack.middleware.HijackUserMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 if DEBUG and not os.environ.get('TESTING'):
@@ -115,6 +125,7 @@ TEMPLATES = [
                 'django.template.context_processors.i18n',
                 'apps.messaging.context_processors.unread_messages_count',
                 'apps.core.context_processors.brand_name',
+                'apps.core.context_processors.google_oauth',
             ],
         },
     },
@@ -126,8 +137,19 @@ ASGI_APPLICATION = 'FreeRealEstate.asgi.application'
 # Channels configuration
 CHANNEL_LAYERS = {
     'default': {
-        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            'hosts': [config('REDIS_URL', default='redis://redis:6379/0')],
+        },
     },
+}
+
+# Caching configuration (Redis)
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': config('REDIS_URL', default='redis://redis:6379/0'),
+    }
 }
 
 
@@ -137,11 +159,12 @@ CHANNEL_LAYERS = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('POSTGRES_DB') or 'frealestate',
-        'USER': os.environ.get('POSTGRES_USER') or 'postgres',
-        'HOST': os.environ.get('POSTGRES_HOST') or 'localhost',
-        'PASSWORD': os.environ.get('POSTGRES_PASSWORD') or 'postgres',
-        'PORT': os.environ.get('POSTGRES_PORT') or '5432',
+        'NAME': os.environ.get('POSTGRES_DB'),
+        'USER': os.environ.get('POSTGRES_USER'),
+        'HOST': os.environ.get('POSTGRES_HOST'),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD'),
+        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
+        'CONN_MAX_AGE': config('CONN_MAX_AGE', default=60, cast=int),
     }
 }
 
@@ -236,10 +259,15 @@ else:
 EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
 EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_USE_SSL = config('EMAIL_USE_SSL', default=False, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
-DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@realestate.local')
-CONTACT_EMAIL = config('CONTACT_EMAIL', default='contact@realestate.local')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@example.com')
+CONTACT_EMAIL = config('CONTACT_EMAIL', default='support@example.com')
+
+# ClamAV Virus Scanning (optional - set CLAMAV_HOST to enable)
+CLAMAV_HOST = config('CLAMAV_HOST', default='')
+CLAMAV_PORT = config('CLAMAV_PORT', default=3310, cast=int)
 
 # Security Settings
 SECURE_BROWSER_XSS_FILTER = True
@@ -248,18 +276,31 @@ X_FRAME_OPTIONS = 'DENY'
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 USE_X_FORWARDED_HOST = True
 
+# Content Security Policy
+CSP_DEFAULT_SRC = ("'self'",)
+CSP_SCRIPT_SRC = ("'self'", "https://cdn.jsdelivr.net", "https://umami.wordwagon.cloud")
+CSP_STYLE_SRC = ("'self'", "https://cdn.jsdelivr.net")
+CSP_IMG_SRC = ("'self'", "data:", "https:", "blob:")
+CSP_FONT_SRC = ("'self'", "https://cdn.jsdelivr.net")
+CSP_CONNECT_SRC = ("'self'", "wss:", "ws:", "https://cdn.jsdelivr.net", "https://umami.wordwagon.cloud")
+CSP_FRAME_SRC = ("'none'",)
+CSP_BASE_URI = ("'self'",)
+CSP_FORM_ACTION = ("'self'",)
+CSP_INCLUDE_NONCE_IN = []  # Strict mode: no inline scripts/styles allowed
+
 # File Upload Settings
 FILE_UPLOAD_MAX_MEMORY_SIZE = 6291456  # 6MB
 DATA_UPLOAD_MAX_MEMORY_SIZE = 6291456  # 6MB
 
 # Login/Logout URLs
-LOGIN_URL = 'accounts:login'
+LOGIN_URL = 'account_login'
 LOGIN_REDIRECT_URL = 'listings:index'
 LOGOUT_REDIRECT_URL = 'listings:index'
 
 # Authentication backends
 AUTHENTICATION_BACKENDS = [
     'apps.accounts.backends.EmailOrUsernameBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
 # Message tags for Bootstrap compatibility
@@ -341,3 +382,49 @@ IMAGEKIT_USE_MEMCACHED_SAFE_CACHE_KEY = True
 IMAGEKIT_CACHE_TIMEOUT = 31536000  # 1 year
 IMAGEKIT_DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
 HIJACK_DISPLAY_WARNING = False
+
+# django-allauth Configuration
+ACCOUNT_ADAPTER = 'apps.accounts.adapter.AccountAdapter'
+SOCIALACCOUNT_ADAPTER = 'apps.accounts.adapter.SocialAccountAdapter'
+ACCOUNT_LOGIN_METHODS = {'email', 'username'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
+ACCOUNT_LOGIN_REDIRECT_URL = 'listings:index'
+ACCOUNT_SIGNUP_REDIRECT_URL = 'accounts:dashboard'
+ACCOUNT_LOGOUT_REDIRECT_URL = 'listings:index'
+ACCOUNT_SESSION_REMEMBER = None
+ACCOUNT_EMAIL_CONFIRMATION_AUTHENTICATED_REDIRECT_URL = 'accounts:dashboard'
+ACCOUNT_CONFIRM_EMAIL_ON_GET = True
+
+# Use custom allauth forms to preserve project-specific behaviors
+ACCOUNT_FORMS = {
+    'login': 'apps.accounts.forms.CustomAllauthLoginForm',
+    'signup': 'apps.accounts.forms.CustomAllauthSignupForm',
+    'reset_password': 'apps.accounts.forms.CustomAllauthResetPasswordForm',
+}
+
+SOCIALACCOUNT_AUTO_SIGNUP = True
+SOCIALACCOUNT_QUERY_EMAIL = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = False
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = False
+SOCIALACCOUNT_STORE_TOKENS = False
+SOCIALACCOUNT_LOGIN_ON_GET = True
+
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'APP': {
+            'client_id': config('GOOGLE_CLIENT_ID', default=''),
+            'secret': config('GOOGLE_CLIENT_SECRET', default=''),
+            'key': ''
+        },
+        'SCOPE': [
+            'profile',
+            'email',
+        ],
+        'AUTH_PARAMS': {
+            'access_type': 'online',
+        }
+    }
+}

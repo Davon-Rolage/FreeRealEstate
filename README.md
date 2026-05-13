@@ -1,4 +1,6 @@
-# Django Real Estate Platform
+# FreeRealEstate — Portfolio Demo
+
+> **Portfolio Notice**: This is a sanitized demonstration version of a production real estate platform. All proprietary branding, real customer data, and production secrets have been removed or anonymized. Property images are placeholders. This repository is intended for portfolio and educational purposes only.
 
 A comprehensive Django-based real estate listing platform with advanced features for property management, agent verification, and user interactions.
 

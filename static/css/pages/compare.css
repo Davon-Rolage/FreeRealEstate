@@ -69,3 +69,25 @@
     flex-direction: row;
     align-items: flex-start;
 }
+
+/* Price values */
+.price-value {
+    display: block;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.price-value small {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: inherit;
+}
+
+/* Availability badge */
+.availability-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 500;
+    display: inline-block;
+}

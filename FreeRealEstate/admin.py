@@ -2,7 +2,7 @@ from django.contrib import admin
 from apps.core.admin_site import admin_site
 
 # Import all admin classes
-from apps.core.admin import PropertyTypeAdmin, AvailabilityAdmin, ListingAdmin, ListingImageAdmin, PropertyFeatureAdmin
+from apps.listings.admin import PropertyTypeAdmin, AvailabilityAdmin, ListingAdmin, ListingImageAdmin, PropertyFeatureAdmin
 from apps.accounts.admin import UserAdmin, ProfileAdmin
 from apps.agents.admin import AgencyAdmin, AgentProfileAdmin
 from apps.search.admin import SavedSearchAdmin, SearchHistoryAdmin
@@ -11,7 +11,7 @@ from apps.messaging.admin import ThreadAdmin, MessageAdmin
 from apps.notifications.admin import NotificationAdmin, EmailNotificationAdmin
 
 # Import all models
-from apps.core.models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
+from apps.listings.models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
 from apps.accounts.models import User, Profile
 from apps.agents.models import Agency, AgentProfile
 from apps.search.models import SavedSearch, SearchHistory

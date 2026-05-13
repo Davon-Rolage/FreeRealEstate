@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the platform `FreeRealEstate Property 99` will be documented on this page.
+All notable changes to the platform `FreeRealEstate` will be documented on this page.
 
 ## [1.4.1] - 17/01/2026
 

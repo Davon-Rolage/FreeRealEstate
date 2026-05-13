@@ -1,0 +1,14 @@
+{% load i18n %}{% load account %}{% autoescape off %}{% user_display user as user_display %}
+{% blocktrans with brand=brand_name %}Hi {{ user_display }},{% endblocktrans %}
+
+{% blocktrans with brand=brand_name %}Welcome to {{ brand }}! Please confirm your email address to complete your registration.{% endblocktrans %}
+
+{% blocktrans %}Click the link below to verify your email:{% endblocktrans %}
+{{ activate_url }}
+
+{% blocktrans with brand=brand_name %}If you didn't create an account with {{ brand }}, you can safely ignore this email.{% endblocktrans %}
+
+—
+{% blocktrans with brand=brand_name %}{{ brand }} Team{% endblocktrans %}
+{{ site_url }}
+{% endautoescape %}

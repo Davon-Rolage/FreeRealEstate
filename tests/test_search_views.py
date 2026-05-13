@@ -9,7 +9,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 from decimal import Decimal
 from apps.search.models import SavedSearch, SearchHistory
-from apps.core.models import PropertyType
+from apps.listings.models import PropertyType
 from tests.factories import ListingFactory, UserFactory, AgentUserFactory, SavedSearchFactory
 import unittest
 

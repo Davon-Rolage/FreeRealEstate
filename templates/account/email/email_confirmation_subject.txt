@@ -1,0 +1,4 @@
+{% load i18n %}
+{% autoescape off %}
+{% blocktrans with brand=brand_name %}Confirm Your Email — {{ brand }}{% endblocktrans %}
+{% endautoescape %}

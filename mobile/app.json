@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "FreeRealEstate Property 99",
+    "name": "FreeRealEstate",
     "slug": "freerealestate99",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,7 +20,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.FreeRealEstateMobile"
+      "package": "com.anonymous.FreeRealEstateMobile",
+      "versionCode": 2
     },
     "web": {
       "output": "static",

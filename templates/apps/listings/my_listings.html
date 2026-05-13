@@ -5,6 +5,10 @@
 
 {% block title %}{% trans "My Listings" %} - Real Estate Platform{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/my-listings.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -29,10 +33,10 @@
                     <div class="col-lg-6 mb-4">
                         <div class="card h-100">
                             {% if listing.images.first %}
-                                <img src="{{ listing.images.first.image_file.url }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="{{ listing.title }}">
+                                <img src="{{ listing.images.first.image_file.url }}" class="card-img-top my-listings-img" alt="{{ listing.title }}">
                             {% else %}
-                                <div class="card-img-top d-flex align-items-center justify-content-center bg-light" style="height: 200px;">
-                                    <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                                <div class="card-img-top d-flex align-items-center justify-content-center bg-light my-listings-placeholder">
+                                    <i class="bi bi-image text-muted placeholder-icon"></i>
                                 </div>
                             {% endif %}
                             
@@ -58,7 +62,7 @@
                                         {% if listing.sale_price %}
                                             <span class="text-primary fw-bold">฿{{ listing.sale_price|floatformat:0|intcomma }}</span>
                                         {% elif listing.rent_price %}
-                                            <span class="fw-bold" style="color: #6f42c1;">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
+                                            <span class="fw-bold rent-price-color">฿{{ listing.rent_price|floatformat:0|intcomma }}/{% trans "mo" %}</span>
                                         {% else %}
                                             <span class="text-muted">{% trans "Price not set" %}</span>
                                         {% endif %}
@@ -152,7 +156,7 @@
                 {% endif %}
             {% else %}
                 <div class="text-center py-5">
-                    <i class="bi bi-house text-muted" style="font-size: 4rem;"></i>
+                    <i class="bi bi-house text-muted empty-state-icon"></i>
                     <h4 class="mt-3 text-muted">
                         {% if user.is_superuser %}
                             {% trans "No properties found in the system" %}
@@ -178,21 +182,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Find success messages and fade them out after 3 seconds
-    const successAlerts = document.querySelectorAll('.alert-success');
-    successAlerts.forEach(function(alert) {
-        if (alert.textContent.includes('deleted successfully')) {
-            setTimeout(function() {
-                alert.style.transition = 'opacity 0.5s ease-out';
-                alert.style.opacity = '0';
-                setTimeout(function() {
-                    alert.remove();
-                }, 500);
-            }, 3000);
-        }
-    });
-});
-</script>
+<script src="{% static 'js/pages/my-listings.js' %}?v=1.0.1"></script>
 {% endblock %}

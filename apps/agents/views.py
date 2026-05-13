@@ -11,13 +11,24 @@ from django.views.decorators.http import require_POST
 from django.views.generic import ListView, DetailView, CreateView
 from functools import wraps
 
-from apps.core.models import Listing
+from django.core.cache import cache
+from apps.listings.models import Listing
 from apps.notifications.tasks import (
     notify_agent_of_inquiry_task,
     notify_user_inquiry_receipt_task,
 )
+from .forms import AgentProfileForm
 from .models import Agency, AgentProfile
 from apps.favorites.models import Favorite
+from utils.cache_utils import (
+    agent_list_cache_key,
+    agent_detail_cache_key,
+    agent_stats_cache_key,
+    property_types_cache_key,
+    CACHE_TTL_SHORT,
+    CACHE_TTL_MEDIUM,
+    CACHE_TTL_LONG,
+)
 
 
 # from utils.mixins import VerifiedAgentRequiredMixin
@@ -82,8 +93,6 @@ class AgentListView(ListView):
         if specialties:
             queryset = queryset.filter(specialties__icontains=specialties)
         
-        # Experience filter removed
-        
         # Location filter
         location = self.request.GET.get('location')
         if location:
@@ -131,25 +140,36 @@ class AgentDetailView(DetailView):
         
         # Determine if user can see non-public listings (owner or superuser)
         can_see_hidden = self.request.user.is_superuser or self.request.user == agent.user
+        cache_suffix = 'all' if can_see_hidden else 'public'
+        cache_key = agent_stats_cache_key(f"{agent.id}:{cache_suffix}")
+        
+        # Try to get cached agent stats
+        cached = cache.get(cache_key)
+        if cached is not None:
+            context.update(cached)
+            return context
         
         # Get agent's listings
         if can_see_hidden:
-            context['listings'] = Listing.objects.filter(
+            listings = list(Listing.objects.filter(
                 user=agent.user,
                 is_active=True
-            ).select_related('property_type').prefetch_related('images')[:6]
+            ).select_related('property_type').prefetch_related('images')[:6])
             total_listings = Listing.objects.filter(user=agent.user, is_active=True).count()
         else:
-            context['listings'] = Listing.objects.filter(
+            listings = list(Listing.objects.filter(
                 user=agent.user,
                 is_active=True,
                 is_public=True
-            ).select_related('property_type').prefetch_related('images')[:6]
+            ).select_related('property_type').prefetch_related('images')[:6])
             total_listings = Listing.objects.filter(user=agent.user, is_active=True, is_public=True).count()
 
-        context.update({
+        cached = {
+            'listings': listings,
             'total_listings': total_listings,
-        })
+        }
+        cache.set(cache_key, cached, CACHE_TTL_MEDIUM)
+        context.update(cached)
         
         return context
 
@@ -158,10 +178,7 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
     """Create agent profile"""
     model = AgentProfile
     template_name = 'apps/agents/create.html'
-    fields = [
-        'agency', 'license_number', 'bio',
-        'phone', 'specialties', 'languages'
-    ]
+    form_class = AgentProfileForm
     success_url = reverse_lazy('accounts:dashboard')
     
     def dispatch(self, request, *args, **kwargs):
@@ -179,8 +196,15 @@ class AgentCreateView(LoginRequiredMixin, CreateView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['agencies'] = Agency.objects.filter(is_active=True)
+        context['agency_list'] = list(
+            Agency.objects.filter(is_active=True).values_list('name', flat=True)
+        )
         return context
+    
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['for_verification'] = False
+        return kwargs
     
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -264,7 +288,7 @@ def contact_agent(request, agent_id):
         # Link to listing if provided
         listing = None
         if listing_id:
-            from apps.core.models import Listing
+            from apps.listings.models import Listing
             listing = get_object_or_404(Listing, id=listing_id)
             thread.listing = listing
             thread.save()

@@ -2,7 +2,7 @@
 {% load i18n %}
 
 <!-- Mobile Back Button -->
-<button type="button" class="btn btn-outline-secondary mobile-back-btn" id="mobileBackBtn" onclick="showConversationList()" style="display: none;">
+<button type="button" class="btn btn-outline-secondary mobile-back-btn d-none" id="mobileBackBtn" data-action="show-conversation-list">
     <i class="bi bi-arrow-left"></i> {% trans "Back" %}
 </button>
 
@@ -11,7 +11,7 @@
     <div class="chat-user-info">
         {% if thread.is_saved_messages %}
             <!-- Saved Messages -->
-            <div class="chat-user-avatar" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+            <div class="chat-user-avatar bg-gradient-green">
                 <i class="fas fa-bookmark"></i>
             </div>
             <div class="chat-user-details">
@@ -67,7 +67,7 @@
             <span>{{ date_group.grouper|date:"M d, Y" }}</span>
         </div>
         {% for message in date_group.list %}
-        <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}" data-message-id="{{ message.id }}" data-created-at="{{ message.created_at|date:'c' }}" oncontextmenu="showContextMenu(event, {{ message.id }}, {% if message.sender == request.user %}true{% else %}false{% endif %}, '{{ message.created_at|date:'c' }}')">
+        <div class="message {% if message.sender == request.user %}sent{% else %}received{% endif %}" data-message-id="{{ message.id }}" data-created-at="{{ message.created_at|date:'c' }}" data-action="show-context-menu" data-is-sender="{% if message.sender == request.user %}true{% else %}false{% endif %}">
             {% if message.sender == request.user %}
                 {% if request.user.profile and request.user.profile.profile_picture %}
                 <img src="{{ request.user.profile.profile_picture.url }}" alt="{{ request.user.username }}" class="message-avatar">
@@ -101,8 +101,8 @@
 </div>
 
 <!-- Typing Indicator Container - Fixed height to prevent layout shift -->
-<div class="typing-indicator-container" style="height: 30px; padding: 0 20px; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
-    <div class="typing-indicator" id="typingIndicator" style="display: none; color: #6c757d; font-size: 13px; font-style: italic; line-height: 30px;">
+<div class="typing-indicator-container">
+    <div class="typing-indicator d-none" id="typingIndicator">
         <span id="typingUser"></span> {% trans "is typing..." %}
     </div>
 </div>
@@ -134,8 +134,7 @@
 </div>
 {% endif %}
 
-<script>
-// Set other user avatar info for real-time messages
-window.otherUserAvatar = {% if other_user.profile and other_user.profile.profile_picture %}'{{ other_user.profile.profile_picture.url }}'{% else %}null{% endif %};
-window.otherUserInitial = '{{ other_user.username|first|upper }}';
-</script>
+<div id="page-data"
+     data-other-user-avatar="{% if other_user.profile and other_user.profile.profile_picture %}{{ other_user.profile.profile_picture.url }}{% endif %}"
+     data-other-user-initial="{{ other_user.username|first|upper }}"></div>
+<script src="{% static 'js/pages/messaging-thread-content.js' %}?v=1.0.1"></script>

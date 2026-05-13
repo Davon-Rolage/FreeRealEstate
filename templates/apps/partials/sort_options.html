@@ -1,6 +1,6 @@
 {% load i18n %}
 <!-- Sort Options Dropdown -->
-<select class="form-select form-select-sm sort-select" id="sortSelect" {% if width %}style="width: {{ width }};"{% endif %} {% if onchange %}{{ onchange }}{% else %}onchange="sortResults(this.value)"{% endif %}>
+<select class="form-select form-select-sm sort-select" id="sortSelect" data-action="sort-results" {% if width %}style="width: {{ width }};"{% endif %}>
     <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>{% trans "Newest First" %}</option>
     <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>{% trans "Oldest First" %}</option>
     <option value="sale_price_low" {% if request.GET.sort == 'sale_price_low' %}selected{% endif %}>{% trans "Sale Price: Low to High" %}</option>

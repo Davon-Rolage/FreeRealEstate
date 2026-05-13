@@ -88,6 +88,24 @@
     font-weight: bold;
 }
 
+/* Agent card avatar (for list view) */
+.agent-card-avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+.agent-card-avatar-fallback {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 66px;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
 /* Badge styling */
 .verification-badge {
     background-color: #198754;

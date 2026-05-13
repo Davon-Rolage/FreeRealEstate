@@ -12,7 +12,7 @@ from datetime import timedelta
 import json
 
 from .models import Notification, EmailNotification
-from apps.core.models import Listing
+from apps.listings.models import Listing
 from apps.accounts.models import User
 
 

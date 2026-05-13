@@ -54,3 +54,24 @@ class UserStatsSerializer(serializers.Serializer):
     properties_count = serializers.IntegerField()
     favorites_count = serializers.IntegerField()
     is_agent = serializers.BooleanField()
+
+
+class RegisterSerializer(serializers.Serializer):
+    """Serializer for user registration via mobile API"""
+    email = serializers.EmailField()
+    password1 = serializers.CharField(write_only=True, min_length=8)
+    password2 = serializers.CharField(write_only=True)
+    first_name = serializers.CharField(required=False, allow_blank=True)
+    last_name = serializers.CharField(required=False, allow_blank=True)
+
+    def validate_email(self, value):
+        from django.contrib.auth import get_user_model
+        User = get_user_model()
+        if User.objects.filter(email__iexact=value.strip()).exists():
+            raise serializers.ValidationError('A user with this email already exists.')
+        return value.strip().lower()
+
+    def validate(self, attrs):
+        if attrs['password1'] != attrs['password2']:
+            raise serializers.ValidationError({'password2': 'Passwords do not match.'})
+        return attrs

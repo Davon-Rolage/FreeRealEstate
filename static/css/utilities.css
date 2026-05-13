@@ -1089,3 +1089,28 @@
 .isolation-isolate {
     isolation: isolate;
 }
+
+/* Z-index utilities */
+.z-index-9999 {
+    z-index: 9999;
+}
+
+/* Dynamic background color via custom property (CSP-compliant) */
+.bg-dynamic {
+    background-color: var(--bg-color);
+}
+
+/* Fixed toast notification (CSP-compliant, replaces inline cssText) */
+.toast-fixed {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 250px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.toast-visible {
+    opacity: 1;
+}

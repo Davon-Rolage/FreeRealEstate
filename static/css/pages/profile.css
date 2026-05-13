@@ -1,5 +1,24 @@
 /* Profile Page Styles */
 
+.profile-field {
+    transition: all 0.3s ease;
+}
+
+.profile-field.read-only {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+}
+
+.edit-mode .profile-field {
+    background-color: white;
+    border-color: #ced4da;
+}
+
+.edit-mode .profile-field:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
 .avatar-container {
     position: relative;
     width: 150px;
@@ -12,18 +31,21 @@
     height: 150px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #dee2e6;
+    border: 2px solid rgba(255, 255, 255, 0.4);
 }
 
 .avatar-placeholder {
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    background-color: #6c757d;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 66px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 3px solid #dee2e6;
+    border: 2px solid rgba(255, 255, 255, 0.4);
 }
 
 .avatar-placeholder i {
@@ -79,4 +101,22 @@
 .avatar-remove i {
     color: white;
     font-size: 0.8rem;
+}
+
+.listing-card-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.listing-card-img-placeholder {
+    height: 200px;
+}
+
+.toast-container-profile {
+    z-index: 111;
+    top: 80px;
+}
+
+.error-modal-icon {
+    font-size: 2rem;
 }

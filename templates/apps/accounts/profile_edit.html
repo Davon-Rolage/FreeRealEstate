@@ -2,40 +2,10 @@
 {% load static %}
 {% load i18n %}
 
-{% block title %}{% trans "Edit Profile - Real Estate Platform" %}{% endblock %}
+{% block title %}{% trans "Edit Profile" %} - {{ BRAND_NAME }}{% endblock %}
 
 {% block extra_css %}
-<style>
-.profile-avatar {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #dee2e6;
-}
-.avatar-upload {
-    position: relative;
-    display: inline-block;
-}
-.avatar-upload-btn {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: #007bff;
-    color: white;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-.avatar-upload-btn:hover {
-    background: #0056b3;
-}
-</style>
+<link rel="stylesheet" href="{% static 'css/pages/profile-edit.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -49,9 +19,9 @@
                     </h4>
                 </div>
                 <div class="card-body">
-                    <form method="POST" enctype="multipart/form-data">
+                    <form method="POST" enctype="multipart/form-data" id="profile-edit-form">
                         {% csrf_token %}
-                        
+
                         <!-- Profile Picture Section -->
                         <div class="text-center mb-4">
                             <div class="avatar-upload">
@@ -59,42 +29,51 @@
                                     <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}" class="profile-avatar" id="avatarPreview">
                                 {% else %}
                                     <div class="profile-avatar bg-light d-flex align-items-center justify-content-center">
-                                        <i class="bi bi-person" style="font-size: 4rem; color: #6c757d;"></i>
+                                        <i class="bi bi-person font-size-4rem color-muted"></i>
                                     </div>
                                 {% endif %}
                                 <label for="profilePicture" class="avatar-upload-btn">
                                     <i class="bi bi-camera"></i>
-                                    <input type="file" id="profilePicture" name="profile_picture" class="d-none" accept="image/*" onchange="previewAvatar(event)">
+                                    <input type="file" id="profilePicture" name="profile_picture" class="d-none" accept="image/*" data-action="preview-avatar">
                                 </label>
                             </div>
                         </div>
 
                         <!-- User Information -->
+                        <h5 class="mb-3">{% trans "Account Information" %}</h5>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label for="{{ form.first_name.id_for_label }}" class="form-label">{{ form.first_name.label }}</label>
+                                <label for="{{ form.first_name.id_for_label }}" class="form-label">{% trans "First Name" %}</label>
                                 {{ form.first_name }}
                                 {% if form.first_name.errors %}
                                     <div class="text-danger">{{ form.first_name.errors }}</div>
                                 {% endif %}
                             </div>
                             <div class="col-md-6">
-                                <label for="{{ form.last_name.id_for_label }}" class="form-label">{{ form.last_name.label }}</label>
+                                <label for="{{ form.last_name.id_for_label }}" class="form-label">{% trans "Last Name" %}</label>
                                 {{ form.last_name }}
                                 {% if form.last_name.errors %}
                                     <div class="text-danger">{{ form.last_name.errors }}</div>
                                 {% endif %}
                             </div>
                             <div class="col-12">
-                                <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                                <label for="{{ form.email.id_for_label }}" class="form-label">{% trans "Email" %}</label>
                                 {{ form.email }}
                                 {% if form.email.errors %}
                                     <div class="text-danger">{{ form.email.errors }}</div>
                                 {% endif %}
                             </div>
+                            {% if user.is_agent and user.agent_profile and user.agent_profile.agency %}
+                            <div class="col-12">
+                                <label class="form-label">{% trans "Agency" %}</label>
+                                <input type="text" class="form-control" value="{{ user.agent_profile.agency.name }}" disabled>
+                                <small class="form-text text-muted">{% trans "Contact support to change your agency." %}</small>
+                            </div>
+                            {% endif %}
                         </div>
 
                         <!-- Profile Information -->
+                        <h5 class="mb-3">{% trans "Profile Information" %}</h5>
                         <div class="row g-3 mb-4">
                             <div class="col-12">
                                 <label for="{{ profile_form.bio.id_for_label }}" class="form-label">{{ profile_form.bio.label }}</label>
@@ -127,34 +106,42 @@
                         </div>
 
                         <!-- Agent Information (if applicable) -->
-                        {% if user.is_agent %}
+                        {% if user.is_agent and agent_form %}
                         <h5 class="mb-3">{% trans "Agent Information" %}</h5>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label for="{{ profile_form.license_number.id_for_label }}" class="form-label">{{ profile_form.license_number.label }}</label>
-                                {{ profile_form.license_number }}
-                                {% if profile_form.license_number.errors %}
-                                    <div class="text-danger">{{ profile_form.license_number.errors }}</div>
-                                {% endif %}
-                                {% if profile_form.license_number.help_text %}
-                                    <small class="form-text text-muted">{{ profile_form.license_number.help_text }}</small>
+                                <label for="{{ agent_form.license_number.id_for_label }}" class="form-label">{{ agent_form.license_number.label }}</label>
+                                {{ agent_form.license_number }}
+                                {% if agent_form.license_number.errors %}
+                                    <div class="text-danger">{{ agent_form.license_number.errors }}</div>
                                 {% endif %}
                             </div>
                             <div class="col-md-6">
-                                <label for="{{ profile_form.agency.id_for_label }}" class="form-label">{{ profile_form.agency.label }}</label>
-                                {{ profile_form.agency }}
-                                {% if profile_form.agency.errors %}
-                                    <div class="text-danger">{{ profile_form.agency.errors }}</div>
+                                <label for="{{ agent_form.phone.id_for_label }}" class="form-label">{{ agent_form.phone.label }}</label>
+                                {{ agent_form.phone }}
+                                {% if agent_form.phone.errors %}
+                                    <div class="text-danger">{{ agent_form.phone.errors }}</div>
                                 {% endif %}
                             </div>
                             <div class="col-12">
-                                <label for="{{ profile_form.specialties.id_for_label }}" class="form-label">{{ profile_form.specialties.label }}</label>
-                                {{ profile_form.specialties }}
-                                {% if profile_form.specialties.errors %}
-                                    <div class="text-danger">{{ profile_form.specialties.errors }}</div>
+                                <label for="{{ agent_form.specialties.id_for_label }}" class="form-label">{{ agent_form.specialties.label }}</label>
+                                {{ agent_form.specialties }}
+                                {% if agent_form.specialties.errors %}
+                                    <div class="text-danger">{{ agent_form.specialties.errors }}</div>
                                 {% endif %}
-                                {% if profile_form.specialties.help_text %}
-                                    <small class="form-text text-muted">{{ profile_form.specialties.help_text }}</small>
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ agent_form.languages.id_for_label }}" class="form-label">{{ agent_form.languages.label }}</label>
+                                {{ agent_form.languages }}
+                                {% if agent_form.languages.errors %}
+                                    <div class="text-danger">{{ agent_form.languages.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ agent_form.bio.id_for_label }}" class="form-label">{{ agent_form.bio.label }}</label>
+                                {{ agent_form.bio }}
+                                {% if agent_form.bio.errors %}
+                                    <div class="text-danger">{{ agent_form.bio.errors }}</div>
                                 {% endif %}
                             </div>
                         </div>
@@ -178,27 +165,9 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-function previewAvatar(event) {
-    const file = event.target.files[0];
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const avatarPreview = document.getElementById('avatarPreview');
-            if (avatarPreview.tagName === 'IMG') {
-                avatarPreview.src = e.target.result;
-            } else {
-                // Replace the placeholder div with an img
-                const img = document.createElement('img');
-                img.id = 'avatarPreview';
-                img.className = 'profile-avatar';
-                img.src = e.target.result;
-                img.alt = '{{ user.username }}';
-                avatarPreview.parentNode.replaceChild(img, avatarPreview);
-            }
-        }
-        reader.readAsDataURL(file);
-    }
-}
-</script>
+<div id="page-data" data-username="{{ user.username }}"></div>
+<script src="{% static 'js/pages/account-profile-edit.js' %}?v=1.0.1"></script>
+{% if user.is_agent %}
+<script src="{% static 'js/components/agency-autocomplete.js' %}"></script>
+{% endif %}
 {% endblock %}

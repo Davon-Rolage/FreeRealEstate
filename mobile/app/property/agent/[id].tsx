@@ -1,6 +1,7 @@
 import {router, Stack, useLocalSearchParams} from 'expo-router';
 import {useEffect, useState} from 'react';
-import {ActivityIndicator, Alert, Image, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View,} from 'react-native';
+import {ActivityIndicator, Alert, Image, Modal, Platform, ScrollView, StyleSheet, Text, ToastAndroid, TouchableOpacity, View,} from 'react-native';
+import * as Clipboard from 'expo-clipboard';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {useAuth} from '@/contexts/AuthContext';
 import {API_CONFIG} from '@/config/api';
@@ -48,7 +49,7 @@ export default function AgentProfileScreen() {
 
   const fetchAgentProfile = async () => {
     try {
-      const response = await fetch(`${API_CONFIG.BASE_URL}/agents/api/agents/${id}/`, {
+      const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AGENT_DETAIL(parseInt(id))}`, {
         headers: {
           'ngrok-skip-browser-warning': 'true',
         },
@@ -70,8 +71,14 @@ export default function AgentProfileScreen() {
 
   const handleContactAgent = () => {
     if (!token) {
-      Alert.alert('Login Required', 'Please log in to contact this agent');
-      router.push('/user-profile');
+      Alert.alert(
+        'Login Required',
+        'Please log in to contact this agent',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Login', onPress: () => router.push('/(tabs)/profile') },
+        ]
+      );
       return;
     }
 
@@ -271,6 +278,17 @@ export default function AgentProfileScreen() {
                     <Text style={[styles.contactLabel, { color: colors.textSecondary }]}>Email</Text>
                     <Text style={[styles.contactValue, { color: colors.text }]}>{agent.email}</Text>
                   </View>
+                  <TouchableOpacity
+                    style={styles.copyButton}
+                    onPress={async () => {
+                      await Clipboard.setStringAsync(agent.email);
+                      if (Platform.OS === 'android') {
+                        ToastAndroid.show('Email copied', ToastAndroid.SHORT);
+                      }
+                    }}
+                  >
+                    <Ionicons name="copy-outline" size={20} color={colors.tint} />
+                  </TouchableOpacity>
                 </View>
               )}
 
@@ -281,6 +299,17 @@ export default function AgentProfileScreen() {
                     <Text style={[styles.contactLabel, { color: colors.textSecondary }]}>Phone</Text>
                     <Text style={[styles.contactValue, { color: colors.text }]}>{agent.phone}</Text>
                   </View>
+                  <TouchableOpacity
+                    style={styles.copyButton}
+                    onPress={async () => {
+                      await Clipboard.setStringAsync(agent.phone);
+                      if (Platform.OS === 'android') {
+                        ToastAndroid.show('Phone copied', ToastAndroid.SHORT);
+                      }
+                    }}
+                  >
+                    <Ionicons name="copy-outline" size={20} color={colors.tint} />
+                  </TouchableOpacity>
                 </View>
               )}
 
@@ -522,6 +551,9 @@ const styles = StyleSheet.create({
   },
   contactInfo: {
     flex: 1,
+  },
+  copyButton: {
+    padding: 8,
   },
   contactLabel: {
     fontSize: 14,

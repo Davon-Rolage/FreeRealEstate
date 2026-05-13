@@ -12,18 +12,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8">
-                <h1 class="display-4 fw-bold mb-4">{% trans "Find Your Dream Home" %}</h1>
-                <p class="lead mb-4">{% trans "Discover the perfect property from our extensive collection of homes, apartments, and commercial spaces." %}</p>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- Search Form -->
 <section class="search-form">
     <div class="container">
@@ -91,7 +79,7 @@
                                                  class="d-block w-100 card-img-top" 
                                                  alt="{{ image.caption|default:listing.title }}" 
                                                  {% if forloop.first %}fetchpriority="high"{% endif %}
-                                                 style="height: 200px; object-fit: cover;">
+                                                 class="img-height-200px img-cover">
                                         </picture>
                                     </a>
                                 </div>
@@ -113,7 +101,7 @@
                                 <img src="{% if listing.images.first %}{{ listing.images.first.medium.url }}{% else %}{% static 'images/placeholders/property-placeholder.jpg' %}{% endif %}" 
                                      class="card-img-top" alt="{{ listing.title }}" 
                                      fetchpriority="high"
-                                     style="height: 200px; object-fit: cover;">
+                                     class="img-height-200px img-cover">
                             </picture>
                         </a>
                         {% endif %}
@@ -123,13 +111,13 @@
                         </span>
                         {% endif %}
                         {% if not listing.is_public %}
-                        <span class="badge bg-secondary position-absolute top-0 start-0 m-2" style="margin-top: 45px;">
+                        <span class="badge bg-secondary position-absolute top-0 start-0 m-2 badge-hidden-offset">
                             <i class="bi bi-eye-slash-fill me-1"></i>{% trans "Hidden" %}
                         </span>
                         {% endif %}
 
                         {% if listing.availability %}
-                            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: {{ listing.availability.color }}; color: {% if listing.availability.color == '#000000' or listing.availability.color == '#212529' %}white{% else %}white{% endif %};">
+                            <span class="badge position-absolute top-0 end-0 m-2 availability-badge" data-bg-color="{{ listing.availability.color }}">
                                 {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
                                 {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
                                 {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
@@ -201,73 +189,4 @@
     </div>
 </section>
 
-<!-- Statistics Section -->
-<section class="py-5 bg-primary text-white">
-    <div class="container">
-        <div class="row text-center">
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <i class="bi bi-house-door display-4 mb-3"></i>
-                    <h3 class="fw-bold">{{ total_listings }}</h3>
-                    <p>{% trans "Active Properties" %}</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <i class="bi bi-people display-4 mb-3"></i>
-                    <h3 class="fw-bold">{{ total_agents }}</h3>
-                    <p>{% trans "Professional Agents" %}</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <i class="bi bi-geo-alt display-4 mb-3"></i>
-                    <h3 class="fw-bold">{{ total_cities }}</h3>
-                    <p>{% trans "Cities Covered" %}</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <i class="bi bi-star-fill display-4 mb-3"></i>
-                    <h3 class="fw-bold">{{ featured_listings|length }}</h3>
-                    <p>{% trans "Featured Properties" %}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Services Section -->
-<section class="py-5">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold">{% blocktrans with brand_name=BRAND_NAME %}Why Choose {{ brand_name }}{% endblocktrans %}</h2>
-            <p class="lead text-muted">{% trans "Your trusted partner in finding the perfect property" %}</p>
-        </div>
-        
-        <div class="row g-4">
-            <div class="col-md-4 text-center">
-                <div class="service-card p-4">
-                    <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
-                    <h4>{% trans "Verified Listings" %}</h4>
-                    <p class="text-muted">{% trans "All properties undergo strict verification to ensure authenticity and accuracy. No fake listings, no hidden surprises." %}</p>
-                </div>
-            </div>
-            <div class="col-md-4 text-center">
-                <div class="service-card p-4">
-                    <i class="bi bi-camera display-4 text-primary mb-3"></i>
-                    <h4>{% trans "Professional Media" %}</h4>
-                    <p class="text-muted">{% trans "High-quality photos, virtual tours, and detailed floor plans help you explore properties from anywhere." %}</p>
-                </div>
-            </div>
-            <div class="col-md-4 text-center">
-                <div class="service-card p-4">
-                    <i class="bi bi-headset display-4 text-primary mb-3"></i>
-                    <h4>{% trans "Expert Support" %}</h4>
-                    <p class="text-muted">{% trans "Our dedicated team is here to help you every step of the way, from search to closing the deal." %}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 {% endblock %}

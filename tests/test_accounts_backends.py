@@ -107,33 +107,23 @@ class EmailOrUsernameBackendTest(TestCase):
         )
         self.assertIsNone(result)
     
-    def test_authenticate_reactivates_deactivated_account(self):
-        """Test that deactivated accounts are reactivated on login"""
-        # Verify user is initially inactive
-        self.assertFalse(self.deactivated_user.is_active)
-        
-        # Create a mock request with session
-        request = self.factory.post('/login/')
-        middleware = SessionMiddleware(lambda x: None)
-        middleware.process_request(request)
-        request.session.save()
-        
+    def test_authenticate_inactive_account_not_allowed(self):
+        """Test that inactive accounts cannot authenticate"""
         result = self.backend.authenticate(
-            request=request,
+            request=None,
             username='deactivated_user',
             password='testpass123'
         )
         
-        # User should be returned and reactivated
-        self.assertEqual(result, self.deactivated_user)
-        self.deactivated_user.refresh_from_db()
-        self.assertTrue(self.deactivated_user.is_active)
+        # Should not authenticate inactive user
+        self.assertIsNone(result)
         
-        # Session should have reactivation flag
-        self.assertTrue(request.session.get('account_reactivated'))
+        # User should still be inactive
+        self.deactivated_user.refresh_from_db()
+        self.assertFalse(self.deactivated_user.is_active)
     
-    def test_authenticate_does_not_reactivate_deleted_account(self):
-        """Test that deleted accounts (username starts with 'deleted_') are not reactivated"""
+    def test_authenticate_deleted_account_not_allowed(self):
+        """Test that deleted accounts (username starts with 'deleted_') cannot authenticate"""
         result = self.backend.authenticate(
             request=None,
             username='deleted_user_12345',
@@ -164,12 +154,11 @@ class EmailOrUsernameBackendTest(TestCase):
         )
         self.assertIsNotNone(result)
     
-    def test_user_can_authenticate_always_true(self):
-        """Test that user_can_authenticate always returns True"""
-        # Even inactive users should pass this check
+    def test_user_can_authenticate_checks_active(self):
+        """Test that user_can_authenticate only returns True for active users"""
         self.assertTrue(self.backend.user_can_authenticate(self.user))
-        self.assertTrue(self.backend.user_can_authenticate(self.deactivated_user))
-        self.assertTrue(self.backend.user_can_authenticate(self.deleted_user))
+        self.assertFalse(self.backend.user_can_authenticate(self.deactivated_user))
+        self.assertFalse(self.backend.user_can_authenticate(self.deleted_user))
     
     def test_timing_attack_protection(self):
         """Test that password hasher runs even when user doesn't exist"""
@@ -182,18 +171,15 @@ class EmailOrUsernameBackendTest(TestCase):
         )
         self.assertIsNone(result)
     
-    def test_authenticate_with_request_none(self):
-        """Test authentication works even when request is None"""
+    def test_authenticate_inactive_with_request_none(self):
+        """Test that inactive accounts cannot authenticate even when request is None"""
         result = self.backend.authenticate(
             request=None,
             username='deactivated_user',
             password='testpass123'
         )
         
-        # Should still authenticate and reactivate
-        self.assertEqual(result, self.deactivated_user)
+        # Should not authenticate inactive user
+        self.assertIsNone(result)
         self.deactivated_user.refresh_from_db()
-        self.assertTrue(self.deactivated_user.is_active)
-        
-        # No session to set flag, so no error should occur
-        self.assertTrue(self.deactivated_user.is_active)
+        self.assertFalse(self.deactivated_user.is_active)

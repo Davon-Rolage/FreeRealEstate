@@ -187,7 +187,7 @@ Add this service to `docker-compose.yml` (after `celery-beat`):
 ```yaml
   nginx:
     image: nginx:alpine
-    container_name: FREE_nginx
+    container_name: FREEREALESTATE_nginx
     ports:
       - "80:80"
       - "443:443"
@@ -200,7 +200,7 @@ Add this service to `docker-compose.yml` (after `celery-beat`):
       - web
     restart: unless-stopped
     networks:
-      - FREE_network
+      - FREEREALESTATE_network
 ```
 
 Also **remove** the `ports: "15051:8000"` from the `web` service so Django
@@ -413,12 +413,11 @@ Expected output from `docker compose ps`:
 
 | Container | Status |
 |-----------|--------|
-| FREE_nginx | Up |
-| FREE_web | Up |
-| FREE_postgres | Up |
-| FREE_redis | Up |
-| FREE_celery_worker | Up |
-| FREE_celery_beat | Up |
+| FREEREALESTATE_web | Up |
+| FREEREALESTATE_postgres | Up |
+| FREEREALESTATE_redis | Up |
+| FREEREALESTATE_celery_worker | Up |
+| FREEREALESTATE_celery_beat | Up |
 
 ---
 

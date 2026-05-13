@@ -1,11 +1,17 @@
-# Free Real Estate - Project Roadmap
+# FreeRealEstate - Project Roadmap
 
 ### Project-specific tasks
+- [ ] SEO optimization
 - [ ] Add functionality for recommended listings
-- [ ] Add footer icons for facebook, instagram, line, tiktok
-- [ ] Test mobile app in production
-- [ ] Implement n8n in docker
-- [ ] Uncomment rate limiting in nginx config file
+- [x] On the listing create page, sort availability dropdown by ID
+- [x] Implement dependency scanning
+- [x] Test Mobile Google OAuth
+- [x] Test mobile app in production, identify poor practices and fix them, write some instructions how to run the app in dev and push to prod
+- [x] Add footer icons for facebook, instagram, line, tiktok
+- [x] (bug) Change password functionality has a modal and a separate page
+- [x] Implement django-allauth for email sending (account creation, password)
+- [x] Implement Google OAuth for sign up/in. 
+- [x] Strictly follow CSP policy
 
 ### Quick Wins & Bug Fixes
 - [ ] Add a relevant icon to the mobile app
@@ -25,7 +31,7 @@ For even better performance, consider:
 ### Redis & Celery
 - [ ] API endpoints for agents
 - [ ] Featured property rotation, data cleanup (remove old sessions, expired tokens, unused images)
-- [ ] Cashing with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
+- [ ] Caching with Redis: property listings cache, user session storage, API response caching, template fragment caching, database query caching
 - [ ] Real time features: live notifications, online status, view counters, message queues
 - [ ] Form submission limits
 - [ ] Search throttling
@@ -34,7 +40,7 @@ For even better performance, consider:
 - [x] Mobile app development (React Native)
 - [ ] Appointment scheduling system
 - [ ] Optimize database queries for large datasets
-- [ ] Implement Redis caching
+- [x] Implement Redis caching
 
 ### Phase 1 - Core Enhancements (Next 1-2 months)
 - [ ] Add commission rate validation (0-100%)

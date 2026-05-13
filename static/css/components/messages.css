@@ -1,0 +1,5 @@
+/* Auto-fade out for success messages */
+.message-fade-out {
+    transition: opacity 0.5s ease-out;
+    opacity: 0;
+}

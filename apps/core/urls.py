@@ -30,4 +30,5 @@ urlpatterns = [
     
     # Staff only
     path('changelog/', views.ChangelogView.as_view(), name='changelog'),
+    path('admin-tools/', views.AdminToolsView.as_view(), name='admin_tools'),
 ]

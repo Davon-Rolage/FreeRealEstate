@@ -2441,8 +2441,8 @@ msgid "Mobile App"
 msgstr ""
 
 #: templates/apps/core/mobile_app.html:5
-msgid "FreeRealEstate Property 99"
-msgstr "ทำไมต้องเลือก FreeRealEstate Property 99"
+msgid "FreeRealEstate"
+msgstr "ทำไมต้องเลือก FreeRealEstate"
 
 #: templates/apps/core/mobile_app.html:124
 msgid "Real Estate on the Go"
@@ -2623,7 +2623,7 @@ msgstr ""
 #: templates/apps/core/privacy.html:29
 msgid ""
 "\n"
-"                                Welcome to FreeRealEstate Property 99 (\"we,\" \"our,\" or \"us\"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.\n"
+"                                Welcome to FreeRealEstate (\"we,\" \"our,\" or \"us\"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.\n"
 "                                "
 msgstr ""
 
@@ -2968,7 +2968,7 @@ msgstr ""
 #: templates/apps/core/terms.html:29
 msgid ""
 "\n"
-"                                By accessing or using FreeRealEstate Property 99 (\"the Platform\"), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, please do not use our services.\n"
+"                                By accessing or using FreeRealEstate (\"the Platform\"), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, please do not use our services.\n"
 "                                "
 msgstr ""
 
@@ -2986,7 +2986,7 @@ msgstr "รายละเอียด"
 #: templates/apps/core/terms.html:46
 msgid ""
 "\n"
-"                                FreeRealEstate Property 99 is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:\n"
+"                                FreeRealEstate is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:\n"
 "                                "
 msgstr ""
 
@@ -3192,7 +3192,7 @@ msgstr "เลือกประเภทอสังหาริมทรัพ
 #: templates/apps/core/terms.html:152
 msgid ""
 "\n"
-"                                The Platform and its original content, features, and functionality are owned by FreeRealEstate Property 99 and are protected by international copyright, trademark, and other intellectual property laws.\n"
+"                                The Platform and its original content, features, and functionality are owned by FreeRealEstate and are protected by international copyright, trademark, and other intellectual property laws.\n"
 "                                "
 msgstr ""
 
@@ -3262,7 +3262,7 @@ msgstr "ตำแหน่งที่ตั้ง"
 #: templates/apps/core/terms.html:209
 msgid ""
 "\n"
-"                                You agree to indemnify and hold harmless FreeRealEstate Property 99 and its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Platform or violation of these Terms.\n"
+"                                You agree to indemnify and hold harmless FreeRealEstate and its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Platform or violation of these Terms.\n"
 "                                "
 msgstr ""
 
@@ -4111,8 +4111,8 @@ msgid "Cities Covered"
 msgstr "เมืองที่ครอบคลุม"
 
 #: templates/apps/listings/index.html:242
-msgid "Why Choose FreeRealEstate Property 99"
-msgstr "ทำไมต้องเลือก FreeRealEstate Property 99"
+msgid "Why Choose FreeRealEstate"
+msgstr "ทำไมต้องเลือก FreeRealEstate"
 
 #: templates/apps/listings/index.html:243
 msgid "Your trusted partner in finding the perfect property"
@@ -4963,7 +4963,7 @@ msgid "Contact Us"
 msgstr "ติดต่อเรา"
 
 #: templates/includes/footer.html:34
-msgid "FreeRealEstate Property 99 Platform. All rights reserved."
+msgid "FreeRealEstate Platform. All rights reserved."
 msgstr "แพลตฟอร์มอสังหาริมทรัพย์ สงวนลิขสิทธิ์"
 
 #: templates/includes/navbar.html:30

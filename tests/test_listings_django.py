@@ -6,7 +6,7 @@ import unittest
 from decimal import Decimal
 from django.test import TestCase
 from django.core.exceptions import ValidationError
-from apps.core.models import Listing, ListingImage, PropertyType, PropertyFeature
+from apps.listings.models import Listing, ListingImage, PropertyType, PropertyFeature
 from tests.factories import ListingFactory, ListingImageFactory, UserFactory
 
 

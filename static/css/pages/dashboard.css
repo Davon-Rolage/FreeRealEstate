@@ -217,3 +217,10 @@
     margin-bottom: 1rem;
     opacity: 0.5;
 }
+
+/* Featured badge offset */
+.featured-badge-offset {
+    position: relative;
+    left: 5px;
+    top: 2px;
+}

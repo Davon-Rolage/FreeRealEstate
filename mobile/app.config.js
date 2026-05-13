@@ -1,4 +1,4 @@
-const brandName = process.env.EXPO_PUBLIC_BRAND_NAME || 'FreeRealEstate Property 99';
+const brandName = process.env.EXPO_PUBLIC_BRAND_NAME || 'FreeRealEstate';
 
 export default {
   expo: {

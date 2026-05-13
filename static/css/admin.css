@@ -1,0 +1,5 @@
+/* Admin panel custom styles */
+
+.admin-thumbnail {
+    object-fit: cover;
+}

@@ -5,67 +5,7 @@
 {% block title %}{% trans "Changelog" %} - Real Estate Platform{% endblock %}
 
 {% block extra_css %}
-<style>
-    .changelog-container {
-        max-width: 900px;
-        margin: 0 auto;
-    }
-    .changelog-container h1 {
-        color: #2c3e50;
-        border-bottom: 3px solid #3498db;
-        padding-bottom: 10px;
-        margin-bottom: 30px;
-    }
-    .changelog-container h2 {
-        color: #34495e;
-        border-left: 4px solid #3498db;
-        padding-left: 15px;
-        margin-top: 40px;
-        margin-bottom: 20px;
-    }
-    .changelog-container h3 {
-        color: #2980b9;
-        margin-top: 25px;
-        margin-bottom: 15px;
-    }
-    .changelog-container ul {
-        list-style-type: none;
-        padding-left: 0;
-    }
-    .changelog-container li {
-        padding: 4px 0;
-        padding-left: 30px;
-        position: relative;
-    }
-    .changelog-container li:before {
-        content: "→";
-        position: absolute;
-        left: 0;
-        color: #3498db;
-        font-weight: bold;
-    }
-    .changelog-container hr {
-        border: none;
-        height: 1px;
-        background: linear-gradient(to right, transparent, #bdc3c7, transparent);
-        margin: 40px 0;
-    }
-    .version-badge {
-        display: inline-block;
-        background: #3498db;
-        color: white;
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.9em;
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
-    .release-date {
-        color: #7f8c8d;
-        font-size: 0.9em;
-        margin-left: 15px;
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/pages/changelog.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -88,7 +28,7 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+                <div class="card border-0 shadow-sm sticky-top top-20px">
                     <div class="card-header bg-warning bg-gradient text-dark">
                         <h5 class="mb-0">
                             <i class="bi bi-clock me-2"></i>{% trans "Planned Features" %}

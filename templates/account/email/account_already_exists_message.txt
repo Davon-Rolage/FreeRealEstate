@@ -1,0 +1,15 @@
+{% load i18n %}{% autoescape off %}
+{% blocktrans with brand=brand_name %}Hi,{% endblocktrans %}
+
+{% blocktrans %}You are receiving this email because you or someone else tried to sign up for an account using:{% endblocktrans %}
+{{ email }}
+
+{% blocktrans with brand=brand_name %}An account with this email already exists in our system. If you forgot your password, you can reset it here:{% endblocktrans %}
+{{ password_reset_url }}
+
+{% blocktrans with brand=brand_name %}If you didn't try to sign up, you can safely ignore this email.{% endblocktrans %}
+
+—
+{% blocktrans with brand=brand_name %}{{ brand }} Team{% endblocktrans %}
+{{ site_url }}
+{% endautoescape %}

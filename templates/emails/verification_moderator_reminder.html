@@ -1,0 +1,17 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Pending Verification Reminder{% endblock %}
+{% block content %}
+  <p>Hello Moderator,</p>
+  <p>This is a reminder that there are pending agent verification requests awaiting your review.</p>
+  <h3>Pending Requests</h3>
+  <ul>
+    {% for req in pending_requests %}
+    <li>
+      <strong>{{ req.agent_profile.user.get_full_name|default:req.agent_profile.user.email }}</strong>
+      — submitted {{ req.submitted_at|timesince }} ago
+      (<a href="{{ site_url }}{% url 'agents:verification_detail' req.pk %}">Review</a>)
+    </li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ list_url }}" style="display:inline-block;padding:12px 24px;background:#0d6efd;color:#fff;text-decoration:none;border-radius:4px;">View All Requests</a></p>
+{% endblock %}

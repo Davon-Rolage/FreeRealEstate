@@ -117,15 +117,6 @@
     margin-left: 0.25rem;
 }
 
-/* View containers */
-.view-container {
-    display: none;
-}
-
-.view-container.active {
-    display: block;
-}
-
 /* Sort select styling */
 .sort-select {
     width: 250px;
@@ -274,6 +265,46 @@
 .carousel-preview:hover,
 .carousel-preview.active {
     border-color: #0d6efd;
+}
+
+/* Filter sidebar */
+#filterSidebar {
+    position: fixed;
+    top: 100px;
+    left: -450px;
+    width: 450px;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    background: white;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border-radius: 0.5rem;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Floating toggle button positioning */
+#floatingToggleBtn {
+    top: 100px;
+    left: 15px;
+    z-index: 1000;
+}
+
+/* Filter icon margin */
+#filterIcon {
+    margin-left: 5px;
+}
+
+/* Custom toast styles */
+.custom-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 250px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 /* Mobile responsive adjustments */

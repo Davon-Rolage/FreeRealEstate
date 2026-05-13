@@ -1,6 +1,6 @@
 # The Importance of Legal Documents in Web Applications
 
-This guide explains why Privacy Policies and Terms of Service are essential for any web application, particularly for real estate platforms like FreeRealEstate Property 99.
+This guide explains why Privacy Policies and Terms of Service are essential for any web application, particularly for real estate platforms like FreeRealEstate.
 
 ## Overview
 
@@ -93,7 +93,7 @@ Terms of Service (ToS), also known as Terms and Conditions or Terms of Use, is a
 
 ## Real Estate Platform Specific Considerations
 
-### For FreeRealEstate Property 99
+### For FreeRealEstate
 
 As a real estate platform, additional considerations include:
 

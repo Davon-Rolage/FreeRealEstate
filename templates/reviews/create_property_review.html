@@ -45,7 +45,7 @@
                             <div class="rating-input">
                                 {% for i in "54321" %}
                                 <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" class="d-none" required>
-                                <label for="star{{ i }}" class="star-rating me-1 font-size-2rem cursor-pointer" style="color: #ddd;">
+                                <label for="star{{ i }}" class="star-rating me-1 font-size-2rem cursor-pointer star-inactive">
                                     <i class="bi bi-star-fill"></i>
                                 </label>
                                 {% endfor %}
@@ -102,66 +102,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const stars = document.querySelectorAll('.star-rating');
-    const ratingInput = document.querySelector('input[name="rating"]:checked');
-    
-    // Set initial rating if pre-selected
-    if (ratingInput) {
-        updateStars(ratingInput.value);
-    }
-    
-    // Handle star clicks
-    stars.forEach(star => {
-        star.addEventListener('click', function() {
-            const rating = this.id.replace('star', '');
-            updateStars(rating);
-        });
-        
-        star.addEventListener('mouseenter', function() {
-            const rating = this.id.replace('star', '');
-            highlightStars(rating);
-        });
-    });
-    
-    // Reset stars on mouse leave
-    document.querySelector('.rating-input').addEventListener('mouseleave', function() {
-        const checkedRating = document.querySelector('input[name="rating"]:checked');
-        if (checkedRating) {
-            updateStars(checkedRating.value);
-        } else {
-            resetStars();
-        }
-    });
-    
-    function updateStars(rating) {
-        stars.forEach((star, index) => {
-            const starValue = 5 - index;
-            if (starValue <= rating) {
-                star.style.color = '#ffc107';
-            } else {
-                star.style.color = '#ddd';
-            }
-        });
-    }
-    
-    function highlightStars(rating) {
-        stars.forEach((star, index) => {
-            const starValue = 5 - index;
-            if (starValue <= rating) {
-                star.style.color = '#ffc107';
-            } else {
-                star.style.color = '#ddd';
-            }
-        });
-    }
-    
-    function resetStars() {
-        stars.forEach(star => {
-            star.style.color = '#ddd';
-        });
-    }
-});
-</script>
+<script src="{% static 'js/pages/review-create.js' %}?v=1.0.1"></script>
 {% endblock %}

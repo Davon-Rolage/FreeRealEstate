@@ -1,22 +1,22 @@
 <!-- Layout Toggle Buttons -->
 <div class="btn-group" role="group">
     {% if include_card_view %}
-    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'card' %}active{% endif %}" id="cardViewBtn" onclick="setLayout('card')" title="Card View">
+    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'card' %}active{% endif %}" id="cardViewBtn" data-action="set-layout" data-layout="card" title="Card View">
         <i class="bi bi-grid-3x3-gap"></i>
     </button>
     {% endif %}
     {% if include_list_view %}
-    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'list' %}active{% endif %}" id="listViewBtn" onclick="setLayout('list')" title="List View">
+    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'list' %}active{% endif %}" id="listViewBtn" data-action="set-layout" data-layout="list" title="List View">
         <i class="bi bi-list-ul"></i>
     </button>
     {% endif %}
     {% if include_grid_view %}
-    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'grid' %}active{% endif %}" id="gridViewBtn" onclick="setLayout('grid')" title="Grid View">
+    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'grid' %}active{% endif %}" id="gridViewBtn" data-action="set-layout" data-layout="grid" title="Grid View">
         <i class="bi bi-grid"></i>
     </button>
     {% endif %}
     {% if include_table_view %}
-    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'table' %}active{% endif %}" id="tableViewBtn" onclick="setLayout('table')" title="Table View">
+    <button type="button" class="btn btn-outline-secondary btn-sm {% if active_view == 'table' %}active{% endif %}" id="tableViewBtn" data-action="set-layout" data-layout="table" title="Table View">
         <i class="bi bi-table"></i>
     </button>
     {% endif %}

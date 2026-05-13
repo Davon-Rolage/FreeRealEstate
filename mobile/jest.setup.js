@@ -18,7 +18,7 @@ jest.mock('expo-asset', () => ({
 jest.mock('expo-constants', () => ({
   expoConfig: {
     extra: {
-      apiUrl: 'http://localhost:8000',
+      apiUrl: 'http://localhost:15051',
     },
   },
 }));
@@ -38,6 +38,22 @@ jest.mock('expo-linking', () => ({
 // Mock expo-web-browser
 jest.mock('expo-web-browser', () => ({
   openBrowserAsync: jest.fn(() => Promise.resolve()),
+  maybeCompleteAuthSession: jest.fn(),
+}));
+
+// Mock expo-auth-session
+jest.mock('expo-auth-session/providers/google', () => ({
+  useAuthRequest: jest.fn(() => [null, null, jest.fn()]),
+}));
+
+jest.mock('expo-auth-session', () => ({
+  makeRedirectUri: jest.fn(() => 'mocked-redirect-uri'),
+}));
+
+// Mock expo-crypto
+jest.mock('expo-crypto', () => ({
+  getRandomBytesAsync: jest.fn(() => Promise.resolve(new Uint8Array(16))),
+  digestStringAsync: jest.fn(() => Promise.resolve('mocked-digest')),
 }));
 
 // Mock react-native-safe-area-context

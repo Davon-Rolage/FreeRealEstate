@@ -1,0 +1,14 @@
+{% extends "emails/base_email.html" %}
+{% block title %}New Agent Verification Request{% endblock %}
+{% block content %}
+  <p>Hello Moderator,</p>
+  <p>A new agent verification request has been submitted for review.</p>
+  <h3>Agent Details</h3>
+  <p><strong>Name:</strong> {{ agent_name }}</p>
+  <p><strong>Email:</strong> {{ agent_email }}</p>
+  {% if license_number %}<p><strong>License Number:</strong> {{ license_number }}</p>{% endif %}
+  {% if agency_name %}<p><strong>Agency:</strong> {{ agency_name }}</p>{% endif %}
+  <p><strong>Submitted:</strong> {{ submitted_at }}</p>
+  <p><a href="{{ review_url }}" style="display:inline-block;padding:12px 24px;background:#0d6efd;color:#fff;text-decoration:none;border-radius:4px;">Review Request</a></p>
+  <p style="font-size:12px;color:#999;">Or copy this link: {{ review_url }}</p>
+{% endblock %}

@@ -179,7 +179,7 @@ def send_saved_search_alerts():
     Runs daily to check for new listings since last alert.
     """
     from apps.search.models import SavedSearch
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     from django.db.models import Q
     
     logger.info("Starting saved search alerts task")
@@ -284,7 +284,7 @@ def process_listing_image(self, image_id):
     Process a listing image asynchronously by generating all ImageSpecField caches.
     """
     try:
-        from apps.core.models import ListingImage
+        from apps.listings.models import ListingImage
         
         # Get the image instance
         image = ListingImage.objects.get(pk=image_id)

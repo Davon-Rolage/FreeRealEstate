@@ -398,6 +398,32 @@
     }
 }
 
+.compose-header-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.search-btn-zindex {
+    z-index: 10;
+}
+
+.conversation-avatar-gradient {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+.conversation-avatar-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
 /* =====================================================
    INBOX PAGE STYLES
    ===================================================== */
@@ -1341,7 +1367,6 @@
 }
 
 .typing-indicator {
-    display: none;
     color: #6c757d;
     font-size: 13px;
     font-style: italic;
@@ -1364,6 +1389,19 @@
     100% { transform: rotate(360deg); }
 }
 
+.thread-container {
+    max-width: 900px;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.empty-chat-icon {
+    font-size: 48px;
+    color: #dee2e6;
+}
+
 @media (max-width: 768px) {
     .chat-container {
         height: calc(100vh - 80px);
@@ -1384,4 +1422,52 @@
     .chat-input-container {
         padding: 12px 16px;
     }
+}
+
+/* CSP-compliant utility classes to replace inline styles in JS */
+
+/* Search filtering */
+.search-visible {
+    display: flex !important;
+}
+.search-hidden {
+    display: none !important;
+}
+
+/* Pin indicator active color */
+.pin-active {
+    color: #f59e0b !important;
+}
+
+/* Conversation highlight for new messages */
+.conversation-highlight {
+    background-color: #e8f4ff;
+    transition: background-color 0.5s ease;
+}
+
+/* Loading state for chat area */
+.chat-loading-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.chat-loading-inner {
+    text-align: center;
+}
+
+.chat-loading-spinner {
+    font-size: 48px;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.chat-loading-text {
+    color: #6c757d;
+}
+
+/* Avatar gradient for received messages without avatar */
+.avatar-gradient-pink {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
 }

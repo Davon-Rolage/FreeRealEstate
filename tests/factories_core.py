@@ -13,7 +13,7 @@ User = get_user_model()
 
 class PropertyTypeFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.PropertyType"
+        model = "listings.PropertyType"
     
     name = factory.Iterator(["House", "Apartment", "Condo", "Villa", "Townhouse"])
     icon = factory.Faker("word")
@@ -22,7 +22,7 @@ class PropertyTypeFactory(factory.django.DjangoModelFactory):
 
 class AvailabilityFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.Availability"
+        model = "listings.Availability"
 
     code = factory.Iterator(["for_sale", "for_rent", "sold", "rented"])
     name = factory.Iterator(["For Sale", "For Rent", "Sold", "Rented"])
@@ -31,7 +31,7 @@ class AvailabilityFactory(factory.django.DjangoModelFactory):
 
 class ListingFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.Listing"
+        model = "listings.Listing"
     
     title = factory.Faker("sentence", nb_words=6)
     description = factory.Faker("text", max_nb_chars=1000)
@@ -86,7 +86,7 @@ class ListingFactory(factory.django.DjangoModelFactory):
 
 class ListingImageFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.ListingImage"
+        model = "listings.ListingImage"
     
     listing = factory.SubFactory(ListingFactory)
     caption = factory.Faker("sentence", nb_words=4)
@@ -113,7 +113,7 @@ class ListingImageFactory(factory.django.DjangoModelFactory):
 
 class PropertyFeatureFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.PropertyFeature"
+        model = "listings.PropertyFeature"
     
     listing = factory.SubFactory(ListingFactory)
     feature = factory.Iterator([

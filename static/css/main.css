@@ -6,6 +6,7 @@
 @import url('components/forms.css');
 @import url('components/cards.css');
 @import url('components/carousel.css');
+@import url('components/hijack-banner.css');
 
 /* Import page styles */
 @import url('pages/home.css');
@@ -171,3 +172,4 @@ html {
 .w-full {
     display: none;
 }
+

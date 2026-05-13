@@ -5,9 +5,11 @@ from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.contrib.sites.shortcuts import get_current_site
 from django.urls import reverse
+from django.core.cache import cache
 import uuid
 import decimal
 import re
+import hashlib
 from datetime import datetime, timedelta
 from geopy.geocoders import Nominatim
 from geopy.exc import GeocoderTimedOut, GeocoderServiceError
@@ -46,16 +48,30 @@ def calculate_price_per_square_meter(price, square_meters):
 
 
 def get_coordinates(address):
-    """Get latitude and longitude for an address"""
+    """Get latitude and longitude for an address (with Redis caching)"""
+    if not address or not address.strip():
+        return {'latitude': None, 'longitude': None}
+    
+    # Build cache key from normalized address
+    from utils.cache_utils import geocode_cache_key, CACHE_TTL_MONTH
+    address_hash = hashlib.md5(address.strip().lower().encode()).hexdigest()
+    cache_key = geocode_cache_key(address_hash)
+    
+    cached = cache.get(cache_key)
+    if cached is not None:
+        return cached
+    
     try:
         geolocator = Nominatim(user_agent="realestate_platform")
         location = geolocator.geocode(address)
         
         if location:
-            return {
+            result = {
                 'latitude': decimal.Decimal(str(location.latitude)),
                 'longitude': decimal.Decimal(str(location.longitude))
             }
+            cache.set(cache_key, result, CACHE_TTL_MONTH)
+            return result
     except (GeocoderTimedOut, GeocoderServiceError, Exception):
         pass
     
@@ -248,7 +264,7 @@ def watermark_image(image_path, text="Real Estate"):
 def generate_sitemap_urls():
     """Generate URLs for sitemap"""
     from django.urls import reverse
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     from apps.agents.models import AgentProfile
     
     urls = []
@@ -324,7 +340,7 @@ def create_user_profile(sender, instance, created, **kwargs):
 
 def get_listing_stats():
     """Get listing statistics"""
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     from django.db.models import Count, Avg, Sum
     
     stats = {
