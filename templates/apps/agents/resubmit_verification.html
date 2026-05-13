@@ -34,14 +34,27 @@
                         
                         <!-- Agency Selection -->
                         <div class="mb-3">
-                            <label for="{{ form.agency.id_for_label }}" class="form-label">{{ form.agency.label }}</label>
-                            {{ form.agency }}
-                            {% if form.agency.errors %}
-                                <div class="text-danger">{{ form.agency.errors }}</div>
+                            <label for="{{ form.agency_name.id_for_label }}" class="form-label">{{ form.agency_name.label }}</label>
+                            {{ form.agency_name }}
+                            <datalist id="agency-list">
+                                {% for name in agency_list %}
+                                <option value="{{ name }}">
+                                {% endfor %}
+                            </datalist>
+                            {% if form.agency_name.errors %}
+                                <div class="text-danger">{{ form.agency_name.errors }}</div>
                             {% endif %}
-                            {% if form.agency.help_text %}
-                                <small class="form-text text-muted">{{ form.agency.help_text }}</small>
-                            {% endif %}
+
+                            <!-- New agency confirmation -->
+                            <div id="agency-confirm-section" class="d-none mt-2">
+                                <div class="d-flex align-items-start gap-2 small text-muted">
+                                    <input class="form-check-input mt-1" type="checkbox" id="id_confirm_new_agency_checkbox">
+                                    <label class="form-check-label mb-0" for="id_confirm_new_agency_checkbox" id="agency-confirm-label">
+                                        {% trans "Create this as a new agency" %}
+                                    </label>
+                                </div>
+                            </div>
+                            {{ form.confirm_new_agency }}
                         </div>
                         
                         <!-- License Number -->
@@ -139,15 +152,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Add form classes to all form elements
-    const formElements = document.querySelectorAll('input, select, textarea');
-    formElements.forEach(element => {
-        if (!element.classList.contains('form-control')) {
-            element.classList.add('form-control');
-        }
-    });
-});
-</script>
+<script src="{% static 'js/pages/agent-submit-verification.js' %}?v=1.0.1"></script>
+<script src="{% static 'js/components/agency-autocomplete.js' %}"></script>
 {% endblock %}

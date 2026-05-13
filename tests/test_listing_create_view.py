@@ -11,7 +11,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from unittest.mock import patch, Mock
 from apps.listings.views import ListingCreateView
 from apps.listings.forms import ListingForm
-from apps.core.models import (
+from apps.listings.models import (
     Listing, PropertyType, Availability, PropertyFeature, 
     ListingImage
 )
@@ -326,7 +326,7 @@ class ListingCreateViewTest(TestCase):
         }
         
         # Mock the Listing model's save method to raise an exception
-        with patch('apps.core.models.Listing.save', side_effect=Exception('Database error')):
+        with patch('apps.listings.models.Listing.save', side_effect=Exception('Database error')):
             response = self.client.post(self.create_url, data=form_data)
         
         # Should return 200 with form (not redirect)

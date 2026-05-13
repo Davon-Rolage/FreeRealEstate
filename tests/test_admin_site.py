@@ -3,7 +3,10 @@ from django.contrib.auth import get_user_model
 from django.contrib.admin import ModelAdmin
 from apps.core.admin_site import FreeRealEstateAdminSite
 from apps.agents.models import AgentProfile
+from django.conf import settings
 
+
+BRAND_NAME = getattr(settings, 'BRAND_NAME', 'FreeRealEstate')
 User = get_user_model()
 
 
@@ -24,9 +27,9 @@ class FreeRealEstateAdminSiteTests(TestCase):
 
     def test_admin_site_attributes(self):
         """Test that admin site has correct attributes"""
-        self.assertEqual(str(self.site.site_title), 'Free Real Estate Admin')
-        self.assertEqual(str(self.site.site_header), 'Free Real Estate Administration')
-        self.assertEqual(str(self.site.index_title), 'Welcome to Free Real Estate Admin Portal')
+        self.assertEqual(str(self.site.site_title), f'{BRAND_NAME} Admin')
+        self.assertEqual(str(self.site.site_header), f'{BRAND_NAME} Administration')
+        self.assertEqual(str(self.site.index_title), f'Welcome to {BRAND_NAME} Admin Portal')
 
     def test_get_app_list_orders_apps_correctly(self):
         """Test that apps are ordered according to desired_order"""

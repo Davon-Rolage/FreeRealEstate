@@ -12,26 +12,36 @@
 <link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
 <link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">
 <link rel="stylesheet" href="{% static 'css/utilities.css' %}">
-<style>
-.profile-field {
-    transition: all 0.3s ease;
-}
-.profile-field.read-only {
-    background-color: #f8f9fa;
-    border-color: #e9ecef;
-}
-.edit-mode .profile-field {
-    background-color: white;
-    border-color: #ced4da;
-}
-.edit-mode .profile-field:focus {
-    border-color: #86b7fe;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-}
-</style>
+
 {% endblock %}
 
 {% block content %}
+<div id="profile-data"
+     data-profile-edit-url="{% url 'accounts:profile_edit' %}"
+     data-change-photo-url="{% url 'accounts:change_photo' %}"
+     data-remove-photo-url="{% url 'accounts:remove_photo' %}"
+     data-block-url="{% url 'accounts:block_user' profile_user.id %}"
+     data-unblock-url="{% url 'accounts:block_user' profile_user.id %}">
+</div>
+<div id="profile-trans"
+     data-photo-size-error="{% trans 'Photo size must be less than 6MB' %}"
+     data-photo-type-error="{% trans 'Only JPG, PNG, and GIF files are allowed' %}"
+     data-upload-error="{% trans 'Error uploading photo. Please try again.' %}"
+     data-remove-error="{% trans 'Error removing photo. Please try again.' %}"
+     data-error-updating-profile="{% trans 'Error updating profile' %}"
+     data-password-strength="{% trans 'Password strength' %}"
+     data-passwords-no-match="{% trans 'New passwords do not match!' %}"
+     data-password-min-length="{% trans 'Password must be at least 8 characters long!' %}"
+     data-passwords-match="{% trans 'Passwords match' %}"
+     data-passwords-mismatch="{% trans 'Passwords do not match' %}"
+     data-block-user-title="{% trans 'Block User' %}"
+     data-block-user-message="{% trans 'Are you sure you want to block this user?' %}"
+     data-block-btn="{% trans 'Block' %}"
+     data-unblock-user-title="{% trans 'Unblock User' %}"
+     data-unblock-user-message="{% trans 'Are you sure you want to unblock this user?' %}"
+     data-unblock-btn="{% trans 'Unblock' %}"
+     data-block-status-error="{% trans 'Error updating block status' %}">
+</div>
 <div class="container py-5">
     <div class="row">
         <div class="col-lg-4">
@@ -46,11 +56,9 @@
                                     <img src="{{ user.profile.profile_picture.url }}"
                                          alt="{{ user.username }}"
                                          class="avatar-image"
-                                         id="avatarImage"
-                                         style="width: 150px; height: 150px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
+                                         id="avatarImage">
                                 {% else %}
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center"
-                                         style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 66px; border: 2px solid rgba(255,255,255,0.4);">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center avatar-placeholder">
                                         {{ user.username.0|upper }}
                                     </div>
                                 {% endif %}
@@ -59,11 +67,9 @@
                                     <img src="{{ profile_user.profile.profile_picture.url }}"
                                          alt="{{ profile_user.username }}"
                                          class="avatar-image"
-                                         id="avatarImage"
-                                         style="width: 150px; height: 150px; object-fit: cover; border: 2px solid rgba(255,255,255,0.4);">
+                                         id="avatarImage">
                                 {% else %}
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center"
-                                         style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 66px; border: 2px solid rgba(255,255,255,0.4);">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center avatar-placeholder">
                                         {{ profile_user.username.0|upper }}
                                     </div>
                                 {% endif %}
@@ -112,23 +118,23 @@
                         </a>
                         {% endif %}
                         {% if is_blocked %}
-                        <button type="button" class="btn btn-outline-warning btn-sm" onclick="toggleBlockUser({{ profile_user.id }}, false)">
+                        <button type="button" class="btn btn-outline-warning btn-sm" data-action="toggle-block-user" data-block="false">
                             <i class="bi bi-user-check"></i> {% trans "Unblock User" %}
                         </button>
                         {% elif not is_blocked_by %}
-                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="toggleBlockUser({{ profile_user.id }}, true)">
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-action="toggle-block-user" data-block="true">
                             <i class="bi bi-user-slash"></i> {% trans "Block User" %}
                         </button>
                         {% endif %}
                         {% endif %}
                         {% if user == profile_user %}
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="editProfileBtn" onclick="toggleEditMode()">
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="editProfileBtn" data-action="toggle-edit-mode">
                             <i class="bi bi-pencil"></i> {% trans "Edit Profile" %}
                         </button>
-                        <button type="button" class="btn btn-primary btn-sm d-none" id="saveProfileBtn" onclick="saveProfile()">
+                        <button type="button" class="btn btn-primary btn-sm d-none" id="saveProfileBtn" data-action="save-profile">
                             <i class="bi bi-check-lg"></i> {% trans "Save Changes" %}
                         </button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="cancelEditBtn" onclick="cancelEdit()">
+                        <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="cancelEditBtn" data-action="cancel-edit">
                             <i class="bi bi-x-lg"></i> {% trans "Cancel" %}
                         </button>
                         {% endif %}
@@ -266,10 +272,10 @@
                         <div class="col-md-4 mb-3">
                             <div class="card h-100">
                                 {% if listing.images.exists %}
-                                    <img src="{{ listing.images.first.image_file.url }}" class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                                    <img src="{{ listing.images.first.image_file.url }}" class="card-img-top listing-card-img" alt="{{ listing.title }}">
                                 {% else %}
-                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                                        <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center listing-card-img-placeholder">
+                                        <i class="bi bi-image text-muted font-size-3rem"></i>
                                     </div>
                                 {% endif %}
                                 <div class="card-body">
@@ -356,10 +362,17 @@
                     <div class="row">
                         <div class="col-md-12 mb-3">
                             <h6>{% trans "Change Password" %}</h6>
-                            <p class="text-muted">{% trans "Last changed:" %} {{ user.password_updated_at|default:"Never" }}</p>
+                            <p class="text-muted">{% trans "Last changed:" %} {% if user.password_updated_at %}{{ user.password_updated_at|naturaltime }}{% else %}{% trans "Never" %}{% endif %}</p>
+                            {% if user.has_usable_password %}
+                            <button type="button" class="btn btn-outline-primary security-action-btn" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                                <i class="bi bi-lock"></i> {% trans "Change Password" %}
+                            </button>
+                            {% else %}
                             <button type="button" class="btn btn-outline-primary security-action-btn" data-bs-toggle="modal" data-bs-target="#changePasswordModal" disabled>
                                 <i class="bi bi-lock"></i> {% trans "Change Password" %}
                             </button>
+                            <small class="d-block text-muted mt-1">{% trans "Not available for social login accounts without a password." %}</small>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -437,35 +450,36 @@
                 <h5 class="modal-title">{% trans "Change Password" %}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form method="POST" action="{% url 'accounts:change_password' %}" id="changePasswordForm">
+            <form method="POST" action="{% url 'account_change_password' %}" id="changePasswordForm">
                 {% csrf_token %}
                 <div class="modal-body">
+                    <div id="changePasswordErrors" class="alert alert-danger d-none"></div>
                     <div class="mb-3">
-                        <label for="id_current_password" class="form-label">{% trans "Current Password" %}</label>
+                        <label for="id_oldpassword" class="form-label">{% trans "Current Password" %}</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" name="current_password" id="id_current_password" required>
-                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('id_current_password')">
-                                <i class="bi bi-eye" id="id_current_password_icon"></i>
+                            <input type="password" class="form-control" name="oldpassword" id="id_oldpassword" required>
+                            <button class="btn btn-outline-secondary" type="button" data-action="toggle-password-visibility" data-field="id_oldpassword">
+                                <i class="bi bi-eye" id="id_oldpassword_icon"></i>
                             </button>
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label for="id_new_password" class="form-label">{% trans "New Password" %}</label>
+                        <label for="id_password1" class="form-label">{% trans "New Password" %}</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" name="new_password" id="id_new_password" required>
-                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('id_new_password')">
-                                <i class="bi bi-eye" id="id_new_password_icon"></i>
+                            <input type="password" class="form-control" name="password1" id="id_password1" required>
+                            <button class="btn btn-outline-secondary" type="button" data-action="toggle-password-visibility" data-field="id_password1">
+                                <i class="bi bi-eye" id="id_password1_icon"></i>
                             </button>
                         </div>
                         <div class="form-text">{% trans "Minimum 8 characters" %}</div>
                         <div id="changePasswordStrengthContainer"></div>
                     </div>
                     <div class="mb-3">
-                        <label for="id_confirm_password" class="form-label">{% trans "Confirm New Password" %}</label>
+                        <label for="id_password2" class="form-label">{% trans "Confirm New Password" %}</label>
                         <div class="input-group">
-                            <input type="password" class="form-control" name="confirm_password" id="id_confirm_password" required>
-                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('id_confirm_password')">
-                                <i class="bi bi-eye" id="id_confirm_password_icon"></i>
+                            <input type="password" class="form-control" name="password2" id="id_password2" required>
+                            <button class="btn btn-outline-secondary" type="button" data-action="toggle-password-visibility" data-field="id_password2">
+                                <i class="bi bi-eye" id="id_password2_icon"></i>
                             </button>
                         </div>
                         <div id="changePasswordMatchContainer"></div>
@@ -593,7 +607,7 @@
 </div>
 
 <!-- Toast Container -->
-<div class="position-fixed end-0 p-3" style="z-index: 111; top: 80px;">
+<div class="position-fixed end-0 p-3 toast-container-profile">
     <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
         <div class="toast-header bg-success text-white">
             <i class="bi bi-check-circle-fill me-2"></i>
@@ -619,7 +633,7 @@
             </div>
             <div class="modal-body">
                 <div class="d-flex align-items-center">
-                    <i class="bi bi-exclamation-circle text-danger me-3" style="font-size: 2rem;"></i>
+                    <i class="bi bi-exclamation-circle text-danger me-3 error-modal-icon"></i>
                     <p id="errorMessage" class="mb-0 fs-6"></p>
                 </div>
             </div>
@@ -635,472 +649,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-let isEditMode = false;
-let originalValues = {};
-
-// Store original values when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    const fields = document.querySelectorAll('.profile-field');
-    fields.forEach(field => {
-        originalValues[field.name] = field.value;
-    });
-});
-
-function toggleEditMode() {
-    isEditMode = !isEditMode;
-    const form = document.getElementById('profileForm');
-    const fields = document.querySelectorAll('.profile-field');
-    const editBtn = document.getElementById('editProfileBtn');
-    const saveBtn = document.getElementById('saveProfileBtn');
-    const cancelBtn = document.getElementById('cancelEditBtn');
-    const avatarEditBtn = document.getElementById('avatarEditBtn');
-    
-    if (isEditMode) {
-        // Enter edit mode
-        form.classList.add('edit-mode');
-        fields.forEach(field => {
-            field.classList.remove('read-only');
-            if (field.id !== 'email') {  // Keep these readonly
-                field.removeAttribute('readonly');
-                field.removeAttribute('disabled');
-            }
-        });
-        
-        editBtn.classList.add('d-none');
-        saveBtn.classList.remove('d-none');
-        cancelBtn.classList.remove('d-none');
-
-        // Show avatar edit button and remove button
-        if (avatarEditBtn) {
-            avatarEditBtn.classList.remove('d-none');
-        }
-        const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
-        if (avatarRemoveBtn) {
-            avatarRemoveBtn.classList.remove('d-none');
-        }
-        
-        // Enable notification toggles
-        const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
-        notificationToggles.forEach(toggle => toggle.disabled = false);
-        
-        // Enable security and account action buttons
-        const securityActionBtns = document.querySelectorAll('.security-action-btn');
-        securityActionBtns.forEach(btn => btn.disabled = false);
-        
-        const accountActionBtns = document.querySelectorAll('.account-action-btn');
-        accountActionBtns.forEach(btn => btn.disabled = false);
-    } else {
-        // Exit edit mode without saving
-        form.classList.remove('edit-mode');
-        fields.forEach(field => {
-            field.classList.add('read-only');
-            field.setAttribute('readonly', true);
-            if (field.tagName === 'SELECT') {
-                field.setAttribute('disabled', true);
-            }
-        });
-        
-        // Restore original values
-        fields.forEach(field => {
-            if (field.name in originalValues) {
-                field.value = originalValues[field.name];
-            }
-        });
-        
-        editBtn.classList.remove('d-none');
-        saveBtn.classList.add('d-none');
-        cancelBtn.classList.add('d-none');
-        if (avatarEditBtn) {
-            avatarEditBtn.classList.add('d-none');
-        }
-        const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
-        if (avatarRemoveBtn) {
-            avatarRemoveBtn.classList.add('d-none');
-        }
-        
-        // Disable notification toggles
-        const notificationToggles = document.querySelectorAll('.notification-toggle, #propertyInquiryEmails');
-        notificationToggles.forEach(toggle => toggle.disabled = true);
-        
-        // Disable security and account action buttons
-        const securityActionBtns = document.querySelectorAll('.security-action-btn');
-        securityActionBtns.forEach(btn => btn.disabled = true);
-        
-        const accountActionBtns = document.querySelectorAll('.account-action-btn');
-        accountActionBtns.forEach(btn => btn.disabled = true);
-    }
-}
-
-function saveProfile() {
-    const form = document.getElementById('profileForm');
-    const formData = new FormData(form);
-    
-    // Add profile picture if changed
-    const avatarInput = document.getElementById('avatarInput');
-    if (avatarInput && avatarInput.files.length > 0) {
-        formData.append('profile_picture', avatarInput.files[0]);
-    }
-    
-    fetch('{% url "accounts:profile_edit" %}', {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest',
-            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
-        }
-    })
-    .then(response => {
-        console.log('Response status:', response.status);
-        console.log('Response headers:', response.headers);
-        return response.text().then(text => {
-            console.log('Raw response:', text);
-            try {
-                return JSON.parse(text);
-            } catch (e) {
-                console.error('JSON parse error:', e);
-                throw new Error('Invalid JSON response');
-            }
-        });
-    })
-    .then(data => {
-        if (data.success) {
-            // Update original values
-            const fields = document.querySelectorAll('.profile-field');
-            fields.forEach(field => {
-                originalValues[field.name] = field.value;
-            });
-            
-            // Show success toast
-            const successToast = new bootstrap.Toast(document.getElementById('successToast'));
-            successToast.show();
-            
-            // Exit edit mode
-            toggleEditMode();
-        } else {
-            // Show error modal
-            document.getElementById('errorMessage').textContent = data.message || 'Error updating profile';
-            const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-            errorModal.show();
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        // Show error modal
-        document.getElementById('errorMessage').textContent = 'Error updating profile';
-        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-        errorModal.show();
-    });
-}
-
-function cancelEdit() {
-    toggleEditMode();
-}
-
-// Avatar Upload Function
-function uploadAvatar(file) {
-    // Validate file size (6MB max)
-    if (file.size > 6 * 1024 * 1024) {
-        document.getElementById('errorMessage').textContent = '{% trans "Photo size must be less than 6MB" %}';
-        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-        errorModal.show();
-        return;
-    }
-
-    // Validate file type
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
-    if (!allowedTypes.includes(file.type)) {
-        document.getElementById('errorMessage').textContent = '{% trans "Only JPG, PNG, and GIF files are allowed" %}';
-        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-        errorModal.show();
-        return;
-    }
-
-    const formData = new FormData();
-    formData.append('profile_picture', file);
-    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
-
-    // Show loading state
-    const avatarContainer = document.querySelector('.avatar-container');
-    const originalContent = avatarContainer.innerHTML;
-    avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
-
-    fetch('{% url "accounts:change_photo" %}', {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json().then(data => ({ok: response.ok, data})))
-    .then(({ok, data}) => {
-        if (ok && data.success) {
-            // Reload to show new avatar
-            window.location.reload();
-        } else {
-            // Restore original content on error
-            avatarContainer.innerHTML = originalContent;
-            document.getElementById('errorMessage').textContent = data.error || '{% trans "Error uploading photo. Please try again." %}';
-            const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-            errorModal.show();
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        avatarContainer.innerHTML = originalContent;
-        document.getElementById('errorMessage').textContent = '{% trans "Error uploading photo. Please try again." %}';
-        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-        errorModal.show();
-    });
-}
-
-// Avatar Remove Function
-function removeAvatar() {
-    // Show the confirmation modal instead of browser confirm
-    const modal = new bootstrap.Modal(document.getElementById('confirmRemoveAvatarModal'));
-    modal.show();
-
-    // Handle the confirm button click
-    document.getElementById('confirmRemoveAvatarBtn').onclick = function() {
-        modal.hide();
-
-        const formData = new FormData();
-        formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
-
-        // Show loading state
-        const avatarContainer = document.querySelector('.avatar-container');
-        const originalContent = avatarContainer.innerHTML;
-        avatarContainer.innerHTML = '<div class="avatar-placeholder"><i class="bi bi-hourglass-split"></i></div>';
-
-        fetch('{% url "accounts:remove_photo" %}', {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        })
-        .then(response => response.json().then(data => ({ok: response.ok, data})))
-        .then(({ok, data}) => {
-            if (ok && data.success) {
-                window.location.reload();
-            } else {
-                avatarContainer.innerHTML = originalContent;
-                // Show error in modal instead of alert
-                showErrorModal(data.error || '{% trans "Error removing photo. Please try again." %}');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            avatarContainer.innerHTML = originalContent;
-            // Show error in modal instead of alert
-            showErrorModal('{% trans "Error removing photo. Please try again." %}');
-        });
-    };
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Avatar input handler
-    const avatarInput = document.getElementById('avatarInput');
-    if (avatarInput) {
-        avatarInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                uploadAvatar(file);
-            }
-            // Reset input so same file can be selected again
-            e.target.value = '';
-        });
-    }
-
-    // Avatar remove handler
-    const avatarRemoveBtn = document.getElementById('avatarRemoveBtn');
-    if (avatarRemoveBtn) {
-        avatarRemoveBtn.addEventListener('click', removeAvatar);
-    }
-
-    // Form validation for password change
-    const forms = document.querySelectorAll('form');
-    forms.forEach(form => {
-        form.addEventListener('submit', function(e) {
-            if (form.id === 'changePasswordForm') {
-                const newPassword = document.getElementById('id_new_password').value;
-                const confirmPassword = document.getElementById('id_confirm_password').value;
-
-                if (newPassword !== confirmPassword) {
-                    e.preventDefault();
-                    document.getElementById('errorMessage').textContent = '{% trans "New passwords do not match!" %}';
-                    const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-                    errorModal.show();
-                    return false;
-                }
-
-                if (newPassword.length < 8) {
-                    e.preventDefault();
-                    document.getElementById('errorMessage').textContent = '{% trans "Password must be at least 8 characters long!" %}';
-                    const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
-                    errorModal.show();
-                    return false;
-                }
-            }
-        });
-    });
-
-    // Password strength checker
-    const newPasswordInput = document.getElementById('id_new_password');
-    if (newPasswordInput) {
-        newPasswordInput.addEventListener('input', function() {
-            const password = this.value;
-            const strength = checkPasswordStrength(password);
-            updatePasswordStrength(strength);
-        });
-    }
-
-    // Password match checker
-    const confirmPasswordInput = document.getElementById('id_confirm_password');
-    if (confirmPasswordInput) {
-        confirmPasswordInput.addEventListener('input', function() {
-            const password = document.getElementById('id_new_password').value;
-            const confirmPassword = this.value;
-            const container = document.getElementById('changePasswordMatchContainer');
-
-            if (container && confirmPassword) {
-                if (password === confirmPassword) {
-                    container.innerHTML = '<div class="form-text text-success"><i class="bi bi-check-circle"></i> {% trans "Passwords match" %}</div>';
-                } else {
-                    container.innerHTML = '<div class="form-text text-danger"><i class="bi bi-x-circle"></i> {% trans "Passwords do not match" %}</div>';
-                }
-            } else if (container) {
-                container.innerHTML = '';
-            }
-        });
-    }
-});
-
-// Toggle password visibility
-function togglePasswordVisibility(fieldId) {
-    const field = document.getElementById(fieldId);
-    const icon = document.getElementById(fieldId + '_icon');
-
-    if (field && icon) {
-        if (field.type === 'password') {
-            field.type = 'text';
-            icon.classList.remove('bi-eye');
-            icon.classList.add('bi-eye-slash');
-        } else {
-            field.type = 'password';
-            icon.classList.remove('bi-eye-slash');
-            icon.classList.add('bi-eye');
-        }
-    }
-}
-
-// Password strength checker
-function checkPasswordStrength(password) {
-    let strength = 0;
-    if (password.length >= 8) strength++;
-    if (password.match(/[a-z]/)) strength++;
-    if (password.match(/[A-Z]/)) strength++;
-    if (password.match(/[0-9]/)) strength++;
-    if (password.match(/[^a-zA-Z0-9]/)) strength++;
-    return strength;
-}
-
-function updatePasswordStrength(strength) {
-    const strengthText = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
-    const strengthColor = ['', 'danger', 'warning', 'info', 'success', 'success'];
-    const container = document.getElementById('changePasswordStrengthContainer');
-
-    if (container) {
-        if (strength > 0) {
-            container.innerHTML = `<div class="form-text text-${strengthColor[strength]}">{% trans "Password strength" %}: ${strengthText[strength]}</div>`;
-        } else {
-            container.innerHTML = '';
-        }
-    }
-}
-
-// Toggle block/unblock user
-function toggleBlockUser(userId, shouldBlock) {
-    const modal = document.getElementById('blockUserModal');
-    const modalLabel = document.getElementById('blockUserModalLabel');
-    const modalMessage = document.getElementById('blockUserMessage');
-    const confirmBtn = document.getElementById('confirmBlockUserBtn');
-    
-    if (shouldBlock) {
-        modalLabel.textContent = '{% trans "Block User" %}';
-        modalMessage.textContent = '{% trans "Are you sure you want to block this user?" %}';
-        confirmBtn.textContent = '{% trans "Block" %}';
-        confirmBtn.className = 'btn btn-danger';
-    } else {
-        modalLabel.textContent = '{% trans "Unblock User" %}';
-        modalMessage.textContent = '{% trans "Are you sure you want to unblock this user?" %}';
-        confirmBtn.textContent = '{% trans "Unblock" %}';
-        confirmBtn.className = 'btn btn-warning';
-    }
-    
-    // Set up confirm button click handler
-    confirmBtn.onclick = function() {
-        fetch(`/accounts/block-user/${userId}/`, {
-            method: 'POST',
-            headers: {
-                'X-CSRFToken': getCookie('csrftoken'),
-                'Content-Type': 'application/json'
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                alert(data.message || '{% trans "Error updating block status" %}');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('{% trans "Error updating block status" %}');
-        });
-    };
-    
-    // Show modal
-    const bsModal = new bootstrap.Modal(modal);
-    bsModal.show();
-}
-
-// Get CSRF token
-function getCookie(name) {
-    let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-            const cookie = cookies[i].trim();
-            if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                break;
-            }
-        }
-    }
-    return cookieValue;
-}
-
-// Sync notification toggles with hidden form fields
-document.addEventListener('DOMContentLoaded', function() {
-    const messagePopupToggle = document.getElementById('messagePopupNotifications');
-    const messagePopupHidden = document.getElementById('messagePopupNotificationsHidden');
-
-    if (messagePopupToggle && messagePopupHidden) {
-        messagePopupToggle.addEventListener('change', function() {
-            messagePopupHidden.value = this.checked ? 'true' : 'false';
-        });
-    }
-
-    const propertyInquiryToggle = document.getElementById('propertyInquiryEmails');
-    const emailNotificationsHidden = document.getElementById('emailNotificationsHidden');
-
-    if (propertyInquiryToggle && emailNotificationsHidden) {
-        propertyInquiryToggle.addEventListener('change', function() {
-            emailNotificationsHidden.value = this.checked ? 'true' : 'false';
-        });
-    }
-});
-</script>
+<script src="{% static 'js/pages/account-profile.js' %}?v=1.0.1"></script>
 {% endblock %}

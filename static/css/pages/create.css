@@ -41,7 +41,8 @@
     color: #0d6efd;
 }
 
-.checkbox-card input[type="checkbox"]:checked ~ .checkbox-card {
+.checkbox-card.checked,
+.checkbox-card:has(input[type="checkbox"]:checked) {
     border-color: #0d6efd;
     background: #e7f1ff;
 }
@@ -65,7 +66,13 @@
     transition: color 0.3s ease;
 }
 
-.checkbox-card input[type="checkbox"]:checked + label i {
+.checkbox-card.checked label i,
+.checkbox-card:has(input[type="checkbox"]:checked) label i {
+    color: #0d6efd;
+}
+
+.checkbox-card.checked label,
+.checkbox-card:has(input[type="checkbox"]:checked) label {
     color: #0d6efd;
 }
 

@@ -1,0 +1,8 @@
+.quick-actions {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.property-card:hover .quick-actions {
+    opacity: 1 !important;
+}

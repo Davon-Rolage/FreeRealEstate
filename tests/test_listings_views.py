@@ -15,7 +15,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework.authtoken.models import Token
 from PIL import Image
 
-from apps.core.models import Listing, PropertyType, Availability, ListingImage, PropertyFeature
+from apps.listings.models import Listing, PropertyType, Availability, ListingImage, PropertyFeature
 from apps.favorites.models import Favorite
 from apps.listings import views
 

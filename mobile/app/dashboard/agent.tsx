@@ -52,7 +52,7 @@ export default function AgentDashboard() {
 
   const fetchDashboardData = async () => {
     try {
-      const response = await fetch(`${API_CONFIG.BASE_URL}/agents/api/dashboard/`, {
+      const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AGENT_DASHBOARD}`, {
         headers: {
           'Authorization': `Token ${token}`,
           'ngrok-skip-browser-warning': 'true',

@@ -354,8 +354,8 @@ msgid "Free Real Estate Administration"
 msgstr "Free Real Estate Administration"
 
 #: apps/core/admin_site.py:8
-msgid "Welcome to Free Real Estate Admin Portal"
-msgstr "Welcome to Free Real Estate Admin Portal"
+msgid "Welcome to {BRAND_NAME} Admin Portal"
+msgstr "Welcome to {BRAND_NAME} Admin Portal"
 
 #: apps/core/models.py:18 apps/listings/forms.py:123
 #: templates/apps/listings/compare.html:146
@@ -2429,7 +2429,7 @@ msgid "Mobile App"
 msgstr ""
 
 #: templates/apps/core/mobile_app.html:5
-msgid "Peeraphat Property 99"
+msgid "FreeRealEstate"
 msgstr "Select Property 类型"
 
 #: templates/apps/core/mobile_app.html:124
@@ -2607,7 +2607,7 @@ msgstr ""
 #: templates/apps/core/privacy.html:29
 msgid ""
 "\n"
-"                                Welcome to Peeraphat Property 99 (\"we,\" \"our,\" or \"us\"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.\n"
+"                                Welcome to FreeRealEstate (\"we,\" \"our,\" or \"us\"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.\n"
 "                                "
 msgstr ""
 
@@ -2952,7 +2952,7 @@ msgstr ""
 #: templates/apps/core/terms.html:29
 msgid ""
 "\n"
-"                                By accessing or using Peeraphat Property 99 (\"the Platform\"), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, please do not use our services.\n"
+"                                By accessing or using FreeRealEstate (\"the Platform\"), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, please do not use our services.\n"
 "                                "
 msgstr ""
 
@@ -2970,7 +2970,7 @@ msgstr "描述"
 #: templates/apps/core/terms.html:46
 msgid ""
 "\n"
-"                                Peeraphat Property 99 is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:\n"
+"                                FreeRealEstate is an online real estate platform that connects property buyers, sellers, renters, and real estate agents. Our services include:\n"
 "                                "
 msgstr ""
 
@@ -3175,7 +3175,7 @@ msgstr "Select Property 类型"
 #: templates/apps/core/terms.html:152
 msgid ""
 "\n"
-"                                The Platform and its original content, features, and functionality are owned by Peeraphat Property 99 and are protected by international copyright, trademark, and other intellectual property laws.\n"
+"                                The Platform and its original content, features, and functionality are owned by FreeRealEstate and are protected by international copyright, trademark, and other intellectual property laws.\n"
 "                                "
 msgstr ""
 
@@ -3227,7 +3227,7 @@ msgstr ""
 #: templates/apps/core/terms.html:192
 msgid ""
 "\n"
-"                                TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEERAPHAT PROPERTY 99 SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM.\n"
+"                                TO THE MAXIMUM EXTENT PERMITTED BY LAW, FREEREALESTATE PROPERTY 99 SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM.\n"
 "                                "
 msgstr ""
 
@@ -3245,7 +3245,7 @@ msgstr ""
 #: templates/apps/core/terms.html:209
 msgid ""
 "\n"
-"                                You agree to indemnify and hold harmless Peeraphat Property 99 and its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Platform or violation of these Terms.\n"
+"                                You agree to indemnify and hold harmless FreeRealEstate and its officers, directors, employees, and agents from any claims, damages, losses, or expenses arising from your use of the Platform or violation of these Terms.\n"
 "                                "
 msgstr ""
 
@@ -4099,7 +4099,7 @@ msgid "Cities Covered"
 msgstr "Cities Covered"
 
 #: templates/apps/listings/index.html:242
-msgid "Why Choose Peeraphat Property 99"
+msgid "Why Choose FreeRealEstate"
 msgstr ""
 
 #: templates/apps/listings/index.html:243
@@ -4946,7 +4946,7 @@ msgid "Contact Us"
 msgstr "联系 Us"
 
 #: templates/includes/footer.html:34
-msgid "Peeraphat Property 99 Platform. All rights reserved."
+msgid "FreeRealEstate Platform. All rights reserved."
 msgstr "RealEstate Platform. All rights reserved."
 
 #: templates/includes/navbar.html:30

@@ -7,7 +7,7 @@ import os
 
 from apps.notifications.models import EmailNotification, Notification
 from apps.accounts.models import User
-from apps.core.models import Listing
+from apps.listings.models import Listing
 
 
 def _deliver_email(subject, body, recipient_list, html_message=None, from_email=None):
@@ -174,7 +174,7 @@ def notify_user_inquiry_receipt_task(self, user_id, agent_user_id, message, thre
 @shared_task(bind=True, autoretry_for=(Exception,), retry_backoff=True, retry_kwargs={"max_retries": 3})
 def optimize_property_images(self):
     """Generate cached images for all ListingImage instances using django-imagekit"""
-    from apps.core.models import ListingImage
+    from apps.listings.models import ListingImage
     from django.db import transaction
     
     # Get all ImageSpecField attributes for ListingImage
@@ -223,7 +223,7 @@ def optimize_property_images(self):
 @shared_task(bind=True, autoretry_for=(Exception,), retry_backoff=True, retry_kwargs={"max_retries": 3})
 def update_property_index(self):
     """Update search index for all active listings"""
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     
     listings = Listing.objects.filter(is_active=True)
     indexed_count = 0
@@ -244,7 +244,7 @@ def update_property_index(self):
 @shared_task(bind=True, autoretry_for=(Exception,), retry_backoff=True, retry_kwargs={"max_retries": 3})
 def track_view_counts(self):
     """Aggregate and update view counts from analytics"""
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     from django.utils import timezone
     from datetime import timedelta
     
@@ -292,7 +292,7 @@ def cleanup_old_data(self):
     ).delete()[0]
     
     # Clean soft-deleted listings older than 30 days
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     listings_cutoff = timezone.now() - timedelta(days=30)
     listings_deleted = Listing.objects.filter(
         is_active=False,
@@ -377,7 +377,7 @@ def generate_sitemap(self):
     from django.contrib.sitemaps.views import sitemap
     from django.http import HttpResponse
     from django.urls import reverse
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     from apps.agents.models import AgentProfile
     
     try:
@@ -468,7 +468,7 @@ def cleanup_expired_tokens():
 @shared_task
 def rotate_featured_properties():
     """Rotate featured properties on homepage"""
-    from apps.core.models import Listing
+    from apps.listings.models import Listing
     from django.utils import timezone
     import random
     

@@ -12,6 +12,22 @@
 {% endblock %}
 
 {% block content %}
+<div id="page-data"
+     data-ajax-save-search-url="{% url 'search:ajax_save_search' %}"
+     data-trans-added-to-favorites="{% trans 'Added to favorites' %}"
+     data-trans-removed-from-favorites="{% trans 'Removed from favorites' %}"
+     data-trans-error-updating-favorites="{% trans 'Error updating favorites' %}"
+     data-trans-check-out-property="{% trans 'Check out this property' %}"
+     data-trans-link-copied="{% trans 'Property link copied to clipboard!' %}"
+     data-trans-removed-from-comparison="{% trans 'Removed from comparison' %}"
+     data-trans-max-compare="{% trans 'You can compare up to 3 properties at a time' %}"
+     data-trans-added-to-comparison="{% trans 'Added to comparison' %}"
+     data-trans-properties-selected="{% trans 'properties selected' %}"
+     data-trans-comparison-cleared="{% trans 'Comparison cleared' %}"
+     data-trans-valid-search-name="{% trans 'Please enter a valid search name.' %}"
+     data-trans-error-saving-search="{% trans 'Error saving search' %}">
+</div>
+
 <!-- Search Hero Section -->
 <section class="search-hero">
     <div class="container">
@@ -26,15 +42,15 @@
 
 <!-- Main Search Section -->
 <section class="container mb-4">
-    <div class="row" style="position: relative;">
+    <div class="row position-relative">
         <!-- Filters Sidebar -->
-        <div class="col-lg-5" id="filterSidebar" style="position: fixed; top: 100px; left: -450px; width: 450px; z-index: 1000; transition: left 0.3s ease; background: white; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border-radius: 0.5rem; max-height: calc(100vh - 120px); overflow-y: auto; overflow-x: hidden; padding: 20px;">
+        <div class="col-lg-5" id="filterSidebar">
             <div class="search-filters">
                 <!-- Toggle Filter Button -->
                 <div class="d-flex justify-content-end mb-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleFilters()" id="toggleFilterBtn">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-action="toggle-filters" id="toggleFilterBtn">
                         <i class="bi bi-chevron-left" id="toggleIcon"></i>
-                        <i class="bi bi-funnel" id="filterIcon" style="margin-left: 5px;"></i>
+                        <i class="bi bi-funnel" id="filterIcon"></i>
                     </button>
                 </div>
                 <form method="GET" id="searchForm">
@@ -54,7 +70,7 @@
                     
                     <!-- Quick Search -->
                     <div class="filter-section">
-                        <h6 onclick="toggleSection(this)">
+                        <h6 data-action="toggle-section">
                             <span><i class="bi bi-search"></i> {% trans "Quick Search" %}</span>
                             <span class="arrow collapsed"><i class="bi bi-chevron-down"></i></span>
                         </h6>
@@ -69,7 +85,7 @@
                     
                     <!-- Availability -->
                     <div class="filter-section">
-                        <h6 onclick="toggleSection(this)">
+                        <h6 data-action="toggle-section">
                             <span><i class="bi bi-tag"></i> {% trans "Availability" %}</span>
                             <span class="arrow collapsed"><i class="bi bi-chevron-down"></i></span>
                         </h6>
@@ -95,7 +111,7 @@
                     
                     <!-- Price Ranges -->
                     <div class="filter-section">
-                        <h6 onclick="toggleSection(this)">
+                        <h6 data-action="toggle-section">
                             <span><i class="bi bi-currency-dollar"></i> {% trans "Price Ranges" %}</span>
                             <span class="arrow collapsed"><i class="bi bi-chevron-down"></i></span>
                         </h6>
@@ -138,7 +154,7 @@
                     
                     <!-- Property Details -->
                     <div class="filter-section">
-                        <h6 onclick="toggleSection(this)">
+                        <h6 data-action="toggle-section">
                             <span><i class="bi bi-info-circle"></i> {% trans "Property Details" %}</span>
                             <span class="arrow collapsed"><i class="bi bi-chevron-down"></i></span>
                         </h6>
@@ -179,7 +195,7 @@
                     
                     <!-- Property Type -->
                     <div class="filter-section">
-                        <h6 onclick="toggleSection(this)">
+                        <h6 data-action="toggle-section">
                             <span><i class="bi bi-house"></i> {% trans "Property Type" %}</span>
                             <span class="arrow collapsed"><i class="bi bi-chevron-down"></i></span>
                         </h6>
@@ -205,7 +221,7 @@
                     
                     <!-- Features -->
                     <div class="filter-section">
-                        <h6 onclick="toggleSection(this)">
+                        <h6 data-action="toggle-section">
                             <span><i class="bi bi-stars"></i> {% trans "Features" %}</span>
                             <span class="arrow collapsed"><i class="bi bi-chevron-down"></i></span>
                         </h6>
@@ -244,10 +260,9 @@
             <!-- Floating Toggle Button (shown by default) -->
             <button type="button" class="btn btn-success position-fixed"
                     id="floatingToggleBtn" 
-                    onclick="toggleFilters()" 
-                    style="top: 100px; left: 15px; z-index: 1000;">
+                    data-action="toggle-filters">
                 <i class="bi bi-chevron-right" id="floatingToggleIcon"></i>
-                <i class="bi bi-funnel" style="margin-left: 5px;"></i>
+                <i class="bi bi-funnel" id="floatingFilterIcon"></i>
             </button>
             <!-- Search Summary -->
             {% if listings %}
@@ -281,7 +296,7 @@
             <!-- Property Listings -->
             {% if listings %}
                 <!-- Card View (Default) - hidden by default, JS will show correct view -->
-                <div id="cardView" class="view-container" style="display: none;">
+                <div id="cardView" class="view-container d-none">
                     <div class="row g-4" id="cardViewRow">
                 {% for listing in listings %}
                 <div class="col-lg-4 col-md-6 property-card-container">
@@ -289,7 +304,7 @@
                         <div class="position-relative">
                             {% if listing.images.count > 1 %}
                             <!-- Carousel for multiple images -->
-                            <div id="carousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                            <div id="carousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
                                 <div class="carousel-inner">
                                     {% for image in listing.images.all %}
                                     <div class="carousel-item {% if forloop.first %}active{% endif %}">
@@ -317,7 +332,7 @@
                             <div class="carousel-previews">
                                 {% for image in listing.images.all %}
                                 <div class="carousel-preview {% if forloop.first %}active{% endif %}"
-                                     onclick="goToSlide('carousel-{{ listing.id }}', {{ forloop.counter0 }})">
+                                     data-action="go-to-slide" data-carousel-id="carousel-{{ listing.id }}" data-slide-index="{{ forloop.counter0 }}">
                                     <picture>
                                         <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
                                         <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
@@ -348,16 +363,16 @@
                             {% endif %}
                             
                             <!-- Quick Actions -->
-                            <div class="quick-actions position-absolute top-0 end-0 m-2 d-flex gap-1" style="opacity: 0; transition: opacity 0.3s ease;">
+                            <div class="quick-actions position-absolute top-0 end-0 m-2 d-flex gap-1">
                                 {% if user.is_authenticated %}
-                                <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="toggleFavorite({{ listing.id }}, this)">
+                                <button type="button" class="btn btn-sm btn-light rounded-circle" data-action="toggle-favorite" data-listing-id="{{ listing.id }}">
                                     <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="compareListing({{ listing.id }})" title="compare">
+                                <button type="button" class="btn btn-sm btn-light rounded-circle" data-action="compare-listing" data-listing-id="{{ listing.id }}" title="compare">
                                     <i class="bi bi-columns-gap"></i>
                                 </button>
                                 {% endif %}
-                                <button type="button" class="btn btn-sm btn-light rounded-circle" onclick="shareListing({{ listing.id }})">
+                                <button type="button" class="btn btn-sm btn-light rounded-circle" data-action="share-listing" data-listing-id="{{ listing.id }}">
                                     <i class="bi bi-share"></i>
                                 </button>
                             </div>
@@ -369,7 +384,7 @@
                                     <a href="{% url 'listings:detail' listing.slug %}" class="text-decoration-none text-dark">{{ listing.title }}</a>
                                 </h5>
                                 {% if listing.availability %}
-                                    <span class="badge" style="background-color: {{ listing.availability.color }}; color: white;">
+                                    <span class="badge badge-availability" data-availability-color="{{ listing.availability.color }}">
                                         {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
                                         {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
                                         {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
@@ -435,7 +450,7 @@
                 </div>
             
                 <!-- List View -->
-                <div id="listView" class="view-container" style="display: none;">
+                <div id="listView" class="view-container d-none">
                     <div class="row">
                         {% for listing in listings %}
                         <div class="col-12 mb-3">
@@ -444,7 +459,7 @@
                                     <div class="col-md-3">
                                         {% if listing.images.count > 1 %}
                                         <!-- Carousel for multiple images -->
-                                        <div id="listCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                                        <div id="listCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
                                             <div class="carousel-inner">
                                                 {% for image in listing.images.all %}
                                                 <div class="carousel-item {% if forloop.first %}active{% endif %}">
@@ -472,7 +487,7 @@
                                         <div class="carousel-previews">
                                             {% for image in listing.images.all %}
                                             <div class="carousel-preview {% if forloop.first %}active{% endif %}"
-                                                 onclick="goToSlide('listCarousel-{{ listing.id }}', {{ forloop.counter0 }})">
+                                                 data-action="go-to-slide" data-carousel-id="listCarousel-{{ listing.id }}" data-slide-index="{{ forloop.counter0 }}">
                                                 <picture>
                                                     <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
                                                     <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
@@ -510,7 +525,7 @@
                                                     </span>
                                                     {% endif %}
                                                     {% if listing.availability %}
-                                                    <span class="badge badge-availability" style="background-color: {{ listing.availability.color }}; color: white;">
+                                                    <span class="badge badge-availability" data-availability-color="{{ listing.availability.color }}">
                                                         {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
                                                         {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
                                                         {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
@@ -580,10 +595,10 @@
                                             <div class="d-grid gap-2">
                                                 <a href="{% url 'listings:detail' listing.slug %}" class="btn btn-primary btn-sm">{% trans "View Details" %}</a>
                                                 {% if user.is_authenticated %}
-                                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleFavorite({{ listing.id }}, this)">
+                                                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="toggle-favorite" data-listing-id="{{ listing.id }}">
                                                     <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i> {% trans "Save" %}
                                                 </button>
-                                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="compareListing({{ listing.id }})" title="compare">
+                                                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="compare-listing" data-listing-id="{{ listing.id }}" title="compare">
                                                     <i class="bi bi-columns-gap"></i> {% trans "Compare" %}
                                                 </button>
                                                 {% endif %}
@@ -598,7 +613,7 @@
                 </div>
 
                 <!-- Grid View -->
-                <div id="gridView" class="view-container" style="display: none;">
+                <div id="gridView" class="view-container d-none">
                     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3" id="gridViewRow">
                         {% for listing in listings %}
                         <div class="col property-card-container">
@@ -606,7 +621,7 @@
                                 <div class="position-relative">
                                     {% if listing.images.count > 1 %}
                                     <!-- Carousel for multiple images -->
-                                    <div id="gridCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel">
+                                    <div id="gridCarousel-{{ listing.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
                                         <div class="carousel-inner">
                                             {% for image in listing.images.all %}
                                             <div class="carousel-item {% if forloop.first %}active{% endif %}">
@@ -634,7 +649,7 @@
                                     <div class="carousel-previews">
                                         {% for image in listing.images.all %}
                                         <div class="carousel-preview {% if forloop.first %}active{% endif %}" 
-                                             onclick="goToSlide('gridCarousel-{{ listing.id }}', {{ forloop.counter0 }})">
+                                             data-action="go-to-slide" data-carousel-id="gridCarousel-{{ listing.id }}" data-slide-index="{{ forloop.counter0 }}">
                                             <picture>
                                                 <source srcset="{{ image.thumbnail_webp.url }}" type="image/webp">
                                                 <img src="{{ image.thumbnail.url }}" alt="{{ image.caption|default:listing.title }}">
@@ -668,7 +683,7 @@
                                     
                                     {% if listing.availability %}
                                     <span class="badge badge-availability position-absolute top-0 end-0 m-1 font-size-07rem" 
-                                          style="background-color: {{ listing.availability.color }}; color: white;">
+                                          data-availability-color="{{ listing.availability.color }}">
                                         {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
                                         {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
                                         {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
@@ -684,7 +699,7 @@
                                     <!-- Quick Actions -->
                                     <div class="position-absolute bottom-0 start-0 m-1">
                                         {% if user.is_authenticated %}
-                                        <button type="button" class="btn btn-sm btn-light me-1 btn-small" onclick="toggleFavorite({{ listing.id }}, this)">
+                                        <button type="button" class="btn btn-sm btn-light me-1 btn-small" data-action="toggle-favorite" data-listing-id="{{ listing.id }}">
                                             <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                         </button>
                                         {% endif %}
@@ -723,7 +738,7 @@
                 </div>
 
                 <!-- Table View -->
-                <div id="tableView" class="view-container" style="display: none;">
+                <div id="tableView" class="view-container d-none">
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead class="table-light">
@@ -765,7 +780,7 @@
                                                     </span>
                                                     {% endif %}
                                                     {% if listing.availability %}
-                                                    <span class="badge badge-availability font-size-07rem" style="background-color: {{ listing.availability.color }}; color: white;">
+                                                    <span class="badge badge-availability font-size-07rem" data-availability-color="{{ listing.availability.color }}">
                                                         {% if listing.availability.code == "for_sale" %}{% trans "For Sale" %}
                                                         {% elif listing.availability.code == "for_rent" %}{% trans "For Rent" %}
                                                         {% elif listing.availability.code == "for_sale_and_rent" %}{% trans "For Sale/Rent" %}
@@ -824,7 +839,7 @@
                                                 <i class="bi bi-eye"></i>
                                             </a>
                                             {% if user.is_authenticated %}
-                                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleFavorite({{ listing.id }}, this)">
+                                            <button type="button" class="btn btn-outline-secondary btn-sm" data-action="toggle-favorite" data-listing-id="{{ listing.id }}">
                                                 <i class="bi bi-heart{% if listing.is_favorite %}-fill text-danger{% endif %}"></i>
                                             </button>
                                             {% endif %}
@@ -907,8 +922,8 @@
             <h6 class="card-title">{% trans "Compare Properties" %}</h6>
             <p class="card-text small" id="compareCount">0 {% trans "properties selected" %}</p>
             <div class="d-flex gap-2">
-                <button class="btn btn-primary btn-sm" onclick="compareSelected()">{% trans "Compare" %}</button>
-                <button class="btn btn-secondary btn-sm" onclick="clearCompare()">{% trans "Clear" %}</button>
+                <button class="btn btn-primary btn-sm" data-action="compare-selected">{% trans "Compare" %}</button>
+                <button class="btn btn-secondary btn-sm" data-action="clear-compare">{% trans "Clear" %}</button>
             </div>
         </div>
     </div>
@@ -916,358 +931,8 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/shared-layout-sort.js' %}"></script>
-<script>
-// Toggle filter sections
-function toggleSection(header) {
-    const content = header.nextElementSibling;
-    const arrow = header.querySelector('.arrow');
-    
-    if (content.classList.contains('collapsed')) {
-        content.classList.remove('collapsed');
-        arrow.classList.remove('collapsed');
-        // Save state to localStorage
-        saveSectionState(header.querySelector('span').textContent.trim(), true);
-    } else {
-        content.classList.add('collapsed');
-        arrow.classList.add('collapsed');
-        // Save state to localStorage
-        saveSectionState(header.querySelector('span').textContent.trim(), false);
-    }
-}
-
-// Save section state to localStorage
-function saveSectionState(sectionName, isOpen) {
-    let openSections = JSON.parse(localStorage.getItem('openFilterSections') || '{}');
-    if (isOpen) {
-        openSections[sectionName] = true;
-    } else {
-        delete openSections[sectionName];
-    }
-    localStorage.setItem('openFilterSections', JSON.stringify(openSections));
-}
-
-// Load section state from localStorage
-function loadSectionState(sectionName) {
-    let openSections = JSON.parse(localStorage.getItem('openFilterSections') || '{}');
-    return openSections[sectionName] || false;
-}
-
-// Form submission handler
-document.getElementById('searchForm').addEventListener('submit', function(e) {
-    // Let the form submit normally - don't prevent default
-    // Just save section states before submission
-    document.querySelectorAll('.filter-section').forEach(section => {
-        const header = section.querySelector('h6');
-        const content = section.querySelector('.filter-content');
-        const sectionName = header.querySelector('span').textContent.trim();
-        const isOpen = !content.classList.contains('collapsed');
-        saveSectionState(sectionName, isOpen);
-    });
-});
-
-// Initialize section states
-function initializeSections() {
-    document.querySelectorAll('.filter-section').forEach(section => {
-        const header = section.querySelector('h6');
-        const content = section.querySelector('.filter-content');
-        const arrow = section.querySelector('.arrow');
-        const sectionName = header.querySelector('span').textContent.trim();
-        
-        // Check if section has active filters
-        const hasActiveFilters = sectionHasActiveFilters(section);
-        
-        // Get saved state or use active filter state
-        const shouldBeOpen = loadSectionState(sectionName) || hasActiveFilters;
-        
-        if (shouldBeOpen) {
-            content.classList.remove('collapsed');
-            arrow.classList.remove('collapsed');
-        } else {
-            content.classList.add('collapsed');
-            arrow.classList.add('collapsed');
-        }
-    });
-}
-
-// Check if section has active filters
-function sectionHasActiveFilters(section) {
-    // Check for checked checkboxes
-    const checkedCheckboxes = section.querySelectorAll('input[type="checkbox"]:checked');
-    if (checkedCheckboxes.length > 0) return true;
-    
-    // Check for select elements with non-default values
-    const selectElements = section.querySelectorAll('select');
-    for (let select of selectElements) {
-        if (select.value !== '') return true;
-    }
-    
-    // Check for input elements with values
-    const inputElements = section.querySelectorAll('input[type="number"], input[type="text"]');
-    for (let input of inputElements) {
-        if (input.value !== '') return true;
-    }
-    
-    return false;
-}
-
-// Initialize compare panel and sections
-document.addEventListener('DOMContentLoaded', function() {
-    updateComparePanel();
-    initializeSections();
-});
-
-// Toggle favorite
-function toggleFavorite(listingId, button) {
-    const icon = button.querySelector('i');
-    const isAdding = !icon.classList.contains('bi-heart-fill');
-    
-    button.disabled = true;
-    button.innerHTML = '<i class="bi bi-hourglass-split"></i>';
-    
-    fetch(`/favorites/toggle/${listingId}/`, {
-        method: 'POST',
-        headers: {
-            'X-CSRFToken': getCookie('csrftoken'),
-            'Content-Type': 'application/json'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            if (isAdding) {
-                button.innerHTML = '<i class="bi bi-heart-fill text-danger"></i>';
-                showToast('{% trans "Added to favorites" %}', 'success');
-            } else {
-                button.innerHTML = '<i class="bi bi-heart"></i>';
-                showToast('{% trans "Removed from favorites" %}', 'info');
-            }
-        } else {
-            // Restore original state on failure
-            button.innerHTML = isAdding ? '<i class="bi bi-heart"></i>' : '<i class="bi bi-heart-fill text-danger"></i>';
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        // Restore original state on error
-        button.innerHTML = isAdding ? '<i class="bi bi-heart"></i>' : '<i class="bi bi-heart-fill text-danger"></i>';
-        showToast('{% trans "Error updating favorites" %}', 'error');
-    })
-    .finally(() => {
-        button.disabled = false;
-    });
-}
-
-// Share listing
-function shareListing(listingId) {
-    const url = window.location.origin + '/listings/' + listingId + '/';
-    if (navigator.share) {
-        navigator.share({
-            title: '{% trans "Check out this property" %}',
-            url: url
-        });
-    } else {
-        navigator.clipboard.writeText(url);
-        showToast('{% trans "Property link copied to clipboard!" %}', 'success');
-    }
-}
-
-// Compare functionality
-let compareList = [];
-
-function compareListing(listingId) {
-    const index = compareList.indexOf(listingId);
-    if (index > -1) {
-        compareList.splice(index, 1);
-        showToast('{% trans "Removed from comparison" %}', 'info');
-    } else {
-        if (compareList.length >= 3) {
-            showToast('{% trans "You can compare up to 3 properties at a time" %}', 'warning');
-            return;
-        }
-        compareList.push(listingId);
-        showToast('{% trans "Added to comparison" %}', 'success');
-    }
-    updateComparePanel();
-}
-
-function updateComparePanel() {
-    const panel = document.getElementById('comparePanel');
-    const count = document.getElementById('compareCount');
-    const compareBtn = document.querySelector('button[onclick="compareSelected()"]');
-    
-    if (compareList.length > 0) {
-        panel.style.display = 'block';
-        count.textContent = `${compareList.length} {% trans "properties selected" %}`;
-        if (compareBtn) {
-            compareBtn.disabled = compareList.length < 2;
-        }
-    } else {
-        panel.style.display = 'none';
-    }
-}
-
-function clearCompare() {
-    compareList = [];
-    showToast('{% trans "Comparison cleared" %}', 'info');
-    updateComparePanel();
-}
-
-function compareSelected() {
-    if (compareList.length >= 2) {
-        window.location = `/properties/compare/?ids=${compareList.join(',')}`;
-    }
-}
-
-// Show toast notification
-function showToast(message, type = 'info') {
-    const existingToasts = document.querySelectorAll('.custom-toast');
-    existingToasts.forEach(toast => toast.remove());
-    
-    const toast = document.createElement('div');
-    toast.className = `custom-toast toast align-items-center text-white bg-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'primary'} border-0`;
-    toast.setAttribute('role', 'alert');
-    toast.setAttribute('aria-live', 'assertive');
-    
-    toast.innerHTML = `
-        <div class="d-flex">
-            <div class="toast-body">
-                ${message}
-            </div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>
-    `;
-    
-    toast.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 9999;
-        min-width: 250px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    `;
-    
-    document.body.appendChild(toast);
-    
-    setTimeout(() => {
-        toast.style.opacity = '1';
-    }, 100);
-    
-    const bsToast = new bootstrap.Toast(toast, {
-        autohide: true,
-        delay: 3000
-    });
-    
-    bsToast.show();
-    
-    toast.addEventListener('hidden.bs.toast', function () {
-        toast.remove();
-    });
-}
-
-function getCookie(name) {
-    let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-            const cookie = cookies[i].trim();
-            if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                break;
-            }
-        }
-    }
-    return cookieValue;
-}
-
-// Toggle filters sidebar
-function toggleFilters() {
-    const filterSidebar = document.getElementById('filterSidebar');
-    const toggleIcon = document.getElementById('toggleIcon');
-    const floatingToggleBtn = document.getElementById('floatingToggleBtn');
-    
-    if (filterSidebar.style.left === '-450px' || filterSidebar.style.left === '') {
-        // Show filters
-        filterSidebar.style.left = '15px';
-        toggleIcon.className = 'bi bi-chevron-left';
-        floatingToggleBtn.style.display = 'none';
-        
-        // Save preference
-        localStorage.setItem('filtersHidden', 'false');
-    } else {
-        // Hide filters
-        filterSidebar.style.left = '-450px';
-        toggleIcon.className = 'bi bi-chevron-right';
-        floatingToggleBtn.style.display = 'block';
-        
-        // Save preference
-        localStorage.setItem('filtersHidden', 'true');
-    }
-}
-
-// Load filter visibility preference
-document.addEventListener('DOMContentLoaded', function() {
-    const filtersHidden = localStorage.getItem('filtersHidden');
-    const floatingToggleBtn = document.getElementById('floatingToggleBtn');
-    const filterSidebar = document.getElementById('filterSidebar');
-    
-    if (filtersHidden === 'true') {
-        // Apply hidden state
-        filterSidebar.style.left = '-450px';
-        document.getElementById('toggleIcon').className = 'bi bi-chevron-right';
-        floatingToggleBtn.style.display = 'block';
-    } else {
-        // Show sidebar by default
-        filterSidebar.style.left = '15px';
-        document.getElementById('toggleIcon').className = 'bi bi-chevron-left';
-        floatingToggleBtn.style.display = 'none';
-    }
-});
-
-// Helper function to go to specific slide
-function goToSlide(carouselId, slideIndex) {
-    const carousel = document.getElementById(carouselId);
-    if (carousel) {
-        const bsCarousel = bootstrap.Carousel.getInstance(carousel);
-        if (bsCarousel) {
-            bsCarousel.to(slideIndex);
-        }
-        
-        // Update preview active states
-        const previews = carousel.parentElement.querySelectorAll('.carousel-preview');
-        previews.forEach((preview, index) => {
-            preview.classList.toggle('active', index === slideIndex);
-        });
-    }
-}
-
-// Initialize carousels and handle slide changes
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize all carousels
-    const carousels = document.querySelectorAll('.carousel');
-    carousels.forEach(carousel => {
-        const bsCarousel = new bootstrap.Carousel(carousel, {
-            interval: 3000,
-            wrap: true
-        });
-        
-        // Listen for slide changes to update preview highlights
-        carousel.addEventListener('slide.bs.carousel', function (e) {
-            const previews = carousel.parentElement.querySelectorAll('.carousel-preview');
-            previews.forEach((preview, index) => {
-                preview.classList.toggle('active', index === e.to);
-            });
-        });
-    });
-});
-</script>
-
-<style>
-.property-card:hover .quick-actions {
-    opacity: 1 !important;
-}
-</style>
+<script src="{% static 'js/shared-layout-sort.js' %}?v=1.0.1"></script>
+<script src="{% static 'js/pages/search.js' %}?v=1.0.1"></script>
 
 <!-- Save Search Modal -->
 {% if user.is_authenticated %}
@@ -1309,136 +974,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </div>
-
-<script>
-// Get current search parameters from URL
-const currentSearchParams = new URLSearchParams(window.location.search);
-const searchParamsObj = {};
-for (const [key, value] of currentSearchParams) {
-    if (searchParamsObj[key]) {
-        // Convert to array if multiple values
-        if (!Array.isArray(searchParamsObj[key])) {
-            searchParamsObj[key] = [searchParamsObj[key]];
-        }
-        searchParamsObj[key].push(value);
-    } else {
-        searchParamsObj[key] = value;
-    }
-}
-
-// Set search parameters in the form
-const searchParamsInput = document.getElementById('searchParams');
-if (searchParamsInput) {
-    searchParamsInput.value = JSON.stringify(searchParamsObj);
-}
-
-// Clear error when user starts typing
-const searchNameInput = document.getElementById('searchName');
-if (searchNameInput) {
-    searchNameInput.addEventListener('input', function() {
-        const errorDiv = document.getElementById('searchNameError');
-        if (errorDiv && errorDiv.textContent) {
-            errorDiv.textContent = '';
-            this.classList.remove('is-invalid');
-        }
-    });
-}
-
-// Save search form submission
-const saveSearchForm = document.getElementById('saveSearchForm');
-if (saveSearchForm) {
-    saveSearchForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(this);
-        const searchName = formData.get('name');
-        
-        // Validate search name is not empty or whitespace only
-        if (!searchName || !searchName.trim()) {
-            const errorDiv = document.getElementById('searchNameError');
-            const searchNameInput = document.getElementById('searchName');
-            errorDiv.textContent = '{% trans "Please enter a valid search name." %}';
-            searchNameInput.classList.add('is-invalid');
-            searchNameInput.focus();
-            return;
-        }
-        
-        // Clear any previous error
-        document.getElementById('searchNameError').textContent = '';
-        document.getElementById('searchName').classList.remove('is-invalid');
-        
-        const data = {
-            name: searchName.trim(),
-            email_alerts: formData.get('email_alerts') === 'on',
-            search_params: JSON.parse(formData.get('search_params'))
-        };
-        
-        fetch('{% url "search:ajax_save_search" %}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': formData.get('csrfmiddlewaretoken')
-            },
-            body: JSON.stringify(data)
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                // Show success message
-                const alertHtml = `
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <i class="bi bi-check-circle"></i> ${data.message}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                `;
-                const searchSummary = document.querySelector('.search-summary');
-                if (searchSummary) {
-                    searchSummary.insertAdjacentHTML('afterbegin', alertHtml);
-                }
-                
-                // Close modal
-                const modal = bootstrap.Modal.getInstance(document.getElementById('saveSearchModal'));
-                if (modal) {
-                    modal.hide();
-                }
-                
-                // Reset form
-                this.reset();
-                if (searchParamsInput) {
-                    searchParamsInput.value = JSON.stringify(searchParamsObj);
-                }
-            } else {
-                // Show error inline
-                const errorDiv = document.getElementById('searchNameError');
-                const searchNameInput = document.getElementById('searchName');
-                
-                // Extract error message from response
-                let errorMessage = 'Error saving search';
-                if (data.message) {
-                    if (typeof data.message === 'string') {
-                        errorMessage = data.message;
-                    } else if (data.message.name && data.message.name[0]) {
-                        errorMessage = data.message.name[0];
-                    }
-                }
-                
-                errorDiv.textContent = errorMessage;
-                searchNameInput.classList.add('is-invalid');
-                searchNameInput.focus();
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            // Show error inline
-            const errorDiv = document.getElementById('searchNameError');
-            const searchNameInput = document.getElementById('searchName');
-            errorDiv.textContent = 'Error saving search';
-            searchNameInput.classList.add('is-invalid');
-            searchNameInput.focus();
-        });
-    });
-}
-</script>
 {% endif %}
 
 {% endblock %}

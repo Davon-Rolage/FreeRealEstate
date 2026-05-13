@@ -3,3 +3,37 @@
 .favorite-card:hover .quick-actions {
     opacity: 1 !important;
 }
+
+.favorites-img-cover {
+    height: 200px;
+    object-fit: cover;
+}
+
+.favorites-list-img {
+    height: 120px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.z-index-10 {
+    z-index: 10;
+}
+
+.max-width-200px {
+    max-width: 200px;
+}
+
+.quick-actions {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.favorites-table-thumb {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+}
+
+.availability-badge {
+    color: white;
+}

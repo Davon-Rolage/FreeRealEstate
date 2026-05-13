@@ -6,7 +6,7 @@ from django.test import TestCase, Client
 from django.urls import reverse
 from django.utils import timezone
 from django.contrib.auth import get_user_model
-from apps.core.models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
+from apps.listings.models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
 
 User = get_user_model()
 

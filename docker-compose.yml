@@ -1,35 +1,48 @@
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: FREE_postgres
+    container_name: FREEREALESTATE_postgres
+    command: >
+      postgres
+      -c 'max_connections=500'
+      -c 'shared_buffers=512MB'
     env_file:
       - .env
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
     networks:
-      - FREE_network
+      - FREEREALESTATE_network
 
   redis:
     image: redis:7-alpine
-    container_name: FREE_redis
+    container_name: FREEREALESTATE_redis
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
     restart: unless-stopped
     networks:
-      - FREE_network
+      - FREEREALESTATE_network
 
   web:
     build: .
-    container_name: FREE_web
+    container_name: FREEREALESTATE_web
     env_file:
       - .env
-    command: daphne -b 0.0.0.0 -p 8000 FreeRealEstate.asgi:application
+    command: >
+      sh -c "
+        echo 'Waiting for database...' &&
+        until python -c \"import socket, os; socket.create_connection((os.environ.get('POSTGRES_HOST', 'postgres'), int(os.environ.get('POSTGRES_PORT', '5432'))), timeout=5).close()\" 2>/dev/null; do echo 'Database unavailable - sleeping'; sleep 1; done &&
+        echo 'Running migrations...' &&
+        python manage.py migrate --noinput &&
+        echo 'Collecting static files...' &&
+        python manage.py collectstatic --noinput &&
+        echo 'Starting Daphne...' &&
+        exec daphne -b 0.0.0.0 -p 8000 FreeRealEstate.asgi:application
+      "
     volumes:
-      - freerealestate_staticfiles:/app/staticfiles
-      - freerealestate_mediafiles:/app/media
-      - .:/app # keep for dev
+      - ./staticfiles:/app/staticfiles
+      - ./media:/app/media
     depends_on:
       - postgres
       - redis
@@ -54,51 +67,58 @@ services:
       - DJANGO_TEST_PROCESSES_START_METHOD=spawn
       - DB_HOST=postgres  # Force TCP connection for parallel tests
     restart: unless-stopped
+    ports:
+      - "15051:8000"
     networks:
-      - FREE_network
-      - nebularium_proxy
+      - FREEREALESTATE_network
 
   celery-worker:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: FREE_celery_worker
+    container_name: FREEREALESTATE_celery_worker
     env_file:
       - .env
-    command: celery -A FreeRealEstate worker --loglevel=info
+    command: >
+      sh -c "
+        echo 'Waiting for database...' &&
+        until python -c \"import socket, os; socket.create_connection((os.environ.get('POSTGRES_HOST', 'postgres'), int(os.environ.get('POSTGRES_PORT', '5432'))), timeout=5).close()\" 2>/dev/null; do echo 'Database unavailable - sleeping'; sleep 1; done &&
+        echo 'Starting Celery Worker...' &&
+        exec celery -A FreeRealEstate worker --loglevel=info --concurrency=2
+      "
     depends_on:
       - postgres
       - redis
     restart: unless-stopped
     networks:
-      - FREE_network
+      - FREEREALESTATE_network
 
   celery-beat:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: FREE_celery_beat
+    container_name: FREEREALESTATE_celery_beat
     env_file:
       - .env
-    command: celery -A FreeRealEstate beat --loglevel=info
+    command: >
+      sh -c "
+        echo 'Waiting for database...' &&
+        until python -c \"import socket, os; socket.create_connection((os.environ.get('POSTGRES_HOST', 'postgres'), int(os.environ.get('POSTGRES_PORT', '5432'))), timeout=5).close()\" 2>/dev/null; do echo 'Database unavailable - sleeping'; sleep 1; done &&
+        echo 'Starting Celery Beat...' &&
+        exec celery -A FreeRealEstate beat --loglevel=info
+      "
     depends_on:
       - postgres
       - redis
     restart: unless-stopped
     networks:
-      - FREE_network
+      - FREEREALESTATE_network
 
 networks:
-  FREE_network:
-    name: FREE_network
+  FREEREALESTATE_network:
+    name: FREEREALESTATE_network
     driver: bridge
-  nebularium_proxy:
-    external: true
 
 volumes:
-  freerealestate_staticfiles:
-    name: freerealestate_staticfiles
-  freerealestate_mediafiles:
-    name: freerealestate_mediafiles
   postgres_data:
   redis_data:

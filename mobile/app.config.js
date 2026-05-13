@@ -1,9 +1,9 @@
-const brandName = process.env.EXPO_PUBLIC_BRAND_NAME || 'Peeraphat Property 99';
+const brandName = process.env.EXPO_PUBLIC_BRAND_NAME || 'FreeRealEstate';
 
 export default {
   expo: {
     name: brandName,
-    slug: "peeraphat99",
+    slug: "freerealestate99",
     version: "1.0.0",
     orientation: "portrait",
     icon: "./assets/images/icon.png",

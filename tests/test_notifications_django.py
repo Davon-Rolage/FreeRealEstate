@@ -146,7 +146,7 @@ class NotificationModelTest(TestCase):
         pass
     
     def test_notification_for_property(self):
-        from apps.core.models import PropertyType, Listing
+        from apps.listings.models import PropertyType, Listing
         from tests.factories import ListingFactory
         
         property_type = PropertyType.objects.create(

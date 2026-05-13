@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from apps.core.models import ListingImage
+from apps.listings.models import ListingImage
 import os
 from django.conf import settings
 from tqdm import tqdm

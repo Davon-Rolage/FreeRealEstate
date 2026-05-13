@@ -356,30 +356,6 @@
     margin-bottom: 0.5rem;
 }
 
-/* Grid view container fixes */
-#gridView {
-    display: flex;
-    flex-wrap: wrap;
-    margin: -1rem !important;
-}
-
-#gridView > div {
-    padding: 1rem !important;
-}
-
-/* Ensure proper grid behavior when switching views */
-#gridView.row {
-    display: flex;
-    flex-wrap: wrap;
-    margin-right: -1.5rem;
-    margin-left: -1.5rem;
-}
-
-#gridView.row > [class*="col-"] {
-    padding-right: 1.5rem;
-    padding-left: 1.5rem;
-}
-
 /* List view container */
 #listView {
     width: 100%;

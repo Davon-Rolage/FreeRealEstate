@@ -12,9 +12,18 @@ from django.utils import timezone
 from datetime import timedelta
 import json
 
+from django.core.cache import cache
 from .models import SavedSearch, SearchHistory
-from apps.core.models import Listing, PropertyType, Availability, PropertyFeature
+from apps.listings.models import Listing, PropertyType, Availability, PropertyFeature
 from utils.helpers import get_client_ip
+from utils.cache_utils import (
+    search_suggestions_cache_key,
+    property_types_cache_key,
+    availabilities_cache_key,
+    CACHE_TTL_SHORT,
+    CACHE_TTL_MEDIUM,
+    CACHE_TTL_LONG,
+)
 
 
 class SearchView(ListView):
@@ -243,10 +252,20 @@ class SearchView(ListView):
         selected_availability = self.request.GET.getlist('availability')
         selected_property_type = self.request.GET.getlist('property_type')
         
-        # Get filter options
+        # Get filter options (cached)
+        property_types = cache.get(property_types_cache_key())
+        if property_types is None:
+            property_types = list(PropertyType.objects.all())
+            cache.set(property_types_cache_key(), property_types, CACHE_TTL_LONG)
+        
+        availabilities = cache.get(availabilities_cache_key())
+        if availabilities is None:
+            availabilities = list(Availability.objects.all())
+            cache.set(availabilities_cache_key(), availabilities, CACHE_TTL_LONG)
+        
         context.update({
-            'property_types': PropertyType.objects.all(),
-            'availabilities': Availability.objects.all(),
+            'property_types': property_types,
+            'availabilities': availabilities,
             'features': PropertyFeature.objects.values_list('feature', flat=True).distinct(),
             'selected_availability': selected_availability,
             'selected_property_type': selected_property_type,
@@ -427,26 +446,32 @@ def search_suggestions(request):
     if len(query) < 2:
         return JsonResponse({'suggestions': []})
     
-    # Get city suggestions
-    cities = Listing.objects.filter(
-        city__icontains=query,
-        is_active=True
-    ).values_list('city', flat=True).distinct()[:10]
+    # Cache suggestions by query string (lowercased for cache hit rate)
+    cache_key = f"{search_suggestions_cache_key()}:{query.lower().strip()}"
+    suggestions = cache.get(cache_key)
     
-    # Get state suggestions
-    states = Listing.objects.filter(
-        state__icontains=query,
-        is_active=True
-    ).values_list('state', flat=True).distinct()[:10]
+    if suggestions is None:
+        # Get city suggestions
+        cities = Listing.objects.filter(
+            city__icontains=query,
+            is_active=True
+        ).values_list('city', flat=True).distinct()[:10]
+        
+        # Get state suggestions
+        states = Listing.objects.filter(
+            state__icontains=query,
+            is_active=True
+        ).values_list('state', flat=True).distinct()[:10]
+        
+        # Get property type suggestions
+        property_types = PropertyType.objects.filter(
+            name__icontains=query
+        ).values_list('name', flat=True)[:10]
+        
+        suggestions = list(set(list(cities) + list(states) + list(property_types)))
+        cache.set(cache_key, suggestions, CACHE_TTL_SHORT)
     
-    # Get property type suggestions
-    property_types = PropertyType.objects.filter(
-        name__icontains=query
-    ).values_list('name', flat=True)[:10]
-    
-    suggestions = list(cities) + list(states) + list(property_types)
-    
-    return JsonResponse({'suggestions': list(set(suggestions))})
+    return JsonResponse({'suggestions': suggestions})
 
 
 def search(request):

@@ -130,12 +130,10 @@ class TestAgentProfileModel(TestCase):
         """Test JSON fields work correctly"""
         agent_profile = AgentProfile.objects.create(
             user=self.user,
-            verification_documents=['doc1.pdf', 'doc2.jpg'],
             social_links={'twitter': '@agent', 'linkedin': 'agent-profile'},
             service_areas=['Area 1', 'Area 2', 'Area 3']
         )
         
-        self.assertEqual(agent_profile.verification_documents, ['doc1.pdf', 'doc2.jpg'])
         self.assertEqual(agent_profile.social_links, {'twitter': '@agent', 'linkedin': 'agent-profile'})
         self.assertEqual(agent_profile.service_areas, ['Area 1', 'Area 2', 'Area 3'])
 
@@ -190,13 +188,12 @@ class TestAgentViews(TestCase):
         
         url = reverse('agents:profile_create')
         data = {
-            'agency': self.agency.pk,
+            'agency_name': self.agency.name,
             'license_number': 'AG123456',
             'bio': 'I am a great agent',
             'phone': '1234567890',
             'specialties': 'Residential',
-            'languages': 'English',
-            'commission_rate': 2.5
+            'languages': 'English'
         }
         response = self.client.post(url, data)
         

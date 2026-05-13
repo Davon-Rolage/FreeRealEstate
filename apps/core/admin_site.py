@@ -1,12 +1,15 @@
 from django.contrib.admin import AdminSite
 from django.utils.translation import gettext_lazy
+from django.conf import settings
+
+BRAND_NAME = getattr(settings, 'BRAND_NAME', 'FreeRealEstate')
 
 
 class FreeRealEstateAdminSite(AdminSite):
-    site_title = gettext_lazy('Free Real Estate Admin')
-    site_header = gettext_lazy('Free Real Estate Administration')
-    index_title = gettext_lazy('Welcome to Free Real Estate Admin Portal')
-    
+    site_title = gettext_lazy(f'{BRAND_NAME} Admin')
+    site_header = gettext_lazy(f'{BRAND_NAME} Administration')
+    index_title = gettext_lazy(f'Welcome to {BRAND_NAME} Admin Portal')
+
     def get_app_list(self, request, app_label=None):
         """
         Return a sorted list of all installed apps that have been

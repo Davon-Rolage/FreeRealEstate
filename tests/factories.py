@@ -59,14 +59,6 @@ class ProfileFactory(factory.django.DjangoModelFactory):
     location = factory.Faker("city")
     website = factory.Faker("url")
     social_links = {}
-    license_number = factory.Faker("bothify", text="???###")
-    agency = None
-    specialties = factory.Faker("sentence", nb_words=3)
-    languages = factory.Faker("sentence", nb_words=2)
-    service_areas = factory.LazyFunction(lambda: ["Bangkok", "Phuket"])
-    commission_rate = factory.Faker("random_int", min=1, max=10)
-    is_verified_agent = False
-    verification_documents = []
     preferred_language = "en"
     email_notifications = True
     push_notifications = True
@@ -77,34 +69,11 @@ class ProfileFactory(factory.django.DjangoModelFactory):
     def profile_picture(self, create, extracted, **kwargs):
         # Skip image generation in tests unless explicitly provided
         pass
-    
-    @factory.post_generation
-    def agency(self, create, extracted, **kwargs):
-        if not create:
-            return
-        if extracted:
-            self.agency = extracted
-        elif self.user.is_agent:
-            # Create a default agency for agents
-            from tests.factories_agents import AgencyFactory
-            self.agency = AgencyFactory()
-            self.save()
-
-
-class AgentProfileFactory(ProfileFactory):
-    user = factory.SubFactory(AgentUserFactory)
-    license_number = factory.Faker("bothify", text="??????####")
-    specialties = factory.Faker("sentence", nb_words=3)
-    languages = factory.Faker("sentence", nb_words=2)
-    service_areas = factory.LazyFunction(lambda: ["Bangkok", "Phuket", "Chiang Mai"])
-    commission_rate = factory.Faker("random_int", min=1, max=10)
-    is_verified_agent = True
-    verification_documents = []
 
 
 class PropertyTypeFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.PropertyType"
+        model = "listings.PropertyType"
     
     name = factory.Faker("word")
     icon = factory.Faker("word")
@@ -112,7 +81,7 @@ class PropertyTypeFactory(factory.django.DjangoModelFactory):
 
 class AmenityFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.PropertyFeature"
+        model = "listings.PropertyFeature"
     
     listing = factory.SubFactory("tests.factories.ListingFactory")
     feature = factory.Faker("word")
@@ -122,7 +91,7 @@ class AmenityFactory(factory.django.DjangoModelFactory):
 
 class ListingFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.Listing"
+        model = "listings.Listing"
 
     title = factory.Faker("sentence", nb_words=4)
     description = factory.Faker("text", max_nb_chars=500)
@@ -155,7 +124,7 @@ class ListingFactory(factory.django.DjangoModelFactory):
 
 class ListingImageFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = "core.ListingImage"
+        model = "listings.ListingImage"
     
     listing = factory.SubFactory(ListingFactory)
     image_file = factory.django.ImageField()

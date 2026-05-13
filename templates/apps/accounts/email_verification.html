@@ -2,7 +2,7 @@
 
 {% trans "Hello" %} {{ user.first_name|default:user.email }},
 
-{% trans "Thank you for registering at Real Estate Platform!" %}
+{% trans "Thank you for registering at" %} {{ BRAND_NAME }}!
 
 {% trans "Please click the link below to verify your email address and activate your account:" %}
 
@@ -13,4 +13,4 @@ http://{{ domain }}{% url 'accounts:activate' uidb64=uid token=token %}
 {% trans "If you did not create an account, please ignore this email." %}
 
 {% trans "Best regards," %}
-{% trans "The Real Estate Platform Team" %}
+{% trans "The" %} {{ BRAND_NAME }} {% trans "Team" %}

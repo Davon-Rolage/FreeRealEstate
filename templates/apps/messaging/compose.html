@@ -13,7 +13,7 @@
     <div class="compose-card">
         <!-- Header -->
         <div class="compose-header">
-            <i class="bi bi-send" style="font-size: 32px; margin-bottom: 8px;"></i>
+            <i class="bi bi-send compose-header-icon"></i>
             <h3>{% trans "New Message" %}</h3>
             <p class="mb-0">{% trans "Start a conversation with anyone in the community" %}</p>
         </div>
@@ -27,7 +27,7 @@
                 <div class="form-group">
                     <label for="recipientSearch">{% trans "To:" %}</label>
                     <div class="user-search d-flex position-relative">
-                        <button type="button" class="btn btn-sm position-absolute start-0 top-50 translate-middle-y me-1" id="searchBtn" style="z-index: 10;">
+                        <button type="button" class="btn btn-sm position-absolute start-0 top-50 translate-middle-y me-1 search-btn-zindex" id="searchBtn">
                             <i class="bi bi-search"></i>
                         </button>
                         <input
@@ -49,15 +49,15 @@
                     <input type="hidden" name="recipient" id="recipientId" required>
                     
                     <!-- Selected User Display -->
-                    <div class="selected-user" id="selectedUser" style="display: none;">
-                        <a href="#" id="selectedUserLink" class="selected-user-info" style="text-decoration: none; color: inherit; flex: 1;">
+                    <div class="selected-user d-none" id="selectedUser">
+                        <a href="#" id="selectedUserLink" class="selected-user-info text-decoration-none color-inherit flex-1">
                             <div class="user-avatar" id="selectedAvatar"></div>
                             <div>
                                 <div class="user-name" id="selectedName"></div>
                                 <div class="user-email" id="selectedEmail"></div>
                             </div>
                         </a>
-                        <button type="button" class="remove-user" onclick="clearRecipient()">
+                        <button type="button" class="remove-user" data-action="clear-recipient">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>
@@ -109,7 +109,7 @@
                 <div class="form-actions">
                     <a href="{{ request.META.HTTP_REFERER|default:'#' }}"
                        class="btn btn-secondary-compose btn-compose"
-                       onclick="handleCancel(event)">
+                       data-action="cancel">
                         {% trans "Cancel" %}
                     </a>
                     <button type="submit" class="btn btn-primary-compose btn-compose" id="sendBtn" 
@@ -135,308 +135,31 @@
         </small>
     </div>
 </div>
+
+{% trans "No users found" as txt_no_users_found %}
+{% trans "Save messages to yourself" as txt_save_messages %}
+{% trans "Saved Messages" as txt_saved_messages %}
+{% trans "You blocked this user and cannot send messages to them." as txt_blocked_user %}
+{% trans "Cannot send messages to this user." as txt_blocked_by %}
+{% trans "Please select a recipient" as txt_select_recipient %}
+
+<div id="page-data"
+     data-profile-url="{% url 'accounts:profile' %}"
+     data-inbox-url="{% url 'messaging:inbox' %}">
+</div>
+
+<script id="page-i18n" type="application/json">
+{
+  "noUsersFound": "{{ txt_no_users_found|escapejs }}",
+  "saveMessages": "{{ txt_save_messages|escapejs }}",
+  "savedMessages": "{{ txt_saved_messages|escapejs }}",
+  "blockedUser": "{{ txt_blocked_user|escapejs }}",
+  "blockedBy": "{{ txt_blocked_by|escapejs }}",
+  "selectRecipient": "{{ txt_select_recipient|escapejs }}"
+}
+</script>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-let selectedUserId = null;
-let searchTimeout = null;
-
-
-document.getElementById('content').addEventListener('input', function() {
-    document.getElementById('contentCount').textContent = this.value.length;
-    validateForm();
-});
-
-// User search - search when Enter is pressed or search button is clicked
-document.getElementById('recipientSearch').addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-        event.preventDefault();
-        performSearch();
-    }
-});
-
-// Search button click handler
-document.getElementById('searchBtn').addEventListener('click', function() {
-    performSearch();
-});
-
-// Perform search function
-function performSearch() {
-    const query = document.getElementById('recipientSearch').value.trim();
-    
-    if (query.length < 2) {
-        hideSuggestions();
-        return;
-    }
-    
-    searchUsers(query);
-}
-
-// Search users via AJAX
-function searchUsers(query) {
-    fetch(`/messages/search-users/?q=${encodeURIComponent(query)}`, {
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        showSuggestions(data.users);
-    })
-    .catch(error => {
-        console.error('Error searching users:', error);
-    });
-}
-
-// Show user suggestions
-function showSuggestions(users) {
-    const suggestionsDiv = document.getElementById('userSuggestions');
-    
-    if (users.length === 0) {
-        suggestionsDiv.innerHTML = `
-            <div class="user-suggestion">
-                <div class="user-info">
-                    <p class="user-name text-muted">{% trans "No users found" %}</p>
-                </div>
-            </div>
-        `;
-    } else {
-        suggestionsDiv.innerHTML = users.map(user => `
-            <div class="user-suggestion" onclick="selectUser(${user.id}, '${user.username}', '${user.email || ''}', '${user.full_name}', ${user.is_self || false})">
-                ${user.is_self ? 
-                    `<div class="user-avatar saved-messages-avatar" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                        <i class="fas fa-bookmark"></i>
-                    </div>` :
-                    (user.avatar_url ? 
-                        `<img src="${user.avatar_url}" alt="${user.username}" class="user-avatar">` :
-                        `<div class="user-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                            ${user.username[0].toUpperCase()}
-                        </div>`
-                    )
-                }
-                <div class="user-info">
-                    <p class="user-name">${user.full_name}</p>
-                    <p class="user-email">${user.is_self ? '{% trans "Save messages to yourself" %}' : '@' + user.username + (user.is_agent ? '' : ' • ' + (user.email || ''))}</p>
-                </div>
-            </div>
-        `).join('');
-    }
-    
-    suggestionsDiv.style.display = 'block';
-}
-
-// Hide suggestions
-function hideSuggestions() {
-    document.getElementById('userSuggestions').style.display = 'none';
-}
-
-// Select a user
-function selectUser(userId, username, email, fullName, isSelf = false) {
-    selectedUserId = userId;
-    
-    // Update hidden field
-    document.getElementById('recipientId').value = userId;
-    
-    // Update search input
-    document.getElementById('recipientSearch').value = fullName;
-    
-    // Show selected user display
-    const selectedDiv = document.getElementById('selectedUser');
-    const avatarDiv = document.getElementById('selectedAvatar');
-    const userLink = document.getElementById('selectedUserLink');
-    
-    if (isSelf) {
-        // Saved Messages style
-        avatarDiv.innerHTML = '<i class="fas fa-bookmark"></i>';
-        avatarDiv.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-        document.getElementById('selectedName').textContent = '{% trans "Saved Messages" %}';
-        document.getElementById('selectedEmail').textContent = '{% trans "Save messages to yourself" %}';
-        
-        // Set link to own profile
-        userLink.href = '{% url "accounts:profile" %}';
-        
-        // Enable form for Saved Messages
-        enableComposeForm();
-    } else {
-        avatarDiv.innerHTML = '';
-        avatarDiv.textContent = username[0].toUpperCase();
-        avatarDiv.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
-        document.getElementById('selectedName').textContent = fullName;
-        document.getElementById('selectedEmail').textContent = email ? `@${username}` : username;
-        
-        // Set link to user profile
-        userLink.href = `/accounts/profile/${username}/`;
-        
-        // Check block status for other users
-        checkBlockStatus(userId);
-    }
-    
-    selectedDiv.style.display = 'flex';
-    hideSuggestions();
-    
-    validateForm();
-}
-
-// Check block status for selected user
-function checkBlockStatus(userId) {
-    fetch(`/accounts/check-block-status/${userId}/`)
-    .then(response => response.json())
-    .then(data => {
-        if (data.is_blocked || data.is_blocked_by) {
-            // Disable form
-            disableComposeForm(data.is_blocked, data.is_blocked_by);
-        } else {
-            // Enable form
-            enableComposeForm();
-        }
-    })
-    .catch(error => {
-        console.error('Error checking block status:', error);
-        // Enable form on error
-        enableComposeForm();
-    });
-}
-
-// Disable compose form when blocked
-function disableComposeForm(isBlocked, isBlockedBy) {
-    const textarea = document.getElementById('content');
-    const sendBtn = document.getElementById('sendBtn');
-    const selectedUser = document.getElementById('selectedUser');
-    
-    // Disable inputs
-    textarea.disabled = true;
-    sendBtn.disabled = true;
-    
-    // Only disable the selected user box if this user is blocked by someone else
-    // If this user blocked someone else, allow them to remove the selection
-    if (isBlockedBy) {
-        // Add muted/disabled styling to selected user
-        selectedUser.style.opacity = '0.6';
-        selectedUser.style.pointerEvents = 'none';
-    } else {
-        // Keep normal styling but show warning
-        selectedUser.style.opacity = '1';
-        selectedUser.style.pointerEvents = 'auto';
-    }
-    
-    // Show alert message if not already shown
-    let alertDiv = selectedUser.querySelector('.alert');
-    if (!alertDiv) {
-        alertDiv = document.createElement('div');
-        alertDiv.className = 'alert mt-2';
-        selectedUser.appendChild(alertDiv);
-    }
-    
-    if (isBlocked) {
-        alertDiv.className = 'alert alert-warning mt-2';
-        alertDiv.innerHTML = '<i class="bi bi-info-circle"></i> {% trans "You blocked this user and cannot send messages to them." %}';
-    } else if (isBlockedBy) {
-        alertDiv.className = 'alert alert-danger mt-2';
-        alertDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> {% trans "Cannot send messages to this user." %}';
-    }
-}
-
-// Enable compose form
-function enableComposeForm() {
-    const textarea = document.getElementById('content');
-    const sendBtn = document.getElementById('sendBtn');
-    const selectedUser = document.getElementById('selectedUser');
-    
-    // Enable inputs
-    textarea.disabled = false;
-    // Don't enable send button until content is entered
-    
-    // Remove muted styling
-    selectedUser.style.opacity = '1';
-    selectedUser.style.pointerEvents = 'auto';
-    
-    // Remove alert message
-    const alertDiv = selectedUser.querySelector('.alert');
-    if (alertDiv) {
-        alertDiv.remove();
-    }
-}
-
-// Clear recipient
-function clearRecipient() {
-    selectedUserId = null;
-    document.getElementById('recipientId').value = '';
-    document.getElementById('recipientSearch').value = '';
-    document.getElementById('selectedUser').style.display = 'none';
-    hideSuggestions();
-    validateForm();
-}
-
-// Validate form
-function validateForm() {
-    const hasRecipient = selectedUserId !== null;
-    const hasContent = document.getElementById('content').value.trim().length > 0;
-    
-    document.getElementById('sendBtn').disabled = !(hasRecipient && hasContent);
-}
-
-// Hide suggestions when clicking outside
-document.addEventListener('click', function(event) {
-    const searchContainer = document.querySelector('.user-search');
-    if (!searchContainer.contains(event.target)) {
-        hideSuggestions();
-    }
-});
-
-// Form submission
-document.getElementById('composeForm').addEventListener('submit', function(e) {
-    if (!selectedUserId) {
-        e.preventDefault();
-        alert('{% trans "Please select a recipient" %}');
-        return;
-    }
-});
-
-// Initialize
-document.addEventListener('DOMContentLoaded', function() {
-    // Pre-fill recipient if provided in URL or from template context
-    const urlParams = new URLSearchParams(window.location.search);
-    const recipientId = urlParams.get('recipient');
-    
-    if (recipientId) {
-        // Set the hidden recipient ID
-        document.getElementById('recipientId').value = recipientId;
-        selectedUserId = recipientId;
-        validateForm();
-        
-        // If recipient name is not already in the input field, fetch it
-        const recipientSearch = document.getElementById('recipientSearch');
-        if (!recipientSearch.value) {
-            // In a real implementation, you'd fetch user details via API
-            // For now, the template should have pre-filled the name
-            recipientSearch.readOnly = true;
-        }
-    }
-    
-    // Pre-fill message content if coming from property page
-    const propertyMessage = sessionStorage.getItem('propertyMessage');
-    if (propertyMessage) {
-        const messageField = document.getElementById('content');
-        if (messageField) {
-            messageField.value = propertyMessage;
-            messageField.focus();
-            // Move cursor to end of message
-            messageField.setSelectionRange(messageField.value.length, messageField.value.length);
-        }
-        // Clear the stored message so it doesn't persist
-        sessionStorage.removeItem('propertyMessage');
-        sessionStorage.removeItem('propertyTitle');
-    }
-});
-
-function handleCancel(event) {
-    event.preventDefault();
-    if (document.referrer) {
-        window.location = document.referrer;
-    } else {
-        window.location = '{% url "messaging:inbox" %}';
-    }
-}
-</script>
+<script src="{% static 'js/pages/messaging-compose.js' %}?v=1.0.1"></script>
 {% endblock %}

@@ -57,7 +57,7 @@
                                 <button class="btn btn-sm btn-warning" disabled>
                                     <i class="bi bi-clock"></i> {% trans "Verification in Process" %}
                                 </button>
-                                <a href="#" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#verificationStatusModal">
+                                <a href="#" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#verificationStatusModal">
                                     <i class="bi bi-eye"></i> {% trans "View Request" %}
                                 </a>
                                 <a href="#" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelVerificationModal">
@@ -69,7 +69,7 @@
                                 <a href="#" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#verificationStatusModal">
                                     <i class="bi bi-exclamation-triangle"></i> {% trans "Request Rejected" %}
                                 </a>
-                                <a href="{% url 'agents:profile_create' %}" class="btn btn-sm btn-warning">
+                                <a href="{% url 'agents:verification_resubmit' %}" class="btn btn-sm btn-warning">
                                     <i class="bi bi-arrow-clockwise"></i> {% trans "Resubmit Request" %}
                                 </a>
                             </div>
@@ -229,7 +229,7 @@
                                         {% endif %}
 
                                         {% if listing.is_featured %}
-                                        <span class="badge featured-badge text-black" style="position: relative; left: 5px; top: 2px; ">
+                                        <span class="badge featured-badge text-black featured-badge-offset">
                                             <i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}
                                         </span>
                                         {% endif %}
@@ -284,11 +284,11 @@
                                     <div class="col-md-4">
                                         {% if favorite.listing.images.first %}
                                         <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none h-100 d-block">
-                                            <img src="{{ favorite.listing.images.first.image_file.url }}" class="img-fluid rounded-start h-100 w-100 img-cover" alt="Property" style="object-fit: cover;">
+                                            <img src="{{ favorite.listing.images.first.image_file.url }}" class="img-fluid rounded-start h-100 w-100 img-cover" alt="Property">
                                         </a>
                                         {% else %}
                                         <a href="{% url 'listings:detail' favorite.listing.slug %}" class="text-decoration-none h-100 d-block">
-                                            <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="img-fluid rounded-start h-100 w-100 img-cover" alt="Property" style="object-fit: cover;">
+                                            <img src="{% static 'images/placeholders/property-placeholder.jpg' %}" class="img-fluid rounded-start h-100 w-100 img-cover" alt="Property">
                                         </a>
                                         {% endif %}
                                     </div>
@@ -440,7 +440,8 @@
 </div>
 
 <!-- Cancel Verification Modal -->
-{% if user.is_agent and not user.agent_profile.is_verified %}
+{% if user.is_agent and not user.agent_profile.is_verified and user.agent_profile.verification_request %}
+{% if user.agent_profile.verification_request.status == 'pending' or user.agent_profile.verification_request.status == 'resubmitted' %}
 <div class="modal fade" id="cancelVerificationModal" tabindex="-1" aria-labelledby="cancelVerificationModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -464,6 +465,7 @@
         </div>
     </div>
 </div>
+{% endif %}
 {% endif %}
 
 <!-- Verification Status Modal -->
@@ -578,7 +580,7 @@
                                         <div class="flex-shrink-0 me-3">
                                             {% if doc.is_image %}
                                                 <img src="{{ doc.file.url }}" alt="{{ doc.filename }}" 
-                                                     class="rounded" style="width: 40px; height: 40px; object-fit: cover;">
+                                                     class="rounded img-width-40px img-height-40px img-cover">
                                             {% elif doc.is_pdf %}
                                                 <i class="bi bi-file-earmark-pdf text-danger fs-4"></i>
                                             {% else %}
@@ -587,14 +589,14 @@
                                         </div>
                                         <div class="flex-grow-1">
                                             <small class="fw-medium">{{ doc.filename }}</small>
-                                            <div class="text-muted" style="font-size: 0.75rem;">
+                                            <div class="text-muted font-size-075rem">
                                                 {% trans "Uploaded" %} {{ doc.uploaded_at|date:"M d, Y H:i" }}
                                             </div>
                                         </div>
                                         <div class="flex-shrink-0">
                                             {% if doc.is_image %}
                                                 <button type="button" class="btn btn-sm btn-outline-info me-1" 
-                                                        onclick="window.open('{{ doc.file.url }}', '_blank')">
+                                                        data-action="open-window" data-url="{{ doc.file.url }}">
                                                     <i class="bi bi-eye"></i>
                                                 </button>
                                             {% endif %}
@@ -622,7 +624,7 @@
                 
                 {% if user.agent_profile.verification_request.status == 'rejected' %}
                 <div class="d-grid">
-                    <a href="{% url 'agents:profile_create' %}" class="btn btn-warning">
+                    <a href="{% url 'agents:verification_resubmit' %}" class="btn btn-warning">
                         <i class="bi bi-arrow-clockwise"></i> {% trans "Resubmit Request" %}
                     </a>
                 </div>
@@ -644,40 +646,7 @@
 {% endblock %}
 
 {% block extra_js %}
+<!-- Chart.js loaded here for future use -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-{% if user.is_agent %}
-// Performance chart for agents - Commented out for future use
-/*
-const ctx = document.getElementById('performanceChart').getContext('2d');
-new Chart(ctx, {
-    type: 'line',
-    data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-        datasets: [{
-            label: 'Property Views',
-            data: [12, 19, 3, 5, 2, 3],
-            borderColor: '#007bff',
-            backgroundColor: 'rgba(0, 123, 255, 0.1)',
-            tension: 0.1
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                display: false
-            }
-        },
-        scales: {
-            y: {
-                beginAtZero: true
-            }
-        }
-    }
-});
-*/
-{% endif %}
-</script>
+<script src="{% static 'js/pages/dashboard.js' %}?v=1.0.1"></script>
 {% endblock %}

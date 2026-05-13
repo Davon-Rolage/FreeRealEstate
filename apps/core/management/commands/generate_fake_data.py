@@ -17,7 +17,7 @@ from django.core.management.base import BaseCommand
 
 from apps.accounts.models import Profile
 from apps.agents.models import Agency, AgentProfile
-from apps.core.models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
+from apps.listings.models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
 from apps.favorites.models import Favorite
 from apps.messaging.models import Thread, Message
 from apps.notifications.models import Notification, EmailNotification
@@ -277,7 +277,7 @@ class Command(BaseCommand):
             User.objects.all().exclude(is_superuser=True).delete()
         
         # Create base data
-        self.create_moderators_group()
+        self.create_agency_moderators_group()
         self.create_property_types()
         self.create_availabilities()
         agencies = self.create_agencies()
@@ -299,12 +299,12 @@ class Command(BaseCommand):
         self.stdout.write(f"Created: {NUM_MESSAGES} messages, {NUM_NOTIFICATIONS} notifications")
         self.stdout.write("You can now login with any user email and password 'password123'")
 
-    def create_moderators_group(self):
-        """Create moderators group with necessary permissions"""
-        self.stdout.write("Creating moderators group...")
+    def create_agency_moderators_group(self):
+        """Create agency_moderators group with necessary permissions"""
+        self.stdout.write("Creating agency_moderators group...")
         
-        # Get or create the moderators group
-        moderators_group, created = Group.objects.get_or_create(name='moderators')
+        # Get or create the agency_moderators group
+        moderators_group, created = Group.objects.get_or_create(name='agency_moderators')
         
         if created:
             # Add permissions for managing agent verification requests
@@ -334,7 +334,7 @@ class Command(BaseCommand):
         superuser = User.objects.filter(is_superuser=True).first()
         if superuser:
             superuser.groups.add(moderators_group)
-            self.stdout.write("  ✓ Added superuser to moderators group")
+            self.stdout.write("  ✓ Added superuser to agency_moderators group")
         
         return moderators_group
 
@@ -418,12 +418,6 @@ class Command(BaseCommand):
                     'twitter': fake.url(),
                     'linkedin': fake.url()
                 } if fake.boolean() else {},
-                specialties=', '.join(random.sample(SPECIALTIES, random.randint(1, 4))) if user.is_agent else '',
-                languages=', '.join(random.sample(LANGUAGES, random.randint(1, 3))) if user.is_agent else '',
-                service_areas=fake.random_elements(elements=[fake.city() for _ in range(20)], unique=True, length=random.randint(3, 8)) if user.is_agent else [],
-                commission_rate=Decimal(str(round(random.uniform(1.0, 10.0), 2))) if user.is_agent else None,
-                is_verified_agent=fake.boolean(chance_of_getting_true=60) if user.is_agent else False,
-                verification_documents=[f"doc_{i}.pdf" for i in range(random.randint(1, 3))] if user.is_agent else [],
                 preferred_language=random.choice(['en', 'es', 'fr', 'de']),
                 email_notifications=fake.boolean(chance_of_getting_true=80),
                 push_notifications=fake.boolean(chance_of_getting_true=70),
@@ -448,7 +442,6 @@ class Command(BaseCommand):
                 bio=fake.paragraph(nb_sentences=3),
                 phone=fake.numerify(text='###-###-####'),  # Format: 123-456-7890
                 is_verified=fake.boolean(chance_of_getting_true=60),
-                verification_documents=[f"doc_{i}.pdf" for i in range(random.randint(1, 3))],
                 specialties=', '.join(random.sample(SPECIALTIES, random.randint(1, 4))),
                 languages=', '.join(random.sample(LANGUAGES, random.randint(1, 3))),
                 service_areas=fake.random_elements(elements=[fake.city() for _ in range(20)], unique=True, length=random.randint(3, 8)),

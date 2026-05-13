@@ -26,7 +26,7 @@ class Notification(models.Model):
     
     # Optional related objects
     sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='sent_notifications')
-    listing = models.ForeignKey('core.Listing', on_delete=models.CASCADE, null=True, blank=True)
+    listing = models.ForeignKey('listings.Listing', on_delete=models.CASCADE, null=True, blank=True)
     agent = models.ForeignKey('agents.AgentProfile', on_delete=models.CASCADE, null=True, blank=True)
     action_url = models.URLField(blank=True)
 

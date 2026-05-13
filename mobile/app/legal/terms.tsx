@@ -167,7 +167,7 @@ export default function TermsOfServiceScreen() {
           <View style={[styles.contactCard, {backgroundColor: colors.card, borderColor: colors.border}]}>
             <ThemedText style={styles.contactText}>{BRAND_NAME}</ThemedText>
             <ThemedText style={[styles.contactText, {color: colors.textSecondary}]}>
-              legal@peeraphatproperty99.com
+              legal@freerealestate.com
             </ThemedText>
             <ThemedText style={[styles.contactText, {color: colors.textSecondary}]}>
               Phuket, Thailand

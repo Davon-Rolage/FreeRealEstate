@@ -4,9 +4,11 @@
 <form method="post" action="{% url 'hijack:acquire' %}" class="d-inline">
     {% csrf_token %}
     <input type="hidden" name="user_pk" value="{{ user.pk }}">
-    <button type="submit" 
-            class="btn btn-sm btn-warning"
-            onclick="return confirm('{% trans "Are you sure you want to reincarnate as this user?" %}\n{% trans "All actions will be attributed to them." %}')">
+    <button type="submit"
+            class="btn btn-sm btn-warning hijack-submit-btn"
+            data-confirm-line1="{% trans "Are you sure you want to reincarnate as this user?" %}"
+            data-confirm-line2="{% trans "All actions will be attributed to them." %}">
         <i class="bi bi-person-badge"></i> {% trans "Reincarnate" %}
     </button>
 </form>
+<script src="{% static 'js/components/hijack.js' %}?v=1.0.1"></script>

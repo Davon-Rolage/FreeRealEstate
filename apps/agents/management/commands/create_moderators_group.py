@@ -5,14 +5,14 @@ from apps.agents.models import AgentVerificationRequest
 
 
 class Command(BaseCommand):
-    help = 'Create the moderators group with necessary permissions'
+    help = 'Create the agency_moderators group with necessary permissions'
 
     def handle(self, *args, **options):
-        # Create the moderators group
-        group, created = Group.objects.get_or_create(name='moderators')
+        # Create the agency_moderators group
+        group, created = Group.objects.get_or_create(name='agency_moderators')
         
         if created:
-            self.stdout.write(self.style.SUCCESS('Successfully created moderators group'))
+            self.stdout.write(self.style.SUCCESS('Successfully created agency_moderators group'))
         else:
             self.stdout.write(self.style.WARNING('Moderators group already exists'))
         
@@ -37,16 +37,16 @@ class Command(BaseCommand):
             group.permissions.add(permission)
         
         self.stdout.write(
-            self.style.SUCCESS(f'Added {len(permissions)} verification permissions to moderators group')
+            self.style.SUCCESS(f'Added {len(permissions)} verification permissions to agency_moderators group')
         )
         
         # List current members
         users = group.user_set.all()
         if users:
-            self.stdout.write(f'Current moderators: {", ".join([u.username for u in users])}')
+            self.stdout.write(f'Current agency_moderators: {", ".join([u.username for u in users])}')
         else:
-            self.stdout.write('No users in moderators group yet. Add users with:')
+            self.stdout.write('No users in agency_moderators group yet. Add users with:')
             self.stdout.write('  python manage.py shell')
             self.stdout.write('  >>> from django.contrib.auth.models import Group, User')
-            self.stdout.write('  >>> moderators = Group.objects.get(name="moderators")')
-            self.stdout.write('  >>> moderators.user_set.add(User.objects.get(username="admin"))')
+            self.stdout.write('  >>> agency_moderators = Group.objects.get(name="agency_moderators")')
+            self.stdout.write('  >>> agency_moderators.user_set.add(User.objects.get(username="admin"))')

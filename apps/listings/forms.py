@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from apps.core.models import Listing, PropertyType, Availability, PropertyFeature
+from apps.listings.models import Listing, PropertyType, Availability, PropertyFeature
 
 
 class PropertyFeatureForm(forms.ModelForm):
@@ -142,7 +142,7 @@ class ListingForm(forms.ModelForm):
         
         # Filter property types and availabilities to only active ones
         self.fields['property_type'].queryset = PropertyType.objects.all()
-        self.fields['availability'].queryset = Availability.objects.all()
+        self.fields['availability'].queryset = Availability.objects.all().order_by('id')
     
     def clean(self):
         cleaned_data = super().clean()

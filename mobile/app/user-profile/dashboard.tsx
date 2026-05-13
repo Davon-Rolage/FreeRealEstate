@@ -33,7 +33,7 @@ export default function DashboardScreen() {
 
   const fetchDashboardStats = async () => {
     try {
-      const response = await fetch(`${API_CONFIG.BASE_URL}/properties/api/agent/dashboard/`, {
+      const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AGENT_DASHBOARD}`, {
         headers: {
           'Authorization': `Token ${token}`,
           'Content-Type': 'application/json',

@@ -2,18 +2,20 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
-from django.db.models import Q, Count, OuterRef, Subquery, Max, Case, When, BooleanField
+from django.db.models import Q, Count, OuterRef, Subquery, Max, Case, When, BooleanField, Exists
 from django.http import JsonResponse, HttpResponseBadRequest
 from django.views.generic import ListView, DetailView, CreateView
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
+from django.core.exceptions import ValidationError
 
 from .models import Thread, Message
 from .forms import ComposeForm
+from .rate_limiter import is_rate_limited, get_rate_limit_key
 from apps.accounts.models import User
-from apps.core.models import Listing
+from apps.listings.models import Listing
 from apps.notifications.tasks import (
     notify_agent_of_inquiry_task,
     notify_user_inquiry_receipt_task,
@@ -54,6 +56,26 @@ class InboxView(LoginRequiredMixin, ListView):
             thread=OuterRef('pk')
         ).order_by('-created_at').values('sender__username')[:1]
         
+        from apps.accounts.models import BlockedUser
+
+        # Annotate block status to avoid N+1 queries in get_context_data
+        blocked_by_me = BlockedUser.objects.filter(
+            blocker=user, blocked=OuterRef('sender') if True else OuterRef('recipient')
+        )
+        # We need two separate Exists annotations for sender and recipient
+        sender_is_blocked = Exists(
+            BlockedUser.objects.filter(blocker=user, blocked=OuterRef('sender'))
+        )
+        recipient_is_blocked = Exists(
+            BlockedUser.objects.filter(blocker=user, blocked=OuterRef('recipient'))
+        )
+        sender_blocked_me = Exists(
+            BlockedUser.objects.filter(blocker=OuterRef('sender'), blocked=user)
+        )
+        recipient_blocked_me = Exists(
+            BlockedUser.objects.filter(blocker=OuterRef('recipient'), blocked=user)
+        )
+
         queryset = Thread.objects.filter(
             Q(sender=user) | Q(recipient=user),
             is_active=True
@@ -79,43 +101,35 @@ class InboxView(LoginRequiredMixin, ListView):
                 default=False,
                 output_field=BooleanField()
             ),
+            _sender_is_blocked=sender_is_blocked,
+            _recipient_is_blocked=recipient_is_blocked,
+            _sender_blocked_me=sender_blocked_me,
+            _recipient_blocked_me=recipient_blocked_me,
         ).order_by('-is_pinned', '-updated_at')  # Pinned first, then by date
-        
+
         return queryset
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['page_title'] = 'Messages'
         context['active_tab'] = 'inbox'
-        
+
         # Get messaging statistics
         user = self.request.user
         context['unread_threads_count'] = sum(
             1 for thread in context['threads'] if thread.unread_count > 0
         )
         context['total_threads_count'] = context['threads'].paginator.count if hasattr(context['threads'], 'paginator') else len(context['threads'])
-        
-        # Add block status to each thread
-        from apps.accounts.models import BlockedUser
+
+        # Add block status to each thread using pre-annotated values
         for thread in context['threads']:
             if thread.sender == user:
-                other_user = thread.recipient
+                thread.is_blocked = thread._sender_is_blocked
+                thread.is_blocked_by = thread._sender_blocked_me
             else:
-                other_user = thread.sender
-            
-            if other_user and other_user != user:
-                thread.is_blocked = BlockedUser.objects.filter(
-                    blocker=user,
-                    blocked=other_user
-                ).exists()
-                thread.is_blocked_by = BlockedUser.objects.filter(
-                    blocker=other_user,
-                    blocked=user
-                ).exists()
-            else:
-                thread.is_blocked = False
-                thread.is_blocked_by = False
-        
+                thread.is_blocked = thread._recipient_is_blocked
+                thread.is_blocked_by = thread._recipient_blocked_me
+
         return context
 
 
@@ -124,25 +138,28 @@ class ThreadView(LoginRequiredMixin, DetailView):
     model = Thread
     template_name = 'apps/messaging/thread.html'
     context_object_name = 'thread'
-    
+
     def get_queryset(self):
+        user = self.request.user
         return Thread.objects.filter(
-            Q(sender=self.request.user) | Q(recipient=self.request.user),
+            Q(sender=user) | Q(recipient=user),
             is_active=True
-        ).select_related('sender', 'recipient').prefetch_related('messages__sender')
-    
+        ).exclude(
+            Q(sender=user, deleted_by_sender=True) | Q(recipient=user, deleted_by_recipient=True)
+        ).select_related('sender', 'recipient')
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         thread = context['thread']
         user = self.request.user
-        
+
         # Get the other participant
         if thread.sender == user:
             other_user = thread.recipient
         else:
             other_user = thread.sender
         context['other_user'] = other_user
-        
+
         # Check block status
         from apps.accounts.models import BlockedUser
         is_blocked = BlockedUser.objects.filter(
@@ -151,20 +168,32 @@ class ThreadView(LoginRequiredMixin, DetailView):
         is_blocked_by = BlockedUser.objects.filter(
             blocker=other_user, blocked=user
         ).exists()
-        
+
         # Add block status to context
         context['is_blocked'] = is_blocked
         context['is_blocked_by'] = is_blocked_by
-        
+
         # Mark messages as read
         thread.mark_as_read(user)
-        
-        context['messages'] = [
-            msg for msg in thread.messages.all().order_by('created_at')
-            if msg.is_visible_to(self.request.user)
+
+        # Paginate messages: load last 50 by default, support ?page=N for older
+        all_messages = [
+            msg for msg in thread.messages.select_related('sender').order_by('created_at')
+            if msg.is_visible_to(user)
         ]
+        page_num = self.request.GET.get('page')
+        if page_num:
+            paginator = Paginator(all_messages, 50)
+            page = paginator.get_page(page_num)
+            context['messages'] = page.object_list
+            context['has_older_messages'] = page.has_next()
+        else:
+            # Default: show last 50 messages
+            context['messages'] = all_messages[-50:] if len(all_messages) > 50 else all_messages
+            context['has_older_messages'] = len(all_messages) > 50
+
         context['page_title'] = f"Conversation with {context['other_user'].username}"
-        
+
         return context
     
     def render_to_response(self, context, **response_kwargs):
@@ -240,11 +269,9 @@ class ComposeView(LoginRequiredMixin, CreateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['page_title'] = 'New Message'
-        # Include current user for "Saved Messages" feature
-        context['users'] = User.objects.filter(
-            is_active=True
-        ).order_by('username')
-        
+        # NOTE: Full user list removed for performance. Use search_users AJAX endpoint instead.
+        context['users'] = []
+
         # Pre-fill recipient if provided
         recipient_id = self.request.GET.get('recipient')
         if recipient_id:
@@ -407,31 +434,40 @@ class ComposeView(LoginRequiredMixin, CreateView):
 @require_POST
 def send_message(request, thread_id):
     """Send a new message in an existing thread"""
+    # Rate limit: 30 messages per minute per user
+    rate_key = get_rate_limit_key('msg_send', str(request.user.id))
+    if is_rate_limited(rate_key, limit=30, window=60):
+        return JsonResponse({'success': False, 'error': 'Rate limit exceeded. Please wait before sending more messages.'}, status=429)
+
     thread = get_object_or_404(Thread, id=thread_id, is_active=True)
-    
+
     # Check if user is part of this thread
     if thread.sender != request.user and thread.recipient != request.user:
         return HttpResponseBadRequest("You are not authorized to send messages in this thread")
-    
+
     content = request.POST.get('content', '').strip()
     if not content:
         return HttpResponseBadRequest("Message content cannot be empty")
-    
-    # Create message
-    message = Message.objects.create(
-        thread=thread,
-        sender=request.user,
-        content=content
-    )
-    
+    if len(content) > 2000:
+        return HttpResponseBadRequest("Message content exceeds 2000 characters")
+
+    # Validate content via model validators
+    msg = Message(thread=thread, sender=request.user, content=content)
+    try:
+        msg.full_clean()
+    except ValidationError as e:
+        return HttpResponseBadRequest(str(e))
+
+    msg.save()
+
     return JsonResponse({
         'success': True,
-        'id': message.id,
-        'message_id': message.id,
-        'content': message.content,
-        'created_at': message.created_at.strftime('%H:%M'),
-        'created_at_iso': message.created_at.isoformat(),
-        'sender': message.sender.username
+        'id': msg.id,
+        'message_id': msg.id,
+        'content': msg.content,
+        'created_at': msg.created_at.strftime('%H:%M'),
+        'created_at_iso': msg.created_at.isoformat(),
+        'sender': msg.sender.username
     })
 
 
@@ -443,11 +479,11 @@ def search_users(request):
     
     if query:
         # Include current user in search results for "Saved Messages" feature
+        # NOTE: email is intentionally excluded to prevent PII leakage
         users = User.objects.filter(
             Q(username__icontains=query) |
             Q(first_name__icontains=query) |
-            Q(last_name__icontains=query) |
-            Q(email__icontains=query),
+            Q(last_name__icontains=query),
             is_active=True
         ).select_related('profile').order_by('username')[:10]
     
@@ -465,7 +501,6 @@ def search_users(request):
             'id': user.id,
             'username': user.username,
             'full_name': 'Saved Messages' if is_self else (user.get_full_name() or user.username),
-            'email': user.email,
             'avatar_url': avatar_url,
             'is_agent': user.is_agent,
             'is_self': is_self
@@ -478,47 +513,57 @@ def search_users(request):
 def contact_agent(request, listing_id):
     """Start a conversation with an agent about a specific listing"""
     listing = get_object_or_404(Listing, id=listing_id, is_active=True)
-    
+
+    # Validate listing is actually active/published
+    if hasattr(listing, 'status') and listing.status != 'active':
+        messages.error(request, "This listing is no longer available.")
+        return redirect('listings:listing_list')
+
     # Check if thread already exists
     existing_thread = Thread.objects.filter(
         sender=request.user,
         recipient=listing.user,
         is_active=True
     ).first()
-    
+
     if existing_thread:
         return redirect(f"{reverse_lazy('messaging:inbox')}?thread={existing_thread.pk}")
-    
+
     # Create new thread
     thread = Thread.objects.create(
         sender=request.user,
         recipient=listing.user,
         subject=f"Question about {listing.title}"
     )
-    
+
     # Create initial message
     Message.objects.create(
         thread=thread,
         sender=request.user,
         content=f"Hi, I'm interested in your property: {listing.title}\n\n"
     )
-    
+
     return redirect(f"{reverse_lazy('messaging:inbox')}?thread={thread.pk}")
 
 
 @login_required
 @require_POST
 def delete_thread(request, thread_id):
-    """Delete/deactivate a thread"""
+    """Soft-delete a thread for the current user only"""
     thread = get_object_or_404(Thread, id=thread_id, is_active=True)
-    
+
     # Check if user is part of this thread
     if thread.sender != request.user and thread.recipient != request.user:
         return HttpResponseBadRequest("You are not authorized to delete this thread")
-    
-    thread.is_active = False
-    thread.save()
-    
+
+    # Use per-user soft delete flags instead of deactivating for both
+    if thread.sender == request.user:
+        thread.deleted_by_sender = True
+        thread.save(update_fields=['deleted_by_sender'])
+    else:
+        thread.deleted_by_recipient = True
+        thread.save(update_fields=['deleted_by_recipient'])
+
     return JsonResponse({'success': True})
 
 

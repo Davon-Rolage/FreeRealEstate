@@ -21,7 +21,7 @@
                     <p class="text-muted">{% trans "View your recent property searches" %}</p>
                 </div>
                 <div>
-                    <button type="button" class="btn btn-outline-danger" onclick="clearHistory()">
+                    <button type="button" class="btn btn-outline-danger" data-action="clear-history">
                         <i class="bi bi-trash"></i> {% trans "Clear History" %}
                     </button>
                 </div>
@@ -47,7 +47,7 @@
                             </thead>
                             <tbody>
                                 {% for search in search_history %}
-                                <tr>
+                                <tr data-history-id="{{ search.id }}">
                                     <td>
                                         <strong>{{ search.get_display_name }}</strong>
                                     </td>
@@ -98,11 +98,11 @@
                                                 <i class="bi bi-search"></i> {% trans "Run Again" %}
                                             </a>
                                             <button type="button" class="btn btn-outline-success" 
-                                                    onclick="saveAsSearch({{ search.id }})">
+                                                    data-action="save-as-search" data-history-id="{{ search.id }}">
                                                 <i class="bi bi-bookmark"></i> {% trans "Save" %}
                                             </button>
                                             <button type="button" class="btn btn-outline-danger" 
-                                                    onclick="deleteHistoryItem({{ search.id }})">
+                                                    data-action="delete-history-item" data-history-id="{{ search.id }}">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
@@ -201,134 +201,9 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-// Clear all history
-function clearHistory() {
-    if (confirm('{% trans "Are you sure you want to clear all search history?" %}')) {
-        fetch('/search/clear-history/', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': getCookie('csrftoken')
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                alert(data.message || 'Error clearing history');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error clearing history');
-        });
-    }
-}
-
-// Delete single history item
-function deleteHistoryItem(historyId) {
-    if (confirm('{% trans "Are you sure you want to delete this search from history?" %}')) {
-        fetch(`/search/delete-history/${historyId}/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': getCookie('csrftoken')
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                alert(data.message || 'Error deleting item');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error deleting item');
-        });
-    }
-}
-
-// Save search from history
-let currentSearchParams = {};
-function saveAsSearch(historyId) {
-    // Get search parameters from the row
-    const row = document.querySelector(`tr:has(button[onclick="saveAsSearch(${historyId})"])`);
-    const searchParamsElement = row.querySelector('.search-summary');
-    
-    // Extract parameters (this is simplified - in production you'd get this from the server)
-    currentSearchParams = {
-        // This should be populated with actual search params
-    };
-    
-    document.getElementById('searchId').value = historyId;
-    document.getElementById('searchParams').value = JSON.stringify(currentSearchParams);
-    
-    const modal = new bootstrap.Modal(document.getElementById('saveSearchModal'));
-    modal.show();
-}
-
-// Save search form submission
-document.getElementById('saveSearchForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    const data = {
-        name: formData.get('name'),
-        email_alerts: formData.get('email_alerts') === 'on',
-        search_params: JSON.parse(formData.get('search_params'))
-    };
-    
-    fetch('{% url "search:ajax_save_search" %}', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
-        },
-        body: JSON.stringify(data)
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            // Close modal and show success message
-            const modal = bootstrap.Modal.getInstance(document.getElementById('saveSearchModal'));
-            modal.hide();
-            
-            // Show success message
-            const alertHtml = `
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <i class="bi bi-check-circle"></i> ${data.message}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            `;
-            document.querySelector('.container').insertAdjacentHTML('afterbegin', alertHtml);
-        } else {
-            alert(data.message || 'Error saving search');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('Error saving search');
-    });
-});
-
-// Helper function to get CSRF token
-function getCookie(name) {
-    let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-            const cookie = cookies[i].trim();
-            if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                break;
-            }
-        }
-    }
-    return cookieValue;
-}
-</script>
+<div id="page-data"
+     data-confirm-clear="{% trans 'Are you sure you want to clear all search history?' %}"
+     data-confirm-delete="{% trans 'Are you sure you want to delete this search from history?' %}"
+     data-save-search-url="{% url 'search:ajax_save_search' %}"></div>
+<script src="{% static 'js/pages/search-history.js' %}?v=1.0.1"></script>
 {% endblock %}

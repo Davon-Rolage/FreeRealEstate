@@ -191,13 +191,13 @@ class TestAccountViews(TestCase):
     
     def test_register_view_get(self):
         """Test registration view GET request"""
-        url = reverse('accounts:register')
+        url = reverse('account_signup')
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-    
+
     def test_register_view_post_valid(self):
         """Test registration view POST with valid data"""
-        url = reverse('accounts:register')
+        url = reverse('account_signup')
         data = {
             'email': 'newuser@example.com',
             'username': 'newuser',
@@ -217,15 +217,15 @@ class TestAccountViews(TestCase):
     
     def test_login_view_get(self):
         """Test login view GET request"""
-        url = reverse('accounts:login')
+        url = reverse('account_login')
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-    
+
     def test_login_view_post_valid(self):
         """Test login view POST with valid credentials"""
-        url = reverse('accounts:login')
+        url = reverse('account_login')
         data = {
-            'username': self.user.email,
+            'login': self.user.email,
             'password': 'testpass123'
         }
         response = self.client.post(url, data)
@@ -234,7 +234,7 @@ class TestAccountViews(TestCase):
     def test_logout_view(self):
         """Test logout view"""
         self.client.login(username=self.user.email, password='testpass123')
-        url = reverse('accounts:logout')
+        url = reverse('account_logout')
         response = self.client.post(url)
         self.assertEqual(response.status_code, 302)
     

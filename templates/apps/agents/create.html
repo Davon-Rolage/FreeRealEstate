@@ -21,60 +21,84 @@
                         <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i>{% trans "Agent Profile Information" %}</h4>
                     </div>
                     <div class="card-body">
-                        <form method="post" enctype="multipart/form-data">
+                        <form method="post" enctype="multipart/form-data" id="agent-create-form">
                             {% csrf_token %}
-                            
+
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_license_number" class="form-label">{% trans "License Number" %}</label>
-                                    <input type="text" class="form-control" name="license_number" id="id_license_number" 
-                                           placeholder="{% trans 'Your real estate license number' %}">
+                                    <label for="{{ form.license_number.id_for_label }}" class="form-label">{% trans "License Number" %}</label>
+                                    {{ form.license_number }}
+                                    {% if form.license_number.errors %}
+                                        <div class="text-danger small">{{ form.license_number.errors }}</div>
+                                    {% endif %}
                                     <small class="form-text text-muted">{% trans "Required for verification" %}</small>
                                 </div>
                             </div>
-                            
+
                             <div class="mb-3">
-                                <label for="id_agency" class="form-label">{% trans "Agency" %} ({% trans "Optional" %})</label>
-                                <select class="form-select" name="agency" id="id_agency">
-                                    <option value="">{% trans "Independent Agent" %}</option>
-                                    {% for agency in agencies %}
-                                    <option value="{{ agency.id }}">{{ agency.name }}</option>
+                                <label for="{{ form.agency_name.id_for_label }}" class="form-label">{% trans "Agency" %} ({% trans "Optional" %})</label>
+                                {{ form.agency_name }}
+                                <datalist id="agency-list">
+                                    {% for name in agency_list %}
+                                    <option value="{{ name }}">
                                     {% endfor %}
-                                </select>
+                                </datalist>
+                                {% if form.agency_name.errors %}
+                                    <div class="text-danger small">{{ form.agency_name.errors }}</div>
+                                {% endif %}
+
+                                <!-- New agency confirmation -->
+                                <div id="agency-confirm-section" class="d-none mt-2 alert alert-warning py-2 mb-0">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="id_confirm_new_agency_checkbox">
+                                        <label class="form-check-label" for="id_confirm_new_agency_checkbox" id="agency-confirm-label">
+                                            {% trans "Create this as a new agency" %}
+                                        </label>
+                                    </div>
+                                </div>
+                                {{ form.confirm_new_agency }}
                             </div>
-                            
+
                             <div class="mb-3">
-                                <label for="id_bio" class="form-label">{% trans "Bio" %}</label>
-                                <textarea class="form-control" name="bio" id="id_bio" rows="4" 
-                                          placeholder="{% trans 'Tell potential clients about yourself, your experience, and what makes you stand out...' %}"></textarea>
+                                <label for="{{ form.bio.id_for_label }}" class="form-label">{% trans "Bio" %}</label>
+                                {{ form.bio }}
+                                {% if form.bio.errors %}
+                                    <div class="text-danger small">{{ form.bio.errors }}</div>
+                                {% endif %}
                             </div>
-                            
+
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_specialties" class="form-label">{% trans "Specialties" %}</label>
-                                    <input type="text" class="form-control" name="specialties" id="id_specialties" 
-                                           placeholder="{% trans 'e.g., Residential, Commercial, Luxury' %}">
+                                    <label for="{{ form.specialties.id_for_label }}" class="form-label">{% trans "Specialties" %}</label>
+                                    {{ form.specialties }}
+                                    {% if form.specialties.errors %}
+                                        <div class="text-danger small">{{ form.specialties.errors }}</div>
+                                    {% endif %}
                                     <small class="form-text text-muted">{% trans "Comma-separated list" %}</small>
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_languages" class="form-label">{% trans "Languages Spoken" %}</label>
-                                    <input type="text" class="form-control" name="languages" id="id_languages" 
-                                           placeholder="{% trans 'e.g., English, Thai, Chinese' %}">
+                                    <label for="{{ form.languages.id_for_label }}" class="form-label">{% trans "Languages Spoken" %}</label>
+                                    {{ form.languages }}
+                                    {% if form.languages.errors %}
+                                        <div class="text-danger small">{{ form.languages.errors }}</div>
+                                    {% endif %}
                                     <small class="form-text text-muted">{% trans "Comma-separated list" %}</small>
                                 </div>
                             </div>
-                            
+
                             <div class="mb-3">
-                                <label for="id_phone" class="form-label">{% trans "Business Phone" %}</label>
-                                <input type="tel" class="form-control" name="phone" id="id_phone" 
-                                       placeholder="{% trans 'Your business contact number' %}">
+                                <label for="{{ form.phone.id_for_label }}" class="form-label">{% trans "Business Phone" %}</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}
+                                    <div class="text-danger small">{{ form.phone.errors }}</div>
+                                {% endif %}
                             </div>
-                            
+
                             <div class="alert alert-info">
                                 <i class="bi bi-info-circle me-2"></i>
                                 {% trans "Your profile will be reviewed by our team. Once verified, you'll be able to list properties and appear in agent searches." %}
                             </div>
-                            
+
                             <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                                 <a href="{% url 'agents:list' %}" class="btn btn-outline-secondary">
                                     <i class="bi bi-arrow-left"></i> {% trans "Cancel" %}
@@ -90,4 +114,8 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/components/agency-autocomplete.js' %}"></script>
 {% endblock %}

@@ -5,25 +5,7 @@
 {% block title %}{% trans "Verification Request" %} - {{ verification_request.agent_profile.user.get_full_name|default:verification_request.agent_profile.user.email }}{% endblock %}
 
 {% block extra_css %}
-<style>
-.action-card {
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-.action-card:hover {
-    transform: translateY(-2px);
-}
-.action-card.border-success.selected {
-    border-color: #198754 !important;
-    border-width: 3px !important;
-    box-shadow: 0 0.5rem 1rem rgba(25, 135, 84, 0.15) !important;
-}
-.action-card.border-danger.selected {
-    border-color: #dc3545 !important;
-    border-width: 3px !important;
-    box-shadow: 0 0.5rem 1rem rgba(220, 53, 69, 0.15) !important;
-}
-</style>
+<link rel="stylesheet" href="{% static 'css/pages/verification-detail.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -84,6 +66,73 @@
                         <p class="mb-0">{{ verification_request.rejection_reason }}</p>
                     </div>
                     {% endif %}
+                    
+                    <!-- Documents Section (Main Body) -->
+                    {% if verification_request.documents.all %}
+                    <hr>
+                    <h6>{% trans "Submitted Documents" %}</h6>
+                    <div class="list-group mt-2">
+                        {% for doc in verification_request.documents.all %}
+                        <div class="list-group-item list-group-item-action">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 me-3">
+                                    {% if doc.is_image %}
+                                        <img src="{{ doc.file.url }}" alt="{{ doc.filename }}" class="rounded img-width-40px img-height-40px img-cover">
+                                    {% elif doc.is_pdf %}
+                                        <i class="bi bi-file-earmark-pdf text-danger fs-4"></i>
+                                    {% else %}
+                                        <i class="bi bi-file-earmark text-secondary fs-4"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <small class="fw-medium">{{ doc.filename }}</small>
+                                    <div class="text-muted font-size-075rem">
+                                        {% trans "Uploaded" %} {{ doc.uploaded_at|date:"M d, Y H:i" }}
+                                    </div>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    {% if doc.is_image %}
+                                        <button type="button" class="btn btn-sm btn-outline-info me-1" data-action="open-window" data-url="{{ doc.file.url }}">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    {% endif %}
+                                    <a href="{{ doc.file.url }}" download="{{ doc.filename }}" class="text-muted text-decoration-none" title="{% trans 'Download' %}">
+                                        <i class="bi bi-download fs-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <!-- History Timeline -->
+                    {% if verification_request.history.all %}
+                    <hr>
+                    <h6>{% trans "Status History" %}</h6>
+                    <div class="timeline mt-3">
+                        {% for entry in verification_request.history.all %}
+                        <div class="timeline-item d-flex mb-3">
+                            <div class="timeline-marker flex-shrink-0 me-3">
+                                <span class="badge bg-{% if entry.new_status == 'approved' %}success{% elif entry.new_status == 'rejected' %}danger{% elif entry.new_status == 'resubmitted' %}info{% elif entry.new_status == 'cancelled' %}secondary{% else %}warning{% endif %}">
+                                    {{ entry.new_status|title }}
+                                </span>
+                            </div>
+                            <div class="timeline-content">
+                                <small class="text-muted">
+                                    {{ entry.timestamp|date:"M d, Y H:i" }}
+                                    {% if entry.changed_by %}
+                                    - {% trans "by" %} {{ entry.changed_by.get_full_name|default:entry.changed_by.username }}
+                                    {% endif %}
+                                </small>
+                                {% if entry.notes %}
+                                <p class="mb-0 small">{{ entry.notes }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
                 </div>
             </div>
             
@@ -100,11 +149,11 @@
                             <label class="form-label">{% trans "Action" %}</label>
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <div class="card border-success action-card" data-action="approve">
-                                        <input type="radio" name="action" value="approve" id="approve" checked class="d-none">
-                                        <div class="card-body text-center py-3" onclick="selectAction('approve')">
-                                            <i class="bi bi-check-circle-fill text-success fs-4 d-block mb-2"></i>
-                                            <strong class="text-success">{% trans "Approve Request" %}</strong>
+                                    <div class="card border-secondary action-card" data-action="approve">
+                                        <input type="radio" name="action" value="approve" id="approve" class="d-none">
+                                        <div class="card-body text-center py-3" data-action="select-action" data-action-value="approve">
+                                            <i class="bi bi-check-circle text-secondary fs-4 d-block mb-2"></i>
+                                            <strong class="text-secondary">{% trans "Approve Request" %}</strong>
                                             <div class="text-muted small mt-1">{% trans "Verify this agent" %}</div>
                                         </div>
                                     </div>
@@ -112,7 +161,7 @@
                                 <div class="col-md-6">
                                     <div class="card border-danger action-card" data-action="reject">
                                         <input type="radio" name="action" value="reject" id="reject" class="d-none">
-                                        <div class="card-body text-center py-3" onclick="selectAction('reject')">
+                                        <div class="card-body text-center py-3" data-action="select-action" data-action-value="reject">
                                             <i class="bi bi-x-circle-fill text-danger fs-4 d-block mb-2"></i>
                                             <strong class="text-danger">{% trans "Reject Request" %}</strong>
                                             <div class="text-muted small mt-1">{% trans "Require changes" %}</div>
@@ -121,7 +170,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-3" id="rejectionReasonGroup" style="display: none;">
+                        <div class="mb-3 d-none" id="rejectionReasonGroup">
                             <label for="rejection_reason" class="form-label">{% trans "Rejection Reason" %} <span class="text-danger">*</span></label>
                             <textarea class="form-control" name="rejection_reason" id="rejection_reason" rows="4" placeholder="Please explain why this request is being rejected..."></textarea>
                             <div class="form-text">{% trans "This reason will be sent to the agent" %}</div>
@@ -177,7 +226,7 @@
                                 <div class="flex-shrink-0 me-3">
                                     {% if doc.is_image %}
                                         <img src="{{ doc.file.url }}" alt="{{ doc.filename }}" 
-                                             class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                                             class="rounded img-width-60px img-height-60px img-cover">
                                     {% elif doc.is_pdf %}
                                         <i class="bi bi-file-earmark-pdf text-danger fs-2"></i>
                                     {% else %}
@@ -193,7 +242,7 @@
                                 <div class="flex-shrink-0">
                                     {% if doc.is_image %}
                                         <button type="button" class="btn btn-sm btn-outline-info me-2" 
-                                                onclick="window.open('{{ doc.file.url }}', '_blank')">
+                                                data-action="open-window" data-url="{{ doc.file.url }}">
                                             <i class="bi bi-eye"></i> {% trans "View" %}
                                         </button>
                                     {% endif %}
@@ -214,45 +263,5 @@
     </div>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize selected card
-    updateCardSelection('approve');
-    
-    const rejectRadio = document.getElementById('reject');
-    const rejectionReasonGroup = document.getElementById('rejectionReasonGroup');
-    
-    rejectRadio.addEventListener('change', function() {
-        if (this.checked) {
-            rejectionReasonGroup.style.display = 'block';
-            document.getElementById('rejection_reason').required = true;
-            updateCardSelection('reject');
-        }
-    });
-    
-    document.getElementById('approve').addEventListener('change', function() {
-        if (this.checked) {
-            rejectionReasonGroup.style.display = 'none';
-            document.getElementById('rejection_reason').required = false;
-            updateCardSelection('approve');
-        }
-    });
-});
-
-function selectAction(action) {
-    document.getElementById(action).checked = true;
-    document.getElementById(action).dispatchEvent(new Event('change'));
-}
-
-function updateCardSelection(action) {
-    // Remove all selection styles
-    document.querySelectorAll('.action-card').forEach(card => {
-        card.classList.remove('selected');
-    });
-    
-    // Add selection style to selected card
-    const selectedCard = document.querySelector(`.action-card[data-action="${action}"]`);
-    selectedCard.classList.add('selected');
-}
-</script>
+<script src="{% static 'js/pages/agent-verification-detail.js' %}?v=1.0.1"></script>
 {% endblock %}

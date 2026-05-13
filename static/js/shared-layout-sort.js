@@ -18,8 +18,7 @@ function handleSortChange(event) {
 function setLayout(layoutType) {
     // Hide all views - remove display-none class and set style
     document.querySelectorAll('.view-container').forEach(view => {
-        view.classList.add('display-none');
-        view.style.display = 'none';
+        view.classList.add('d-none');
     });
     
     // Remove active class from all buttons
@@ -42,8 +41,7 @@ function setLayout(layoutType) {
         const view = document.getElementById(config.viewId);
         const btn = document.getElementById(config.btnId);
         if (view) {
-            view.classList.remove('display-none');
-            view.style.display = 'block';
+            view.classList.remove('d-none');
         }
         if (btn) {
             btn.classList.add('active');
@@ -65,13 +63,30 @@ function loadLayoutPreference() {
 // Initialize sort select with event listener
 function initializeSortSelect() {
     const sortSelect = document.getElementById('sortSelect');
-    if (sortSelect && !sortSelect.hasAttribute('onchange')) {
+    if (sortSelect && !sortSelect._sortHandlerAdded) {
         sortSelect.addEventListener('change', handleSortChange);
+        sortSelect._sortHandlerAdded = true;
     }
+}
+
+// Initialize layout buttons with event listeners
+function initializeLayoutButtons() {
+    document.querySelectorAll('[data-action="set-layout"]').forEach(button => {
+        if (!button._layoutHandlerAdded) {
+            button.addEventListener('click', function() {
+                const layout = this.getAttribute('data-layout');
+                if (layout) {
+                    setLayout(layout);
+                }
+            });
+            button._layoutHandlerAdded = true;
+        }
+    });
 }
 
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', function() {
     initializeSortSelect();
+    initializeLayoutButtons();
     loadLayoutPreference();
 });

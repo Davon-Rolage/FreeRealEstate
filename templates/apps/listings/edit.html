@@ -6,132 +6,6 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/edit.css' %}">
-<style>
-.sortable-ghost {
-    opacity: 0.4;
-}
-.sortable-drag {
-    opacity: 0.9;
-}
-.drag-handle {
-    cursor: grab;
-    color: #6c757d;
-    margin-right: 0.5rem;
-    font-size: 1.2rem;
-}
-.drag-handle:hover {
-    color: #495057;
-}
-.image-item {
-    position: relative;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-.image-item:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-.image-item.dragging {
-    background: #f8f9fa;
-    border: 2px dashed #0d6efd;
-}
-
-/* Price input fix - override default styles */
-.price-input-group {
-    position: relative;
-}
-
-.price-input-group::before {
-    content: '฿';
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #6c757d;
-    font-weight: 500;
-    z-index: 10;
-    pointer-events: none;
-}
-
-.price-input-group .form-control {
-    padding-left: 40px !important;
-}
-
-/* Property Features Styling */
-.feature-input-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-.feature-input-group input {
-    flex: 1;
-}
-.feature-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    margin: 4px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    cursor: grab;
-}
-.feature-badge:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-.feature-badge.sortable-ghost {
-    opacity: 0.4;
-}
-.feature-badge.sortable-drag {
-    opacity: 0.9;
-    transform: rotate(5deg);
-}
-.feature-badge.dragging {
-    background: linear-gradient(135deg, #4c63d2 0%, #5a3a7e 100%);
-    border: 2px dashed #fff;
-}
-.feature-badge .remove-feature {
-    cursor: pointer;
-    font-size: 1.2rem;
-    line-height: 1;
-    opacity: 0.8;
-    transition: opacity 0.2s;
-    margin-left: 4px;
-}
-.feature-badge .remove-feature:hover {
-    opacity: 1;
-}
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 10px;
-    margin-top: 15px;
-}
-.feature-grid .feature-badge {
-    margin: 0;
-    justify-content: center;
-}
-
-.listing_action_buttons {
-    position: fixed;
-    top: 50%;
-    right: 50px;
-    z-index: 1000;
-}
-
-/* Hide fixed buttons on mobile */
-@media (max-width: 768px) {
-    .listing_action_buttons {
-        display: none;
-    }
-}
-
-</style>
 {% endblock %}
 
 {% block content %}
@@ -146,12 +20,20 @@
                 </div>
                 <form method="POST" enctype="multipart/form-data" id="editForm">
                     {% csrf_token %}
+                    <div id="page-data"
+                         data-title-input-id="{{ form.title.id_for_label }}"
+                         data-slug-input-id="{{ form.slug.id_for_label }}"
+                         data-trans-new-image="{% trans 'New image' %}"
+                         data-trans-remove="{% trans 'Remove' %}"
+                         data-trans-delete="{% trans 'Delete' %}"
+                         data-trans-marked-for-deletion="{% trans 'Marked for deletion' %}">
+                    </div>
 
                     <!-- First Row: Main Info and Pricing -->
-                    <div class="row mb-4" style="display: flex; align-items: start;">
+                    <div class="row mb-4 d-flex align-items-start">
                         <!-- Left Column: Main Info -->
                         <div class="col-lg-8">
-                            <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
+                            <div class="form-section h-100 d-flex flex-column">
                                 <h5><i class="bi bi-info-circle"></i> {% trans "Basic Information" %}</h5>
                                 <div class="row g-3">
                                     <div class="col-12">
@@ -217,7 +99,7 @@
                                     {% if user.is_staff or user.is_superuser %}
                                         <div class="col-md-6">
                                             <div class="mb-3">
-                                                <div class="form-check d-flex align-items-center" style="cursor: pointer;" onclick="toggleCheckbox('is_featured')">
+                                                <div class="form-check d-flex align-items-center cursor-pointer" data-action="toggle-checkbox" data-checkbox="is_featured">
                                                     {{ form.is_featured }}
                                                     <label class="form-check-label ms-2 mb-0" for="{{ form.is_featured.id_for_label }}">
                                                         {{ form.is_featured.label }}
@@ -231,8 +113,8 @@
                                     {% endif %}
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <div class="form-check d-flex align-items-center" style="cursor: pointer;"
-                                                 {% if user.is_agent and not user.agent_profile.is_verified %}onclick="event.preventDefault();"{% else %}onclick="toggleCheckbox('is_public');"{% endif %}>
+                                            <div class="form-check d-flex align-items-center cursor-pointer"
+                                                 {% if user.is_agent and not user.agent_profile.is_verified %}data-action="prevent-default"{% else %}data-action="toggle-checkbox" data-checkbox="is_public"{% endif %}>
                                                 {{ form.is_public }}
                                                 <label class="form-check-label ms-2 mb-0" for="{{ form.is_public.id_for_label }}">
                                                     {{ form.is_public.label }}
@@ -254,7 +136,7 @@
 
                         <!-- Right Column: Pricing -->
                         <div class="col-lg-4">
-                            <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
+                            <div class="form-section h-100 d-flex flex-column">
                                 <h5>฿ {% trans "Pricing" %}</h5>
                                 <div class="row g-3">
                                     <div class="col-12">
@@ -378,7 +260,7 @@
                         <div class="row mb-4">
                             <!-- Property Details Section -->
                             <div class="col-lg-6">
-                                <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
+                                <div class="form-section h-100 d-flex flex-column">
                                     <h5><i class="bi bi-house"></i> {% trans "Property Details" %}</h5>
                                     <div class="row g-3">
                                         <div class="col-md-6">
@@ -416,7 +298,7 @@
                                     <!-- Boolean Fields -->
                                     <div class="row g-3 mt-3">
                                         <div class="col-md-6">
-                                            <div class="form-check mb-3 d-flex align-items-center" style="cursor: pointer;" onclick="toggleCheckbox('pet_friendly')">
+                                            <div class="form-check mb-3 d-flex align-items-center cursor-pointer" data-action="toggle-checkbox" data-checkbox="pet_friendly">
                                                 {{ form.pet_friendly }}
                                                 <label class="form-check-label ms-2 mb-0" for="{{ form.pet_friendly.id_for_label }}">
                                                     {{ form.pet_friendly.label }}
@@ -424,7 +306,7 @@
                                             </div>
                                         </div>
                                         <div class="col-md-6">
-                                            <div class="form-check mb-3 d-flex align-items-center" style="cursor: pointer;" onclick="toggleCheckbox('furnished')">
+                                            <div class="form-check mb-3 d-flex align-items-center cursor-pointer" data-action="toggle-checkbox" data-checkbox="furnished">
                                                 {{ form.furnished }}
                                                 <label class="form-check-label ms-2 mb-0" for="{{ form.furnished.id_for_label }}">
                                                     {{ form.furnished.label }}
@@ -437,11 +319,11 @@
 
                             <!-- Property Features Section -->
                             <div class="col-lg-6">
-                                <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
+                                <div class="form-section h-100 d-flex flex-column">
                                     <h5><i class="bi bi-stars"></i> {% trans "Property Features" %}</h5>
                                     <div class="feature-input-group">
                                         <input type="text" id="featureInput" class="form-control" placeholder="{% trans 'Enter a feature (e.g., Swimming Pool, Gym, etc.)' %}">
-                                        <button type="button" class="btn btn-primary" onclick="addFeature()">
+                                        <button type="button" class="btn btn-primary" data-action="add-feature">
                                             <i class="bi bi-plus-circle"></i> {% trans "Add" %}
                                         </button>
                                     </div>
@@ -450,7 +332,7 @@
                                             <span class="feature-badge">
                                             {% if feature.icon %}<i class="{{ feature.icon }}"></i>{% endif %}
                                                 {{ feature.feature }}
-                                            <span class="remove-feature" onclick="removeFeature(this)">×</span>
+                                            <span class="remove-feature" data-action="remove-feature">×</span>
                                             <input type="hidden" name="features" value="{{ feature.feature }}">
                                             <input type="hidden" name="feature_icons" value="{{ feature.icon }}">
                                         </span>
@@ -479,7 +361,7 @@
                     </div>
 
                     <!-- Images -->
-                        <div class="form-section" style="height: 100%; display: flex; flex-direction: column;">
+                        <div class="form-section h-100 d-flex flex-column">
                             <h5><i class="bi bi-images"></i> {% trans "Property Images" %}</h5>
 
                             <!-- Upload New Images -->
@@ -487,8 +369,8 @@
                                 <i class="bi bi-cloud-upload"></i>
                                 <h6 class="mb-3">{% trans "Upload New Images" %}</h6>
                                 <p class="text-muted mb-3">{% trans "Click to browse or drag and drop images here" %}</p>
-                                <input type="file" class="form-control" id="imageUpload" multiple accept="image/*" style="max-width: 400px; margin: 0 auto;">
-                                <div class="alert alert-warning mt-3" id="imageLimitWarning" style="display: none;">
+                                <input type="file" class="form-control upload-input" id="imageUpload" multiple accept="image/*">
+                                <div class="alert alert-warning mt-3 d-none" id="imageLimitWarning">
                                     <i class="bi bi-exclamation-triangle"></i> {% trans "Only 10 images can be saved. Please remove some images." %}
                                 </div>
                                 <small class="d-block mt-2 text-muted">
@@ -497,7 +379,7 @@
                             </div>
 
                             <!-- New Images Preview -->
-                            <div class="new-images mb-4" id="newImagesSection" style="display: none;">
+                            <div class="new-images mb-4 d-none" id="newImagesSection">
                                 <div class="alert alert-info">
                                     <i class="bi bi-info-circle"></i> {% trans "These images will be added once the listing is saved" %}
                                 </div>
@@ -527,7 +409,7 @@
                                                     <img src="{{ image.image_file.url }}" class="image-preview me-3" alt="{{ image.caption|default:'Property image' }}">
                                                     <div class="flex-grow-1">
                                                         <h6 class="mb-1">{{ image.caption|default:'Image ' }}{{ forloop.counter }}</h6>
-                                                        <button type="button" class="btn btn-sm btn-outline-danger delete-image-btn" onclick="toggleImageDeletion({{ image.id }}, this)" data-marked="false">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger delete-image-btn" data-action="toggle-image-deletion" data-image-id="{{ image.id }}" data-marked="false">
                                                             <i class="bi bi-trash"></i> {% trans "Delete" %}
                                                         </button>
                                                     </div>
@@ -538,7 +420,7 @@
                                     </div>
                                 {% else %}
                                     <div class="text-center py-4 text-muted">
-                                        <i class="bi bi-image" style="font-size: 2rem;"></i>
+                                        <i class="bi bi-image fs-2"></i>
                                         <p class="mt-2">{% trans "No images uploaded yet. Add your first property image above!" %}</p>
                                     </div>
                                 {% endif %}
@@ -589,7 +471,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                <form method="post" action="{% url 'listings:delete' listing.slug %}" style="display: inline;">
+                <form method="post" action="{% url 'listings:delete' listing.slug %}" class="d-inline">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-danger">
                         <i class="bi bi-trash"></i> {% trans "Delete Listing" %}
@@ -646,419 +528,5 @@
 
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-<script>
-// Initialize Sortable for image and feature reordering
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize image sorting
-    var imageEl = document.getElementById('imagePreview');
-    if (imageEl) {
-        new Sortable(imageEl, {
-            animation: 150,
-            handle: '.drag-handle',
-            ghostClass: 'sortable-ghost',
-            dragClass: 'sortable-drag',
-            onEnd: function(evt) {
-                updateImageOrder();
-            }
-        });
-    }
-    
-    // Initialize feature sorting
-    var featureEl = document.getElementById('featuresList');
-    if (featureEl) {
-        new Sortable(featureEl, {
-            animation: 150,
-            ghostClass: 'sortable-ghost',
-            dragClass: 'sortable-drag',
-            onStart: function(evt) {
-                evt.item.classList.add('dragging');
-            },
-            onEnd: function(evt) {
-                evt.item.classList.remove('dragging');
-                updateFeatureOrder();
-            }
-        });
-    }
-});
-
-// Property Features Management
-function addFeature() {
-    var input = document.getElementById('featureInput');
-    var feature = input.value.trim();
-
-    if (feature) {
-        var featuresList = document.getElementById('featuresList');
-        var badge = document.createElement('span');
-        badge.className = 'feature-badge';
-        badge.innerHTML = `
-            ${feature}
-            <span class="remove-feature" onclick="removeFeature(this)">×</span>
-            <input type="hidden" name="features" value="${feature}">
-        `;
-        featuresList.appendChild(badge);
-        input.value = '';
-        
-        // Update order after adding
-        updateFeatureOrder();
-    }
-}
-
-function removeFeature(element) {
-    element.parentElement.remove();
-    // Update order after removing
-    updateFeatureOrder();
-}
-
-// Function to update feature order
-function updateFeatureOrder() {
-    const featureItems = document.querySelectorAll('#featuresList .feature-badge');
-    const features = [];
-    const icons = [];
-    
-    featureItems.forEach(item => {
-        const featureInput = item.querySelector('input[name="features"]');
-        const iconInput = item.querySelector('input[name="feature_icons"]');
-        if (featureInput) {
-            features.push(featureInput.value);
-        }
-        if (iconInput) {
-            icons.push(iconInput.value);
-        }
-    });
-
-    // Create or update hidden inputs for feature order
-    let featuresOrderInput = document.querySelector('input[name="features_order"]');
-    if (!featuresOrderInput) {
-        featuresOrderInput = document.createElement('input');
-        featuresOrderInput.type = 'hidden';
-        featuresOrderInput.name = 'features_order';
-        document.getElementById('editForm').appendChild(featuresOrderInput);
-    }
-    featuresOrderInput.value = features.join(',');
-    
-    let iconsOrderInput = document.querySelector('input[name="feature_icons_order"]');
-    if (!iconsOrderInput) {
-        iconsOrderInput = document.createElement('input');
-        iconsOrderInput.type = 'hidden';
-        iconsOrderInput.name = 'feature_icons_order';
-        document.getElementById('editForm').appendChild(iconsOrderInput);
-    }
-    iconsOrderInput.value = icons.join(',');
-}
-
-// Allow Enter key to add feature
-document.getElementById('featureInput').addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-        e.preventDefault();
-        addFeature();
-    }
-});
-
-// Auto-generate slug from title
-document.getElementById('{{ form.title.id_for_label }}').addEventListener('input', function() {
-    var title = this.value;
-    var slug = title.toLowerCase()
-        .replace(/[^\w\s-]/g, '')  // Remove special characters
-        .replace(/\s+/g, '-')      // Replace spaces with hyphens
-        .replace(/-+/g, '-');      // Replace multiple hyphens with single
-
-    document.getElementById('{{ form.slug.id_for_label }}').value = slug;
-});
-
-// Function to update image order
-function updateImageOrder() {
-    const imageItems = document.querySelectorAll('#imagePreview > div[data-image-id]');
-    const order = [];
-    imageItems.forEach((item, index) => {
-        order.push(item.dataset.imageId);
-    });
-
-    // Create or update hidden input for image order
-    let orderInput = document.querySelector('input[name="image_order"]');
-    if (!orderInput) {
-        orderInput = document.createElement('input');
-        orderInput.type = 'hidden';
-        orderInput.name = 'image_order';
-        document.getElementById('editForm').appendChild(orderInput);
-    }
-    orderInput.value = order.join(',');
-}
-
-// Function to toggle checkbox when clicking the container
-function toggleCheckbox(checkboxId) {
-    const checkbox = document.getElementById('id_' + checkboxId);
-    if (checkbox && event.target.type !== 'checkbox') {
-        checkbox.checked = !checkbox.checked;
-    }
-}
-
-// Store new images client-side
-let newImages = [];
-let newImageCounter = 0;
-
-// Image upload and client-side preview
-document.getElementById('imageUpload').addEventListener('change', function(e) {
-    const files = e.target.files;
-    if (files.length === 0) return;
-
-    // Check current image count (existing + new)
-    const currentImageCount = document.querySelectorAll('#imagePreview > div[data-image-id]').length;
-    const maxImages = 10;
-    const warningDiv = document.getElementById('imageLimitWarning');
-
-    if (currentImageCount + newImages.length + files.length > maxImages) {
-        warningDiv.style.display = 'block';
-        e.target.value = '';
-        return;
-    }
-
-    // Hide warning if under the limit
-    warningDiv.style.display = 'none';
-
-    // Process each file
-    Array.from(files).forEach(file => {
-        // Validate file type
-        if (!file.type.startsWith('image/')) {
-            showModal('Error', 'Only image files are allowed');
-            return;
-        }
-
-        // Validate file size (6MB)
-        if (file.size > 6 * 1024 * 1024) {
-            showModal('Error', 'Image size must be less than 6MB');
-            return;
-        }
-
-        // Create FileReader to preview
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            const imageId = 'new-' + (++newImageCounter);
-            newImages.push({
-                id: imageId,
-                file: file,
-                url: event.target.result,
-                name: file.name
-            });
-
-            // Add to preview
-            addNewImagePreview(imageId, event.target.result, file.name);
-        };
-        reader.readAsDataURL(file);
-    });
-
-    // Clear the file input
-    e.target.value = '';
-});
-
-function addNewImagePreview(imageId, url, fileName) {
-    const newImagesSection = document.getElementById('newImagesSection');
-    const newImagesPreview = document.getElementById('newImagesPreview');
-
-    // Show the new images section if hidden
-    if (newImagesSection.style.display === 'none') {
-        newImagesSection.style.display = 'block';
-    }
-
-    // Create image element
-    const imageCol = document.createElement('div');
-    imageCol.className = 'col-12';
-    imageCol.setAttribute('data-new-image-id', imageId);
-    imageCol.innerHTML = `
-        <div class="image-item" style="background: #e8f5e8;">
-            <div class="d-flex align-items-start">
-                <img src="${url}" class="image-preview me-3" alt="New image preview">
-                <div class="flex-grow-1">
-                    <h6 class="mb-1">${fileName}</h6>
-                    <small class="text-muted d-block mb-2">{% trans "New image" %}</small>
-                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeNewImage('${imageId}', this)">
-                        <i class="bi bi-trash"></i> {% trans "Remove" %}
-                    </button>
-                </div>
-            </div>
-        </div>
-    `;
-
-    // Add to preview
-    newImagesPreview.appendChild(imageCol);
-
-    // Update count
-    updateNewImagesCount();
-}
-
-function removeNewImage(imageId, button) {
-    // Remove from array
-    newImages = newImages.filter(img => img.id !== imageId);
-
-    // Remove from DOM
-    button.closest('.col-12').remove();
-
-    // Update count
-    updateNewImagesCount();
-
-    // Hide section if no new images
-    if (newImages.length === 0) {
-        document.getElementById('newImagesSection').style.display = 'none';
-    }
-}
-
-function updateNewImagesCount() {
-    const countBadge = document.getElementById('newImagesCount');
-    if (countBadge) {
-        countBadge.textContent = newImages.length;
-    }
-}
-
-// Modify form submission to include new images
-document.getElementById('editForm').addEventListener('submit', function(e) {
-    // Get all submit buttons
-    const submitButtons = document.querySelectorAll('button[form="editForm"]');
-    
-    // Add spinner and disable buttons
-    submitButtons.forEach(button => {
-        if (button.type === 'submit') {
-            const originalContent = button.innerHTML;
-            button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Updating...';
-            button.disabled = true;
-            // Store original content to restore if needed
-            button.dataset.originalContent = originalContent;
-        }
-    });
-    
-    if (newImages.length > 0) {
-        e.preventDefault(); // Prevent normal form submission
-
-        // Create FormData from the form
-        const formData = new FormData(this);
-
-        // Append each new image file to FormData
-        newImages.forEach(img => {
-            formData.append('images', img.file);
-        });
-
-        // Submit via fetch to maintain multipart/form-data
-        fetch(this.action, {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        })
-        .then(response => {
-            // Check if response is a redirect or has content
-            if (response.redirected) {
-                // Follow the redirect
-                window.location.href = response.url;
-                return;
-            }
-
-            // Try to get response as text first
-            return response.text().then(text => {
-                if (text) {
-                    // If there's content, it might be HTML
-                    // Check if it's a full HTML page (indicating success)
-                    if (text.includes('<!DOCTYPE html>') || text.includes('<html')) {
-                        // Extract any redirect URL from meta tags or handle as needed
-                        const parser = new DOMParser();
-                        const doc = parser.parseFromString(text, 'text/html');
-
-                        // Look for a redirect meta tag
-                        const redirectMeta = doc.querySelector('meta[http-equiv="refresh"]');
-                        if (redirectMeta) {
-                            const content = redirectMeta.getAttribute('content');
-                            const url = content.split('url=')[1];
-                            if (url) {
-                                window.location.href = url;
-                                return;
-                            }
-                        }
-
-                        // If no redirect, just reload the page
-                        window.location.reload();
-                    } else {
-                        // Try to parse as JSON
-                        try {
-                            const data = JSON.parse(text);
-                            if (data.redirect) {
-                                window.location.href = data.redirect;
-                            } else {
-                                window.location.reload();
-                            }
-                        } catch (e) {
-                            // Not JSON, just reload
-                            window.location.reload();
-                        }
-                    }
-                } else {
-                    // Empty response, reload the page
-                    window.location.reload();
-                }
-            });
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            showModal('Error', 'Error saving listing. Please try again.');
-            
-            // Restore button state on error
-            const submitButtons = document.querySelectorAll('button[form="editForm"]');
-            submitButtons.forEach(button => {
-                if (button.type === 'submit' && button.dataset.originalContent) {
-                    button.innerHTML = button.dataset.originalContent;
-                    button.disabled = false;
-                    delete button.dataset.originalContent;
-                }
-            });
-        });
-
-        return false; // Prevent default form submission
-    }
-});
-
-// Function to show modal instead of alert
-function showModal(title, message) {
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalMessage').textContent = message;
-    const modal = new bootstrap.Modal(document.getElementById('alertModal'));
-    modal.show();
-}
-
-// Function to toggle image deletion mark
-function toggleImageDeletion(imageId, button) {
-    const imageItem = button.closest('.image-item');
-    const isMarked = button.dataset.marked === 'true';
-
-    if (isMarked) {
-        // Unmark the image
-        imageItem.style.opacity = '1';
-        imageItem.style.textDecoration = 'none';
-        button.disabled = false;
-        button.innerHTML = '<i class="bi bi-trash"></i> {% trans "Delete" %}';
-        button.classList.remove('btn-secondary');
-        button.classList.add('btn-outline-danger');
-        button.dataset.marked = 'false';
-
-        // Remove hidden input
-        const hiddenInput = document.querySelector(`input[name="images_to_delete"][value="${imageId}"]`);
-        if (hiddenInput) {
-            hiddenInput.remove();
-        }
-    } else {
-        // Mark the image for deletion
-        imageItem.style.opacity = '0.5';
-        imageItem.style.textDecoration = 'line-through';
-        // Don't disable the button to allow unmarking
-        button.innerHTML = '<i class="bi bi-clock"></i> {% trans "Marked for deletion" %}';
-        button.classList.remove('btn-outline-danger');
-        button.classList.add('btn-secondary');
-        button.dataset.marked = 'true';
-
-        // Add hidden input to track images to delete
-        const form = document.getElementById('editForm');
-        const hiddenInput = document.createElement('input');
-        hiddenInput.type = 'hidden';
-        hiddenInput.name = 'images_to_delete';
-        hiddenInput.value = imageId;
-        form.appendChild(hiddenInput);
-    }
-}
-</script>
+<script src="{% static 'js/pages/listing-edit.js' %}?v=1.0.1"></script>
 {% endblock %}

@@ -58,8 +58,6 @@ def test_form_translations():
         "Minimum 8 characters",
         "We'll send a confirmation email to this address",
         "Continue with Google",
-        "Security Notice:",
-        "Your login is encrypted and secure."
     ]
     
     for lang_code in languages:

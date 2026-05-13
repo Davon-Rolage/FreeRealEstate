@@ -61,7 +61,7 @@ We may update this privacy policy from time to time. We will notify you of any c
 ## 8. Contact Us
 
 If you have questions about this Privacy Policy, please contact us at:
-Email: privacy@freerealestate.com
+Email: support@freerealestate.com
 Address: [Your Business Address]
 
 ---

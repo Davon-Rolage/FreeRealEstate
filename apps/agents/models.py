@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
-from .validators import validate_file_size, validate_file_extension
+from .validators import validate_file_size, validate_file_extension, validate_file_mime_type
 
 
 class AgentVerificationRequest(models.Model):
@@ -40,17 +40,49 @@ class AgentVerificationRequest(models.Model):
     rejection_reason = models.TextField(blank=True)
     notes = models.TextField(blank=True, help_text=_("Additional notes from the agent"))
     resubmitted_at = models.DateTimeField(null=True, blank=True)
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+    cancelled_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='cancelled_verifications'
+    )
     
     class Meta:
         verbose_name = _('Agent Verification Request')
         verbose_name_plural = _('Agent Verification Requests')
         ordering = ['-submitted_at']
     
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._history_user = None
+        self._history_notes = ''
+    
     def __str__(self):
         return f"Verification request for {self.agent_profile.user.get_full_name() or self.agent_profile.user.email}"
     
+    def save(self, *args, **kwargs):
+        """Override save to track status changes in history"""
+        if self.pk:
+            try:
+                old = AgentVerificationRequest.objects.get(pk=self.pk)
+                if old.status != self.status:
+                    VerificationRequestHistory.objects.create(
+                        verification_request=self,
+                        old_status=old.status,
+                        new_status=self.status,
+                        changed_by=self._history_user,
+                        notes=self._history_notes
+                    )
+            except AgentVerificationRequest.DoesNotExist:
+                pass
+        super().save(*args, **kwargs)
+    
     def approve(self, reviewer):
         """Approve the verification request"""
+        self._history_user = reviewer
+        self._history_notes = 'Request approved'
         self.status = self.Status.APPROVED
         self.reviewed_at = timezone.now()
         self.reviewed_by = reviewer
@@ -60,6 +92,8 @@ class AgentVerificationRequest(models.Model):
     
     def reject(self, reviewer, reason):
         """Reject the verification request"""
+        self._history_user = reviewer
+        self._history_notes = f'Rejected: {reason}'
         self.status = self.Status.REJECTED
         self.reviewed_at = timezone.now()
         self.reviewed_by = reviewer
@@ -68,6 +102,7 @@ class AgentVerificationRequest(models.Model):
     
     def resubmit(self, notes=''):
         """Resubmit a rejected request"""
+        self._history_notes = f'Resubmitted: {notes}' if notes else 'Request resubmitted'
         self.status = self.Status.RESUBMITTED
         self.notes = notes
         self.resubmitted_at = timezone.now()
@@ -75,6 +110,41 @@ class AgentVerificationRequest(models.Model):
         self.reviewed_by = None
         self.rejection_reason = ''
         self.save()
+
+
+class VerificationRequestHistory(models.Model):
+    """Track status changes for verification requests"""
+    verification_request = models.ForeignKey(
+        AgentVerificationRequest,
+        on_delete=models.CASCADE,
+        related_name='history'
+    )
+    old_status = models.CharField(
+        max_length=20,
+        choices=AgentVerificationRequest.Status.choices,
+        blank=True
+    )
+    new_status = models.CharField(
+        max_length=20,
+        choices=AgentVerificationRequest.Status.choices
+    )
+    changed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='verification_history_changes'
+    )
+    timestamp = models.DateTimeField(auto_now_add=True)
+    notes = models.TextField(blank=True)
+    
+    class Meta:
+        verbose_name = _('Verification Request History')
+        verbose_name_plural = _('Verification Request Histories')
+        ordering = ['-timestamp']
+    
+    def __str__(self):
+        return f"{self.verification_request} - {self.old_status} → {self.new_status}"
 
 
 class VerificationDocument(models.Model):
@@ -87,7 +157,7 @@ class VerificationDocument(models.Model):
     file = models.FileField(
         upload_to='verification_documents/%Y/%m/',
         verbose_name=_("Document"),
-        validators=[validate_file_size, validate_file_extension]
+        validators=[validate_file_size, validate_file_extension, validate_file_mime_type]
     )
     filename = models.CharField(max_length=255)
     uploaded_at = models.DateTimeField(auto_now_add=True)
@@ -110,16 +180,6 @@ class VerificationDocument(models.Model):
         return self.file_type.lower() == 'pdf'
 
 
-@receiver(post_save, sender='agents.AgentProfile')
-def create_verification_request(sender, instance, created, **kwargs):
-    """Auto-create verification request when agent profile is created"""
-    if created:
-        AgentVerificationRequest.objects.get_or_create(
-            agent_profile=instance,
-            defaults={'status': AgentVerificationRequest.Status.PENDING}
-        )
-
-
 class Agency(models.Model):
     """Real estate agency model.
     
@@ -127,11 +187,11 @@ class Agency(models.Model):
     Stores agency information including contact details, license,
     and branding.
     """
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
-    address = models.TextField()
-    phone = models.CharField(max_length=20)
-    email = models.EmailField()
+    address = models.TextField(blank=True)
+    phone = models.CharField(max_length=20, blank=True)
+    email = models.EmailField(blank=True)
     website = models.URLField(blank=True)
     logo = models.ImageField(upload_to='agency_logos/', blank=True)
     license_number = models.CharField(max_length=50, blank=True)
@@ -160,7 +220,6 @@ class AgentProfile(models.Model):
     bio = models.TextField(blank=True)
     phone = models.CharField(max_length=20, blank=True)
     is_verified = models.BooleanField(default=False)
-    verification_documents = models.JSONField(default=list, blank=True)
     specialties = models.CharField(max_length=255, blank=True)
     languages = models.CharField(max_length=255, blank=True)
     service_areas = models.JSONField(default=list, blank=True)

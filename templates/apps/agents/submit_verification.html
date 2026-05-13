@@ -22,19 +22,65 @@
                     {% csrf_token %}
                     <div class="card-body">
                         <div class="alert alert-info">
-                            <i class="bi bi-info-circle"></i> {% trans "Please review and update your information before submitting your verification request. Make sure all details are accurate and up-to-date." %}
+                            <i class="bi bi-info-circle"></i> {% trans "Please review and update your information before submitting your verification request. All fields are required for verification." %}
                         </div>
                         
+                        <!-- User Profile Fields -->
+                        <div class="mb-3">
+                            <label class="form-label">{% trans "Username" %}</label>
+                            {% if request.user.username %}
+                            <div class="input-group">
+                                <input type="text" class="form-control" value="{{ request.user.username }}" disabled>
+                                <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary">{% trans "Edit" %}</a>
+                            </div>
+                            {% else %}
+                            <input type="text" class="form-control" name="username" placeholder="{% trans 'Choose a username' %}">
+                            <small class="form-text text-muted">{% trans "A username is required for verification." %}</small>
+                            {% endif %}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">{% trans "Full Name" %}</label>
+                            {% if request.user.get_full_name %}
+                            <div class="input-group">
+                                <input type="text" class="form-control" value="{{ request.user.get_full_name }}" disabled>
+                                <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary">{% trans "Edit" %}</a>
+                            </div>
+                            {% else %}
+                            <div class="row g-2">
+                                <div class="col">
+                                    <input type="text" class="form-control" name="first_name" placeholder="{% trans 'First name' %}">
+                                </div>
+                                <div class="col">
+                                    <input type="text" class="form-control" name="last_name" placeholder="{% trans 'Last name' %}">
+                                </div>
+                            </div>
+                            <small class="form-text text-muted">{% trans "Your full name is required for verification." %}</small>
+                            {% endif %}
+                        </div>
+
                         <!-- Agency Selection -->
                         <div class="mb-3">
-                            <label for="{{ form.agency.id_for_label }}" class="form-label">{{ form.agency.label }}</label>
-                            {{ form.agency }}
-                            {% if form.agency.errors %}
-                                <div class="text-danger">{{ form.agency.errors }}</div>
+                            <label for="{{ form.agency_name.id_for_label }}" class="form-label">{{ form.agency_name.label }}</label>
+                            {{ form.agency_name }}
+                            <datalist id="agency-list">
+                                {% for name in agency_list %}
+                                <option value="{{ name }}">
+                                {% endfor %}
+                            </datalist>
+                            {% if form.agency_name.errors %}
+                                <div class="text-danger">{{ form.agency_name.errors }}</div>
                             {% endif %}
-                            {% if form.agency.help_text %}
-                                <small class="form-text text-muted">{{ form.agency.help_text }}</small>
-                            {% endif %}
+
+                            <!-- New agency confirmation -->
+                            <div id="agency-confirm-section" class="d-none mt-2">
+                                <div class="d-flex align-items-start gap-2 small text-muted">
+                                    <input class="form-check-input mt-1" type="checkbox" id="id_confirm_new_agency_checkbox">
+                                    <label class="form-check-label mb-0" for="id_confirm_new_agency_checkbox" id="agency-confirm-label">
+                                        {% trans "Create this as a new agency" %}
+                                    </label>
+                                </div>
+                            </div>
+                            {{ form.confirm_new_agency }}
                         </div>
                         
                         <!-- License Number -->
@@ -132,15 +178,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Add form classes to all form elements
-    const formElements = document.querySelectorAll('input, select, textarea');
-    formElements.forEach(element => {
-        if (!element.classList.contains('form-control')) {
-            element.classList.add('form-control');
-        }
-    });
-});
-</script>
+<script src="{% static 'js/pages/agent-submit-verification.js' %}?v=1.0.1"></script>
+<script src="{% static 'js/components/agency-autocomplete.js' %}"></script>
 {% endblock %}

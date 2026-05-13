@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Admin Tools" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/admin-tools.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h2><i class="bi bi-tools"></i> {% trans "Admin Tools" %}</h2>
+            <p class="text-muted">{% trans "Run management commands directly from the web interface. Only superusers can access this page." %}</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for tool in tools %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 admin-tool-card" data-tool-id="{{ tool.id }}">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        {% if tool.dangerous %}
+                        <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+                        {% else %}
+                        <i class="bi bi-gear"></i>
+                        {% endif %}
+                        {{ tool.name }}
+                    </h5>
+                    <p class="card-text text-muted small">{{ tool.description }}</p>
+                    <div class="command-preview small text-monospace bg-light p-2 rounded">
+                        python manage.py {{ tool.command }}{% for arg in tool.args %} {{ arg }}{% endfor %}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <button type="button" class="btn btn-primary w-100" data-action="run-tool" data-tool-id="{{ tool.id }}">
+                        <i class="bi bi-play-fill"></i> {% trans "Run" %}
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Output Modal -->
+    <div class="modal fade" id="toolOutputModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="toolOutputTitle">{% trans "Command Output" %}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="toolOutputSpinner" class="text-center py-4 d-none">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">{% trans "Loading..." %}</span>
+                        </div>
+                        <p class="mt-2 text-muted">{% trans "Running command, please wait..." %}</p>
+                    </div>
+                    <pre id="toolOutputContent" class="command-output bg-dark text-light p-3 rounded"></pre>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Close" %}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="admin-tools-data"
+     data-csrf-token="{{ csrf_token }}"
+     data-url="{% url 'core:admin_tools' %}">
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/admin-tools.js' %}"></script>
+{% endblock %}

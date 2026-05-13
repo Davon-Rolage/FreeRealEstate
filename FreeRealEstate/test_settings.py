@@ -14,6 +14,7 @@ from .settings import *  # noqa: F401,F403
 # Override settings for testing
 DEBUG = False  # Django sets this to False for tests anyway
 TESTING = True
+ALLOWED_HOSTS = ['testserver', 'localhost', '127.0.0.1']
 
 # Disable debug toolbar for tests
 DEBUG_TOOLBAR = False
@@ -21,20 +22,9 @@ DEBUG_TOOLBAR = False
 # Disable debug toolbar system check for tests
 DEBUG_TOOLBAR_CONFIG['IS_RUNNING_TESTS'] = False
 
-# Completely override DATABASES to avoid inheritance issues
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'frealestate',  # Hardcode to avoid env var issues
-        'USER': 'postgres',
-        'PASSWORD': 'postgres',
-        'HOST': 'postgres',  # Use Docker service name directly
-        'PORT': '5432',
-    }
-}
-
 # Override MIDDLEWARE to exclude debug toolbar
 MIDDLEWARE = [
+    'csp.middleware.CSPMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -45,6 +35,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'hijack.middleware.HijackUserMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 # Use simple password hashing for faster tests
@@ -70,6 +61,10 @@ INSTALLED_APPS = [
     'crispy_forms',
     'crispy_bootstrap5',
     'imagekit',  # Add imagekit for testing
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
 
     # Local Apps
     'apps.accounts',
@@ -106,15 +101,11 @@ TEMPLATES = [
     },
 ]
 
-# Use PostgreSQL for parallel testing support
+# Use SQLite for local testing (no PostgreSQL server required)
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME', default='frealestate'),
-        'USER': config('DB_USER', default='postgres'),
-        'PASSWORD': config('DB_PASSWORD', default='postgres'),
-        'HOST': 'postgres',  # Use Docker service name directly
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'test_db.sqlite3',
     }
 }
 

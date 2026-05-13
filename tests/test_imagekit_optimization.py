@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
-from apps.core.models import Listing, ListingImage, PropertyType, Availability
+from apps.listings.models import Listing, ListingImage, PropertyType, Availability
 from apps.accounts.models import User
 from PIL import Image
 import io

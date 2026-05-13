@@ -1,4 +1,26 @@
 /* Detail Page Styles */
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.agent-avatar-md {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+.agent-avatar-sm {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 27px;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
 /* Gallery styling */
 .gallery-thumbnails {
     display: flex;

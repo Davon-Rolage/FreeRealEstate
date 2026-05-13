@@ -1,0 +1,9 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Agent Verification Approved{% endblock %}
+{% block content %}
+  <p>Hi {{ agent_name }},</p>
+  <p>Congratulations! Your agent verification request has been <strong style="color:#198754;">approved</strong>.</p>
+  <p>You are now a verified agent on {{ brand_name }}. Your listings will be visible to the public, and clients can contact you directly.</p>
+  <p><a href="{{ dashboard_url }}" style="display:inline-block;padding:12px 24px;background:#0d6efd;color:#fff;text-decoration:none;border-radius:4px;">Go to Dashboard</a></p>
+  <p>Thank you for choosing {{ brand_name }}.</p>
+{% endblock %}

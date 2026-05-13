@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Peeraphat Property 99",
-    "slug": "peeraphat99",
+    "name": "FreeRealEstate",
+    "slug": "freerealestate99",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -20,7 +20,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.FreeRealEstateMobile"
+      "package": "com.anonymous.FreeRealEstateMobile",
+      "versionCode": 2
     },
     "web": {
       "output": "static",

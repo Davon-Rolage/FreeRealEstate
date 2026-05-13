@@ -30,6 +30,7 @@ interface AuthContextType {
   userStats: UserStats | null;
   isLoading: boolean;
   login: (emailOrUsername: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  socialLogin: (token: string, user: User, stats: UserStats) => Promise<void>;
   logout: () => Promise<void>;
   updateUserStats: () => Promise<void>;
 }
@@ -62,10 +63,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     try {
       const storedToken = await AsyncStorage.getItem('auth_token');
       const storedUser = await AsyncStorage.getItem('auth_user');
+      const storedStats = await AsyncStorage.getItem('auth_user_stats');
       
       if (storedToken && storedUser) {
         setToken(storedToken);
         setUser(JSON.parse(storedUser));
+        if (storedStats) {
+          setUserStats(JSON.parse(storedStats));
+        }
         // Wait a bit for state to update before fetching stats
         setTimeout(() => {
           updateUserStatsWithToken(storedToken);
@@ -82,7 +87,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     try {
       console.log('Attempting login to:', `${API_CONFIG.BASE_URL}/accounts/api/login/`);
       
-      const response = await fetch(`${API_CONFIG.BASE_URL}/accounts/api/login/`, {
+      const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.LOGIN}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -131,12 +136,21 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   };
 
+  const socialLogin = async (authToken: string, authUser: User, stats: UserStats) => {
+    setToken(authToken);
+    setUser(authUser);
+    setUserStats(stats);
+    await AsyncStorage.setItem('auth_token', authToken);
+    await AsyncStorage.setItem('auth_user', JSON.stringify(authUser));
+    await AsyncStorage.setItem('auth_user_stats', JSON.stringify(stats));
+  };
+
   const logout = async () => {
     console.log('Logging out...');
     try {
       if (token) {
         console.log('Calling logout API...');
-        const response = await fetch(`${API_CONFIG.BASE_URL}/accounts/api/logout/`, {
+        const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.LOGOUT}`, {
           method: 'POST',
           headers: {
             'Authorization': `Token ${token}`,
@@ -167,7 +181,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     try {
       console.log('Updating stats with token:', authToken.substring(0, 10) + '...');
       
-      const response = await fetch(`${API_CONFIG.BASE_URL}/accounts/api/stats/`, {
+      const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER_STATS}`, {
         headers: {
           'Authorization': `Token ${authToken}`,
           'Content-Type': 'application/json',
@@ -211,6 +225,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     userStats,
     isLoading,
     login,
+    socialLogin,
     logout,
     updateUserStats,
   };

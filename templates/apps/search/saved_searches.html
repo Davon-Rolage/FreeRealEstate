@@ -86,7 +86,7 @@
                                             <input class="form-check-input" type="checkbox" 
                                                    id="alerts_{{ search.id }}" 
                                                    {% if search.email_alerts %}checked{% endif %}
-                                                   onchange="toggleAlerts({{ search.id }})">
+                                                   data-action="toggle-alerts" data-search-id="{{ search.id }}">
                                             <label class="form-check-label" for="alerts_{{ search.id }}">
                                                 <small>
                                                     {% if search.email_alerts %}
@@ -104,7 +104,7 @@
                                                 <i class="bi bi-search"></i> {% trans "Run" %}
                                             </a>
                                             <button type="button" class="btn btn-outline-danger" 
-                                                    onclick="deleteSearch({{ search.id }})">
+                                                    data-action="delete-search" data-search-id="{{ search.id }}">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
@@ -192,181 +192,8 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-// Get current search parameters from URL
-const currentSearchParams = new URLSearchParams(window.location.search);
-const searchParamsObj = {};
-for (const [key, value] of currentSearchParams) {
-    if (searchParamsObj[key]) {
-        // Convert to array if multiple values
-        if (!Array.isArray(searchParamsObj[key])) {
-            searchParamsObj[key] = [searchParamsObj[key]];
-        }
-        searchParamsObj[key].push(value);
-    } else {
-        searchParamsObj[key] = value;
-    }
-}
-
-// Set search parameters in the form
-document.getElementById('searchParams').value = JSON.stringify(searchParamsObj);
-
-// Clear error when user starts typing
-document.getElementById('searchName').addEventListener('input', function() {
-    const errorDiv = document.getElementById('searchNameError');
-    if (errorDiv.textContent) {
-        errorDiv.textContent = '';
-        this.classList.remove('is-invalid');
-    }
-});
-
-// Save search form submission
-document.getElementById('saveSearchForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    const searchName = formData.get('name');
-    
-    // Validate search name is not empty or whitespace only
-    if (!searchName || !searchName.trim()) {
-        const errorDiv = document.getElementById('searchNameError');
-        const searchNameInput = document.getElementById('searchName');
-        errorDiv.textContent = '{% trans "Please enter a valid search name." %}';
-        searchNameInput.classList.add('is-invalid');
-        searchNameInput.focus();
-        return;
-    }
-    
-    // Clear any previous error
-    document.getElementById('searchNameError').textContent = '';
-    document.getElementById('searchName').classList.remove('is-invalid');
-    
-    const data = {
-        name: searchName.trim(),
-        email_alerts: formData.get('email_alerts') === 'on',
-        search_params: JSON.parse(formData.get('search_params'))
-    };
-    
-    fetch('{% url "search:ajax_save_search" %}', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
-        },
-        body: JSON.stringify(data)
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            // Close modal and reload page
-            const modal = bootstrap.Modal.getInstance(document.getElementById('saveSearchModal'));
-            modal.hide();
-            location.reload();
-        } else {
-            // Show error inline
-            const errorDiv = document.getElementById('searchNameError');
-            const searchNameInput = document.getElementById('searchName');
-            
-            // Extract error message from response
-            let errorMessage = 'Error saving search';
-            if (data.message) {
-                if (typeof data.message === 'string') {
-                    errorMessage = data.message;
-                } else if (data.message.name && data.message.name[0]) {
-                    errorMessage = data.message.name[0];
-                }
-            }
-            
-            errorDiv.textContent = errorMessage;
-            searchNameInput.classList.add('is-invalid');
-            searchNameInput.focus();
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        // Show error inline
-        const errorDiv = document.getElementById('searchNameError');
-        const searchNameInput = document.getElementById('searchName');
-        errorDiv.textContent = 'Error saving search';
-        searchNameInput.classList.add('is-invalid');
-        searchNameInput.focus();
-    });
-});
-
-// Toggle email alerts
-function toggleAlerts(searchId) {
-    fetch(`/search/ajax/alerts/${searchId}/`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': getCookie('csrftoken')
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (!data.success) {
-            alert(data.message || 'Error updating alerts');
-            // Revert checkbox state
-            document.getElementById(`alerts_${searchId}`).checked = !document.getElementById(`alerts_${searchId}`).checked;
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('Error updating alerts');
-        // Revert checkbox state
-        document.getElementById(`alerts_${searchId}`).checked = !document.getElementById(`alerts_${searchId}`).checked;
-    });
-}
-
-// Delete search
-let deleteSearchId = null;
-function deleteSearch(searchId) {
-    deleteSearchId = searchId;
-    const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
-    modal.show();
-}
-
-document.getElementById('confirmDelete').addEventListener('click', function() {
-    if (deleteSearchId) {
-        // Perform AJAX delete
-        fetch(`/search/saved/${deleteSearchId}/delete/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': getCookie('csrftoken')
-            }
-        })
-        .then(response => {
-            if (response.ok) {
-                // Close modal and reload page
-                const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
-                modal.hide();
-                location.reload();
-            } else {
-                alert('Error deleting search');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error deleting search');
-        });
-    }
-});
-
-// Helper function to get CSRF token
-function getCookie(name) {
-    let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-            const cookie = cookies[i].trim();
-            if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                break;
-            }
-        }
-    }
-    return cookieValue;
-}
-</script>
+<div id="page-data"
+     data-save-search-url="{% url 'search:ajax_save_search' %}"
+     data-validation-message="{% trans 'Please enter a valid search name.' %}"></div>
+<script src="{% static 'js/pages/saved-searches.js' %}?v=1.0.1"></script>
 {% endblock %}

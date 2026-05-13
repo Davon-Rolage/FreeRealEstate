@@ -66,10 +66,10 @@ export default function HomeScreen() {
         fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROPERTY_COUNT}`, {
           headers: { 'ngrok-skip-browser-warning': 'true' },
         }),
-        fetch(`${API_CONFIG.BASE_URL}/properties/api/properties/`, {
+        fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROPERTIES_LIST}`, {
           headers: { 'ngrok-skip-browser-warning': 'true' },
         }),
-        fetch(`${API_CONFIG.BASE_URL}/properties/api/properties/recent/`, {
+        fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.RECENT_PROPERTIES}`, {
           headers: { 'ngrok-skip-browser-warning': 'true' },
         }),
       ]);
@@ -214,12 +214,24 @@ export default function HomeScreen() {
       }
       showsVerticalScrollIndicator={false}
     >
+      {/* Error Banner */}
+      {error && (
+        <View style={[styles.errorBanner, { backgroundColor: colors.error + '20' }]}>
+          <Ionicons name="warning-outline" size={20} color={colors.error} />
+          <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>
+          <TouchableOpacity style={styles.retryButton} onPress={fetchData}>
+            <Ionicons name="refresh" size={18} color={colors.error} />
+            <Text style={[styles.retryText, { color: colors.error }]}>Retry</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
       {/* Hero Section */}
       <View style={[styles.heroSection, { backgroundColor: colors.background }]}>
         <View style={[styles.logoContainer, { backgroundColor: colors.card }]}>
           <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
         </View>
-        <Text style={[styles.brandName, { color: colors.text }]}>Peeraphat 99</Text>
+        <Text style={[styles.brandName, { color: colors.text }]}>Freerealestate 99</Text>
         <Text style={[styles.heroTitle, { color: colors.text }]}>
           {user ? `Welcome back, ${user.first_name || user.username}!` : 'Find Your Dream Home'}
         </Text>
@@ -489,5 +501,31 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 8,
     fontStyle: 'italic',
+  },
+  errorBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    marginHorizontal: 20,
+    marginTop: 12,
+    borderRadius: 12,
+    gap: 8,
+  },
+  errorText: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  retryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  retryText: {
+    fontSize: 14,
+    fontWeight: '600',
   },
 });

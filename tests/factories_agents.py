@@ -36,7 +36,6 @@ class AgentProfileFactory(factory.django.DjangoModelFactory):
     bio = factory.Faker("text", max_nb_chars=500)
     phone = factory.Faker("phone_number")
     is_verified = True
-    verification_documents = []
     specialties = factory.LazyAttribute(lambda obj: "Residential, Commercial")
     languages = factory.LazyAttribute(lambda obj: "English, Spanish")
     service_areas = factory.LazyAttribute(lambda obj: ["New York", "Los Angeles"])

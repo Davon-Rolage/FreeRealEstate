@@ -2,6 +2,7 @@ from django.db import models
 from django.conf import settings
 from django.utils import timezone
 from django.db.models import Q
+from django.core.validators import MinLengthValidator, MaxLengthValidator
 
 
 class Thread(models.Model):
@@ -68,6 +69,40 @@ class Thread(models.Model):
     def mark_as_read(self, user):
         """Mark all messages in thread as read for a user"""
         self.messages.filter(is_read=False).exclude(sender=user).update(is_read=True)
+        # Invalidate unread count cache
+        from django.core.cache import cache
+        cache.delete(f'unread_count:{user.id}')
+
+    @classmethod
+    def get_or_create_thread(cls, user1, user2, subject=''):
+        """
+        Get or create a thread between two users.
+        user1 is treated as the initiator (sender) and user2 as recipient.
+        For saved messages (user1 == user2), sender and recipient are the same.
+        Looks up in both directions to prevent duplicate threads.
+        """
+        if user1.id == user2.id:
+            # Saved messages thread
+            thread = cls.objects.filter(
+                sender=user1, recipient=user1, is_active=True
+            ).first()
+            if not thread:
+                thread = cls.objects.create(
+                    sender=user1, recipient=user1, subject=subject or 'Saved Messages'
+                )
+            return thread
+
+        # Look for existing thread in either direction
+        thread = cls.objects.filter(
+            (Q(sender=user1, recipient=user2) | Q(sender=user2, recipient=user1)),
+            is_active=True
+        ).first()
+
+        if not thread:
+            thread = cls.objects.create(
+                sender=user1, recipient=user2, subject=subject
+            )
+        return thread
 
 
 class Message(models.Model):
@@ -76,7 +111,12 @@ class Message(models.Model):
     """
     thread = models.ForeignKey(Thread, on_delete=models.CASCADE, related_name='messages')
     sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='sent_messages')
-    content = models.TextField()
+    content = models.TextField(
+        validators=[
+            MinLengthValidator(1, 'Message cannot be empty'),
+            MaxLengthValidator(2000, 'Message cannot exceed 2000 characters')
+        ]
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     is_read = models.BooleanField(default=False)
     read_at = models.DateTimeField(blank=True, null=True)
@@ -126,4 +166,10 @@ class Message(models.Model):
     def save(self, *args, **kwargs):
         """Update thread's updated_at when saving message"""
         super().save(*args, **kwargs)
-        self.thread.save()  # This will update the thread's updated_at field
+        # Use update() to avoid full save() overhead and signal side effects
+        Thread.objects.filter(pk=self.thread_id).update(updated_at=timezone.now())
+        # Invalidate unread count cache for recipient
+        from django.core.cache import cache
+        recipient = self.thread.recipient if self.thread.sender_id == self.sender_id else self.thread.sender
+        if recipient:
+            cache.delete(f'unread_count:{recipient.id}')

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load socialaccount %}
+
+{% block title %}{% trans "Sign In" %} - {{ BRAND_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h1 class="h3 fw-bold mb-2">{% trans "Welcome Back" %}</h1>
+                        <p class="text-muted">{% trans "Sign in to your account" %}</p>
+                    </div>
+
+                    <form method="POST" action="{% url 'account_login' %}">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger rounded-3">
+                            {% for error in form.non_field_errors %}
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-exclamation-circle-fill"></i> {{ error }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="id_login" class="form-label fw-medium">{% trans "Email or Username" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-person"></i>
+                                </span>
+                                <input type="text" class="form-control form-control-lg {% if form.login.errors %}is-invalid{% endif %}"
+                                       id="id_login" name="login"
+                                       value="{{ form.login.value|default:'' }}" required
+                                       placeholder="{% trans 'your@email.com or username' %}">
+                            </div>
+                            {% if form.login.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.login.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label fw-medium">{% trans "Password" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                <input type="password" class="form-control form-control-lg {% if form.password.errors %}is-invalid{% endif %}"
+                                       id="id_password" name="password" required
+                                       placeholder="{% trans 'Enter your password' %}">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="bi bi-eye" id="passwordIcon"></i>
+                                </button>
+                            </div>
+                            {% if form.password.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.password.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="remember" id="id_remember">
+                                <label class="form-check-label" for="id_remember">
+                                    {% trans "Remember me" %}
+                                </label>
+                            </div>
+                            <a href="{% url 'account_reset_password' %}" class="text-decoration-none text-primary">
+                                {% trans "Forgot password?" %}
+                            </a>
+                        </div>
+
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill">
+                                {% trans "Sign In" %}
+                            </button>
+                        </div>
+
+                        {% if GOOGLE_OAUTH_AVAILABLE %}
+                        <div class="text-center mb-4">
+                            <span class="text-muted">{% trans "or" %}</span>
+                        </div>
+                        <a href="{% url 'google_login' %}?next={{ request.GET.next|default:'/' }}"
+                           class="btn btn-google w-100 mb-4">
+                            <img src="{% static 'images/google-logo.svg' %}" alt="">
+                            {% trans "Continue with Google" %}
+                        </a>
+                        {% endif %}
+
+                        <div class="text-center pt-3 border-top">
+                            <p class="mb-0 text-muted">{% trans "Don't have an account?" %}
+                                <a href="{% url 'account_signup' %}" class="fw-bold text-decoration-none ms-1">{% trans "Sign up" %}</a>
+                            </p>
+                        </div>
+
+                        {% if redirect_field_value %}
+                        <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/account.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pages/account-login.js' %}?v=1.0.1"></script>
+{% endblock %}

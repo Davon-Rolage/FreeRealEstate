@@ -16,7 +16,7 @@ from apps.agents.views import (
     AgentCreateView, AgencyListView
 )
 from apps.agents.models import Agency, AgentProfile
-from apps.core.models import Listing, PropertyType, Availability
+from apps.listings.models import Listing, PropertyType, Availability
 from tests.factories import UserFactory, AgentUserFactory, SuperUserFactory
 
 User = get_user_model()
@@ -172,15 +172,15 @@ class AgentCreateViewTest(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse('agents:profile_create'))
         self.assertEqual(response.status_code, 200)
-        self.assertIn('agencies', response.context)
-        self.assertIn(self.agency, response.context['agencies'])
+        self.assertIn('agency_list', response.context)
+        self.assertIn(self.agency.name, response.context['agency_list'])
     
     def test_form_valid(self):
         """Test form valid processing"""
         self.client.force_login(self.user)
         
         form_data = {
-            'agency': self.agency.id,
+            'agency_name': self.agency.name,
             'license_number': '12345',
             'bio': 'Test bio',
             'phone': '123-456-7890',

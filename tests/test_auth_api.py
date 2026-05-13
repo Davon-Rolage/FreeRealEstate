@@ -4,12 +4,17 @@ Test script for authentication API endpoints
 Run this after activating the virtual environment: python test_auth_api.py
 """
 import os
+import sys
+
+# Add project root to Python path
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
 
 import django
 import requests
 
 # Setup Django
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'FreeRealEstate.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'FreeRealEstate.test_settings')
 django.setup()
 
 from apps.accounts.models import User

@@ -16,8 +16,8 @@ class FavoriteAdmin(admin.ModelAdmin):
     readonly_fields = ['created_at', 'updated_at']
     
     def has_notes(self, obj):
-        return format_html('<span style="color: {};">{}</span>', 
-                          'green' if obj.notes else 'red',
+        return format_html('<span class="{}">{}</span>',
+                          'text-success' if obj.notes else 'text-danger',
                           'Yes' if obj.notes else 'No')
     has_notes.short_description = 'Has Notes'
     

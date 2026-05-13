@@ -475,6 +475,18 @@
     transform: translateY(-5px);
 }
 
+.badge-hidden-offset {
+    margin-top: 45px;
+}
+
+.availability-badge {
+    color: white;
+}
+
+.margin-top-4px {
+    margin-top: 4px;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .listings-header {

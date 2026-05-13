@@ -152,6 +152,15 @@ media/
 staticfiles/
 static/
 
+# Mobile app (not needed for backend build)
+mobile/
+
+# Node modules (catch-all)
+node_modules/
+
+# Python virtual environments
+.testvenv/
+
 # Local development files
 *.local
 *.tmp

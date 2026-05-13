@@ -16,6 +16,8 @@ export function useThemeColors() {
       inputBackground: '#f9f9f9',
       error: '#FF3B30',
       success: '#2f801b',
+      info: '#5AC8FA',
+      warning: '#FF9500',
     },
     dark: {
       background: '#121212',
@@ -29,6 +31,8 @@ export function useThemeColors() {
       inputBackground: '#2a2a2a',
       error: '#FF453A',
       success: '#30D158',
+      info: '#5AC8FA',
+      warning: '#FF9500',
     },
   };
 
