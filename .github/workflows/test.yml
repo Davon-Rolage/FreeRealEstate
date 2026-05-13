@@ -261,7 +261,7 @@ jobs:
           npx expo export --platform web --output-dir dist-prod
 
       - name: Upload production bundle artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mobile-production-bundle
           path: mobile/dist-prod/
