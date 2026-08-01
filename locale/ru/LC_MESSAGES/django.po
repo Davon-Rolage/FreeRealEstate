@@ -5792,3 +5792,19 @@ msgstr "Нельзя указать более 10 языков."
 
 #~ msgid "Customer Reviews"
 #~ msgstr "Отзывы клиентов"
+
+msgid "Demo Project"
+msgstr "Демо-проект"
+
+msgid "All listings and data on this site are fictional and shown only to showcase the project. No property on this site is real."
+msgstr "Все объявления и данные на этом сайте являются вымышленными и показаны только для демонстрации проекта. Никакая недвижимость на этом сайте не является реальной."
+
+msgid "Made with"
+msgstr "Сделано с"
+
+msgid "by"
+msgstr "компанией"
+
+
+msgid "This project is available on GitHub"
+msgstr "Этот проект доступен на GitHub"

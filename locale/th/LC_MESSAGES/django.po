@@ -4163,7 +4163,7 @@ msgstr "อสังหาริมทรัพย์ของฉัน"
 #: templates/apps/listings/list.html:25
 #, python-format
 msgid "Properties by %(name)s"
-msgstr "อสังหาริมทรัพย์"
+msgstr "อสังหาริมทรัพย์ของ %(name)s"
 
 #: templates/apps/listings/list.html:29 templates/apps/listings/list.html:107
 msgid "properties"
@@ -5710,3 +5710,19 @@ msgstr "ไม่สามารถระบุภาษาได้มากก
 
 #~ msgid "Customer Reviews"
 #~ msgstr "รีวิวจากลูกค้า"
+
+msgid "Demo Project"
+msgstr "โครงการสาธิต"
+
+msgid "All listings and data on this site are fictional and shown only to showcase the project. No property on this site is real."
+msgstr "รายการประกาศและข้อมูลทั้งหมดบนเว็บไซต์นี้เป็นเพียงข้อมูลสมมติที่ใช้สำหรับการสาธิตโปรเจกต์เท่านั้น ไม่มีอสังหาริมทรัพย์จริงบนเว็บไซต์นี้"
+
+msgid "Made with"
+msgstr "สร้างด้วย"
+
+msgid "by"
+msgstr "โดย"
+
+
+msgid "This project is available on GitHub"
+msgstr "โปรเจกต์นี้มีให้ใช้งานบน GitHub"

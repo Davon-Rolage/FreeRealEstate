@@ -6,6 +6,7 @@ from django.test import TestCase, Client
 from django.urls import reverse
 from django.core.exceptions import ValidationError
 from apps.accounts.models import Profile, User
+from apps.agents.models import AgentProfile
 
 User = get_user_model()
 
@@ -124,55 +125,23 @@ class TestProfileModel(TestCase):
         self.assertEqual(profile.display_name, self.user.username)
     
     def test_has_complete_agent_profile(self):
-        """Test has_complete_agent_profile property"""
+        """Test has_complete_agent_profile property (reads AgentProfile fields)"""
         # Regular user should return False
         user_profile = Profile.objects.create(user=self.user)
         self.assertFalse(user_profile.has_complete_agent_profile)
         
-        # Agent without required fields should return False
+        # Agent without an AgentProfile should return False
         agent_profile = Profile.objects.create(user=self.agent_user)
         self.assertFalse(agent_profile.has_complete_agent_profile)
         
-        # Agent with all required fields should return True
-        agent_profile.license_number = '12345'
-        agent_profile.phone = '1234567890'
-        agent_profile.bio = 'Test bio'
-        agent_profile.save()
+        # Agent with all required fields on AgentProfile should return True
+        AgentProfile.objects.create(
+            user=self.agent_user,
+            license_number='12345',
+            phone='1234567890',
+            bio='Test bio',
+        )
         self.assertTrue(agent_profile.has_complete_agent_profile)
-    
-    def test_get_specialties_list(self):
-        """Test get_specialties_list method"""
-        profile = Profile.objects.create(user=self.user)
-        
-        # Empty specialties
-        self.assertEqual(profile.get_specialties_list(), [])
-        
-        # Single specialty
-        profile.specialties = 'Residential'
-        profile.save()
-        self.assertEqual(profile.get_specialties_list(), ['Residential'])
-        
-        # Multiple specialties
-        profile.specialties = 'Residential, Commercial, Luxury'
-        profile.save()
-        self.assertEqual(profile.get_specialties_list(), ['Residential', 'Commercial', 'Luxury'])
-    
-    def test_get_languages_list(self):
-        """Test get_languages_list method"""
-        profile = Profile.objects.create(user=self.user)
-        
-        # Empty languages
-        self.assertEqual(profile.get_languages_list(), [])
-        
-        # Single language
-        profile.languages = 'English'
-        profile.save()
-        self.assertEqual(profile.get_languages_list(), ['English'])
-        
-        # Multiple languages
-        profile.languages = 'English, Spanish, French'
-        profile.save()
-        self.assertEqual(profile.get_languages_list(), ['English', 'Spanish', 'French'])
 
 
 class TestAccountViews(TestCase):

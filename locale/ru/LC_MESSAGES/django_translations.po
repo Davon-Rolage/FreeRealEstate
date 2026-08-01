@@ -1,6 +1,12 @@
 # Russian Translation Guide for FreeRealEstate Platform
 # This file contains the Russian translations for all UI text
 
+msgid ""
+msgstr ""
+"Project-Id-Version: FreeRealEstate\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
 # Navigation Items
 msgid "Home"
 msgstr "Главная"

@@ -1,5 +1,3 @@
-from apps.core.models import Listing
-
 # Testing Guide for FreeRealEstate
 
 This guide covers how to run, write, and maintain tests for the FreeRealEstate Django + React Native application.

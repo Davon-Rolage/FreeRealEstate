@@ -26,7 +26,7 @@ npx expo start --clear
 Create `mobile/.env`:
 
 ```bash
-EXPO_PUBLIC_API_URL=http://localhost:15051
+EXPO_PUBLIC_API_URL=http://localhost:15050
 EXPO_PUBLIC_BRAND_NAME="FreeRealEstate"
 EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=your-web-client-id.apps.googleusercontent.com
 EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID=your-android-client-id.apps.googleusercontent.com
@@ -35,17 +35,17 @@ EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID=your-ios-client-id.apps.googleusercontent.com
 
 For Android emulator, the backend is reached via `10.0.2.2` (the host loopback):
 ```bash
-EXPO_PUBLIC_API_URL=http://10.0.2.2:15051
+EXPO_PUBLIC_API_URL=http://10.0.2.2:15050
 ```
 
 For a physical device, use your machine's LAN IP:
 ```bash
-EXPO_PUBLIC_API_URL=http://192.168.1.XXX:15051
+EXPO_PUBLIC_API_URL=http://192.168.1.XXX:15050
 ```
 
 For external access, use ngrok:
 ```bash
-ngrok http 15051
+ngrok http 15050
 # Then set EXPO_PUBLIC_API_URL=https://your-ngrok-url.ngrok.io
 ```
 
@@ -281,7 +281,7 @@ mobile/
 ## Common Issues
 
 ### "Network request failed" on Android
-- Emulator: use `10.0.2.2:15051`, not `localhost`
+- Emulator: use `10.0.2.2:15050`, not `localhost`
 - Physical device: use your computer's LAN IP
 - Ensure backend `ALLOWED_HOSTS` includes the requesting host
 

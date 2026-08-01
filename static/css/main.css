@@ -173,3 +173,10 @@ html {
     display: none;
 }
 
+
+/* Portfolio demo notice banner */
+.demo-banner {
+    border-left: 4px solid var(--primary-color);
+    font-size: 0.95rem;
+    text-align: center;
+}

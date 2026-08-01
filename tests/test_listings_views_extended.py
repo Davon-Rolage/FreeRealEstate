@@ -134,6 +134,10 @@ class IndexViewTest(TestCase):
         self.client = Client()
         self.user = UserFactory()
         self.superuser = SuperUserFactory()
+        # HomeView caches homepage stats in Redis (locmem in tests); the cache
+        # persists across tests, so clear it to avoid stale counts.
+        from django.core.cache import cache
+        cache.clear()
         
         # Create property types
         self.property_type = PropertyType.objects.create(name='Apartment')

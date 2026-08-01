@@ -240,7 +240,7 @@ app/
 ```javascript
 // config/api.ts
 export const API_CONFIG = {
-  BASE_URL: 'http://192.168.1.36:15051',
+  BASE_URL: 'http://192.168.1.36:15050',
   ENDPOINTS: {
     PROPERTIES: '/api/properties/',
     PROPERTY_COUNT: '/api/properties/count/',

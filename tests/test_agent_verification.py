@@ -293,10 +293,10 @@ class TestVerificationViews(TestCase):
     
     def test_verification_list_view_requires_permission(self):
         """Test that verification list requires proper permissions"""
-        # Test without login
+        # Test without login (raise_exception=True -> 403 for everyone without permission)
         url = reverse('agents:verification_list')
         response = self.client.get(url)
-        self.assertEqual(response.status_code, 302)  # Redirect to login
+        self.assertEqual(response.status_code, 403)  # Forbidden
         
         # Test logged in as agent (no permission)
         self.client.login(username=self.agent_user.email, password='testpass123')

@@ -203,7 +203,7 @@ Add this service to `docker-compose.yml` (after `celery-beat`):
       - FREEREALESTATE_network
 ```
 
-Also **remove** the `ports: "15051:8000"` from the `web` service so Django
+Also **remove** the `ports: "15050:8000"` from the `web` service so Django
 is not directly exposed — only nginx should be publicly accessible.
 
 ---

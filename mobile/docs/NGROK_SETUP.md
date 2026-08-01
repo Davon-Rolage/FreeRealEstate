@@ -13,7 +13,7 @@ npm install -g ngrok
 ## Usage
 1. Start ngrok (pointing to Docker port):
    ```bash
-   ngrok http 15051
+   ngrok http 15050
    ```
 
 2. Copy the HTTPS URL from ngrok output (e.g., https://abc123.ngrok.io)

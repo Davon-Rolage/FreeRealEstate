@@ -68,7 +68,7 @@ services:
       - DB_HOST=postgres  # Force TCP connection for parallel tests
     restart: unless-stopped
     ports:
-      - "15051:8000"
+      - "15050:8000"
     networks:
       - FREEREALESTATE_network
 

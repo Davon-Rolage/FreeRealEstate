@@ -1593,7 +1593,7 @@ msgstr "Team"
 #: templates/apps/accounts/password_reset_subject.txt:1
 #, python-format
 msgid "Password Reset for %(site_name)s"
-msgstr "Password Reset for %(site_姓名)s"
+msgstr "密码重置：%(site_name)s"
 
 #: templates/apps/accounts/profile.html:73
 msgid "Change Photo"
@@ -5379,3 +5379,19 @@ msgstr "Cannot 列表 more than 10 languages."
 #, python-brace-format
 #~ msgid "Invalid URL for {platform}. URL must start with http:// or https://"
 #~ msgstr "Invalid URL for {platform}. URL must 星标t with http:// or https://"
+
+msgid "Demo Project"
+msgstr "演示项目"
+
+msgid "All listings and data on this site are fictional and shown only to showcase the project. No property on this site is real."
+msgstr "本网站上的所有房源和数据均为虚构，仅用于展示项目。本网站上没有任何真实房产。"
+
+msgid "Made with"
+msgstr "用"
+
+msgid "by"
+msgstr "制作"
+
+
+msgid "This project is available on GitHub"
+msgstr "本项目可在 GitHub 上查看"

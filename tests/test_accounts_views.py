@@ -1,6 +1,7 @@
 from django.test import TestCase, Client, override_settings
 from django.contrib.auth import get_user_model
 from django.contrib.messages import get_messages
+from django.core import mail
 from django.urls import reverse
 from unittest.mock import patch
 import json
@@ -83,20 +84,26 @@ class AccountsViewsTests(TestCase):
         new_user = User.objects.get(email='profile@example.com')
         self.assertTrue(Profile.objects.filter(user=new_user).exists())
 
-    def test_allauth_signup_sends_verification_email(self):
-        """Test sign up creates inactive user and redirects to verification sent"""
+    def test_allauth_signup_sends_confirmation_email(self):
+        """Test sign up creates an inactive user, sends a confirmation email and
+        redirects to the dashboard (ACCOUNT_EMAIL_VERIFICATION is 'optional';
+        the custom account adapter keeps new signups inactive until they confirm)."""
         response = self.client.post(reverse('account_signup'), {
             'email': 'prod@example.com',
             'password1': 'ComplexPass123!',
             'password2': 'ComplexPass123!',
         })
 
-        # Check that user was created but is inactive
+        # User is created but kept inactive by the custom adapter until confirmation
         new_user = User.objects.get(email='prod@example.com')
         self.assertFalse(new_user.is_active)
 
-        # Allauth redirects to verification sent page
-        self.assertRedirects(response, reverse('account_email_verification_sent'))
+        # A confirmation email is sent
+        self.assertEqual(len(mail.outbox), 1)
+
+        # Allauth redirects to the dashboard (which then bounces the inactive
+        # user to login — assert the Location header only)
+        self.assertRedirects(response, reverse('accounts:dashboard'), fetch_redirect_response=False)
 
     def test_allauth_logout_view(self):
         """Test logout via allauth"""

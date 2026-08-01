@@ -15,6 +15,8 @@ from django.utils.text import slugify
 from django.utils import timezone
 from django.core.management.base import BaseCommand
 
+from allauth.account.models import EmailAddress
+
 from apps.accounts.models import Profile
 from apps.agents.models import Agency, AgentProfile
 from apps.listings.models import PropertyType, Availability, Listing, ListingImage, PropertyFeature
@@ -382,11 +384,13 @@ class Command(BaseCommand):
         users = []
         if not User.objects.filter(is_superuser=True).exists():
             self.stdout.write("Creating superuser...")
-            users.append(User.objects.create_superuser(
+            superuser = User.objects.create_superuser(
                 username='admin',
                 email='admin@admin.com',
                 password='admin'
-            ))
+            )
+            users.append(superuser)
+            self.verify_email(superuser)
 
         self.stdout.write(f"Creating {num_users} users and profiles...")
         for i in range(num_users):
@@ -425,8 +429,17 @@ class Command(BaseCommand):
                 saved_searches=fake.random_elements(elements=[f"search_{i}" for i in range(10)], unique=True, length=random.randint(0, 5))
             )
             users.append(user)
+            self.verify_email(user)
         
         return users
+
+    def verify_email(self, user):
+        """Mark the user's email as verified so allauth login works immediately
+        (ACCOUNT_EMAIL_VERIFICATION is 'mandatory' in settings)."""
+        email_addr, _ = EmailAddress.objects.get_or_create(user=user, email=user.email)
+        email_addr.verified = True
+        email_addr.primary = True
+        email_addr.save()
 
     def create_agent_profiles(self, users, agencies):
         """Create agent profiles for agent users"""
