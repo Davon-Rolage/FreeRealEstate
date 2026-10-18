@@ -1,0 +1,56 @@
+# Example production override — copy it next to the compose file on the host:
+#
+#   cp docker-compose.override.yml.example docker-compose.override.yml
+#   docker compose up -d
+#
+# It exists because the production topology differs from the repo defaults in
+# host-specific ways: container names the reverse proxy expects, the host UID that
+# owns the installed source tree, the live-code bind mount, and volumes created by
+# an earlier deployment. Keeping the real override out of git keeps the repo
+# portable; keeping this example in git keeps the knowledge from getting lost.
+#
+# Adjust the two knobs before use:
+#   PROJECT_DIR — absolute path of the deployed checkout (must be owned by UID)
+#   1001:1001   — the UID:GID that must be able to write the bind mount and volumes
+#
+# Requires Docker Compose v2.24+ : the `!override` tags replace the base service's
+# list instead of appending to it, so the repo's published ports and dev volumes
+# are dropped rather than merged.
+services:
+  postgres:
+    container_name: FREE_postgres
+  redis:
+    container_name: FREE_redis
+
+  web:
+    container_name: FREE_web
+    user: "1001:1001"
+    ports: !override []
+    volumes: !override
+      - ${PROJECT_DIR:-/srv/freerealestate}:/app
+      - freerealestate_staticfiles:/app/staticfiles
+      - freerealestate_mediafiles:/app/media
+    networks:
+      - nebularium_proxy
+
+  celery-worker:
+    container_name: FREE_celery_worker
+    user: "1001:1001"
+    volumes:
+      - ${PROJECT_DIR:-/srv/freerealestate}:/app
+
+  celery-beat:
+    container_name: FREE_celery_beat
+    user: "1001:1001"
+    volumes:
+      - ${PROJECT_DIR:-/srv/freerealestate}:/app
+
+networks:
+  nebularium_proxy:
+    external: true
+
+volumes:
+  freerealestate_staticfiles:
+    external: true
+  freerealestate_mediafiles:
+    external: true
