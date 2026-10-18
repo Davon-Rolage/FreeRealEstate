@@ -214,3 +214,11 @@ mobile/android/
 
 docker-compose.override.yml
 output.txt
+# --- DSH: never commit data dumps ---
+*.sql
+*.sql.gz
+*.dump
+*.dump.gz
+
+# Timestamped copies made while editing compose/settings
+*.bak-*
