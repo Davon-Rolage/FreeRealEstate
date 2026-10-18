@@ -3,6 +3,7 @@ from pathlib import Path
 
 from celery.schedules import crontab
 from decouple import config
+from FreeRealEstate.secrets import read_secret
 from django.contrib.messages import constants as messages
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -13,7 +14,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY')
+SECRET_KEY = read_secret(
+    'SECRET_KEY', 'secret_key', default=config('SECRET_KEY', default='')
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
@@ -162,7 +165,11 @@ DATABASES = {
         'NAME': os.environ.get('POSTGRES_DB'),
         'USER': os.environ.get('POSTGRES_USER'),
         'HOST': os.environ.get('POSTGRES_HOST'),
-        'PASSWORD': os.environ.get('POSTGRES_PASSWORD'),
+        'PASSWORD': read_secret(
+            'POSTGRES_PASSWORD',
+            'db_password',
+            default=os.environ.get('POSTGRES_PASSWORD', '') or '',
+        ),
         'PORT': os.environ.get('POSTGRES_PORT', '5432'),
         'CONN_MAX_AGE': config('CONN_MAX_AGE', default=60, cast=int),
     }
