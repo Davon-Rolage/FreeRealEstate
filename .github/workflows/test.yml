@@ -71,7 +71,7 @@ jobs:
     
     - name: Upload coverage to Codecov
       continue-on-error: true
-      uses: codecov/codecov-action@v3
+      uses: codecov/codecov-action@v7
       with:
         file: ./htmlcov/index.html
         flags: backend
@@ -112,7 +112,7 @@ jobs:
     
     - name: Upload coverage to Codecov
       continue-on-error: true
-      uses: codecov/codecov-action@v3
+      uses: codecov/codecov-action@v7
       with:
         file: ./mobile/coverage/lcov.info
         flags: frontend
